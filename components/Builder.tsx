@@ -60,7 +60,8 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
     shown.current = now;
     heading.current?.focus({ preventScroll: true });
     const section = heading.current?.closest("section");
-    if (section && Math.abs(section.getBoundingClientRect().top) > 40) section.scrollIntoView({ block: "start" });
+    const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (section && Math.abs(section.getBoundingClientRect().top - bar) > 40) section.scrollIntoView({ block: "start" });
   }, [at, stop]);
 
   const say = t.letter;

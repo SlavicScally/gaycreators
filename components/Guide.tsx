@@ -107,7 +107,7 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
         <Link href={`/${lang}/protection/`}>{all}</Link>
       </nav>
       <div className="guide__steps">
-        <h2>{t.steps}</h2>
+        <h2 id="guide">{t.steps}</h2>
         <ol>
           {current.steps.map(([title, how], i) => {
             const { links, letter, evidence: certify } = PLAN[active][i];

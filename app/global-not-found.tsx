@@ -24,7 +24,7 @@ const texts = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className={fonts} suppressHydrationWarning>
+    <html lang="en" className={fonts} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <Csp />
         <script dangerouslySetInnerHTML={{ __html: LOST }} />

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Analytics from "@/components/Analytics";
+import Anchors from "@/components/Anchors";
 import Discreet from "@/components/Discreet";
 import Exit from "@/components/Exit";
 import Footer from "@/components/Footer";
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { lang, t } = await getText();
   return (
-    <html lang={lang === "pt" ? "pt-BR" : lang} className={fonts}>
+    <html lang={lang === "pt" ? "pt-BR" : lang} className={fonts} data-scroll-behavior="smooth">
       <head>
         <Csp />
       </head>
@@ -38,6 +39,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Exit t={t.exit} url={t.exitUrl} />
         <main id="main">{children}</main>
         <Footer />
+        <Anchors />
         <Motion />
         <Discreet />
         <Analytics t={t.consent} />

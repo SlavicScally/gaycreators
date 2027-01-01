@@ -49,6 +49,8 @@ const nl: Dict = {
     helpGroup: "Hulp",
     community: "Community",
     home: "Gay Creator Network, naar de startpagina",
+    menu: "Menu",
+    sections: "Onderdelen",
     main: "Hoofdmenu",
     more: "Meer op deze site",
     about: "Over ons",

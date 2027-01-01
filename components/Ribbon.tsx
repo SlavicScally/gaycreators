@@ -119,7 +119,7 @@ export default function Ribbon() {
 
     let W = 0, H = 0;
     let stops: { el: HTMLElement; shape: ShapeName }[] = [];
-    let trail: HTMLElement | null = null;
+    let bar: Element | null = null;
     let from: Shape = shapes.heart, to: Shape = shapes.heart;
     let mix = 0, shownMix = 0;
     let grow = calm ? 1 : 0;
@@ -244,12 +244,12 @@ export default function Ribbon() {
       gl.uniform1f(uGrow, grow < 0.5 ? 4 * grow ** 3 : 1 - Math.pow(2 - 2 * grow, 3) / 2);
       gl.uniform1f(uTime, clock);
       const wide = W > 860;
-      // На внутренних страницах знак стоит по центру места под шапкой, иначе она его обрезает
-      const top = trail ? Math.max(0, trail.getBoundingClientRect().bottom) : 0;
+      // Знак стоит по центру места под шапкой, иначе она его обрезает
+      const top = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
       const scale = wide ? Math.min((W * 0.45) / 470, ((H - top) * 0.84) / 470) : Math.min((W * 0.82) / 470, (H * 0.33) / 470);
       gl.uniform1f(uPx, (scale * canvas.width) / W);
       const ox = wide ? W * 0.725 : W * 0.5;
-      const oy = wide ? top + (H - top) * (trail ? 0.5 : 0.52) : 108 + H * 0.17;
+      const oy = wide ? top + (H - top) * 0.5 : top + 20 + H * 0.17;
       drawBand(0, shownMix, ox, oy, scale);
       drawBand(1, shownMix, ox, oy, scale);
 
@@ -278,7 +278,7 @@ export default function Ribbon() {
       wake();
     };
     rescan.current = () => {
-      trail = document.querySelector(".trail");
+      bar = document.querySelector(".trail") ?? document.querySelector(".header");
       stops = [...document.querySelectorAll<HTMLElement>("[data-shape]")].map((el) => ({
         el,
         shape: el.dataset.shape as ShapeName,

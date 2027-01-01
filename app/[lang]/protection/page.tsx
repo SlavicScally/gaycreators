@@ -22,7 +22,10 @@ export default async function Protection() {
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
-      <Trail to={[[t.nav.sos]]} />
+      <Trail to={[[t.nav.sos]]} sections={[
+        [t.guide.steps, "guide"], [p.who, "help"], [t.ngo.title, "ngo"], [t.evidence.title, "evidence"],
+        [t.safety.title, "safety"], [p.prepare.title, "prepare"], [p.law.title, "law"],
+      ]} />
       <section className="chapter chapter--page chapter--sos" data-shape="copyright">
         <div className="chapter__text">
           <h1>{t.seo.protection.title}</h1>
@@ -33,7 +36,7 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="solid" id="guide">
+      <section className="solid">
         <div className="onpage">
           <p>{t.nav.here}:</p>
           <Links to={[
@@ -41,7 +44,7 @@ export default async function Protection() {
             [t.safety.title, "#safety"], [p.prepare.title, "#prepare"], [p.law.title, "#law"],
           ]} />
         </div>
-        <h2 className="wide">{t.guide.steps}</h2>
+        <h2 className="wide" id="guide">{t.guide.steps}</h2>
         <div className="demands todos">
           {t.guide.cases.map((c, i) => (
             <article key={c.title} id={CASES[i].slug}>
@@ -59,8 +62,8 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="solid" id="help">
-        <h2 className="wide">{p.who}</h2>
+      <section className="solid">
+        <h2 className="wide" id="help">{p.who}</h2>
         <div className="demands help">
           {t.help.map((h, i) => (
             <article key={h.name}>
@@ -78,8 +81,8 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="solid" id="ngo">
-        <h2 className="wide">{t.ngo.title}</h2>
+      <section className="solid">
+        <h2 className="wide" id="ngo">{t.ngo.title}</h2>
         <div className="demands help">
           {t.ngo.items.map((n, i) => (
             <article key={n.name}>
@@ -108,8 +111,8 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="solid" id="evidence">
-        <h2 className="wide">{t.evidence.title}</h2>
+      <section className="solid">
+        <h2 className="wide" id="evidence">{t.evidence.title}</h2>
         <p className="lead">{t.evidence.lead}</p>
         <div className="demands help">
           {t.evidence.items.map((e, i) => (
@@ -128,8 +131,8 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="solid" id="safety">
-        <h2 className="wide">{t.safety.title}</h2>
+      <section className="solid">
+        <h2 className="wide" id="safety">{t.safety.title}</h2>
         <div className="demands help">
           {t.safety.items.map((s, i) => (
             <article key={s.title}>
@@ -143,9 +146,9 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="flood flood--magenta" id="prepare">
+      <section className="flood flood--magenta">
         <div className="limits">
-          <h2>{p.prepare.title}</h2>
+          <h2 id="prepare">{p.prepare.title}</h2>
           <p className="lead">{p.prepare.lead}</p>
           <ul>
             {p.prepare.items.map(([title, text]) => (
@@ -156,9 +159,9 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="flood flood--ultra" id="law">
+      <section className="flood flood--ultra">
         <div className="limits">
-          <h2>{p.law.title}</h2>
+          <h2 id="law">{p.law.title}</h2>
           <p className="lead">{p.law.lead}</p>
           <ul>
             {p.law.items.map(([title, text], i) => (

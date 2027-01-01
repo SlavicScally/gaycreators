@@ -47,9 +47,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="flood flood--magenta" id="about">
+      <section className="flood flood--magenta">
         <div className="limits limits--three">
-          <h2>{h.why.title}</h2>
+          <h2 id="about">{h.why.title}</h2>
           <p className="lead">{h.why.lead}</p>
           <Items items={h.why.items} refs={WHY} />
           <div className="answer">
@@ -86,9 +86,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="chapter" data-shape="copyright" id="goals">
+      <section className="chapter" data-shape="copyright">
         <div className="chapter__text">
-          <h2>{h.goals.title}</h2>
+          <h2 id="goals">{h.goals.title}</h2>
           <p className="lead">{h.goals.lead}</p>
           <dl className="facts">
             {h.goals.items.map(([title, text]) => (
@@ -102,9 +102,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="flood flood--cyan" id="talk">
+      <section className="flood flood--cyan">
         <div className="speech">
-          <h2>{h.talk.title}</h2>
+          <h2 id="talk">{h.talk.title}</h2>
           <p className="lead">{h.talk.lead}</p>
           <ol className="formula">
             {h.talk.formula.map(([step, example]) => (
@@ -118,9 +118,9 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="chapter" data-shape="door" id="join">
+      <section className="chapter" data-shape="door">
         <div className="chapter__text">
-          <h2>{h.join.title}</h2>
+          <h2 id="join">{h.join.title}</h2>
           <p className="lead">{h.join.lead}</p>
           <dl className="facts">
             <div>

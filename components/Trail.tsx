@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { getText } from "@/lib/i18n";
 import Back from "./Back";
+import Jump from "./Jump";
 
-/** Закреплённая строка: «Назад» и путь до страницы. Последний пункт — сама страница, без адреса */
-export default async function Trail({ to }: { to: [label: string, path?: string][] }) {
+/** Закреплённая строка: «Назад», путь до страницы и её разделы. Последний пункт — сама страница, без адреса */
+export default async function Trail({ to, sections }: { to: [label: string, path?: string][]; sections?: [label: string, id: string][] }) {
   const { lang, t } = await getText();
   const steps: [string, string?][] = [[t.nav.start, "/"], ...to];
   const parent = steps[steps.length - 2][1];
@@ -19,6 +20,7 @@ export default async function Trail({ to }: { to: [label: string, path?: string]
           ))}
         </ol>
       </nav>
+      {sections && <Jump label={t.nav.sections} to={sections} />}
     </div>
   );
 }

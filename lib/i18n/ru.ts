@@ -48,6 +48,8 @@ const ru = {
     helpGroup: "Помощь",
     community: "Сообщество",
     home: "Gay Creator Network, на главную",
+    menu: "Меню",
+    sections: "Разделы",
     main: "Основное меню",
     more: "Ещё на сайте",
     about: "О нас",

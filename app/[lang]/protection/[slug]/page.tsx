@@ -43,7 +43,11 @@ export default async function Case({ params }: Props) {
           step: t.guide.cases[i].steps.map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
         },
       ]} />
-      <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} />
+      <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} sections={[
+        [t.guide.steps, "guide"],
+        ...(crime ? [[t.crimes[crime].title, "crimes"] as [string, string]] : []),
+        ...(CASES[i].law.length > 0 ? [[p.law.title, "law"] as [string, string]] : []),
+      ]} />
       <section className="chapter chapter--page" data-shape="copyright">
         <div className="chapter__text">
           <h1>{title}</h1>
@@ -55,14 +59,14 @@ export default async function Case({ params }: Props) {
         </div>
       </section>
 
-      <section className="solid" id="guide">
+      <section className="solid">
         <Guide lang={lang} t={t.guide} evidence={t.evidence} all={t.nav.all} active={i} />
       </section>
 
       {crime && (
-        <section className="flood flood--magenta" id="crimes">
+        <section className="flood flood--magenta">
           <div className="limits">
-            <h2>{t.crimes[crime].title}</h2>
+            <h2 id="crimes">{t.crimes[crime].title}</h2>
             <p className="lead">{t.crimes.lead}</p>
             <ul>
               {t.crimes[crime].items.map(([country, text], n) => (
@@ -77,7 +81,7 @@ export default async function Case({ params }: Props) {
       {CASES[i].law.length > 0 && (
         <section className="flood flood--ultra">
           <div className="limits">
-            <h2>{p.law.title}</h2>
+            <h2 id="law">{p.law.title}</h2>
             <ul>
               {CASES[i].law.map((n) => {
                 const [name, how] = p.law.items[n];

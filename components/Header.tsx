@@ -14,9 +14,11 @@ export default async function Header() {
         <span>Gay Creator<br />Network</span>
       </Link>
       <Menu
+        lang={lang}
         label={t.nav.main}
+        toggle={t.nav.menu}
+        sos={{ href: `/${lang}/protection/`, label: t.nav.sos }}
         items={[
-          { href: `/${lang}/protection/`, label: t.nav.sos, sos: true },
           { href: `/${lang}/#about`, label: t.nav.about },
           { href: `/${lang}/#join`, label: t.nav.join },
           { href: `/${lang}/manifest/`, label: t.nav.position },

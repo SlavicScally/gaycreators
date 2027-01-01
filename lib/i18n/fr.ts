@@ -49,6 +49,8 @@ const fr: Dict = {
     helpGroup: "Aide",
     community: "Communauté",
     home: "Gay Creator Network, accueil",
+    menu: "Menu",
+    sections: "Sections",
     main: "Menu principal",
     more: "Aussi sur ce site",
     about: "À propos",
