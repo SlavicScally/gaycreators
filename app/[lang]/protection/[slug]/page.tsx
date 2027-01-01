@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
+import Prepare from "@/components/Prepare";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
 import { CASES, casePath, CRIME_LAWS, LAWS, MORE_LEAK } from "@/lib/cases";
@@ -40,7 +41,7 @@ export default async function Case({ params }: Props) {
   const { lang, t } = await getText();
   const { title, text } = t.seo.cases[i];
   const p = t.protection;
-  const { crime } = CASES[i];
+  const { crime, prepare } = CASES[i];
   const url = `${SITE}/${lang}${casePath(i)}`;
   return (
     <>
@@ -55,6 +56,7 @@ export default async function Case({ params }: Props) {
         [t.guide.steps, "guide"],
         ...(crime ? [[t.crimes[crime].title, "crimes"] as [string, string]] : []),
         ...(CASES[i].law.length > 0 ? [[p.law.title, "law"] as [string, string]] : []),
+        ...(prepare ? [[p.prepare.title, "prepare"] as [string, string]] : []),
       ]} />
       <section className="chapter chapter--page" data-shape="copyright">
         <div className="chapter__text">
@@ -100,6 +102,8 @@ export default async function Case({ params }: Props) {
           </div>
         </section>
       )}
+
+      {prepare && <Prepare className="flood--cyan" />}
     </>
   );
 }

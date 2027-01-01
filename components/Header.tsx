@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SCAM_PATH } from "@/lib/cases";
+import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import Logo from "./Logo";
@@ -25,6 +26,7 @@ export default async function Header() {
           { href: `/${lang}/#join`, label: t.nav.join },
           { href: `/${lang}/manifest/`, label: t.nav.position },
         ]}
+        program={{ href: URLS.protect, label: t.builder.program }}
         channel={{ href: site.channel, label: t.nav.channel }}
       />
     </header>

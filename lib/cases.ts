@@ -56,14 +56,15 @@ export const MORE_LEAK = [
 // slug попадает в адрес: после публикации не менять, иначе ссылки из поиска сломаются.
 // crime: какой список стран из словаря, из раздела crimes, показать на странице
 // law: номера пунктов из protection.law.items, которые относятся к ситуации
+// prepare: показать ли внизу блок о программе защиты контента
 export const CASES = [
-  { slug: "telegram-leak", law: [0, 1], crime: "leak" },
-  { slug: "stolen-content", law: [0, 1, 5], crime: "leak" },
-  { slug: "deepfake", law: [2], crime: "deepfake" },
-  { slug: "blackmail", law: [3], crime: "threat" },
-  { slug: "doxxing", law: [4], crime: null },
-  { slug: "account-banned", law: [], crime: null },
-] as const satisfies { slug: string; law: number[]; crime: keyof typeof CRIME_LAWS | null }[];
+  { slug: "telegram-leak", law: [0, 1], crime: "leak", prepare: true },
+  { slug: "stolen-content", law: [0, 1, 5], crime: "leak", prepare: true },
+  { slug: "deepfake", law: [2], crime: "deepfake", prepare: true },
+  { slug: "blackmail", law: [3], crime: "threat", prepare: false },
+  { slug: "doxxing", law: [4], crime: null, prepare: false },
+  { slug: "account-banned", law: [], crime: null, prepare: true },
+] as const satisfies { slug: string; law: number[]; crime: keyof typeof CRIME_LAWS | null; prepare: boolean }[];
 
 export const casePath = (i: number) => `/protection/${CASES[i].slug}/`;
 

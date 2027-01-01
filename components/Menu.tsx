@@ -11,8 +11,8 @@ import { useSection } from "./useSection";
 type Item = { href: string; label: string };
 
 /** В шапке всегда видны SOS, скам-алерт и «Меню». Остальные пункты и языки раскрываются кнопкой */
-export default function Menu({ lang, label, toggle, languages, sos, scam, items, channel }: {
-  lang: Locale; label: string; toggle: string; languages: string; sos: Item; scam: Item; items: Item[]; channel: Item;
+export default function Menu({ lang, label, toggle, languages, sos, scam, items, program, channel }: {
+  lang: Locale; label: string; toggle: string; languages: string; sos: Item; scam: Item; items: Item[]; program: Item; channel: Item;
 }) {
   const box = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
@@ -39,6 +39,7 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
         {items.map(({ href, label }) => (
           <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
         ))}
+        <a href={program.href} target="_blank" rel="noreferrer noopener" onClick={close}>{program.label}</a>
         <a href={channel.href} target="_blank" rel="noreferrer noopener" onClick={close}>{channel.label}</a>
         <div className="menu__langs"><LanguageLinks current={lang} label={languages} onChoose={close} /></div>
       </div>

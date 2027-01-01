@@ -3,10 +3,11 @@ import Link from "next/link";
 import { Links } from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Letter from "@/components/Letter";
+import Prepare from "@/components/Prepare";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
 import { CASES, casePath, LAWS } from "@/lib/cases";
-import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS, URLS } from "@/lib/help";
+import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
 
@@ -146,18 +147,7 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="flood flood--magenta">
-        <div className="limits">
-          <h2 id="prepare">{p.prepare.title}</h2>
-          <p className="lead">{p.prepare.lead}</p>
-          <ul>
-            {p.prepare.items.map(([title, text]) => (
-              <li key={title}><b>{title}</b>{text}</li>
-            ))}
-          </ul>
-          <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn">{p.prepare.button}</a>
-        </div>
-      </section>
+      <Prepare className="flood--magenta" />
 
       <section className="flood flood--ultra">
         <div className="limits">

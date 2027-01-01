@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { casePath, SCAM_PATH } from "@/lib/cases";
+import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -20,6 +21,7 @@ export default async function Footer() {
           <Link href={`/${lang}/protection/#ngo`}>{t.ngo.title}</Link>
           <Link href={`/${lang}/protection/#evidence`}>{t.evidence.title}</Link>
           <Link href={`/${lang}/protection/#safety`}>{t.safety.title}</Link>
+          <a href={URLS.protect} target="_blank" rel="noreferrer noopener">{t.builder.program}</a>
           <Link href={`/${lang}/manifest/`}>{t.nav.position}</Link>
         </div>
         <div>

@@ -35,7 +35,7 @@ export const URLS = {
   ilga: "https://ilga.org/members-and-regions/",
   equal: "https://equal-postost.org/get-help",
   galop: "https://www.galop.org.uk/get-help",
-  protect: "https://protect.slavicscally.com/",
+  protect: "https://protect.gaycreators.org/",
 } as const;
 
 // Адреса организаций из раздела «Кто поможет». Тексты лежат в словарях, в разделе help, в том же порядке
