@@ -1,0 +1,51 @@
+name: Публикация на GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: out
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+      # Сообщаем о страницах Bing, Яндексу и другим поисковикам с IndexNow. Google берёт их из sitemap.xml
+      - name: IndexNow
+        continue-on-error: true
+        env:
+          SITE: https://gaycreators.org
+          KEY: 581396ac4b988cf59cbf1fe0efcad0db
+        run: |
+          HOST="${SITE#https://}"
+          curl -fsS --retry 5 --retry-all-errors "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' \
+            | jq -Rn --arg host "$HOST" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" '{host: $host, key: $key, keyLocation: $loc, urlList: [inputs]}' \
+            | curl -fsS -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow

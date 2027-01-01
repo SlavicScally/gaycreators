@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { casePath } from "@/lib/cases";
+import { URLS } from "@/lib/help";
+import type { Locale } from "@/lib/i18n/locales";
+import type { Dict } from "@/lib/i18n/ru";
+import Letter from "./Letter";
+
+type Text = Dict["guide"];
+type LinkId = keyof Text["links"];
+
+const HREF: Record<Exclude<LinkId, "watermark">, string> = {
+  telegram: URLS.telegram,
+  telegramDsa: URLS.telegramDsa,
+  dmca: URLS.dmca,
+  google: URLS.google,
+  googleIntimate: URLS.googleIntimate,
+  klgates: URLS.klgates,
+  ncii: URLS.ncii,
+  ic3: URLS.ic3,
+  pdc: URLS.pdc,
+  nmhh: URLS.nmhh,
+};
+
+// Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases
+type Extra = { links?: LinkId[]; letter?: true };
+const HOTLINES: LinkId[] = ["pdc", "nmhh"];
+const PLAN: Extra[][] = [
+  // Слили телеграм-канал
+  [{}, {}, { links: ["telegram"], letter: true }, { links: ["telegramDsa"] }, { links: HOTLINES }, {}, { links: ["watermark"] }, {}],
+  // Выложили на другом сайте
+  [{}, { links: ["dmca"], letter: true }, {}, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, { links: ["klgates"] }],
+  // Дипфейк
+  [{}, {}, {}, { links: ["ncii"] }, { links: ["googleIntimate"] }, { links: [...HOTLINES, "klgates"] }],
+  // Шантаж
+  [{}, {}, {}, { links: ["ncii"] }, {}, { links: ["ic3"] }, {}],
+  // Раскрыли личность
+  [{}, {}, {}, { links: ["nmhh"] }, {}],
+  // Заблокировали аккаунт
+  [{}, {}, {}, {}],
+];
+
+export function Links({ to }: { to: [string, string][] }) {
+  return (
+    <div className="outs">
+      {to.map(([label, url]) =>
+        url.startsWith("/") ? (
+          <Link key={url} href={url}>{label}</Link>
+        ) : (
+          <a key={url} href={url} target="_blank" rel="noreferrer noopener">{label}</a>
+        ),
+      )}
+    </div>
+  );
+}
+
+/** Шаги одной ситуации и список остальных */
+export default function Guide({ lang, t, active }: { lang: Locale; t: Text; active: number }) {
+  const current = t.cases[active];
+  const { sample, copy, copied, manual } = t;
+  return (
+    <div className="guide">
+      <nav className="guide__cases" aria-label={t.group}>
+        <h2>{t.title}</h2>
+        {t.cases.map((c, i) => (
+          <Link key={c.title} href={`/${lang}${casePath(i)}`} aria-current={i === active ? "page" : undefined}>
+            {c.title}
+          </Link>
+        ))}
+      </nav>
+      <div className="guide__steps">
+        <h2>{t.steps}</h2>
+        <ol>
+          {current.steps.map(([title, how], i) => {
+            const { links, letter } = PLAN[active][i];
+            return (
+              <li key={title}>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{how}</p>
+                  {links && <Links to={links.map((id) => [t.links[id], id === "watermark" ? `/${lang}/protection/#prepare` : HREF[id]])} />}
+                  {letter && <Letter t={{ sample, copy, copied, manual }} />}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        {current.warn && <p className="guide__warn">{current.warn}</p>}
+      </div>
+    </div>
+  );
+}

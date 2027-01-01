@@ -1,0 +1,169 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import Builder from "@/components/Builder";
+import JsonLd from "@/components/JsonLd";
+import Ref from "@/components/Ref";
+import { getText } from "@/lib/i18n";
+import type { LawKey } from "@/lib/law";
+import { pageMeta, SITE } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, t } = await getText();
+  return pageMeta(lang, "/", t.seo.home);
+}
+
+// Источники к пунктам. Порядок тот же, что в словарях, в разделе home
+const WHY: LawKey[][] = [["ilga"], ["uk242", "koap621", "kz"], ["fsc"], [], [], []];
+const LEAK: LawKey[][] = [["berne"], [], ["takeItDown", "violence"]];
+const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
+const ANON: LawKey[][] = [["yogyakarta"], [], []];
+
+export default async function Home() {
+  const { lang, t } = await getText();
+  const h = t.home;
+  return (
+    <>
+      <JsonLd graph={[
+        {
+          "@type": "Organization", "@id": `${SITE}/#org`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
+          logo: `${SITE}/logo.png`, sameAs: [site.channel], description: t.seo.home.text,
+        },
+        {
+          "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
+          inLanguage: lang, publisher: { "@id": `${SITE}/#org` },
+        },
+      ]} />
+      <section className="chapter chapter--hero" data-shape="heart">
+        <div className="chapter__text">
+          <h1>{h.title}</h1>
+          <p className="lead">{h.lead}</p>
+          <div className="actions">
+            <a href="#join" className="btn">{h.how}</a>
+            <Link href={`/${lang}/manifest/`} className="btn btn--dark">{t.nav.position}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="flood flood--magenta" id="about">
+        <div className="limits limits--three">
+          <h2>{h.why.title}</h2>
+          <p className="lead">{h.why.lead}</p>
+          <Items items={h.why.items} refs={WHY} />
+          <div className="answer">
+            <h3>{h.why.answer}</h3>
+            <p>{h.why.answerText}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="chapter" data-shape="links">
+        <div className="chapter__text">
+          <h2>{h.gives.title}</h2>
+          <p className="lead">{h.gives.lead}</p>
+          <dl className="facts">
+            {h.gives.items.map(([title, text], i) => (
+              <div key={title} className={i === h.gives.items.length - 1 ? "facts__main" : undefined}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section className="flood flood--ultra">
+        <div className="limits limits--three">
+          <h2>{h.leak.title}</h2>
+          <p className="lead">{h.leak.lead}</p>
+          <Items items={h.leak.items} refs={LEAK} />
+          <div className="actions">
+            <Link href={`/${lang}/protection/#guide`} className="btn">{h.leak.act}</Link>
+            <Link href={`/${lang}/protection/#prepare`} className="btn btn--dark">{h.leak.prepare}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="chapter" data-shape="copyright" id="goals">
+        <div className="chapter__text">
+          <h2>{h.goals.title}</h2>
+          <p className="lead">{h.goals.lead}</p>
+          <dl className="facts">
+            {h.goals.items.map(([title, text]) => (
+              <div key={title}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <Link href={`/${lang}/manifest/`} className="btn btn--dark">{h.goals.laws}</Link>
+        </div>
+      </section>
+
+      <section className="flood flood--cyan" id="talk">
+        <div className="speech">
+          <h2>{h.talk.title}</h2>
+          <p className="lead">{h.talk.lead}</p>
+          <ol className="formula">
+            {h.talk.formula.map(([step, example]) => (
+              <li key={step}>
+                <h3>{step}</h3>
+                <blockquote>{example}</blockquote>
+              </li>
+            ))}
+          </ol>
+          <Items className="rules" items={h.talk.rules} refs={RULES} />
+        </div>
+      </section>
+
+      <section className="chapter" data-shape="door" id="join">
+        <div className="chapter__text">
+          <h2>{h.join.title}</h2>
+          <p className="lead">{h.join.lead}</p>
+          <dl className="facts">
+            <div>
+              <dt>{h.join.invite}</dt>
+              <dd>{h.join.inviteText}</dd>
+            </div>
+            <div>
+              <dt>{h.join.apply}</dt>
+              <dd>
+                {h.join.applyText}
+                <ul className="needs">
+                  {h.join.needs.map((n) => <li key={n}>{n}</li>)}
+                </ul>
+              </dd>
+            </div>
+          </dl>
+          <p>{h.join.only}</p>
+          <a href="#apply" className="btn">{h.join.button}</a>
+        </div>
+      </section>
+
+      <section className="solid solid--quiz" id="apply">
+        <Builder lang={lang} t={t.builder} protection={t.nav.protection} />
+      </section>
+
+      <section className="flood flood--ultra">
+        <div className="limits limits--three">
+          <h2>{h.anon.title}</h2>
+          <Items items={h.anon.items} refs={ANON} />
+        </div>
+      </section>
+    </>
+  );
+}
+
+function Items({ items, refs, className }: { items: string[][]; refs: LawKey[][]; className?: string }) {
+  return (
+    <ul className={className}>
+      {items.map(([title, text], i) => (
+        <li key={title}>
+          <b>{title}</b>
+          {text}
+          {refs[i].length > 0 && <Ref to={refs[i]} />}
+        </li>
+      ))}
+    </ul>
+  );
+}

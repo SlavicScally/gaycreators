@@ -1,0 +1,21 @@
+// Внешние сервисы, на которые ссылаются инструкции. Условия сверены с их сайтами 31.12.2026.
+export const URLS = {
+  telegram: "https://telegram.org/faq",
+  telegramDsa: "https://telegram.org/dsa-report",
+  dmca: "https://www.dmcahelp.org/takedown.php",
+  google: "https://support.google.com/legal/troubleshooter/1114905",
+  googleIntimate: "https://support.google.com/websearch/answer/6302812",
+  ncii: "https://stopncii.org/create-your-case/",
+  nmhh: "https://english.nmhh.hu/article/190112/Content_published_without_consent",
+  pdc: "https://www.pointdecontact.net/signaler/",
+  ic3: "https://www.ic3.gov/",
+  klgates: "https://www.cyberrightsproject.com/ContactUs.aspx",
+  ccri: "https://cybercivilrights.org/professionals-helping-victims/",
+  someturva: "https://www.someturva.fi/en-fi/",
+  protect: "https://protect.slavicscally.com/",
+} as const;
+
+// Адреса организаций из раздела «Кто поможет». Тексты лежат в словарях, в разделе help, в том же порядке
+export const HELP_URLS: string[][] = [
+  [URLS.dmca], [URLS.ncii], [URLS.pdc], [URLS.nmhh], [URLS.ic3], [URLS.klgates, URLS.ccri], [URLS.someturva],
+];

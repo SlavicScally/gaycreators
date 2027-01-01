@@ -1,0 +1,92 @@
+import type { Metadata } from "next";
+import { Links } from "@/components/Guide";
+import JsonLd from "@/components/JsonLd";
+import Ref from "@/components/Ref";
+import { casePath, LAWS } from "@/lib/cases";
+import { HELP_URLS, URLS } from "@/lib/help";
+import { getText } from "@/lib/i18n";
+import { crumbs, pageMeta } from "@/lib/seo";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { lang, t } = await getText();
+  return pageMeta(lang, "/protection/", t.seo.protection);
+}
+
+export default async function Protection() {
+  const { lang, t } = await getText();
+  const p = t.protection;
+  return (
+    <>
+      <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
+      <section className="chapter chapter--page" data-shape="copyright">
+        <div className="chapter__text">
+          <h1>{t.seo.protection.title}</h1>
+          <p className="lead">{p.lead}</p>
+          <div className="actions">
+            <a href="#guide" className="btn">{p.choose}</a>
+            <a href="#help" className="btn btn--dark">{p.who}</a>
+          </div>
+        </div>
+      </section>
+      <section className="solid" id="guide">
+        <h2 className="wide">{t.guide.title}</h2>
+        <div className="demands">
+          {t.guide.cases.map((c, i) => (
+            <article key={c.title}>
+              <h3>{c.title}</h3>
+              <div>
+                <p>{t.seo.cases[i].text}</p>
+                <Links to={[[t.seo.cases[i].title, `/${lang}${casePath(i)}`]]} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="flood flood--magenta" id="prepare">
+        <div className="limits">
+          <h2>{p.prepare.title}</h2>
+          <p className="lead">{p.prepare.lead}</p>
+          <ul>
+            {p.prepare.items.map(([title, text]) => (
+              <li key={title}><b>{title}</b>{text}</li>
+            ))}
+          </ul>
+          <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn">{p.prepare.button}</a>
+        </div>
+      </section>
+
+      <section className="solid" id="help">
+        <h2 className="wide">{p.who}</h2>
+        <div className="demands help">
+          {t.help.map((h, i) => (
+            <article key={h.name}>
+              <div>
+                <h3>{h.what}</h3>
+                <p className="help__name">{h.name}</p>
+              </div>
+              <div>
+                <p>{h.how}</p>
+                <p className="help__limit">{h.limit}</p>
+                <Links to={h.links.map((label, n) => [label, HELP_URLS[i][n]])} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="flood flood--ultra">
+        <div className="limits">
+          <h2>{p.law.title}</h2>
+          <p className="lead">{p.law.lead}</p>
+          <ul>
+            {p.law.items.map(([title, text], i) => (
+              <li key={title}><b>{title}</b>{text}<Ref to={LAWS[i]} /></li>
+            ))}
+          </ul>
+          <p>{p.law.note}</p>
+        </div>
+      </section>
+    </>
+  );
+}

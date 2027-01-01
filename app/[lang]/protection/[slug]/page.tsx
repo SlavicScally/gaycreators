@@ -1,0 +1,74 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import Guide from "@/components/Guide";
+import JsonLd from "@/components/JsonLd";
+import Ref from "@/components/Ref";
+import { CASES, casePath, LAWS } from "@/lib/cases";
+import { getText } from "@/lib/i18n";
+import { crumbs, pageMeta, SITE } from "@/lib/seo";
+
+type Props = { params: Promise<{ slug: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => CASES.map(({ slug }) => ({ slug }));
+
+async function find(params: Props["params"]) {
+  const { slug } = await params;
+  const i = CASES.findIndex((c) => c.slug === slug);
+  if (i < 0) notFound();
+  return i;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const i = await find(params);
+  const { lang, t } = await getText();
+  return pageMeta(lang, casePath(i), t.seo.cases[i]);
+}
+
+export default async function Case({ params }: Props) {
+  const i = await find(params);
+  const { lang, t } = await getText();
+  const { title, text } = t.seo.cases[i];
+  const p = t.protection;
+  const url = `${SITE}/${lang}${casePath(i)}`;
+  return (
+    <>
+      <JsonLd graph={[
+        crumbs(lang, [[t.nav.protection, "/protection/"], [title, casePath(i)]]),
+        {
+          "@type": "HowTo", name: title, description: text, url, inLanguage: lang,
+          step: t.guide.cases[i].steps.map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
+        },
+      ]} />
+      <section className="chapter chapter--page" data-shape="copyright">
+        <div className="chapter__text">
+          <h1>{title}</h1>
+          <p className="lead">{text}</p>
+          <div className="actions">
+            <a href="#guide" className="btn">{t.guide.steps}</a>
+            <Link href={`/${lang}/protection/#help`} className="btn btn--dark">{p.who}</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="solid" id="guide">
+        <Guide lang={lang} t={t.guide} active={i} />
+      </section>
+
+      {CASES[i].law.length > 0 && (
+        <section className="flood flood--ultra">
+          <div className="limits">
+            <h2>{p.law.title}</h2>
+            <ul>
+              {CASES[i].law.map((n) => {
+                const [name, how] = p.law.items[n];
+                return <li key={name}><b>{name}</b>{how}<Ref to={LAWS[n]} /></li>;
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
