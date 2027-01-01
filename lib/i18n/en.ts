@@ -35,6 +35,10 @@ const ngo = [
   "Write to a human rights group",
   "If you are being threatened, or home isn’t safe because of your orientation, contact an LGBTQ+ organisation. Rainbow Railroad helps people leave, and Access Now protects the accounts of activists and bloggers. A pseudonym is enough for the first message.",
 ];
+const scam = [
+  "Report the scam to Telegram",
+  "Anyone who sells other people’s recordings on Telegram, impersonates someone or demands money is a scammer. Write to abuse@telegram.org and give the reason: scam. Add the t.me links, usernames and Telegram IDs. In the app, open the profile of the channel, bot or account, tap Report and choose the scam option. If the scammer is pretending to be you, message the @NoToScam bot as well.",
+];
 const openPage = "Open a private Telegram channel or a page on an adult platform: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Come back and apply.";
 
@@ -42,7 +46,6 @@ const en: Dict = {
   exitUrl: "https://en.wikipedia.org/wiki/Weather",
   skip: "Skip to content",
   language: "Language",
-  exit: { label: "Leave this site quickly", full: "Quick exit", short: "Exit" },
   nav: {
     sos: "SOS: help",
     start: "Home",
@@ -80,6 +83,7 @@ const en: Dict = {
     home: { title: "Community for Gay Adult Content Creators", text: "A private community of LGBTQIA+ creators on OnlyFans, Fansly, JustFor.Fans and Telegram. We help each other protect content, promote our work and defend our rights." },
     position: { title: "Adult content creators’ rights: our legal position", text: "Work, copyright, privacy and anonymity: the international law that protects adult content creators, and the changes we are pushing for." },
     protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Step-by-step guides for OnlyFans, Fansly and Telegram creators: leaks, stolen videos, deepfakes, sextortion, doxxing and bans. Plus who can help for free." },
+    scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
     cases: [
       { title: "Private Telegram channel leaked: what to do", text: "How to remove leaked content from Telegram: what evidence to save, where to send a copyright complaint, and what to do if the channel with copies is private." },
       { title: "OnlyFans content leaked: how to remove it from other sites", text: "How to send a DMCA takedown notice to a site and its host, remove the copy from Google Search, and get free help if nobody replies." },
@@ -169,14 +173,6 @@ const en: Dict = {
       ],
       only: "If you only have a Telegram channel, you can join by invitation only.",
       button: "Apply",
-    },
-    anon: {
-      title: "Our members stay anonymous",
-      items: [
-        ["We don’t reveal who is in", "There are no faces, names or list of founders on this site. Using a pseudonym online is part of the right to privacy."],
-        ["We only work online", "We have no meetups and no office. An invitation to meet on behalf of GCN is a scam."],
-        ["Keep personal and work apart", "With your application we will see your Telegram name, photo and username. Write from a work account and hide your phone number in settings."],
-      ],
     },
   },
 
@@ -474,6 +470,8 @@ const en: Dict = {
     links: {
       telegram: "Telegram rules",
       telegramDsa: "Telegram form for the EU",
+      noToScam: "@NoToScam",
+      report: "Report a scammer",
       dmca: "Digital Media Copyright Alliance form",
       google: "Copyright",
       googleIntimate: "Intimate images",
@@ -510,6 +508,7 @@ const en: Dict = {
           ["Record the leak", "Save the t.me links to the channel, the bot and individual messages, and take screenshots showing the date and number of subscribers. Note exactly which recordings were copied." + " " + record],
           ["Send a copyright complaint", "Write to dmca@telegram.org. Telegram accepts complaints about public channels, bots and stickers. The letter is ready: fill in the gaps."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
+          scam,
           ["Bring in a hotline", "Send the same links to Point de Contact and Hungary’s NMHH. They write to platforms and hosts themselves and demand removal. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
           police,
           fbiLeak,
@@ -527,6 +526,7 @@ const en: Dict = {
           save,
           ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text."],
           ["Repeat after 48 hours", "Most sites reply within a few days. If they stay silent, send a second letter, and a third after another 48 hours. Copy the site’s payment partners on the fourth: losing payments costs a pirate more than deleting a file."],
+          scam,
           money,
           trace,
           exchanges,
@@ -545,6 +545,7 @@ const en: Dict = {
           save,
           ["Report non-consensual intimate content", "Large platforms have a separate form for this, and it covers deepfakes. Cite your right to your own image: the copyright in someone else’s recording isn’t yours."],
           ["Cite the 48-hour rule", "Under the US Take It Down Act, platforms must remove such an image within 48 hours of a valid request. Mention this in your complaint if the platform operates in the US."],
+          scam,
           police,
           fbi("In the US, publishing an intimate deepfake without consent is a crime with up to two years in prison: 47 U.S.C. § 223(h)."),
           ["Stop repeat uploads", "Download the fake and create a case with StopNCII. The service makes a digital fingerprint on your device, and the file never leaves it. Partner platforms will search for copies by the fingerprint."],
@@ -565,6 +566,7 @@ const en: Dict = {
           ["Close off access", "Hide your friends and following lists, change your passwords, turn on two-factor authentication and end any sessions that aren’t yours."],
           ["Get ahead of publication", "Create a StopNCII case before anything is posted. OnlyFans, Pornhub, xHamster and other partners will check new uploads against your fingerprint."],
           ["Report the account", "Every major social network forbids blackmail with intimate material. Choose “blackmail” or “intimate content” as the reason."],
+          scam,
           trace,
           exchanges,
           ["File a report with the FBI", "The IC3 centre takes online reports from citizens of any country. Give dates, amounts, payment details, usernames and links. You need to use your real name and address. Don’t attach files, and save a copy of the report right away."],
@@ -580,6 +582,7 @@ const en: Dict = {
           ["Assess the danger", "If your address was published or you are being threatened, first find somewhere safe to sleep. Your accounts can wait."],
           save,
           ["Report exposed personal data", "Most social networks list this reason in their forms. Add links to every post."],
+          scam,
           ["Bring in a hotline", "If the platform refuses, write to NMHH. The hotline takes complaints about personal data published without consent. Attach the link, a screenshot and the platform’s reply."],
           fbi("Do this if intimate material was posted along with your data or someone is demanding money. Both are crimes in the US: 47 U.S.C. § 223(h) and 18 U.S.C. § 875(d)."),
           ngo,
@@ -699,6 +702,74 @@ const en: Dict = {
     send: "Copy and open Telegram",
     ok: "Letter copied. Now paste it into the chat.",
     manual: "Your browser blocked copying. Select the letter and copy it manually.",
+  },
+
+  // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
+  scam: {
+    button: "Scam alert",
+    footer: "Report a scammer",
+    lead: "Scammers pose as creators, sell other people’s intimate videos and charge for empty channels. Let’s fight them together: report a scammer or a fake, and we will warn people in our channels.",
+    title: "Report a scammer",
+    who: {
+      title: "Who is the account pretending to be?",
+      options: [
+        "Me",
+        "Someone I know",
+        "A well-known blogger",
+        "Someone I don’t know",
+        "Nobody, it’s just a scammer",
+      ],
+    },
+    what: {
+      title: "What is the scam?",
+      hint: "You can choose more than one.",
+      options: [
+        "Sells intimate videos in someone else’s name",
+        "Took money for a private channel, but there is no access or it is empty",
+        "Promised a video call, took the money and vanished",
+        "Promised to send content, took the money and sent nothing",
+        "Demands extra payment for “verification”, “unlocking” or a “refund”",
+        "Blackmails with intimate photos or videos",
+        "Asks for a login code or stole an account",
+        "Something else",
+      ],
+    },
+    where: "Where are they on Telegram?",
+    more: "What else do you know?",
+    fields: {
+      name: "Channel name",
+      id: "Telegram ID of the account, bot or channel",
+      accounts: "Account usernames or links",
+      bots: "Bot usernames or links",
+      channels: "Channel links",
+      other: "Other links",
+      real: "The person’s real account",
+      paid: "How much was paid and where to",
+      details: "What happened",
+    },
+    rule: "We don’t accept reports without a Telegram ID and links.",
+    need: "Answer the first two questions, add the Telegram ID and at least one Telegram username or link.",
+    findId: {
+      title: "How to find a Telegram ID",
+      items: [
+        ["In Telegram on a computer", "Open Settings → Advanced → Experimental settings and turn on “Show Peer IDs in Profile”. The ID now appears under the description in every account, bot and channel profile. Click it to copy."],
+        ["In a browser", "Log in at web.telegram.org/a and open the channel or the chat with the scammer or bot. The ID is the number after the # sign in the address bar."],
+        ["From a message link", "In a private channel, copy the link to any message. In an address like t.me/c/1234567890/15, the first number is the channel ID."],
+        ["With a bot", "Forward the scammer’s message to @userinfobot and it will reply with the ID. If the scammer hides their account when forwarded, use another method."],
+      ],
+    },
+    submit: "Create the report",
+    edit: "Change answers",
+    shots: "Attach screenshots of the chat and the payment there.",
+    next: {
+      title: "What else to do",
+      items: [
+        ["Report them to Telegram", "Open the profile of the account, bot or channel, tap Report and choose the scam option."],
+        ["Get your money back", "Paid by card? Ask your bank to dispute the payment. Sent crypto? Report it to the exchange that received the money."],
+        ["Take your videos down", "If they are selling your recordings, follow our guide: it has the steps, letters and places to complain."],
+      ],
+    },
+    guide: "Leak guide",
   },
 
   law: {

@@ -3,7 +3,7 @@
 
 export const N = 260;
 
-export type ShapeName = "heart" | "links" | "copyright" | "section" | "door";
+export type ShapeName = "heart" | "links" | "copyright" | "section" | "door" | "alert";
 
 type Pt = [number, number];
 
@@ -144,5 +144,17 @@ export function buildShapes(): Record<ShapeName, Shape> {
     { path: arch(82, -20), z: () => 0, hw: 31 },
   );
 
-  return { heart, links, copyright, section, door };
+  // Знак «внимание»: треугольник со скруглёнными углами и черта внутри
+  const alert = make(
+    {
+      path: [
+        ...line(0, 180, -150, 180), ...arc(-150, 130, 50, 90, 211), ...arc(0, -120, 50, 211, 329),
+        ...arc(150, 130, 50, -31, 90), ...line(150, 180, 0, 180),
+      ],
+      z: () => 0, hw: 27,
+    },
+    { path: line(0, -70, 0, 110), z: () => 0, hw: 27, cut0: -1, cut1: 1 },
+  );
+
+  return { heart, links, copyright, section, door, alert };
 }

@@ -10,9 +10,9 @@ import { useSection } from "./useSection";
 
 type Item = { href: string; label: string };
 
-/** Пункты меню. Открытая страница или раздел подчёркнуты. На узком экране пункты и языки раскрываются кнопкой */
-export default function Menu({ lang, label, toggle, sos, items, channel }: {
-  lang: Locale; label: string; toggle: string; sos: Item; items: Item[]; channel: Item;
+/** В шапке всегда видны SOS, скам-алерт и «Меню». Остальные пункты и языки раскрываются кнопкой */
+export default function Menu({ lang, label, toggle, languages, sos, scam, items, channel }: {
+  lang: Locale; label: string; toggle: string; languages: string; sos: Item; scam: Item; items: Item[]; channel: Item;
 }) {
   const box = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
@@ -28,7 +28,10 @@ export default function Menu({ lang, label, toggle, sos, items, channel }: {
   };
   return (
     <nav className="menu" aria-label={label} ref={box}>
-      <Link href={sos.href} className="sos" aria-current={current(sos.href)} onClick={close}>{sos.label}</Link>
+      <Link href={sos.href} className="sos" aria-label={sos.label} aria-current={current(sos.href)} onClick={close}>
+        SOS<span className="sos__more">{sos.label.replace("SOS", "")}</span>
+      </Link>
+      <Link href={scam.href} className="sos sos--scam" aria-current={current(scam.href)} onClick={close}>{scam.label}</Link>
       <button type="button" className="menu__toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
         {toggle}
       </button>
@@ -37,7 +40,7 @@ export default function Menu({ lang, label, toggle, sos, items, channel }: {
           <Link key={href} href={href} aria-current={current(href)} onClick={close}>{label}</Link>
         ))}
         <a href={channel.href} target="_blank" rel="noreferrer noopener" onClick={close}>{channel.label}</a>
-        <div className="menu__langs"><LanguageLinks current={lang} onChoose={close} /></div>
+        <div className="menu__langs"><LanguageLinks current={lang} label={languages} onChoose={close} /></div>
       </div>
     </nav>
   );

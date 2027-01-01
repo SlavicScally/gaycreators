@@ -7,7 +7,7 @@ import type { Dict } from "@/lib/i18n/ru";
 import Exit from "./Exit";
 import Logo from "./Logo";
 
-type Text = Pick<Dict, "notFound" | "exit" | "exitUrl"> & { home: string };
+type Text = Pick<Dict, "notFound" | "exitUrl"> & { home: string };
 
 export default function Lost({ texts }: { texts: Record<Locale, Text> }) {
   const [lang, setLang] = useState<Locale>("en");
@@ -27,7 +27,7 @@ export default function Lost({ texts }: { texts: Record<Locale, Text> }) {
           <span>Gay Creator<br />Network</span>
         </Link>
       </header>
-      <Exit t={t.exit} url={t.exitUrl} />
+      <Exit url={t.exitUrl} />
       <main>
         <section className="chapter chapter--page" data-shape="links">
           <div className="chapter__text">

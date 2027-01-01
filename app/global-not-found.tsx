@@ -17,7 +17,7 @@ export { viewport } from "./shell";
 export const metadata: Metadata = { title: "GCN", referrer: "no-referrer" };
 
 // Файл 404 один на весь сайт, поэтому берёт с собой свои строки на всех языках
-const pick = ({ notFound, exit, exitUrl, nav }: typeof ru) => ({ notFound, exit, exitUrl, home: nav.home });
+const pick = ({ notFound, exitUrl, nav }: typeof ru) => ({ notFound, exitUrl, home: nav.home });
 const texts = {
   en: pick(en), es: pick(es), fr: pick(fr), de: pick(de), it: pick(it), nl: pick(nl), pt: pick(pt), ru: pick(ru),
 };

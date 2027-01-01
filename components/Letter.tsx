@@ -25,6 +25,26 @@ Please confirm the removal.
 
 Signature: [name or stage name]
 Email:`,
+  scam: `Subject: Scam report: [@username or t.me link]
+
+Hello,
+
+This Telegram [channel / bot / account] is a scam run by a fake.
+
+It takes money for content that is not there: buyers pay and get no access or an empty channel. The content it advertises does not belong to the seller. It was stolen from [me / name or link of the real creator], and the seller is pretending to be someone else.
+[For blackmail, write instead:] It demands money and threatens to publish my intimate recordings.
+
+Real account of the creator: [link]
+Scammer’s links and usernames: [one per line]
+Telegram IDs: [one per line]
+What happened: [date, amount, one or two sentences]
+
+[If you are the person shown:] I did not consent to this. ${CRIME}
+[For blackmail:] Blackmail is a crime (18 U.S.C. § 875(d)).
+
+Please remove it, mark it as a scam, ban the linked accounts and bots, keep the records for the police and confirm by reply. Do not share my details with the scammer.
+
+Email:`,
   appeal: `Subject: Appeal, account [username]
 
 Hello,

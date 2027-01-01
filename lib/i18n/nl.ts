@@ -35,6 +35,10 @@ const ngo = [
   "Schrijf een mensenrechtenorganisatie",
   "Word je bedreigd of is het thuis onveilig vanwege je geaardheid, neem dan contact op met een lhbtiqa+-organisatie. Rainbow Railroad helpt mensen weg te komen, Access Now beschermt accounts van activisten en bloggers. Voor het eerste bericht is een pseudoniem genoeg.",
 ];
+const scam = [
+  "Meld de oplichting bij Telegram",
+  "Wie op Telegram andermans opnames verkoopt, zich voordoet als een ander of geld eist, is een oplichter. Schrijf naar abuse@telegram.org en noem de reden: oplichting (scam). Voeg t.me-links, gebruikersnamen en Telegram-ID’s toe. Open in de app het profiel van het kanaal, de bot of het account, tik op ‘Rapporteren’ en kies oplichting. Doet de oplichter zich voor als jou, schrijf dan ook de bot @NoToScam.",
+];
 const openPage = "Open een privékanaal op Telegram of een pagina op een adult platform: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Kom terug en meld je aan.";
 
@@ -42,7 +46,6 @@ const nl: Dict = {
   exitUrl: "https://nl.wikipedia.org/wiki/Weer",
   skip: "Naar de inhoud",
   language: "Taal",
-  exit: { label: "Site snel verlaten", full: "Snel weg", short: "Weg" },
   nav: {
     sos: "SOS: hulp",
     start: "Home",
@@ -80,6 +83,7 @@ const nl: Dict = {
     home: { title: "Community voor gay adult creators", text: "Besloten community van LHBTQIA+ creators op OnlyFans, Fansly, JustFor.Fans en Telegram. We helpen elkaar met contentbescherming, promotie en onze rechten." },
     position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Werk, auteursrecht, privacy en anonimiteit: welke internationale regels adult creators beschermen en welke veranderingen we willen." },
     protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Stappenplannen voor creators op OnlyFans, Fansly en Telegram: lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades. En wie gratis helpt." },
+    scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
     cases: [
       { title: "Privékanaal op Telegram gelekt: wat te doen?", text: "Gelekte content van Telegram laten verwijderen: welk bewijs je bewaart, waar je de auteursrechtklacht indient en wat je doet als het kanaal met kopieën besloten is." },
       { title: "OnlyFans-content gelekt: zo laat je die verwijderen", text: "Zo stuur je een DMCA-verzoek naar de site en de hostingprovider, haal je de kopie uit Google en krijg je gratis hulp als niemand reageert." },
@@ -169,14 +173,6 @@ const nl: Dict = {
       ],
       only: "Heb je alleen een Telegram-kanaal, dan kun je alleen op uitnodiging meedoen.",
       button: "Aanmelden",
-    },
-    anon: {
-      title: "Onze leden blijven anoniem",
-      items: [
-        ["We vertellen niet wie erbij zit", "Op de site staan geen gezichten, namen of lijst van oprichters. Online een pseudoniem gebruiken hoort bij het recht op privacy."],
-        ["We werken alleen online", "Er zijn geen bijeenkomsten en er is geen kantoor. Een uitnodiging om af te spreken namens GCN is oplichting."],
-        ["Houd privé en werk gescheiden", "Bij je aanmelding zien we je naam, foto en gebruikersnaam op Telegram. Schrijf vanaf een werkaccount en verberg je telefoonnummer in de instellingen."],
-      ],
     },
   },
 
@@ -474,6 +470,8 @@ const nl: Dict = {
     links: {
       telegram: "Regels van Telegram",
       telegramDsa: "Telegram-formulier voor de EU",
+      noToScam: "@NoToScam",
+      report: "Oplichter melden",
       dmca: "Formulier van Digital Media Copyright Alliance",
       google: "Auteursrecht",
       googleIntimate: "Intieme beelden",
@@ -510,6 +508,7 @@ const nl: Dict = {
           ["Leg het lek vast", "Bewaar de t.me-links naar het kanaal, de bot en losse berichten en maak screenshots met de datum en het aantal abonnees. Noteer welke opnames precies zijn gekopieerd." + " " + record],
           ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Telegram neemt klachten aan over openbare kanalen, bots en stickers. De brief is klaar: vul de lege plekken in."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
+          scam,
           ["Schakel een meldpunt in", "Stuur dezelfde links naar Point de Contact en de Hongaarse NMHH. Zij schrijven zelf naar platforms en hosts en eisen verwijdering. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
           police,
           fbiLeak,
@@ -527,6 +526,7 @@ const nl: Dict = {
           save,
           ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst."],
           ["Herhaal na 48 uur", "De meeste sites antwoorden binnen een paar dagen. Blijft het stil, stuur dan een tweede brief en na nog eens 48 uur een derde. Zet bij de vierde de betaalpartners van de site in de cc: betalingen verliezen kost een piraat meer dan een bestand verwijderen."],
+          scam,
           money,
           trace,
           exchanges,
@@ -545,6 +545,7 @@ const nl: Dict = {
           save,
           ["Meld intieme content zonder toestemming", "Grote platforms hebben hier een apart formulier voor, en deepfakes vallen eronder. Beroep je op je portretrecht: het auteursrecht op andermans opname is niet van jou."],
           ["Wijs op de 48 uur", "Volgens de Amerikaanse Take It Down Act moeten platforms zo’n beeld binnen 48 uur na een correct verzoek verwijderen. Vermeld dit als het platform in de VS actief is."],
+          scam,
           police,
           fbi("In de VS is het strafbaar om een intieme deepfake zonder toestemming te publiceren, met tot twee jaar cel: 47 U.S.C. § 223(h)."),
           ["Stop nieuwe uploads", "Download de vervalsing en maak een zaak aan bij StopNCII. De digitale vingerafdruk wordt op je apparaat gemaakt en het bestand gaat nergens heen. Partnerplatforms zoeken met die vingerafdruk naar kopieën."],
@@ -565,6 +566,7 @@ const nl: Dict = {
           ["Sluit de toegang af", "Verberg je vrienden- en volglijsten, wijzig je wachtwoorden, zet tweestapsverificatie aan en beëindig sessies die niet van jou zijn."],
           ["Wees de publicatie voor", "Maak een zaak aan bij StopNCII voordat er iets is geplaatst. OnlyFans, Pornhub, xHamster en andere partners vergelijken nieuwe uploads met jouw vingerafdruk."],
           ["Meld het account", "Alle grote sociale netwerken verbieden chantage met intiem materiaal. Kies als reden ‘chantage’ of ‘intieme content’."],
+          scam,
           trace,
           exchanges,
           ["Doe aangifte bij de FBI", "Het IC3 neemt online aangiftes aan van burgers van elk land. Vermeld data, bedragen, betaalgegevens, gebruikersnamen en links. Je echte naam en adres zijn nodig. Voeg geen bestanden toe en bewaar meteen een kopie."],
@@ -580,6 +582,7 @@ const nl: Dict = {
           ["Schat het gevaar in", "Is je adres gepubliceerd of word je bedreigd, zoek dan eerst een plek om te slapen. Je accounts komen later."],
           save,
           ["Meld de onthulde persoonsgegevens", "Die reden staat in de formulieren van de meeste sociale netwerken. Voeg links naar elk bericht toe."],
+          scam,
           ["Schakel een meldpunt in", "Weigert het platform, schrijf dan de NMHH. Die neemt klachten aan over persoonsgegevens die zonder toestemming zijn gepubliceerd. Voeg de link, een screenshot en het antwoord van het platform toe."],
           fbi("Doe dit als er samen met je gegevens intiem materiaal is gepubliceerd of als iemand geld eist. In de VS is allebei strafbaar: 47 U.S.C. § 223(h) en 18 U.S.C. § 875(d)."),
           ngo,
@@ -699,6 +702,74 @@ const nl: Dict = {
     send: "Kopiëren en Telegram openen",
     ok: "Brief gekopieerd. Plak hem nu in de chat.",
     manual: "Je browser blokkeerde het kopiëren. Selecteer de brief en kopieer die zelf.",
+  },
+
+  // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
+  scam: {
+    button: "Scam-alarm",
+    footer: "Oplichter melden",
+    lead: "Oplichters doen zich voor als creators, verkopen andermans intieme video’s en vragen geld voor lege kanalen. Laten we ze samen aanpakken: meld een oplichter of nepaccount, dan waarschuwen wij mensen in onze kanalen.",
+    title: "Meld een oplichter",
+    who: {
+      title: "Als wie doet het account zich voor?",
+      options: [
+        "Als mij",
+        "Als iemand die ik ken",
+        "Als een bekende blogger",
+        "Als iemand die ik niet ken",
+        "Als niemand, het is gewoon een oplichter",
+      ],
+    },
+    what: {
+      title: "Wat is de oplichting?",
+      hint: "Je kunt meerdere antwoorden kiezen.",
+      options: [
+        "Verkoopt intieme video’s onder andermans naam",
+        "Nam geld aan voor een privékanaal, maar er is geen toegang of het is leeg",
+        "Beloofde een videogesprek, nam het geld aan en verdween",
+        "Beloofde content te sturen, nam het geld aan en stuurde niets",
+        "Eist extra geld voor ‘verificatie’, ‘deblokkering’ of ‘terugbetaling’",
+        "Chanteert met intieme foto’s of video’s",
+        "Vraagt om een inlogcode of heeft een account gestolen",
+        "Iets anders",
+      ],
+    },
+    where: "Waar zit de oplichter op Telegram?",
+    more: "Wat weet je nog meer?",
+    fields: {
+      name: "Naam van het kanaal",
+      id: "Telegram-ID van het account, de bot of het kanaal",
+      accounts: "Gebruikersnamen of links van accounts",
+      bots: "Gebruikersnamen of links van bots",
+      channels: "Links van kanalen",
+      other: "Andere links",
+      real: "Echte account van deze persoon",
+      paid: "Hoeveel is er betaald en waarheen",
+      details: "Wat is er gebeurd",
+    },
+    rule: "Meldingen zonder Telegram-ID en zonder links nemen we niet aan.",
+    need: "Beantwoord de eerste twee vragen, vul de Telegram-ID in en minstens één gebruikersnaam of link van Telegram.",
+    findId: {
+      title: "Zo vind je een Telegram-ID",
+      items: [
+        ["In Telegram op de computer", "Open ‘Instellingen’ → ‘Geavanceerd’ → ‘Experimentele instellingen’ en zet ‘Show Peer IDs in Profile’ aan. De ID staat dan onder de beschrijving in het profiel van elk account, elke bot en elk kanaal. Klik erop om hem te kopiëren."],
+        ["In de browser", "Log in op web.telegram.org/a en open het kanaal of de chat met de oplichter of bot. De ID is het getal na het #-teken in de adresbalk."],
+        ["Via de link van een bericht", "Kopieer in een privékanaal de link van een willekeurig bericht. In een adres als t.me/c/1234567890/15 is het eerste getal de ID van het kanaal."],
+        ["Met een bot", "Stuur een bericht van de oplichter door naar @userinfobot, dan krijg je de ID terug. Verbergt de oplichter zijn account bij doorsturen, kies dan een andere manier."],
+      ],
+    },
+    submit: "Melding opstellen",
+    edit: "Antwoorden wijzigen",
+    shots: "Voeg in de chat screenshots van het gesprek en de betaling toe.",
+    next: {
+      title: "Wat je nog meer kunt doen",
+      items: [
+        ["Meld het bij Telegram", "Open het profiel van het account, de bot of het kanaal, tik op ‘Rapporteren’ en kies oplichting."],
+        ["Haal je geld terug", "Met kaart betaald? Vraag je bank de betaling te betwisten. Crypto gestuurd? Meld het bij de exchange die het geld ontving."],
+        ["Laat je video’s verwijderen", "Worden jouw opnames verkocht, volg dan onze gids: daarin staan de stappen, brieven en klachtadressen."],
+      ],
+    },
+    guide: "Gids bij een lek",
   },
 
   law: {

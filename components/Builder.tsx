@@ -8,6 +8,7 @@ import { site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { leave } from "./Exit";
 import Heart from "./Heart";
+import { useCopy } from "./useCopy";
 
 type StepId = "age" | "role" | "closed" | "invite" | "proof" | "links" | "letter";
 type StopId = "young" | "fan" | "draft" | "manager" | "noClosed" | "noProof";
@@ -41,9 +42,8 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   const [stop, setStop] = useState<StopId | null>(null);
   const [draft, setDraft] = useState("");
   const [pledge, setPledge] = useState(false);
-  const [sent, setSent] = useState<"" | "ok" | "manual">("");
+  const { box, sent, setSent, copy } = useCopy();
   const heading = useRef<HTMLHeadingElement>(null);
-  const box = useRef<HTMLTextAreaElement>(null);
   const timer = useRef(0);
   const shown = useRef("age");
 
@@ -107,19 +107,6 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
     }, 420);
   };
   useEffect(() => { if (at === "letter") setDraft(letter); }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Ссылка открывает Telegram сама, а копирование успевает стартовать в том же нажатии
-  const copy = () => {
-    const fallback = () => {
-      const el = box.current;
-      if (!el) return setSent("manual");
-      el.focus({ preventScroll: true });
-      el.select();
-      setSent(document.execCommand("copy") ? "ok" : "manual");
-    };
-    if (!navigator.clipboard) return fallback();
-    navigator.clipboard.writeText(draft).then(() => setSent("ok"), fallback);
-  };
 
   const chips = (all: string[], list: string[], set: (v: string[]) => void) => (
     <div className="chips">
@@ -216,7 +203,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
               <span>{t.oath}</span>
             </label>
             {pledge
-              ? <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={copy}>{t.send}</a>
+              ? <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}>{t.send}</a>
               : <button type="button" className="btn btn--send" disabled>{t.send}</button>}
             <p role="status" className="quiz__hint">
               {sent === "ok" && t.ok}

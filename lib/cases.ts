@@ -72,5 +72,8 @@ export const LAWS: LawKey[][] = [
   ["dmca", "berne"], ["usCriminal", "trips"], ["takeItDown", "violence"], ["usExtortion"], ["iccpr", "udhrPrivacy"], ["beijing"],
 ];
 
+/** Жалоба на скамера или фейк */
+export const SCAM_PATH = "/scam-alert/";
+
 /** Все страницы одного языка */
-export const PATHS = ["/", "/manifest/", "/protection/", ...CASES.map((_, i) => casePath(i))];
+export const PATHS = ["/", "/manifest/", "/protection/", SCAM_PATH, ...CASES.map((_, i) => casePath(i))];

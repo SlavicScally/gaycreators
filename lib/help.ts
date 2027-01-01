@@ -2,6 +2,7 @@
 export const URLS = {
   telegram: "https://telegram.org/faq",
   telegramDsa: "https://telegram.org/dsa-report",
+  noToScam: "https://t.me/notoscam",
   dmca: "https://www.dmcahelp.org/takedown.php",
   google: "https://support.google.com/legal/troubleshooter/1114905",
   googleIntimate: "https://support.google.com/websearch/answer/6302812",

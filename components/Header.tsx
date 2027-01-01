@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { SCAM_PATH } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
-import Languages from "./Languages";
 import Logo from "./Logo";
 import Menu from "./Menu";
 
@@ -17,7 +17,9 @@ export default async function Header() {
         lang={lang}
         label={t.nav.main}
         toggle={t.nav.menu}
+        languages={t.language}
         sos={{ href: `/${lang}/protection/`, label: t.nav.sos }}
+        scam={{ href: `/${lang}${SCAM_PATH}`, label: t.scam.button }}
         items={[
           { href: `/${lang}/#about`, label: t.nav.about },
           { href: `/${lang}/#join`, label: t.nav.join },
@@ -25,7 +27,6 @@ export default async function Header() {
         ]}
         channel={{ href: site.channel, label: t.nav.channel }}
       />
-      <Languages current={lang} label={t.language} />
     </header>
   );
 }

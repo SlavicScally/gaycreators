@@ -36,7 +36,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <a href="#main" className="skip">{t.skip}</a>
         <Ribbon />
         <Header />
-        <Exit t={t.exit} url={t.exitUrl} />
+        <Exit url={t.exitUrl} />
         <main id="main">{children}</main>
         <Footer />
         <Anchors />

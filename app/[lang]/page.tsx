@@ -3,6 +3,7 @@ import Link from "next/link";
 import Builder from "@/components/Builder";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
+import { SCAM_PATH } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
@@ -18,7 +19,6 @@ export async function generateMetadata(): Promise<Metadata> {
 const WHY: LawKey[][] = [["ilga"], ["uk242", "koap621", "kz"], ["fsc"], [], [], []];
 const LEAK: LawKey[][] = [["berne"], [], ["takeItDown", "violence"]];
 const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
-const ANON: LawKey[][] = [["yogyakarta"], [], []];
 
 export default async function Home() {
   const { lang, t } = await getText();
@@ -41,8 +41,8 @@ export default async function Home() {
           <p className="lead">{h.lead}</p>
           <div className="actions">
             <a href="#join" className="btn">{h.how}</a>
-            <Link href={`/${lang}/manifest/`} className="btn btn--dark">{t.nav.position}</Link>
             <Link href={`/${lang}/protection/`} className="btn btn--sos">{h.sos}</Link>
+            <Link href={`/${lang}${SCAM_PATH}`} className="btn btn--alert">{t.scam.button}</Link>
           </div>
         </div>
       </section>
@@ -144,13 +144,6 @@ export default async function Home() {
 
       <section className="solid solid--quiz" id="apply">
         <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} />
-      </section>
-
-      <section className="flood flood--ultra">
-        <div className="limits limits--three">
-          <h2>{h.anon.title}</h2>
-          <Items items={h.anon.items} refs={ANON} />
-        </div>
       </section>
     </>
   );

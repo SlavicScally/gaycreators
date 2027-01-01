@@ -35,6 +35,10 @@ const ngo = [
   "Escreva para uma organização de direitos humanos",
   "Se você sofre ameaças ou não está seguro em casa por causa da sua orientação, procure uma organização LGBTQIA+. A Rainbow Railroad ajuda a sair do país, e a Access Now protege as contas de ativistas e blogueiros. Para a primeira mensagem, basta um pseudônimo.",
 ];
+const scam = [
+  "Denuncie o golpe ao Telegram",
+  "Quem vende gravações de outras pessoas no Telegram, se passa por alguém ou exige dinheiro é golpista. Escreva para abuse@telegram.org e informe o motivo: golpe (scam). Inclua os links t.me, os nomes de usuário e os IDs do Telegram. No aplicativo, abra o perfil do canal, do bot ou da conta, toque em “Denunciar” e escolha a opção de golpe. Se o golpista se passa por você, escreva também para o bot @NoToScam.",
+];
 const openPage = "Abra um canal privado no Telegram ou uma página em uma plataforma adulta: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Volte e envie sua solicitação.";
 
@@ -42,7 +46,6 @@ const pt: Dict = {
   exitUrl: "https://pt.wikipedia.org/wiki/Clima",
   skip: "Ir para o conteúdo",
   language: "Idioma",
-  exit: { label: "Sair rápido do site", full: "Sair rápido", short: "Sair" },
   nav: {
     sos: "SOS: ajuda",
     start: "Início",
@@ -80,6 +83,7 @@ const pt: Dict = {
     home: { title: "Comunidade de criadores gays de conteúdo adulto", text: "Comunidade privada de criadores LGBTQIA+ do OnlyFans, Fansly, JustFor.Fans e Telegram. A gente se ajuda a proteger o conteúdo, crescer e defender direitos." },
     position: { title: "Direitos de criadores de conteúdo adulto: nossa posição", text: "Trabalho, direito autoral, privacidade e anonimato: quais normas internacionais protegem criadores de conteúdo adulto e que mudanças defendemos." },
     protection: { title: "Vazamento, chantagem ou bloqueio: o que o criador deve fazer", text: "Guias para criadores do OnlyFans, Privacy, Fansly e Telegram: vazamento, roubo de vídeos, deepfake, sextorsão, doxxing e bloqueio. E quem ajuda de graça." },
+    scam: { title: "Golpe no Telegram: denuncie um golpista ou perfil falso", text: "Um perfil falso vende vídeos íntimos de outra pessoa ou você pagou por um canal privado e não recebeu acesso? Denuncie e avisaremos as pessoas nos nossos canais." },
     cases: [
       { title: "Vazaram meu canal privado no Telegram: o que fazer", text: "Como remover conteúdo vazado do Telegram: quais provas guardar, para onde enviar a denúncia de direitos autorais e o que fazer se o canal com as cópias for privado." },
       { title: "Conteúdo do OnlyFans ou Privacy vazado: como remover", text: "Como enviar um pedido DMCA ao site e à hospedagem, tirar a cópia do Google e quem ajuda de graça se ninguém responder." },
@@ -169,14 +173,6 @@ const pt: Dict = {
       ],
       only: "Quem tem só um canal no Telegram entra apenas por convite.",
       button: "Enviar solicitação",
-    },
-    anon: {
-      title: "O anonimato dos membros",
-      items: [
-        ["Não revelamos quem participa", "O site não tem rostos, nomes nem lista de fundadores. Usar um pseudônimo na internet faz parte do direito à vida privada."],
-        ["Trabalhamos só online", "Não temos encontros nem escritório. Um convite para se encontrar em nome da GCN é golpe."],
-        ["Separe o pessoal do trabalho", "Com a solicitação, veremos seu nome, foto e nome de usuário no Telegram. Escreva de uma conta de trabalho e esconda o número de telefone nas configurações."],
-      ],
     },
   },
 
@@ -474,6 +470,8 @@ const pt: Dict = {
     links: {
       telegram: "Regras do Telegram",
       telegramDsa: "Formulário do Telegram para a UE",
+      noToScam: "@NoToScam",
+      report: "Denunciar golpista",
       dmca: "Formulário da Digital Media Copyright Alliance",
       google: "Direitos autorais",
       googleIntimate: "Imagens íntimas",
@@ -510,6 +508,7 @@ const pt: Dict = {
           ["Registre o vazamento", "Salve os links t.me do canal, do bot e de cada mensagem e faça capturas com a data e o número de inscritos. Anote exatamente quais gravações foram copiadas." + " " + record],
           ["Envie uma denúncia de direitos autorais", "Escreva para dmca@telegram.org. O Telegram aceita denúncias sobre canais públicos, bots e stickers. A carta está pronta: preencha as lacunas."],
           ["Se você aparece na gravação, faça uma segunda denúncia", "Você permitiu que assinantes assistissem, não que publicassem para todos. Então também é conteúdo íntimo sem consentimento. Para quem mora na UE, o Telegram tem um formulário próprio. Descreva o que aparece, por que é ilegal e anexe os links."],
+          scam,
           ["Acione uma linha de denúncia", "Envie os mesmos links ao Point de Contact e à NMHH, da Hungria. Eles mesmos escrevem para plataformas e hospedagens e exigem a remoção. Indique como motivo “conteúdo íntimo sem consentimento”: a NMHH não trata de direitos autorais."],
           police,
           fbiLeak,
@@ -527,6 +526,7 @@ const pt: Dict = {
           save,
           ["Monte uma denúncia DMCA", "A Digital Media Copyright Alliance monta tudo de graça a partir de um formulário e prepara cartas para o site e a hospedagem. Você pode usar nome artístico e endereço de trabalho. Se preferir escrever, use o texto pronto."],
           ["Repita após 48 horas", "A maioria dos sites responde em alguns dias. Se ficarem em silêncio, envie uma segunda carta e, 48 horas depois, a terceira. Na quarta, coloque em cópia os parceiros de pagamento do site: para um pirata, perder os pagamentos custa mais do que apagar um arquivo."],
+          scam,
           money,
           trace,
           exchanges,
@@ -545,6 +545,7 @@ const pt: Dict = {
           save,
           ["Denuncie conteúdo íntimo sem consentimento", "As grandes plataformas têm um formulário próprio, que inclui deepfakes. Cite seu direito de imagem: os direitos autorais da gravação de outra pessoa não são seus."],
           ["Cite o prazo de 48 horas", "Pela lei americana Take It Down Act, as plataformas devem remover esse tipo de imagem em até 48 horas após um pedido correto. Mencione isso se a plataforma atua nos EUA."],
+          scam,
           police,
           fbi("Nos EUA, publicar um deepfake íntimo sem consentimento é crime, com até dois anos de prisão: 47 U.S.C. § 223(h)."),
           ["Impeça novos envios", "Baixe a montagem e crie um caso no StopNCII. O serviço gera a impressão digital no seu dispositivo, e o arquivo não sai dele. As plataformas parceiras vão procurar cópias por essa impressão."],
@@ -565,6 +566,7 @@ const pt: Dict = {
           ["Feche o acesso", "Esconda as listas de amigos e de quem você segue, troque as senhas, ative a verificação em duas etapas e encerre sessões que não são suas."],
           ["Antecipe-se à publicação", "Crie um caso no StopNCII antes que publiquem algo. OnlyFans, Pornhub, xHamster e outros parceiros vão comparar novos envios com a sua impressão digital."],
           ["Denuncie a conta", "Todas as grandes redes proíbem chantagem com material íntimo. Escolha o motivo “chantagem” ou “conteúdo íntimo”."],
+          scam,
           trace,
           exchanges,
           ["Faça uma denúncia ao FBI", "O centro IC3 recebe denúncias online de cidadãos de qualquer país. Informe datas, valores, dados de pagamento, nomes de usuário e links. São necessários nome verdadeiro e endereço. Não anexe arquivos e salve uma cópia na hora."],
@@ -580,6 +582,7 @@ const pt: Dict = {
           ["Avalie o perigo", "Se publicaram seu endereço ou há ameaças, primeiro encontre um lugar para dormir. As contas ficam para depois."],
           save,
           ["Denuncie a exposição de dados pessoais", "Esse motivo existe nos formulários da maioria das redes. Anexe o link de cada publicação."],
+          scam,
           ["Acione uma linha de denúncia", "Se a plataforma recusar, escreva à NMHH. Ela aceita denúncias de dados pessoais publicados sem consentimento. Anexe o link, uma captura e a resposta da plataforma."],
           fbi("Faça isso se publicaram material íntimo junto com seus dados ou se exigem dinheiro. Nos EUA, as duas coisas são crime: 47 U.S.C. § 223(h) e 18 U.S.C. § 875(d)."),
           ngo,
@@ -699,6 +702,74 @@ const pt: Dict = {
     send: "Copiar e abrir o Telegram",
     ok: "Carta copiada. Agora cole no chat.",
     manual: "O navegador não permitiu copiar. Selecione a carta e copie manualmente.",
+  },
+
+  // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
+  scam: {
+    button: "Alerta de golpe",
+    footer: "Denunciar golpista",
+    lead: "Golpistas se passam por criadores, vendem vídeos íntimos de outras pessoas e cobram por canais vazios. Vamos lutar juntos contra eles: denuncie um golpista ou perfil falso e avisaremos as pessoas nos nossos canais.",
+    title: "Denuncie um golpista",
+    who: {
+      title: "Por quem a conta se passa?",
+      options: [
+        "Por mim",
+        "Por alguém que conheço",
+        "Por um blogueiro famoso",
+        "Por alguém que não conheço",
+        "Por ninguém, é só um golpista",
+      ],
+    },
+    what: {
+      title: "Qual é o golpe?",
+      hint: "Você pode escolher mais de uma opção.",
+      options: [
+        "Vende vídeos íntimos em nome de outra pessoa",
+        "Cobrou por um canal privado, mas não há acesso ou ele está vazio",
+        "Prometeu uma chamada de vídeo, pegou o dinheiro e sumiu",
+        "Prometeu enviar conteúdo, pegou o dinheiro e não enviou nada",
+        "Exige mais dinheiro por “verificação”, “desbloqueio” ou “reembolso”",
+        "Chantageia com fotos ou vídeos íntimos",
+        "Pede o código de login ou roubou uma conta",
+        "Outra coisa",
+      ],
+    },
+    where: "Onde ele está no Telegram?",
+    more: "O que mais você sabe?",
+    fields: {
+      name: "Nome do canal",
+      id: "ID do Telegram da conta, do bot ou do canal",
+      accounts: "Nomes de usuário ou links das contas",
+      bots: "Nomes de usuário ou links dos bots",
+      channels: "Links dos canais",
+      other: "Outros links",
+      real: "Conta verdadeira dessa pessoa",
+      paid: "Quanto foi pago e para onde",
+      details: "O que aconteceu",
+    },
+    rule: "Não aceitamos denúncias sem ID do Telegram e sem links.",
+    need: "Responda às duas primeiras perguntas, informe o ID do Telegram e pelo menos um nome de usuário ou link do Telegram.",
+    findId: {
+      title: "Como descobrir o ID do Telegram",
+      items: [
+        ["No Telegram para computador", "Abra “Configurações” → “Avançado” → “Configurações experimentais” e ative “Show Peer IDs in Profile”. O ID aparece abaixo da descrição no perfil de cada conta, bot e canal. Clique nele para copiar."],
+        ["No navegador", "Entre em web.telegram.org/a e abra o canal ou o chat com o golpista ou o bot. O ID é o número depois do sinal # na barra de endereço."],
+        ["Pelo link de uma mensagem", "Em um canal privado, copie o link de qualquer mensagem. Em um endereço como t.me/c/1234567890/15, o primeiro número é o ID do canal."],
+        ["Com um bot", "Encaminhe uma mensagem do golpista para o @userinfobot e ele responderá com o ID. Se o golpista oculta a conta ao encaminhar, use outro método."],
+      ],
+    },
+    submit: "Preparar a denúncia",
+    edit: "Alterar respostas",
+    shots: "Anexe no chat capturas da conversa e do pagamento.",
+    next: {
+      title: "O que mais fazer",
+      items: [
+        ["Denuncie ao Telegram", "Abra o perfil da conta, do bot ou do canal, toque em “Denunciar” e escolha a opção de golpe."],
+        ["Recupere o dinheiro", "Pagou com cartão? Peça ao banco para contestar o pagamento. Enviou criptomoedas? Avise a corretora que recebeu o dinheiro."],
+        ["Remova seus vídeos", "Se estão vendendo suas gravações, siga o nosso guia: ele traz os passos, as cartas e os endereços para reclamar."],
+      ],
+    },
+    guide: "Guia sobre vazamentos",
   },
 
   law: {

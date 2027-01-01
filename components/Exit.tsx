@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
-import type { Dict } from "@/lib/i18n/ru";
 
-/** url — нейтральная страница на языке читателя */
-export default function Exit({ t, url }: { t: Dict["exit"]; url: string }) {
+/** Двойное нажатие Esc уводит с сайта. url — нейтральная страница на языке читателя */
+export default function Exit({ url }: { url: string }) {
   useEffect(() => {
     let last = 0;
     const onKey = (e: KeyboardEvent) => {
@@ -16,12 +15,7 @@ export default function Exit({ t, url }: { t: Dict["exit"]; url: string }) {
     return () => removeEventListener("keydown", onKey);
   }, [url]);
 
-  return (
-    <button type="button" className="exit" aria-label={t.label} onClick={() => leave(url)}>
-      <span className="exit__full">{t.full}</span>
-      <span className="exit__short">{t.short}</span>
-    </button>
-  );
+  return null;
 }
 
 export function leave(url: string) {

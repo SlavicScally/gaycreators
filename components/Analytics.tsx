@@ -21,12 +21,12 @@ export default function Analytics({ t }: { t: Dict["consent"] }) {
   }, []);
   useEffect(() => view(path), [path]);
 
-  // Переходы в Telegram: отправка заявки считается отдельно от остальных ссылок
+  // Переходы в Telegram: отправка заявки и жалоба на скамера считаются отдельно от остальных ссылок
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const link = e.target instanceof Element && e.target.closest("a");
       if (!link || !link.href.startsWith(site.channel)) return;
-      if (link.matches(".btn--send")) return track("generate_lead");
+      if (link.matches(".btn--send")) return track(link.closest(".report") ? "scam_report" : "generate_lead");
       track("telegram_open", {
         place: link.closest("header") ? "header" : link.closest("footer") ? "footer" : "page",
         target: link.href === site.direct ? "direct" : "channel",

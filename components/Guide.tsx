@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { casePath } from "@/lib/cases";
+import { casePath, SCAM_PATH } from "@/lib/cases";
 import { EVIDENCE, URLS } from "@/lib/help";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
@@ -8,9 +8,10 @@ import Letter, { type LetterId } from "./Letter";
 type Text = Dict["guide"];
 type LinkId = keyof Text["links"];
 
-const HREF: Record<Exclude<LinkId, "crimes" | "ngo">, string> = {
+const HREF: Record<Exclude<LinkId, "crimes" | "ngo" | "report">, string> = {
   telegram: URLS.telegram,
   telegramDsa: URLS.telegramDsa,
+  noToScam: URLS.noToScam,
   dmca: URLS.dmca,
   google: URLS.google,
   googleIntimate: URLS.googleIntimate,
@@ -45,6 +46,8 @@ const PROOF: Extra = { evidence: true };
 const HOTLINES: LinkId[] = ["pdc", "nmhh"];
 const POLICE: Extra = { links: ["crimes"] };
 const FBI: Extra = { links: ["ic3"] };
+// Жалоба на скам в Telegram и наша форма скам-алерта
+const SCAM: Extra = { links: ["noToScam", "report"], letter: "scam" };
 const CRYPTO: Extra[] = [
   { links: ["tronscan", "etherscan", "metasleuth"] },
   { links: ["binance", "tether", "chainabuse", "scamAlert", "scamSearch", "etherscanFlag"], letter: "crypto" },
@@ -57,15 +60,15 @@ const MONEY: Extra[] = [
 const NGO: Extra = { links: ["rainbow", "accessNow", "ngo"], letter: "ngo" };
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [PROOF, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, FBI, {}, ...MONEY],
+  [PROOF, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, SCAM, { links: HOTLINES }, POLICE, FBI, {}, ...MONEY],
   // Выложили на другом сайте
-  [PROOF, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, FBI, { links: ["klgates"] }],
+  [PROOF, { links: ["dmca"], letter: "takedown" }, {}, SCAM, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, FBI, { links: ["klgates"] }],
   // Дипфейк
-  [PROOF, {}, {}, POLICE, FBI, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
+  [PROOF, {}, {}, SCAM, POLICE, FBI, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
   // Шантаж
-  [{}, PROOF, {}, { links: ["ncii"] }, {}, ...CRYPTO, FBI, POLICE, {}, NGO],
+  [{}, PROOF, {}, { links: ["ncii"] }, {}, SCAM, ...CRYPTO, FBI, POLICE, {}, NGO],
   // Раскрыли личность
-  [{}, PROOF, {}, { links: ["nmhh"] }, FBI, NGO, {}],
+  [{}, PROOF, {}, SCAM, { links: ["nmhh"] }, FBI, NGO, {}],
   // Заблокировали аккаунт
   [{}, PROOF, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
 ];
@@ -89,6 +92,7 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
   const current = t.cases[active];
   const href = (id: LinkId) =>
     id === "ngo" ? `/${lang}/protection/#ngo`
+    : id === "report" ? `/${lang}${SCAM_PATH}`
     : id === "crimes" ? `/${lang}${casePath(active)}#crimes`
     : HREF[id];
   const proof: [string, string][] = [

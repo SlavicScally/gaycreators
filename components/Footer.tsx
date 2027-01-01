@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { casePath } from "@/lib/cases";
+import { casePath, SCAM_PATH } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -12,6 +12,7 @@ export default async function Footer() {
           <h2>{t.nav.helpGroup}</h2>
           {t.guide.cases.map((c, i) => <Link key={c.title} href={`/${lang}${casePath(i)}`}>{c.title}</Link>)}
           <Link href={`/${lang}/protection/`}>{t.nav.all}</Link>
+          <Link href={`/${lang}${SCAM_PATH}`}>{t.scam.footer}</Link>
         </div>
         <div>
           <h2>{t.nav.protection}</h2>
