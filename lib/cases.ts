@@ -1,24 +1,12 @@
 import type { LawKey } from "./law";
 
-/** Законы к странам из раздела crimes, в том же порядке, что в словарях */
-export const CRIME_LAWS = {
-  leak: [
-    ["usNcii", "usCriminal"], ["uk66b", "uk107"], ["ie2020"], ["ca162", "ca42"], ["au474"], ["de201a", "de184k", "de108a"],
-    ["fr226"], ["es197", "es270"], ["it612ter", "it171ter"], ["nl254"], ["pt193"], ["br218"],
-  ],
-  deepfake: [["usNcii"], ["uk66b"], ["ca162"], ["au474"], ["fr2268"], ["it612quater"]],
-  threat: [["usNcii", "usExtortion"], ["uk66b"], ["ie2020"], ["ca162"]],
-} satisfies Record<string, LawKey[][]>;
-
 /**
  * Остальные страны, где публиковать интим без согласия — преступление. Названия и порядок даёт Intl.
  * Проверено 1 января 2027. Чтобы добавить страну, найди статью уголовного закона: законопроект или гражданский иск не подходят.
  */
 export const MORE_LEAK = [
-  "AT", // StGB § 107c, 120a
   "BE", // Code pénal, diffusion non consensuelle de contenus à caractère sexuel
   "CH", // StGB Art. 197a
-  "CL", // Código Penal, art. 161-D
   "CY", // закон 2024 года, для любого пола
   "CZ", // Trestní zákoník § 191a
   "DK", // Straffeloven § 264 d
@@ -36,13 +24,11 @@ export const MORE_LEAK = [
   "LV", // Krimināllikums 145.¹
   "ME", // Krivični zakonik, čl. 175a
   "MT", // Criminal Code, art. 208E
-  "MX", // Código Penal Federal, art. 199 Octies
   "NO", // Straffeloven § 267 a
   "NZ", // Harmful Digital Communications Act, s. 22A
   "PA", // Código Penal, art. 166-A
   "PE", // Código Penal, art. 154-B
   "PH", // RA 9995
-  "PL", // Kodeks karny, art. 191a
   "RO", // Codul penal, art. 226
   "SE", // Brottsbalken 4:6 c
   "SG", // Penal Code, s. 377BE
@@ -54,7 +40,7 @@ export const MORE_LEAK = [
 
 // Страницы инструкций. Порядок тот же, что в словарях, в guide.cases и seo.cases.
 // slug попадает в адрес: после публикации не менять, иначе ссылки из поиска сломаются.
-// crime: какой список стран из словаря, из раздела crimes, показать на странице
+// crime: какое примечание из раздела crimes показать под законами
 // law: номера пунктов из protection.law.items, которые относятся к ситуации
 // prepare: показать ли внизу блок о программе защиты контента
 export const CASES = [
@@ -64,7 +50,7 @@ export const CASES = [
   { slug: "blackmail", law: [3], crime: "threat", prepare: false },
   { slug: "doxxing", law: [4], crime: null, prepare: false },
   { slug: "account-banned", law: [6], crime: null, prepare: true },
-] as const satisfies { slug: string; law: number[]; crime: keyof typeof CRIME_LAWS | null; prepare: boolean }[];
+] as const satisfies { slug: string; law: number[]; crime: "leak" | "deepfake" | "threat" | null; prepare: boolean }[];
 
 export const casePath = (i: number) => `/protection/${CASES[i].slug}/`;
 

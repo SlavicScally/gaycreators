@@ -224,6 +224,14 @@ li[id] { scroll-margin-top: 1.5rem; }
 .limits li { max-width: 30em; }
 .limits b { display: block; font: 800 clamp(1.9rem, 2.8vw, 3rem) / 1 var(--display), sans-serif; margin-bottom: 0.5rem; }
 .limits > p { max-width: 36em; }
+.countries { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.countries button { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 0.9rem; font: inherit; font-weight: 600; color: var(--white); background: none; border: 2px solid #ffffff47; cursor: pointer; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
+.countries button:hover { border-color: var(--white); }
+.countries button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
+.countries .flag { box-shadow: 0 0 0 1px #0003; }
+.countries__name { font: 900 clamp(2.4rem, 4vw, 4rem) / 1 var(--display), sans-serif; color: var(--cyan); }
+* + .countries__name { margin-top: 2.5rem; }
+.countries__fact { display: block; margin-top: 0.5rem; font-weight: 700; }
 
 .answer { --c: 3.4rem; margin-top: 1.5rem; background: var(--black); color: var(--white); padding: clamp(1.8rem, 3vw, 3rem); padding-right: calc(var(--c) + 1rem); display: grid; grid-template-columns: 1fr 1.6fr; gap: 1rem 4vw; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .answer h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); line-height: 0.92; }

@@ -8,13 +8,13 @@ const save = [
 ];
 const police = [
   "Denuncia ante la policía",
-  "Mira la lista de países de abajo. Si estás en uno de ellos, ve a la policía y denuncia el delito. Lleva enlaces, capturas, mensajes y el número del artículo. Pide el número de denuncia: te lo pedirán los bancos y las plataformas de criptomonedas. Si no quieren recoger la denuncia, pide la negativa por escrito con el motivo y recúrrela.",
+  "Elige tu país más abajo: ahí están las leyes. Ve a la policía y denuncia el delito. Lleva enlaces, capturas, mensajes y el número del artículo. Pide el número de denuncia: te lo pedirán los bancos y las plataformas de criptomonedas. Si no quieren recoger la denuncia, pide la negativa por escrito con el motivo y recúrrela.",
 ];
 const fbi = (law: string) => [
   "Denuncia ante el FBI",
   `El centro IC3 recibe denuncias en línea de personas de cualquier país. ${law} Indica la ley, enlaces, usuarios, datos de pago e importes. Hacen falta tu nombre real y tu dirección. Guarda la copia en el momento.`,
 ];
-const fbiLeak = fbi("En EE. UU. ambas cosas son delito: 47 U.S.C. § 223(h) prohíbe publicar grabaciones íntimas privadas sin consentimiento y 17 U.S.C. § 506, vender grabaciones robadas. La venta a gran escala se castiga con hasta cinco años de cárcel.");
+const fbiLeak = fbi("En EE. UU. ambas cosas son delito: 47 U.S.C. § 223(h) prohíbe publicar grabaciones íntimas sin consentimiento y 17 U.S.C. § 506, vender grabaciones robadas. La venta a gran escala se castiga con hasta cinco años de cárcel.");
 const gangs = [
   "Avisa a quienes persiguen a las bandas internacionales",
   "Detrás de las filtraciones y el chantaje suele haber grupos enteros de varios países. Señales: muchos canales, los mismos datos de pago, otras víctimas. Los organismos de abajo persiguen a esos grupos y reciben avisos en línea. PHAROS los transmite a Interpol. La policía también implica a Interpol y Europol: la denuncia lista ya incluye esa petición.",
@@ -42,6 +42,22 @@ const ngo = [
 const scam = [
   "Denuncia la estafa a Telegram",
   "Quien vende en Telegram grabaciones ajenas, se hace pasar por otro o exige dinero es un estafador. Escribe a abuse@telegram.org e indica el motivo: estafa (scam). Añade los enlaces t.me, los usuarios y los ID de Telegram. En la aplicación, abre el perfil del canal, el bot o la cuenta, pulsa «Reportar» y elige la opción de estafa. Si el estafador se hace pasar por ti, escribe también al bot @NoToScam.",
+];
+const who = [
+  "Averigua quién lo publicó",
+  "El autor puede pedir una citación al secretario de un tribunal federal de EE. UU. sin presentar una demanda. Obliga a una plataforma o alojamiento estadounidense a identificar a quien subió la copia: nombre, correo, IP y datos de pago. Adjunta tu aviso DMCA. Entrega esos datos a la policía y úsalos en la demanda.",
+];
+const claim = [
+  "Exige una indemnización",
+  "Envía un requerimiento al responsable o, si no lo conoces, al sitio. Indica los enlaces, las leyes, la cantidad y un plazo de 14 días. Incluye ingresos perdidos, tratamiento, gastos y daño moral. Si sabes quién es, escribe a través de un abogado y no quedes con esa persona.",
+];
+const suit = [
+  "Presenta la demanda",
+  "Enseña el borrador a un abogado. Pide al juez que prohíba la publicación de inmediato hasta la sentencia, que se revelen los datos del responsable y que se oculte tu nombre. Lo habitual es demandar donde vives tú o donde vive el responsable. Si no puedes pagar un abogado, pregunta en el juzgado o en el colegio de abogados por la asistencia gratuita.",
+];
+const refused = [
+  "Si se niegan o callan, denuncia a la plataforma",
+  "En la UE, la plataforma debe tramitar tu aviso y explicar su decisión. Escribe al coordinador de servicios digitales y a un órgano independiente. En el Reino Unido, Ofcom vigila la retirada de grabaciones íntimas; en Australia, eSafety. Adjunta tu aviso, la fecha y la respuesta.",
 ];
 const openPage = "Abre un canal privado de Telegram o una página en una plataforma para adultos: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Vuelve y envía tu solicitud.";
@@ -216,9 +232,9 @@ const es: Dict = {
       title: "Qué ley citar",
       lead: "Al escribir a plataformas y servicios de alojamiento, cita las leyes de EE. UU.: los grandes servicios de otros países también aceptan esas reclamaciones. Añade los convenios para mostrar que la mayoría de los países reconoce tu derecho.",
       items: [
-        ["Han robado contenido que vendes", "Cita la DMCA. Tras una reclamación correcta, la plataforma debe retirar la copia con rapidez o se arriesga a responder ante un juez. No hace falta registrar la grabación: así lo acordaron los 182 miembros del Convenio de Berna. Por los miembros y socios por contrato, GCN puede presentar la reclamación como su agente DMCA."],
+        ["Han robado tu contenido", "Cita la DMCA. Tras una reclamación correcta, la plataforma debe retirar la copia con rapidez o se arriesga a responder ante un juez. No hace falta registrar la grabación: así lo acordaron los 182 miembros del Convenio de Berna. Por los miembros y socios por contrato, GCN puede presentar la reclamación como su agente DMCA."],
         ["El pirata gana dinero con ello", "En EE. UU., la piratería intencionada con ánimo de lucro es delito. Los países de la OMC también deben castigar la piratería a escala comercial."],
-        ["Han publicado un vídeo privado o un deepfake", "Según la Take It Down Act, la plataforma debe retirarlo en 48 horas desde la petición y buscar copias. Publicarlo sin consentimiento es delito. Esta norma no cubre el contenido hecho para vender: ahí necesitas la DMCA."],
+        ["Han publicado un vídeo íntimo o un deepfake", "Según la Take It Down Act, la plataforma debe retirarlo en 48 horas desde la petición y buscar copias. No tienes que explicar para qué lo grabaste: lo que importa es que no diste tu consentimiento a esta publicación."],
         ["Te chantajean", "Amenazar la reputación de alguien a cambio de dinero es un delito federal en EE. UU., con hasta dos años de prisión. Cita este artículo en tu denuncia al FBI."],
         ["Han expuesto tu vida privada", "El artículo 17 del Pacto Internacional de Derechos Civiles y Políticos prohíbe las injerencias ilegales en la vida privada. Son parte 175 Estados."],
         ["Grabó un estudio", "Los derechos de la grabación pueden haber pasado al estudio: revisa el contrato. Aun así puedes exigir que figure tu nombre y oponerte a las alteraciones."],
@@ -281,48 +297,11 @@ const es: Dict = {
   ],
 
   crimes: {
-    lead: "Si estás en uno de estos países, ve a la policía y denuncia. Tu nacionalidad no importa. No lo dejes pasar: en Alemania el plazo suele ser de tres meses y en Italia, de seis.",
-    leak: {
-      title: "Dónde la filtración es delito",
-      items: [
-        ["Estados Unidos", "Hasta dos años de cárcel por publicar una grabación privada. Hasta cinco por la venta pirata a gran escala."],
-        ["Reino Unido", "En Inglaterra y Gales, hasta seis meses, o hasta dos años si querían humillarte o asustarte. Por piratería con ánimo de lucro, hasta diez años."],
-        ["Irlanda", "Hasta un año de cárcel, o hasta siete si querían hacerte daño."],
-        ["Canadá", "Hasta diez años de cárcel por publicar sin consentimiento. Hasta cinco por vender grabaciones robadas."],
-        ["Australia", "Hasta seis años de cárcel. La ley cubre tanto grabaciones reales como deepfakes."],
-        ["Alemania", "Hasta dos años de cárcel por publicar sin permiso. Hasta cinco por comerciar con grabaciones ajenas."],
-        ["Francia", "Hasta dos años de cárcel y 60 000 euros de multa, aunque aceptaras que te grabaran."],
-        ["España", "Hasta un año de cárcel o una multa. Por piratería con ánimo de lucro, hasta cuatro años."],
-        ["Italia", "De uno a seis años de cárcel y multa. Por piratería en internet con ánimo de lucro, de uno a cuatro años."],
-        ["Países Bajos", "Hasta dos años de cárcel si la persona sabía que publicarlo podía perjudicarte."],
-        ["Portugal", "Hasta cinco años de cárcel por publicar en internet sin consentimiento."],
-        ["Brasil", "De cuatro a diez años de cárcel por publicar o vender sin consentimiento."],
-      ],
-      more: "También es delito en estos países",
-      note: "Si filtraron grabaciones de tu suscripción de pago, denuncia dos delitos a la vez: la filtración y la piratería. Las abriste a tus suscriptores, no a todo el mundo, y vender obras ajenas a gran escala es delito en casi todos los países. Adjunta la página de precios del pirata y pruebas de que las grabaciones son tuyas.",
-    },
-    deepfake: {
-      title: "Dónde el deepfake es delito",
-      items: [
-        ["Estados Unidos", "Hasta dos años de cárcel por publicar un montaje que no se distingue de una grabación real."],
-        ["Reino Unido", "En Inglaterra y Gales, la ley también cubre imágenes en las que solo pareces tú. Hasta seis meses, o hasta dos años si querían humillarte o asustarte."],
-        ["Canadá", "Hasta diez años de cárcel por publicar un deepfake íntimo sin consentimiento."],
-        ["Australia", "Hasta seis años de cárcel. Da igual si la grabación es real o la hizo un programa."],
-        ["Francia", "Hasta tres años de cárcel y 75 000 euros de multa si el montaje se publicó en internet."],
-        ["Italia", "De uno a cinco años de cárcel si el montaje parece auténtico y te causó un daño."],
-      ],
-      note: "Antes del 14 de junio de 2027, casi todos los países de la UE deben castigar los deepfakes íntimos.",
-    },
-    threat: {
-      title: "Dónde la propia amenaza es delito",
-      items: [
-        ["Estados Unidos", "Hasta dos años de cárcel, tanto por amenazar con publicar una grabación íntima como por pedir dinero bajo amenaza de arruinar tu reputación."],
-        ["Reino Unido", "En Inglaterra y Gales, hasta dos años de cárcel por amenazar con difundir una grabación íntima."],
-        ["Irlanda", "Hasta siete años de cárcel por amenazar con publicar una grabación íntima para hacerte daño."],
-        ["Canadá", "Amenazar con publicar una grabación íntima o un deepfake es delito."],
-      ],
-      note: "La extorsión está prohibida en casi todos los países. Si el tuyo no aparece, denuncia igualmente.",
-    },
+    lead: "Si es delito en tu país, ve a la policía y denuncia. Tu nacionalidad no importa. No lo dejes pasar: en Alemania el plazo suele ser de tres meses y en Italia, de seis.",
+    more: "También es delito en estos países",
+    leak: "Si filtraron grabaciones de tu suscripción de pago, denuncia dos delitos a la vez: la filtración y la piratería. Las abriste a tus suscriptores, no a todo el mundo, y vender obras ajenas a gran escala es delito en casi todos los países. Adjunta la página de precios del pirata y pruebas de que las grabaciones son tuyas.",
+    deepfake: "Antes del 14 de junio de 2027, casi todos los países de la UE deben castigar los deepfakes íntimos.",
+    threat: "La extorsión está prohibida en casi todos los países. Si el tuyo no aparece, denuncia igualmente.",
   },
 
   evidence: {
@@ -468,6 +447,7 @@ const es: Dict = {
       { title: "Frena la difusión", why: "Las plataformas, los alojamientos y los registradores responden de lo que hay en sus servidores. La ley está de tu lado: deben retirar la grabación y pueden cerrar por completo el canal, el bot o el sitio. Es el golpe más rápido: cuantas menos copias, menos compradores." },
       { title: "Corta el dinero", why: "Un canal borrado se vuelve a abrir fácilmente; conseguir otra cuenta o tarjeta cuesta más. Los bancos, los sistemas de pago y las plataformas de criptomonedas deben comprobar de dónde sale el dinero y pueden bloquear a quien lo recibe. Sin pagos, la filtración pierde sentido. Los datos de pago y las capturas que reúnas aquí te servirán para la denuncia." },
       { title: "Denuncia el delito", why: "La víctima eres tú, y la ley te protege. La policía y el FBI averiguan nombres, piden datos a plataformas y bancos, embargan el dinero y detienen a los delincuentes. El FBI recibe denuncias de personas de cualquier país y trabaja con la policía de otros Estados. Adjunta lo que tengas: enlaces, ID, capturas, datos de pago. Investigar es su trabajo, pero cuanto más indiques, mejor." },
+      { title: "Acude a los tribunales", why: "Un juez puede prohibir la publicación, obligar a la plataforma a identificar al responsable y concederte una indemnización. Ya tienes las páginas certificadas, las respuestas de las plataformas y el número de denuncia." },
     ],
     /** Блоки для ситуации «Мой аккаунт заблокировали» */
     banBlocks: [
@@ -486,6 +466,7 @@ const es: Dict = {
     manual: "Selecciona el texto y cópialo a mano",
     form: "Abrir el formulario",
     notes: {
+      clerk: "Busca el tribunal del distrito donde está la plataforma o el alojamiento. El secretario te dirá la tasa y el formulario. Un abogado estadounidense puede presentar los documentos.",
       mastercard: "Adjunta una captura de la página de pago con el logotipo de Mastercard.",
       visa: "Elige Consumer y luego Merchant Practices. Pega el texto en Comments. En Issuer Name escribe Not a cardholder.",
       unionpay: "En la página de contacto elige la región donde opera el pirata y envía el texto al correo de esa oficina. Adjunta una captura del pago con el logotipo de UnionPay.",
@@ -519,6 +500,14 @@ const es: Dict = {
       uvw: "Sindicato británico que admite a trabajadores sexuales.",
     },
     links: {
+      leakGuide: "Guía: una grabación en otro sitio",
+      offender: "Responsable o sitio web",
+      clerk: "Secretario de un tribunal federal de EE. UU.",
+      dataAuthority: "Autoridad de protección de datos",
+      helpline: "Find A Helpline",
+      helplineUk: "Revenge Porn Helpline (UK)",
+      helplineUs: "CCRI (US)",
+      aboutYou: "Google: Results about you",
       ic3: "FBI, centro IC3",
       bank: "Otro banco o bot de pagos",
       exchange: "Otra plataforma o casa de cambio",
@@ -562,18 +551,24 @@ const es: Dict = {
         title: "Han filtrado mi canal privado de Telegram",
         steps: [
           ["Documenta la filtración", "Reúne lo que puedas: enlaces t.me, usuarios e ID del canal y del bot, capturas." + " " + record],
+          ["Cierra la brecha por la que filtraron", "Piensa quién tuvo acceso y cuándo. Revoca los enlaces de invitación antiguos y crea otros con solicitud de entrada. Activa en el canal la opción que impide reenviar y guardar. Elimina suscriptores y bots sospechosos y cierra las sesiones ajenas de Telegram. Desde ahora, pon una marca distinta para cada grupo de suscriptores: te dirá quién filtra."],
           ["Envía una reclamación de derechos de autor", "Escribe a dmca@telegram.org. Telegram acepta reclamaciones sobre canales públicos, bots y stickers. La carta está lista: completa los huecos."],
           ["Si apareces en la grabación, presenta otra reclamación", "Permitiste que la vieran tus suscriptores, no que se publicara para todos. Por tanto, también es contenido íntimo sin consentimiento. Telegram tiene un formulario aparte para residentes en la UE. Describe qué se ve, por qué es ilegal y adjunta los enlaces."],
           scam,
           ["Si el canal es privado, busca la entrada", "A un canal privado se llega de alguna forma: un bot de pago, una publicación, un sitio web o una cuenta de X. Denuncia cada entrada por separado: sin compradores nuevos, la reventa pierde sentido."],
           services,
+          ["Quita la filtración del buscador", "Google y Bing retiran de los resultados tanto grabaciones robadas como contenido íntimo sin consentimiento. Busca tu usuario, el nombre del canal y tus imágenes. Envía cada página que encuentres."],
           ["Acude a una línea de ayuda", "Envía los mismos enlaces a Point de Contact y a la NMHH húngara. Ellos escriben a plataformas y alojamientos y exigen la retirada. Indica como motivo «contenido íntimo sin consentimiento»: la NMHH no se ocupa de derechos de autor."],
+          refused,
           money,
           trace,
           exchanges,
           police,
           fbiLeak,
           gangs,
+          who,
+          claim,
+          suit,
         ],
         warn: "",
       },
@@ -587,6 +582,8 @@ const es: Dict = {
           services,
           ["Quita la copia del buscador", "Google tramita por separado las reclamaciones de derechos de autor y las de imágenes íntimas sin consentimiento. La página puede seguir ahí, pero será más difícil encontrarla."],
           ["Acude a una línea de ayuda", "Si apareces en la grabación y el sitio no responde, envía el enlace a Point de Contact o a la NMHH con la nota «contenido íntimo sin consentimiento»."],
+          refused,
+          ["Si recibes una contranotificación, no dejes pasar el plazo", "Según la ley de EE. UU., quien subió la copia puede oponerse al aviso DMCA. El sitio la restaurará en 10–14 días hábiles si no le comunicas que has presentado una demanda. La contranotificación debe incluir nombre y dirección: guárdalos para la policía y el juez, y enseña la carta a un abogado enseguida."],
           money,
           trace,
           exchanges,
@@ -594,6 +591,9 @@ const es: Dict = {
           fbiLeak,
           gangs,
           ["Escribe a los abogados", "El proyecto de K&L Gates lleva gratis casos de material íntimo publicado sin consentimiento. No hace falta estar en EE. UU."],
+          who,
+          claim,
+          suit,
         ],
         warn: "Pueden pasar al infractor o publicar una copia de la reclamación con tu nombre. Si no quieres revelarlo, usa tu nombre artístico o actúa mediante un representante.",
       },
@@ -601,19 +601,25 @@ const es: Dict = {
         title: "Han puesto mi cara en un vídeo ajeno",
         steps: [
           save,
+          ["Encuentra la foto original", "Busca la imagen con la que hicieron el montaje y muéstralas juntas: la misma pose, luz o fondo. Si recuerdas dónde se publicó, guarda el enlace y la fecha. Esa comparación convencerá a la plataforma, a la policía y al juez."],
+          ["Avisa a tus seguidores", "Escribe algo breve: es un montaje, no abráis ni compartáis el enlace, denunciadlo. No publiques el montaje ni el enlace. Pide que te envíen las copias nuevas."],
           ["Denuncia contenido íntimo sin consentimiento", "Las grandes plataformas tienen un formulario específico que incluye los deepfakes. Cita tu derecho a la propia imagen: los derechos de autor de una grabación ajena no son tuyos."],
           ["Cita el plazo de 48 horas", "Según la ley estadounidense Take It Down Act, las plataformas deben retirar esa imagen en 48 horas tras una petición correcta. Menciónalo si la plataforma opera en EE. UU."],
           scam,
           ["Frena nuevas subidas", "Descarga el montaje y crea un caso en StopNCII. El servicio genera la huella digital en tu dispositivo y el archivo no sale de él. Las plataformas asociadas buscarán copias con esa huella."],
           services,
           ["Quita el montaje del buscador", "Google retira de sus resultados las imágenes íntimas sin consentimiento, también las falsas."],
+          ["Denuncia el servicio que hace los montajes", "En el montaje o en el canal suele aparecer el nombre de un bot o una aplicación. Escribe a la tienda de aplicaciones, al alojamiento, al registrador y al servicio de pago: desnuda a personas sin su consentimiento. Denuncia un bot de Telegram en abuse@telegram.org."],
           ["Acude a una línea de ayuda y a abogados", "Si la plataforma calla, envía el enlace a Point de Contact o a la NMHH. Si sabes quién hizo el vídeo, escribe a K&L Gates."],
+          refused,
           money,
           trace,
           exchanges,
           police,
           fbi("En EE. UU., publicar un deepfake íntimo sin consentimiento es delito, con hasta dos años de cárcel: 47 U.S.C. § 223(h)."),
           gangs,
+          claim,
+          suit,
         ],
         warn: "",
       },
@@ -622,12 +628,15 @@ const es: Dict = {
         steps: [
           ["No pagues", "Pagar demuestra que tienes miedo, y tras la primera exigencia llega la segunda."],
           ["Guarda la conversación y córtala", "Haz capturas de los mensajes, del perfil y de los datos de pago. Después deja de responder, pero no borres el chat." + " " + record],
+          ["Si ya has pagado", "No pagues más. Escribe enseguida a tu banco o servicio de pago: pide que detenga o reclame la transferencia, bloquee al destinatario y te dé un número de caso. Cada hora cuenta. No te fíes de quien promete recuperar el dinero a cambio de una tarifa: es otra estafa."],
           ["Cierra el acceso", "Oculta tus listas de amigos y seguidos, cambia las contraseñas, activa la verificación en dos pasos y cierra las sesiones ajenas."],
           ["Cuéntaselo a una persona", "Elige a alguien de confianza. El chantaje se sostiene en que lo afrontes a solas."],
+          ["Habla con un especialista", "El chantajista cuenta con tu miedo y tu vergüenza. Find A Helpline muestra una línea de apoyo gratuita en tu país. En el Reino Unido, la Revenge Porn Helpline ayuda ante amenazas con grabaciones íntimas; en EE. UU., la línea de CCRI, 844-878-2274. Si piensas en el suicidio, llama ya a emergencias."],
           ngo,
           ["Adelántate a la publicación", "Crea un caso en StopNCII antes de que publiquen nada. OnlyFans, Pornhub, xHamster y otros socios compararán las nuevas subidas con tu huella."],
           ["Denuncia la cuenta", "Todas las grandes redes prohíben el chantaje con material íntimo. Elige el motivo «chantaje» o «contenido íntimo»."],
           scam,
+          ["Si lo publican de todos modos", "No pagues por la retirada. Guarda la página y empieza a denunciar: las plataformas tienen un plazo para retirarlo y tú ya tienes las pruebas. Los pasos, formularios y cartas están en la guía sobre grabaciones en otro sitio."],
           ["Escribe al banco donde piden el dinero", "Mira a qué tarjeta, cuenta o monedero piden el pago. Informa de la extorsión al banco o servicio y exige que bloquee al destinatario. No envíes nada."],
           trace,
           exchanges,
@@ -642,12 +651,19 @@ const es: Dict = {
         steps: [
           ["Valora el peligro", "Si han publicado tu dirección o hay amenazas, busca primero dónde pasar la noche. Las cuentas pueden esperar."],
           save,
+          ["Protege tu número y tus cuentas", "Pide a tu operador que impida duplicar la SIM y portar el número sin que vayas en persona o des una contraseña. Empieza por el correo: cambia la contraseña y entra con una aplicación de autenticación, no con SMS. Quita la dirección y el teléfono de tus perfiles y cierra sesiones ajenas. Avisa a tu familia y a tu trabajo de que alguien puede escribir en tu nombre."],
           ngo,
           ["Denuncia la difusión de datos personales", "La mayoría de las redes incluye este motivo en sus formularios. Adjunta el enlace de cada publicación."],
           scam,
+          ["Quita tus datos del buscador", "Google retira resultados con tu dirección, teléfono o correo y páginas que los publican junto con amenazas. La herramienta «Resultados sobre ti» te avisará de páginas nuevas. Indica los enlaces exactos y adjunta capturas."],
+          ["Exige que borren tus datos", "Escribe al sitio, al buscador de personas o al vendedor de datos que tenga tu dirección y tu teléfono. La ley de la UE protege de forma especial los datos sobre la vida sexual y la orientación. Deben responder en un mes. Si se niegan o callan, reclama ante la autoridad de protección de datos."],
           ["Acude a una línea de ayuda", "Si la plataforma se niega, escribe a la NMHH. Acepta denuncias por datos personales publicados sin consentimiento. Adjunta el enlace, una captura y la respuesta de la plataforma."],
+          refused,
           ["Rompe el vínculo entre cuentas", "Cambia nombres, fotos y número de teléfono allí donde conduzcan a tu identidad real. Revisa las cuentas antiguas con el mismo usuario."],
+          police,
           fbi("Cuenta con detalle qué publicaron, quién lo hizo y qué exige. En EE. UU. son delito tanto publicar material íntimo sin consentimiento como extorsionar: 47 U.S.C. § 223(h) y 18 U.S.C. § 875(d)."),
+          claim,
+          suit,
         ],
         warn: "",
       },

@@ -35,6 +35,10 @@ export const URLS = {
   ilga: "https://ilga.org/members-and-regions/",
   equal: "https://equal-postost.org/get-help",
   galop: "https://www.galop.org.uk/get-help",
+  helpline: "https://findahelpline.com/",
+  helplineUk: "https://revengepornhelpline.org.uk/how-can-we-help/",
+  helplineUs: "https://cybercivilrights.org/",
+  aboutYou: "https://support.google.com/websearch/answer/12719076",
   protect: "https://protect.gaycreators.org/",
 } as const;
 

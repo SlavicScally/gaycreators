@@ -5,9 +5,12 @@ import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Prepare from "@/components/Prepare";
 import Ref from "@/components/Ref";
+import Rights from "@/components/Rights";
 import Trail from "@/components/Trail";
-import { CASES, casePath, CRIME_LAWS, LAWS, MORE_LEAK } from "@/lib/cases";
+import { CASES, casePath, LAWS, MORE_LEAK } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
+import { RIGHTS_TEXT } from "@/lib/i18n/rights";
+import { articles, COUNTRIES, HOME, type Country } from "@/lib/rights";
 import { cover, crumbs, pageMeta, SITE } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -32,9 +35,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 // По-русски Intl даёт только официальные названия
 const SHORT_RU: Record<string, string> = { KR: "Южная Корея", ZA: "ЮАР" };
 
-function countries(lang: string) {
+function namer(lang: string) {
   const names = new Intl.DisplayNames([lang], { type: "region", style: "short" });
-  return MORE_LEAK.map((code) => (lang === "ru" && SHORT_RU[code]) || (names.of(code) ?? code)).sort(new Intl.Collator(lang).compare).join(", ");
+  return (code: string) => (lang === "ru" && SHORT_RU[code]) || (names.of(code) ?? code);
 }
 
 export default async function Case({ params }: Props) {
@@ -42,7 +45,10 @@ export default async function Case({ params }: Props) {
   const { lang, t } = await getText();
   const { title, text } = t.seo.cases[i];
   const p = t.protection;
-  const { crime, prepare } = CASES[i];
+  const { slug, crime, prepare } = CASES[i];
+  const r = RIGHTS_TEXT[lang];
+  const name = namer(lang);
+  const countries = COUNTRIES.filter((c) => articles(slug, c).length > 0).map((c): [Country, string] => [c, name(c)]);
   const url = `${SITE}/${lang}${casePath(i)}`;
   return (
     <>
@@ -56,8 +62,7 @@ export default async function Case({ params }: Props) {
       ]} />
       <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} sections={[
         [t.guide.steps, "guide"],
-        ...(crime ? [[t.crimes[crime].title, "crimes"] as [string, string]] : []),
-        ...(CASES[i].law.length > 0 ? [[p.law.title, "law"] as [string, string]] : []),
+        [r.title, "law"],
         ...(prepare ? [[p.prepare.title, "prepare"] as [string, string]] : []),
       ]} />
       <section className="chapter chapter--page" data-shape="copyright">
@@ -75,35 +80,25 @@ export default async function Case({ params }: Props) {
         <Guide lang={lang} t={t.guide} evidence={t.evidence} all={t.nav.all} active={i} />
       </section>
 
-      {crime && (
-        <section className="flood flood--magenta">
-          <div className="limits">
-            <h2 id="crimes">{t.crimes[crime].title}</h2>
-            <p className="lead">{t.crimes.lead}</p>
-            <ul>
-              {t.crimes[crime].items.map(([country, text], n) => (
-                <li key={country}><b>{country}</b>{text}<Ref to={CRIME_LAWS[crime][n]} /></li>
-              ))}
-            </ul>
-            {crime === "leak" && <p><b>{t.crimes.leak.more}</b>{countries(lang)}.</p>}
-            <p>{t.crimes[crime].note}</p>
-          </div>
-        </section>
-      )}
-
-      {CASES[i].law.length > 0 && (
-        <section className="flood flood--ultra">
-          <div className="limits">
-            <h2 id="law">{p.law.title}</h2>
+      <section className="flood flood--ultra">
+        <div className="limits">
+          <h2 id="law">{r.title}</h2>
+          <p className="lead">{r.lead}</p>
+          <Rights slug={slug} lang={lang} home={HOME[lang]} countries={countries} t={r} world={
             <ul>
               {CASES[i].law.map((n) => {
-                const [name, how] = p.law.items[n];
-                return <li key={name}><b>{name}</b>{how}<Ref to={LAWS[n]} /></li>;
+                const [title, how] = p.law.items[n];
+                return <li key={title}><b>{title}</b>{how}<Ref to={LAWS[n]} /></li>;
               })}
             </ul>
-          </div>
-        </section>
-      )}
+          } />
+          {crime && <p>{t.crimes.lead}</p>}
+          {crime === "leak" && (
+            <p><b>{t.crimes.more}</b>{MORE_LEAK.map(name).sort(new Intl.Collator(lang).compare).join(", ")}.</p>
+          )}
+          {crime && <p>{t.crimes[crime]}</p>}
+        </div>
+      </section>
 
       {prepare && <Prepare className="flood--cyan" />}
     </>

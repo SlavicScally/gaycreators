@@ -31,6 +31,10 @@ Signature: [your name]
 Email: [your email]`;
 const OWNER = "I believe in good faith that this use is not authorized by me, the copyright owner, its agent or the law. This notice is accurate. Under penalty of perjury, I am the copyright owner or authorized to act for the owner.";
 
+// Автор не обязан объяснять, для чего снимал и откуда украли. Первая фраза верна для любой записи. Вторую оставляют, только если это правда: часть писем подписывают под присягой
+const CONSENT = `Whatever the recording was made for and wherever it was taken from, I did not consent to its publication here.
+[Keep only if it is true:] I do not remember what this recording was made for. As far as I recall, it is private.`;
+
 const text = (...parts: string[]) => parts.join("\n\n");
 
 /** Почему адресат обязан подчиниться */
@@ -122,6 +126,7 @@ export const intimate = (to: string, kind: Kind) => text(
   kind === "deepfake"
     ? "Your service hosts a sexual deepfake of me. I am the person shown. I did not consent to it being made or published."
     : "Your service hosts intimate recordings of me. I am the person shown. I did not consent to their publication here.",
+  ...(kind === "deepfake" ? [] : [CONSENT]),
   "Remove: [direct links, one per line]\nWhat is shown: [one sentence, how to recognise me]",
   "Publishing this is a crime (47 U.S.C. § 223(h)). Under section 3 of the Take It Down Act (47 U.S.C. § 223a) you must remove it and all known identical copies within 48 hours of this request. The Federal Trade Commission enforces this duty.",
   "[If you are in the EU, add:] This is also a notice of illegal content under Article 16 of the Digital Services Act.",
@@ -184,6 +189,7 @@ export const hotline = (to: string, kind: Kind) => text(
     : kind === "deepfake"
       ? "A sexual deepfake of me was published without my consent. I am over 18."
       : "Intimate recordings of me were published without my consent. I am the person shown and I am over 18.",
+  ...(kind === "leak" ? [CONSENT] : []),
   "Links: [one per line]\nFirst seen: [date]\nReported to the platform: [date, reply or “no reply”]",
   kind === "doxxing"
     ? "This violates my right to private life and data protection law (GDPR, Articles 6 and 9)."
@@ -229,7 +235,7 @@ export const fbi = (kind: Kind) => text(
     leak: "47 U.S.C. § 223(h), publication of intimate images without consent; 17 U.S.C. § 506 and 18 U.S.C. § 2319, criminal copyright infringement; 18 U.S.C. § 1956, laundering of the proceeds",
     deepfake: "47 U.S.C. § 223(h), publication of an intimate digital forgery without consent",
     threat: "18 U.S.C. § 875(d), extortion by threat to reputation; 47 U.S.C. § 223(h), threat to publish intimate images; 18 U.S.C. § 1956, laundering of the proceeds",
-    doxxing: "47 U.S.C. § 223(h), publication of intimate images without consent, if they were published; 18 U.S.C. § 875(d), extortion, if money is demanded",
+    doxxing: "47 U.S.C. § 223(h), publication of intimate images without consent, if they were published; 18 U.S.C. § 875(d), extortion, if money is demanded; 18 U.S.C. § 2261A(2), cyberstalking, if the conduct is repeated and causes fear or serious distress",
   })[kind]}.`,
   "US links, if you know any: [US buyers or victims, platform, host, registrar, card network, payment service or exchange].",
   "I ask you to open an investigation, identify the suspect, preserve the records held by US companies and seize the proceeds. I am ready to testify and hand over the evidence.",
@@ -242,6 +248,7 @@ export const ftc = text(
   "I report a violation of section 3 of the Take It Down Act (47 U.S.C. § 223a).",
   "Platform: [name and address]\nContent: [links]\nRemoval request sent: [date, time, how]\nReply: [quote or “none”]",
   "Intimate images of me were published on this platform without my consent. I sent a valid removal request. 48 hours have passed and the content is still online.\n[If there is no way to send a request:] The platform has no working process for removal requests.",
+  "[For a real recording:] " + CONSENT,
   "I ask the Commission to investigate the platform and apply civil penalties.",
   OATH,
   SIGN,
@@ -250,7 +257,7 @@ export const ftc = text(
 /** Полиции не говорим, что человек снимает порно: ни платной страницы, ни подписчиков, ни авторства */
 const POLICE_STORY: Record<Kind, string> = {
   ...STORY,
-  leak: `An unknown person published my private intimate recordings without my consent and takes money for access.
+  leak: `An unknown person published my intimate recordings without my consent and takes money for access.
 
 Where: [links, one per line]
 When I found out: [date]
@@ -326,6 +333,7 @@ export const pharos = (kind: Gang) => text(
 /** Google: удалить из поиска */
 export const google = text(
   "These search results lead to intimate content showing me, published without my consent. I am the person shown.",
+  "[For a real recording:] " + CONSENT,
   "Remove from search: [page addresses, one per line]\nSearch queries: [your name or stage name]",
   `Publishing it is a crime (47 U.S.C. § 223(h)). Please remove the pages and identical copies from search and block explicit results for these queries.`,
   OATH,
@@ -341,9 +349,154 @@ export const googleCopyright = text(
 /** Юристам. Без имён и подробностей: до договора письмо не защищено адвокатской тайной */
 export const lawyers = (kind: Kind) => text(
   `I need legal help. ${kind === "deepfake" ? "A sexual deepfake of me was" : "Intimate recordings of me were"} published without my consent.`,
+  ...(kind === "deepfake" ? [] : [CONSENT]),
   "Where it is published: [name of the site]\nSince: [date]\nMy country: [country]\nDo I know who did it: [yes or no]\nReported to the platform: [date, result]\nReported to the police or FBI: [date, number]",
   "I want the content removed and the offender held liable. Please tell me if you can take the case and how to send the evidence safely.",
   "Name you can use: [a pseudonym is fine]\nEmail: [your email]",
+);
+
+// Площадка отказала, нарушитель известен, пора в суд. Законы и адреса сверены 01.01.2027.
+const ILLEGAL: Record<Kind, string> = {
+  leak: "intimate recordings of me, published without my consent",
+  deepfake: "a sexual deepfake of me, published without my consent",
+  threat: "threats to publish my intimate recordings",
+  doxxing: "my personal data, published without my consent to harm me",
+};
+const NOTICE = "Platform: [name, company, country]\nLinks: [one per line]\nI reported it on: [date, how]\nReply: [quote, or “none”]";
+const FACTS = "The facts stated here are true. Copies of my notice and the replies are attached.";
+
+/** Координатор цифровых услуг ЕС: площадка не удаляет незаконное */
+export const ignored = (kind: Kind) => text(
+  "Subject: Complaint under Article 53 of the Digital Services Act: illegal content is not removed",
+  "To: Digital Services Coordinator of [your country]",
+  `I complain about an online platform that keeps illegal content online after my notice. It is ${ILLEGAL[kind]}.`,
+  NOTICE,
+  "Breaches of Regulation (EU) 2022/2065 [keep what applies]:\nArticle 16: no easy way to report illegal content, or no timely, careful and objective decision on my notice.\nArticle 17: no clear reasons for the decision.\nArticle 20: no working complaint procedure.\nUnder Article 6 a hosting service that knows about illegal content and does not remove it quickly loses its protection from liability.",
+  "I ask you to examine the complaint, pass it to the coordinator of the country where the platform or its representative is established, and inform me of the progress. [For Telegram:] Its representative is in Belgium, so the competent authority is BIPT.",
+  FACTS,
+  SIGN,
+);
+
+/** Независимый орган, ст. 21 DSA: спор о жалобе на контент */
+export const dispute = (to: string, kind: Kind) => text(
+  `To: ${to}`,
+  "I request dispute settlement under Article 21 of the Digital Services Act. The platform refused to remove illegal content that I reported.",
+  `What it is: ${ILLEGAL[kind]}.`,
+  NOTICE,
+  "The decision is wrong because: [I did not consent / the platform did not explain its decision / the facts are wrong].",
+  "Please find that the content is illegal or breaks the platform’s own terms and must be removed together with its copies.",
+  FACTS,
+  SIGN,
+);
+
+/** Ofcom и eSafety */
+export const regulator = (to: string, law: string, kind: Kind) => text(
+  `To: ${to}`,
+  `I report an online service that does not remove ${ILLEGAL[kind]}.`,
+  NOTICE,
+  law,
+  "Please check the service, require it to remove the content and tell me the result.",
+  FACTS,
+  SIGN,
+);
+
+/** Повестка по 17 U.S.C. § 512(h): назвать того, кто выложил копию. Выдаёт секретарь суда, иск не нужен */
+export const subpoena = text(
+  "To: Clerk of the United States District Court for the [district where the service is located]",
+  "REQUEST FOR A SUBPOENA TO IDENTIFY AN ALLEGED INFRINGER\n17 U.S.C. § 512(h)",
+  "I own the copyright in the recordings listed in the attached notice. I request a subpoena to [service provider, address] for information sufficient to identify the person who posted the copies at: [links, one per line].",
+  "Attached:\n1. A copy of my notice under 17 U.S.C. § 512(c)(3)(A), sent on [date].\n2. The proposed subpoena.",
+  "DECLARATION",
+  "The purpose of this subpoena is to obtain the identity of an alleged infringer. The information will only be used to protect rights under Title 17 of the United States Code.",
+  "I declare under penalty of perjury under the laws of the United States of America (28 U.S.C. § 1746) that the foregoing is true and correct.",
+  "Date: [day, month, year]\nSignature: [your full legal name]\nAddress, phone and email: [contact details]",
+  "WHAT THE PROPOSED SUBPOENA MUST ASK FOR",
+  "Name, postal address, email, phone number, payment details, IP addresses and login dates of the user who posted the material at the links above.",
+);
+
+const HARM: Record<Kind, string> = {
+  leak: "You published and sold my intimate recordings without my consent. This infringes my copyright, my right to my image and my private life.",
+  deepfake: "You made or published a sexual deepfake of me without my consent. This infringes my right to my image and my private life.",
+  threat: "You threatened to publish my intimate recordings. This infringes my private life.",
+  doxxing: "You published my personal data without my consent to harm me. This infringes my private life and data protection law.",
+};
+
+/** Претензия нарушителю или сайту */
+export const demand = (kind: Kind) => text(
+  "Subject: Letter before action",
+  "To: [name of the offender or company, address or email]",
+  `${HARM[kind]} I will bring a claim against you unless you settle this within 14 days.`,
+  "Links: [one per line]\nPublished since: [date]\nEarlier notices: [dates, replies]",
+  "Law: [articles of the country where the claim will be filed].",
+  `I demand that you:\n1. Delete everything and all copies, and do not publish it again.\n2. Tell me in writing who gave it to you and who received it.\n${kind === "leak" ? "3. Hand over the records of sales and pay the money you earned.\n4. Pay compensation: [amount and currency].\n5." : "3. Pay compensation: [amount and currency].\n4."} Keep all records: they are evidence.`,
+  "Evidence has been saved. Complaints have been sent to: [police, platforms, regulators, report numbers].",
+  "Date: [day, month, year]\nSignature: [your name or your lawyer’s name]",
+);
+
+/** Основа иска: её дополнит юрист */
+export const action = (kind: Kind) => text(
+  "Claimant: [your name and address]\nDefendant: [name and address, or “person unknown” if the court allows it]\nValue of the claim: [amount and currency]",
+  `1. The claimant is the person ${kind === "doxxing" ? "whose data was published" : "shown"}${kind === "leak" ? " and the author of the recordings" : ""}.\n2. On [date] the defendant published at [links] ${ILLEGAL[kind].replace(/\bof me\b/, "of the claimant").replace(/\bmy\b/g, "the claimant’s").replace(/\bme\b/g, "the claimant")}.\n3. The claimant gave no permission.\n4. The claimant demanded removal on [date]. The defendant [did not reply / refused].\n5. Harm: [lost income, treatment, moving, distress].`,
+  "Law: [articles on privacy, image, personal data and copyright in the country of the court].",
+  `The claimant asks the court to:\n1. Order urgent removal until the judgment.\n2. Prohibit further publication.\n3. Order the platform, host and payment services to disclose the defendant’s details.\n4. Award ${kind === "leak" ? "the pirate’s profit, " : ""}compensation, interest and costs.\n5. Hide the claimant’s name and hear the case in private.`,
+  "Evidence:\n1. Certified copies of the pages.\n2. Notices and replies.\n3. Police report number.\n4. Medical notes, receipts, proof of lost income.",
+  "Date: [day, month, year]\nSignature: [your name]",
+);
+
+/** Банку: вернуть деньги, которые уже отправили шантажисту */
+export const recall = text(
+  "Subject: URGENT: fraud, recall my payment",
+  "To: [bank or payment service], fraud department",
+  "I was made to send this payment by blackmail. I ask you to act today.",
+  "Payment: [date, time, amount, currency, reference]\nFrom: [last four digits of my card or account]\nTo: [name, card, IBAN, account or wallet]\nPolice report: [number, or “not filed yet”]",
+  "I ask you to:\n1. Stop the payment if it has not gone through.\n2. Recall it or open a chargeback or fraud claim, and contact the recipient’s bank to freeze the money.\n3. Block further payments to this recipient.\n4. Give me the case number.\n5. Reply in writing. If you refuse, name the reason and the way to appeal.",
+  "I have the messages with the threats and will send them on request.",
+  SIGN,
+);
+
+/** Сервису, который делает подделки, магазину приложений и хостингу */
+export const generator = text(
+  "Subject: Service that makes sexual deepfakes of real people",
+  "To: [app store, host, registrar or payment service]",
+  "Your customer runs a service that undresses real people in photos or puts their faces into pornography without consent. It was used against me.",
+  "Service: [name, app page or address]\nDeepfake made with it: [link or description]\nHow I know: [watermark, caption, advertising]",
+  "Publishing such images is a crime (47 U.S.C. § 223(h)). Your own rules prohibit sexual content made without consent.",
+  "I ask you to remove the service, stop serving its owner, keep the records for the police and confirm by reply.",
+  "I believe in good faith that the facts stated here are true.",
+  SIGN,
+);
+
+/** Google: личные данные в поиске */
+export const googleDoxxing = text(
+  "These search results show my personal data, published to harm me.",
+  "Pages: [addresses, one per line]\nWhat is published: [home address, phone, email, ID, photo]\nSearch queries: [your name, nickname]",
+  "Threats or calls to harass me on the page: [quote, or “none”]",
+  "Please remove these pages from search. Screenshots are attached.",
+  SIGN,
+);
+
+/** Сайту или брокеру данных: стереть данные */
+export const erasure = text(
+  "Subject: Erase my personal data",
+  "To: [website, company or data broker]",
+  "You publish or store my personal data without my consent: [name, address, phone, workplace, photo].",
+  "Pages: [links, one per line]",
+  "I object to this and demand erasure under [GDPR or UK GDPR, Articles 17 and 21 / the data protection law of my country].\n[If the data reveals your sex life or orientation:] This is special category data under Article 9. You have no legal basis to publish it.",
+  "I demand that you:\n1. Erase the data and the copies.\n2. Tell me where you got it and who received it (Articles 14 and 15).\n3. Tell the recipients about the erasure (Article 19).\n4. Reply within one month (Article 12).",
+  "If you refuse, I will complain to the data protection authority and go to court.",
+  SIGN,
+);
+
+/** Органу по защите данных */
+export const authority = text(
+  "Subject: Complaint about unlawful processing of personal data",
+  "To: [data protection authority of your country]",
+  "My personal data was published without my consent and harms me.",
+  "Who published it: [name, company, country, or “unknown”]\nLinks: [one per line]\nWhat was published: [list]\nErasure requested on: [date]\nReply: [quote, or “none”]",
+  "[If you are in the EU or UK:] I complain under Article 77 of the GDPR [UK GDPR]. Breaches: Article 6, no legal basis; Article 9, data on sex life and sexual orientation; Article 17, refusal to erase.\n[In another country:] the data protection law of my country.",
+  "I ask you to order erasure, apply a penalty and inform me of the result.",
+  FACTS,
+  SIGN,
 );
 
 // Блокировка аккаунта. Условия площадок, законы и адреса сверены 01.01.2027.

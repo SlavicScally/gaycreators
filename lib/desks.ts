@@ -78,6 +78,27 @@ export const googleIntimate: Desk = { label: "googleIntimate", form: URLS.google
 export const googleCopyright: Desk = { label: "google", form: URLS.google, letter: L.googleCopyright };
 export const blackmail: Desk[] = [{ label: "platform", letter: L.blackmail }];
 export const doxxing: Desk[] = [{ label: "platform", letter: L.doxxing }];
+// Площадка отказала или молчит
+const OFCOM = "https://www.ofcom.org.uk/complaints/online-services-sites-apps/sites-and-apps/safety-measures";
+const UK_48 = "The Online Safety Act 2023, as amended by the Crime and Policing Act 2026, requires services to remove reported intimate images without consent within 48 hours. Ofcom enforces this duty.";
+const AU_24 = "Under the Online Safety Act 2021 eSafety can issue a removal notice, and the service must comply within 24 hours.";
+export const refused = (kind: Kind): Desk[] => [
+  { label: "coordinator", form: URLS.dsaCoordinators, note: "coordinator", letter: L.ignored(kind) },
+  { name: "Central European Appeals Hub", to: "info@ceappeals.online", form: "https://ceappeals.online/en/home/", note: "ceah", letter: L.dispute("Central European Appeals Hub", kind) },
+  { name: "ADR Center", form: "https://ods.adrcenter.com/", note: "adrCenter", letter: L.dispute("ADR Center", kind) },
+  ...(kind === "doxxing" ? [] : [
+    { name: "Ofcom", form: OFCOM, note: "ofcom" as const, letter: L.regulator("Ofcom", UK_48, kind) },
+    { name: "eSafety (Australia)", form: "https://www.esafety.gov.au/report", letter: L.regulator("eSafety Commissioner", AU_24, kind) },
+  ]),
+];
+export const bing: Desk = { name: "Bing", form: "https://www.microsoft.com/en-us/concern/bing", letter: L.google };
+export const subpoena: Desk[] = [{ label: "clerk", form: "https://www.uscourts.gov/federal-court-finder/search", note: "clerk", letter: L.subpoena }];
+export const demand = (kind: Kind): Desk[] => [{ label: "offender", letter: L.demand(kind) }];
+export const action = (kind: Kind): Desk[] => [{ label: "court", letter: L.action(kind) }];
+export const recall: Desk[] = [{ label: "bank", letter: L.recall }];
+export const generator: Desk[] = [{ label: "host", letter: L.generator }];
+export const googleDoxxing: Desk[] = [{ name: "Google", form: "https://support.google.com/websearch/contact/content_removal_form", letter: L.googleDoxxing }];
+export const erasure: Desk[] = [{ label: "platform", letter: L.erasure }, { label: "dataAuthority", letter: L.authority }];
 // Блокировка аккаунта. Почты площадок взяты из их условий, адреса органов — с их сайтов, 01.01.2027.
 export const appeal: Desk[] = [
   { name: "OnlyFans", to: "support@onlyfans.com", note: "onlyfans", letter: L.appeal("Fenix International Limited (OnlyFans)", "onlyfans") },
@@ -94,7 +115,7 @@ export const settlement: Desk[] = [
   { name: "ADR Center", form: "https://ods.adrcenter.com/", note: "adrCenter", letter: L.settlement("ADR Center") },
 ];
 export const britain: Desk[] = [
-  { name: "Ofcom", form: "https://www.ofcom.org.uk/complaints/online-services-sites-apps/sites-and-apps/safety-measures", note: "ofcom", letter: L.ofcom },
+  { name: "Ofcom", form: OFCOM, note: "ofcom", letter: L.ofcom },
   { name: "Competition and Markets Authority (CMA)", to: "general.enquiries@cma.gov.uk", form: "https://www.gov.uk/guidance/contact-the-cma", note: "cma", letter: L.cma },
 ];
 export const america: Desk[] = [

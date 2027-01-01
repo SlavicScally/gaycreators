@@ -30,6 +30,10 @@ const HREF: Partial<Record<LinkId, string>> = {
   scamSearch: URLS.scamSearch,
   etherscanFlag: URLS.etherscanFlag,
   icann: URLS.icann,
+  helpline: URLS.helpline,
+  helplineUk: URLS.helplineUk,
+  helplineUs: URLS.helplineUs,
+  aboutYou: URLS.aboutYou,
 };
 
 // Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases. Блоки идут по нарастающей: контент, деньги, преступление
@@ -52,33 +56,53 @@ const money = (kind: Gang): Extra[] => [
 const crime = (kind: Gang): Extra[] => [police(kind), fbi(kind), gangs(kind)];
 const services = (kind: Kind): Extra => ({ links: ["icann"], desks: D.services(kind) });
 const NGO: Extra = { links: ["ngo"], desks: D.ngo };
-// Ситуация → блок (сначала, распространение, деньги, преступление) → шаг
+const SEARCH: Extra = { desks: [D.googleCopyright, D.googleIntimate, D.bing] };
+const refused = (kind: Kind): Extra => ({ links: ["dsaBodies"], desks: D.refused(kind) });
+// Блок «Суд»: претензия и иск. Имя пирата автор узнаёт по повестке, поэтому она нужна только там, где есть авторское право
+const WHO: Extra = { desks: D.subpoena };
+const court = (kind: Kind): Extra[] => [{ desks: D.demand(kind) }, { links: ["moneyClaim"], desks: D.action(kind) }];
+// Ситуация → блок (сначала, распространение, деньги, преступление, суд) → шаг
 const PLAN: Extra[][][] = [
   // Слили телеграм-канал
   [
-    [PROOF],
-    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, { desks: D.x("leak") }, services("leak"), { desks: D.hotlines("leak") }],
+    [PROOF, {}],
+    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, { desks: D.x("leak") }, services("leak"), SEARCH, { desks: D.hotlines("leak") }, refused("leak")],
     money("leak"),
     crime("leak"),
+    [WHO, ...court("leak")],
   ],
   // Выложили на другом сайте
   [
     [PROOF],
-    [{ links: ["dmca"], desks: D.site }, { desks: [...D.again, ...D.ftc] }, SCAM, services("leak"), { desks: [D.googleCopyright, D.googleIntimate] }, { desks: D.hotlines("leak") }],
+    [{ links: ["dmca"], desks: D.site }, { desks: [...D.again, ...D.ftc] }, SCAM, services("leak"), SEARCH, { desks: D.hotlines("leak") }, refused("leak"), {}],
     money("leak"),
-    [...crime("leak"), { desks: [D.klgates("leak")] }],
+    crime("leak"),
+    [{ desks: [D.klgates("leak")] }, WHO, ...court("leak")],
   ],
   // Дипфейк
   [
-    [PROOF],
-    [{ desks: D.x("deepfake") }, { desks: D.ftc }, SCAM, { links: ["ncii"] }, services("deepfake"), { desks: [D.googleIntimate] }, { desks: [...D.hotlines("deepfake"), D.klgates("deepfake")] }],
+    [PROOF, {}, {}],
+    [{ desks: D.x("deepfake") }, { desks: D.ftc }, SCAM, { links: ["ncii"] }, services("deepfake"), { desks: [D.googleIntimate, D.bing] }, { desks: D.generator }, { desks: [...D.hotlines("deepfake"), D.klgates("deepfake")] }, refused("deepfake")],
     money("deepfake"),
     crime("deepfake"),
+    court("deepfake"),
   ],
   // Шантаж
-  [[{}, PROOF, {}, {}, NGO], [{ links: ["ncii"] }, { desks: D.blackmail }, SCAM], money("threat"), crime("threat")],
+  [
+    [{}, PROOF, { desks: D.recall }, {}, {}, { links: ["helpline", "helplineUk", "helplineUs"] }, NGO],
+    [{ links: ["ncii"] }, { desks: D.blackmail }, SCAM, { links: ["leakGuide"] }],
+    money("threat"),
+    crime("threat"),
+    [],
+  ],
   // Раскрыли личность
-  [[{}, PROOF, NGO], [{ desks: D.doxxing }, SCAM, { desks: [D.nmhh("doxxing")] }, {}], [], [fbi("doxxing")]],
+  [
+    [{}, PROOF, {}, NGO],
+    [{ desks: D.doxxing }, SCAM, { links: ["aboutYou"], desks: D.googleDoxxing }, { links: ["dataEu", "dataUk"], desks: D.erasure }, { desks: [D.nmhh("doxxing")] }, refused("doxxing"), {}],
+    [],
+    [police("doxxing"), fbi("doxxing")],
+    court("doxxing"),
+  ],
   // Заблокировали аккаунт. Блоки свои, из guide.banBlocks: сначала, площадка, органы, правозащитники, суд
   [
     [{}, PROOF, {}, {}, {}],
@@ -114,7 +138,8 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
   const href = (id: LinkId) =>
     id === "ngo" ? `/${lang}/protection/#ngo`
     : id === "report" ? `/${lang}${SCAM_PATH}`
-    : id === "crimes" ? `/${lang}${casePath(active)}#crimes`
+    : id === "crimes" ? "#law"
+    : id === "leakGuide" ? `/${lang}${casePath(1)}`
     : HREF[id] ?? "";
   const proof: [string, string][] = [
     ...EVIDENCE.map(({ name, url }, i): [string, string] => [`${evidence.items[i].where.split(",")[0]}: ${name}`, url]),
