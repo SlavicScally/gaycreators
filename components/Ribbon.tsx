@@ -253,7 +253,9 @@ export default function Ribbon() {
         raf = requestAnimationFrame(frame);
         return;
       }
-      const dt = Math.min(0.12, (now - last) / 1000 || 0.016);
+      // Если страница подтормозила, метка кадра бывает раньше запуска. Отрицательный шаг
+      // раскручивает знак на десятки оборотов, поэтому шаг всегда положительный
+      const dt = last ? Math.min(0.12, Math.max(0.001, (now - last) / 1000)) : 0.016;
       last = now;
       measure();
       const k = calm ? 1 : 1 - Math.exp(-dt * 7);
@@ -288,7 +290,7 @@ export default function Ribbon() {
     };
     const wake = () => {
       if (!raf) {
-        last = performance.now();
+        last = 0; // первый кадр после паузы считаем обычным
         raf = requestAnimationFrame(frame);
       }
     };
