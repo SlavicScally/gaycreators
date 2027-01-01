@@ -778,9 +778,10 @@ const it: Dict = {
     association: "Il Primo emendamento della Costituzione degli Stati Uniti garantisce la libertà di associazione. In NAACP v. Alabama (1958) la Corte Suprema ha dato ragione a un’associazione e ha impedito allo Stato di ottenere l’elenco dei suoi membri.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Procura generale del Texas", "Tutela l’interesse pubblico nel settore non profit: può intervenire in ogni procedimento sul patrimonio benefico degli enti senza scopo di lucro."],
+      ["Procura generale del Texas", "Tutela le persone e le organizzazioni dalle frodi: agisce in giudizio a nome dello Stato. Versa indennizzi alle vittime di reati. Difende in tribunale l’interesse pubblico nel settore non profit."],
       ["Dipartimento di Giustizia degli Stati Uniti, Divisione per i diritti civili", "Tutela i diritti costituzionali delle persone, compreso quello di associarsi. Persegue chi cospira per impedirne l’esercizio con minacce e intimidazioni."],
       ["Dipartimento di Stato degli Stati Uniti, Ufficio per la democrazia, i diritti umani e il lavoro", "Rafforza le istituzioni democratiche e la società civile nel mondo. La legge gli affida il compito di sostenere le ONG e proteggere la libertà di associazione."],
+      ["FBI, Centro denunce per i crimini su Internet (IC3)", "Combatte la criminalità organizzata in rete: i gruppi che diffondono e vendono contenuti altrui, riciclano denaro e distribuiscono illegalmente pornografia. Riceve denunce da cittadini di qualsiasi paese."],
     ],
     coords: "Coordinate",
     site: "Sito web",

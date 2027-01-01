@@ -778,9 +778,10 @@ const de: Dict = {
     association: "Der Erste Zusatzartikel zur Verfassung der USA garantiert die Vereinigungsfreiheit. In NAACP v. Alabama (1958) gab der Oberste Gerichtshof einer Vereinigung recht und verwehrte dem Bundesstaat ihre Mitgliederliste.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Generalstaatsanwaltschaft von Texas", "Schützt das öffentliche Interesse im nichtkommerziellen Sektor: kann jedem Verfahren über wohltätiges Vermögen nichtkommerzieller Organisationen beitreten."],
+      ["Generalstaatsanwaltschaft von Texas", "Schützt Menschen und Organisationen vor Betrug: klagt im Namen des Bundesstaates. Zahlt Entschädigungen an Opfer von Straftaten. Vertritt vor Gericht das öffentliche Interesse im gemeinnützigen Sektor."],
       ["Justizministerium der Vereinigten Staaten, Abteilung für Bürgerrechte", "Schützt die verfassungsmäßigen Rechte der Menschen, auch das Recht, sich zu vereinigen. Verfolgt alle, die sich verschwören, um sie durch Drohung und Einschüchterung daran zu hindern."],
       ["Außenministerium der Vereinigten Staaten, Büro für Demokratie, Menschenrechte und Arbeit", "Stärkt demokratische Institutionen und die Zivilgesellschaft weltweit. Das Gesetz beauftragt es, NGOs zu unterstützen und die Vereinigungsfreiheit zu schützen."],
+      ["FBI, Beschwerdestelle für Internetkriminalität (IC3)", "Bekämpft organisierte Kriminalität im Netz: Gruppen, die fremde Inhalte leaken und verkaufen, Geld waschen und Pornografie illegal verbreiten. Nimmt Anzeigen von Bürgern aller Länder an."],
     ],
     coords: "Koordinaten",
     site: "Website",

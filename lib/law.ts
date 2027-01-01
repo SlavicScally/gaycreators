@@ -87,8 +87,13 @@ const SOURCES = {
   pt193: { name: "Código Penal, art. 193 (Lei 26/2023)", url: "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3649&tabela=leis&ficha=1&pagina=1&so_miolo=" },
   br218: { name: "Código Penal, art. 218-C", url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" },
   una: { name: "Texas Business Organizations Code, Chapter 252", url: "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf" },
+  texasFraud: { name: "Texas Business & Commerce Code, § 17.47", url: "https://texas.public.law/statutes/tex._bus._and_com._code_section_17.47" },
+  texasVictims: { name: "Texas Code of Criminal Procedure, Art. 56B.101", url: "https://texas.public.law/statutes/tex._code_of_crim._proc._article_56b.101" },
   texasCharity: { name: "Texas Property Code, § 123.002", url: "https://texas.public.law/statutes/tex._prop._code_section_123.002" },
   usRights: { name: "18 U.S.C. § 241", url: "https://www.law.cornell.edu/uscode/text/18/241" },
+  usRico: { name: "18 U.S.C. § 1962", url: "https://www.law.cornell.edu/uscode/text/18/1962" },
+  usLaundering: { name: "18 U.S.C. § 1956", url: "https://www.law.cornell.edu/uscode/text/18/1956" },
+  usPiracy: { name: "18 U.S.C. § 2319", url: "https://www.law.cornell.edu/uscode/text/18/2319" },
   usDemocracy: { name: "22 U.S.C. § 8202", url: "https://www.law.cornell.edu/uscode/text/22/8202" },
   usNgo: { name: "22 U.S.C. § 8211", url: "https://www.law.cornell.edu/uscode/text/22/8211" },
   firstAmendment: { name: "U.S. Constitution, First Amendment", url: "https://www.law.cornell.edu/constitution/first_amendment" },
@@ -108,9 +113,9 @@ export const FORMS = [
   ["nl", "Informele vereniging", "Burgerlijk Wetboek, art. 2:26, 2:30"],
 ];
 
-/** Органы США и Техаса, которые защищают НКО, объединения и гражданское общество: официальное имя, сайт, нормы, иконка public/icon-*.svg. Названия на языке читателя лежат в словарях, org.offices */
+/** Органы США и Техаса, которые защищают граждан, НКО и гражданское общество: официальное имя, сайт, нормы, иконка public/icon-*.svg. Названия на языке читателя лежат в словарях, org.offices */
 export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: string][] = [
-  ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov", ["texasCharity"], "texas"],
+  ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov", ["texasFraud", "texasVictims", "texasCharity"], "texas"],
   ["U.S. Department of Justice, Civil Rights Division", "https://www.justice.gov/crt", ["usRights"], "justice"],
   [
     "U.S. Department of State, Bureau of Democracy, Human Rights, and Labor",
@@ -118,6 +123,7 @@ export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: stri
     ["usDemocracy", "usNgo"],
     "society",
   ],
+  ["Federal Bureau of Investigation, Internet Crime Complaint Center", "https://www.ic3.gov/", ["usRico", "usLaundering", "usPiracy", "usNcii"], "cyber"],
 ];
 
 export type LawKey = keyof typeof SOURCES;

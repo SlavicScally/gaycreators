@@ -778,9 +778,10 @@ const fr: Dict = {
     association: "Le Premier amendement de la Constitution des États-Unis garantit la liberté d’association. Dans l’arrêt NAACP v. Alabama (1958), la Cour suprême a donné raison à une association et empêché l’État d’obtenir la liste de ses membres.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Bureau du procureur général du Texas", "Protège l’intérêt public dans le secteur non lucratif : peut intervenir dans toute procédure concernant le patrimoine caritatif des organisations à but non lucratif."],
+      ["Bureau du procureur général du Texas", "Protège les personnes et les organisations contre la fraude : agit en justice au nom de l’État. Verse des indemnités aux victimes d’infractions. Défend devant les tribunaux l’intérêt public dans le secteur non lucratif."],
       ["Département de la Justice des États-Unis, Division des droits civiques", "Protège les droits constitutionnels des personnes, dont celui de s’associer. Poursuit ceux qui s’entendent pour en empêcher l’exercice par la menace et l’intimidation."],
       ["Département d’État des États-Unis, Bureau de la démocratie, des droits de l’homme et du travail", "Renforce les institutions démocratiques et la société civile dans le monde. La loi le charge de soutenir les ONG et de protéger la liberté d’association."],
+      ["FBI, Centre de plaintes contre la criminalité sur Internet (IC3)", "Lutte contre le crime organisé en ligne : les groupes qui font fuiter et vendent des contenus volés, blanchissent de l’argent et diffusent illégalement de la pornographie. Reçoit les plaintes des citoyens de tous les pays."],
     ],
     coords: "Coordonnées géographiques",
     site: "Site web",

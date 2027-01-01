@@ -778,9 +778,10 @@ const es: Dict = {
     association: "La Primera Enmienda de la Constitución de EE. UU. garantiza la libertad de asociación. En NAACP v. Alabama (1958), el Tribunal Supremo dio la razón a una asociación e impidió que el estado obtuviera la lista de sus miembros.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Fiscalía General de Texas", "Protege el interés público en el sector no lucrativo: puede intervenir en cualquier proceso sobre el patrimonio benéfico de las entidades sin ánimo de lucro."],
+      ["Fiscalía General de Texas", "Protege a las personas y a las organizaciones frente al fraude: demanda en nombre del estado. Paga indemnizaciones a las víctimas de delitos. Defiende ante los tribunales el interés público en el sector no lucrativo."],
       ["Departamento de Justicia de EE. UU., División de Derechos Civiles", "Protege los derechos constitucionales de las personas, incluido el de asociarse. Persigue a quienes conspiran para impedir su ejercicio con amenazas e intimidación."],
       ["Departamento de Estado de EE. UU., Oficina de Democracia, Derechos Humanos y Trabajo", "Refuerza las instituciones democráticas y la sociedad civil en el mundo. La ley le encarga apoyar a las ONG y proteger la libertad de asociación."],
+      ["FBI, Centro de Denuncias de Delitos en Internet (IC3)", "Combate el crimen organizado en la red: grupos que filtran y venden contenido ajeno, blanquean dinero y distribuyen pornografía de forma ilegal. Recibe denuncias de ciudadanos de cualquier país."],
     ],
     coords: "Coordenadas",
     site: "Sitio web",

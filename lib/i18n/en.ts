@@ -778,9 +778,10 @@ const en: Dict = {
     association: "The First Amendment to the U.S. Constitution guarantees freedom of association. In NAACP v. Alabama (1958), the U.S. Supreme Court sided with an association and did not let the state obtain its membership list.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Office of the Attorney General of Texas", "Protects the public interest in the nonprofit sector: may intervene in any proceeding over the charitable property of nonprofit organizations."],
+      ["Office of the Attorney General of Texas", "Protects people and organizations from fraud by suing on behalf of the state. Pays compensation to victims of crime. Defends the public interest in the nonprofit sector in court."],
       ["U.S. Department of Justice, Civil Rights Division", "Protects people’s constitutional rights, including the right to associate. Prosecutes those who conspire to obstruct them through threats and intimidation."],
       ["U.S. Department of State, Bureau of Democracy, Human Rights, and Labor", "Strengthens democratic institutions and civil society worldwide. The law tasks it with supporting nongovernmental organizations and protecting freedom of association."],
+      ["FBI, Internet Crime Complaint Center (IC3)", "Fights organized crime online: groups that leak and sell stolen content, launder money and distribute pornography illegally. Takes reports from citizens of any country."],
     ],
     coords: "Coordinates",
     site: "Website",

@@ -31,7 +31,7 @@ const Seal = () => (
 
 /** Правовой статус объединения. Слева — кто мы и о чём раздел, справа — реквизиты, статьи и органы */
 export default async function Legal() {
-  const { t: { org } } = await getText();
+  const { t: { org, guide } } = await getText();
   return (
     <section className="legal" aria-labelledby="legal">
       <div className="legal__row">
@@ -97,7 +97,7 @@ export default async function Legal() {
                 <div>
                   <p>{text}</p>
                   <Ref to={laws} />
-                  <a href={url} target="_blank" rel="noreferrer noopener">{url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
+                  <a href={url} target="_blank" rel="noreferrer noopener">{icon === "cyber" ? guide.links.ic3 : url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
                 </div>
               </article>
             );
