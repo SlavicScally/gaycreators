@@ -780,6 +780,12 @@ const en: Dict = {
     state: ["State", "Texas"],
     law: ["Law", "Laws of the United States and the State of Texas"],
     dmca: ["DMCA", "Authorized agent for members and contractual partners"],
+    authorities: "Competent authorities",
+    // Порядок как в AUTHORITIES (lib/law)
+    offices: [
+      ["Office of the Attorney General of Texas", "Enforces the laws of Texas, including those on nonprofit organizations."],
+      ["U.S. Department of Justice", "Enforces federal law, including the law on copyright and extortion."],
+    ],
     coords: "Coordinates",
     site: "Website",
     rights: "All rights reserved",

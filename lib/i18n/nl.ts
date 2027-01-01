@@ -780,6 +780,12 @@ const nl: Dict = {
     state: ["Staat", "Texas"],
     law: ["Recht", "Recht van de Verenigde Staten en de staat Texas"],
     dmca: ["DMCA", "Gemachtigd agent van leden en contractpartners"],
+    authorities: "Bevoegde autoriteiten",
+    // Порядок как в AUTHORITIES (lib/law)
+    offices: [
+      ["Procureur-generaal van Texas", "Handhaaft de wetten van Texas, ook die over organisaties zonder winstoogmerk."],
+      ["Ministerie van Justitie van de Verenigde Staten", "Handhaaft de federale wetten, ook die over auteursrecht en afpersing."],
+    ],
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",

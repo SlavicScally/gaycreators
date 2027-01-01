@@ -102,5 +102,11 @@ export const FORMS = [
   ["nl", "Informele vereniging", "Burgerlijk Wetboek, art. 2:26, 2:30"],
 ];
 
+/** Органы, которые следят за соблюдением права Техаса и США. Названия на языке читателя лежат в словарях, org.offices */
+export const AUTHORITIES = [
+  ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov"],
+  ["U.S. Department of Justice", "https://www.justice.gov"],
+];
+
 export type LawKey = keyof typeof SOURCES;
 export const LAW: Record<LawKey, Source> = SOURCES;
