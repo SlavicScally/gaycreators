@@ -7,6 +7,12 @@ import type { Dict } from "@/lib/i18n/ru";
 const CRIME = `Publishing intimate material without consent and selling pirated copies for profit are crimes (47 U.S.C. § 223(h), 17 U.S.C. § 506).`;
 const LAUNDERING = `involves your company in the crime and in laundering its proceeds (18 U.S.C. §§ 2, 1956)`;
 
+// Полная форма заявления под присягой, 28 U.S.C. § 1746: нужны ссылка на законы США (для подписи за границей), дата и подпись.
+// В письмах scam её нет намеренно: покупатель или автор не может знать наверняка, что внутри чужого канала.
+const OATH = `I declare under penalty of perjury under the laws of the United States of America (28 U.S.C. § 1746), and under the laws on false statements of my country and any other applicable law, that the facts stated in this letter are true and correct. I understand that a knowingly false statement is punishable by law.`;
+const SIGN = `Date: [day, month, year]
+Signature: [your name]`;
+
 const LETTERS = {
   takedown: `Subject: Illegal pornography on your service, remove within 48 hours
 
@@ -21,8 +27,11 @@ ${CRIME} You now know about this content. Keeping it online involves your servic
 
 I believe in good faith that this use is not authorized by me, the copyright owner, its agent or the law. This notice is accurate. Under penalty of perjury, I am the copyright owner or authorized to act for the owner.
 
+${OATH}
+
 Please confirm the removal.
 
+Date: [day, month, year]
 Signature: [name or stage name]
 Email:`,
   scam: `Subject: Scam report: [@username or t.me link]
@@ -55,6 +64,9 @@ My explanation: [one or two sentences]
 
 [If you are in the EU, add:] This is a complaint under Article 20 of the Digital Services Act. Please also send the statement of reasons required by Article 17.
 
+${OATH}
+
+${SIGN}
 Email linked to the account:`,
   payout: `Subject: Payout request, account [username]
 
@@ -64,6 +76,9 @@ You suspended my account [username] on [date]. Please pay out my balance: [amoun
 
 If you are holding the money, tell me the amount, the clause of your terms you rely on and the payment date.
 
+${OATH}
+
+${SIGN}
 Email linked to the account:`,
   payments: `Subject: You process payments for illegal pornography
 
@@ -78,6 +93,9 @@ ${CRIME} You now know about this seller. Processing further payments ${LAUNDERIN
 
 Please stop the payments, freeze the money, keep the records for the police and confirm by reply. Do not share my details with the seller.
 
+${OATH}
+
+${SIGN}
 Email:`,
   crypto: `Subject: Wallet receiving proceeds of crime
 
@@ -96,6 +114,9 @@ You now know where this money comes from. Handling it further ${LAUNDERING}.
 
 Please freeze the funds, review the linked accounts, keep the records for the police and confirm by reply.
 
+${OATH}
+
+${SIGN}
 Email:`,
   infrastructure: `Subject: Abuse report: illegal pornography
 
@@ -110,6 +131,9 @@ ${CRIME} You now know about this customer. Serving them further ${LAUNDERING}. I
 
 Please suspend the customer, keep the records for the police and confirm by reply. Do not share my details with the customer.
 
+${OATH}
+
+${SIGN}
 Email:`,
   ngo: `Subject: LGBTQ+ person at risk, request for help
 
