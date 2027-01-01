@@ -60,5 +60,13 @@ jobs:
         run: |
           HOST="${SITE#https://}"
           curl -fsS --connect-timeout 10 --max-time 20 --retry 3 --retry-all-errors "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+' \
-            | jq -Rn --arg host "$HOST" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" '{host: $host, key: $key, keyLocation: $loc, urlList: [inputs]}' \
-            | curl -fsS --max-time 30 -H 'Content-Type: application/json; charset=utf-8' -d @- https://api.indexnow.org/indexnow
+            | jq -Rn --arg host "$HOST" --arg key "$KEY" --arg loc "$SITE/$KEY.txt" '{host: $host, key: $key, keyLocation: $loc, urlList: [inputs]}' > urls.json
+          # Каждому поисковику отдельно: отказ одного не мешает остальным
+          for ENGINE in www.bing.com yandex.com search.seznam.cz searchadvisor.naver.com indexnow.yep.com; do
+            CODE=$(curl -sS --max-time 20 -o answer.txt -w '%{http_code}' -H 'Content-Type: application/json; charset=utf-8' -d @urls.json "https://$ENGINE/indexnow") || true
+            case "$CODE" in
+              200|202) echo "$ENGINE: принято ($CODE)" ;;
+              *) echo "::warning::IndexNow, $ENGINE: отказ ($CODE) $(head -c 300 answer.txt 2>/dev/null)" ;;
+            esac
+            rm -f answer.txt
+          done
