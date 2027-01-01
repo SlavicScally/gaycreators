@@ -44,6 +44,7 @@ type Extra = { links?: LinkId[]; letter?: LetterId; evidence?: true };
 const PROOF: Extra = { evidence: true };
 const HOTLINES: LinkId[] = ["pdc", "nmhh"];
 const POLICE: Extra = { links: ["crimes"] };
+const FBI: Extra = { links: ["ic3"] };
 const CRYPTO: Extra[] = [
   { links: ["tronscan", "etherscan", "metasleuth"] },
   { links: ["binance", "tether", "chainabuse", "scamAlert", "scamSearch", "etherscanFlag"], letter: "crypto" },
@@ -56,15 +57,15 @@ const MONEY: Extra[] = [
 const NGO: Extra = { links: ["rainbow", "accessNow", "ngo"], letter: "ngo" };
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [PROOF, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY],
+  [PROOF, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, FBI, {}, ...MONEY],
   // Выложили на другом сайте
-  [PROOF, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, { links: ["klgates"] }],
+  [PROOF, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, FBI, { links: ["klgates"] }],
   // Дипфейк
-  [PROOF, {}, {}, POLICE, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
+  [PROOF, {}, {}, POLICE, FBI, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
   // Шантаж
-  [{}, PROOF, {}, { links: ["ncii"] }, {}, ...CRYPTO, { links: ["ic3"] }, POLICE, {}, NGO],
+  [{}, PROOF, {}, { links: ["ncii"] }, {}, ...CRYPTO, FBI, POLICE, {}, NGO],
   // Раскрыли личность
-  [{}, PROOF, {}, { links: ["nmhh"] }, NGO, {}],
+  [{}, PROOF, {}, { links: ["nmhh"] }, FBI, NGO, {}],
   // Заблокировали аккаунт
   [{}, PROOF, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
 ];

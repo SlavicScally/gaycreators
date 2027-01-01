@@ -60,11 +60,17 @@ const SOURCES = {
   // Уголовные законы о публикации интимных материалов без согласия
   usNcii: { name: "47 U.S.C. § 223(h)", url: "https://www.law.cornell.edu/uscode/text/47/223" },
   uk66b: { name: "Sexual Offences Act 2003, s. 66B", url: "https://www.legislation.gov.uk/ukpga/2003/42/section/66B" },
+  uk107: { name: "Copyright, Designs and Patents Act 1988, s. 107", url: "https://www.legislation.gov.uk/ukpga/1988/48/section/107" },
   ie2020: { name: "Act 32 of 2020, s. 2–3", url: "https://www.irishstatutebook.ie/eli/2020/act/32/enacted/en/html" },
   ca162: {
     name: "Criminal Code, s. 162.1",
     url: "https://laws-lois.justice.gc.ca/eng/acts/c-46/section-162.1.html",
     by: { fr: "https://laws-lois.justice.gc.ca/fra/lois/c-46/section-162.1.html" },
+  },
+  ca42: {
+    name: "Copyright Act, s. 42",
+    url: "https://laws-lois.justice.gc.ca/eng/acts/c-42/section-42.html",
+    by: { fr: "https://laws-lois.justice.gc.ca/fra/lois/c-42/section-42.html" },
   },
   au474: { name: "Criminal Code, s. 474.17A", url: "https://www.legislation.gov.au/C2004A04868/latest/text" },
   de201a: { name: "StGB § 201a", url: "https://www.gesetze-im-internet.de/stgb/__201a.html" },
@@ -75,6 +81,7 @@ const SOURCES = {
   es197: { name: "Código Penal, art. 197.7", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a197" },
   es270: { name: "Código Penal, art. 270", url: "https://www.boe.es/buscar/act.php?id=BOE-A-1995-25444#a270" },
   it612ter: { name: "Codice penale, art. 612-ter", url: "https://www.brocardi.it/codice-penale/libro-secondo/titolo-xii/capo-iii/sezione-iii/art612ter.html" },
+  it171ter: { name: "Legge 633/1941, art. 171-ter", url: "https://www.brocardi.it/legge-diritto-autore/titolo-iii/capo-iii/sezione-ii/art171ter.html" },
   it612quater: { name: "Codice penale, art. 612-quater", url: "https://www.brocardi.it/codice-penale/libro-secondo/titolo-xii/capo-iii/sezione-iii/art612quater.html" },
   nl254: { name: "Wetboek van Strafrecht, art. 254ba", url: "https://wetten.overheid.nl/jci1.3:c:BWBR0001854&artikel=254ba" },
   pt193: { name: "Código Penal, art. 193 (Lei 26/2023)", url: "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3649&tabela=leis&ficha=1&pagina=1&so_miolo=" },

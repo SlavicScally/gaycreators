@@ -5,7 +5,7 @@ import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
-import { CASES, casePath, CRIME_LAWS, LAWS } from "@/lib/cases";
+import { CASES, casePath, CRIME_LAWS, LAWS, MORE_LEAK } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta, SITE } from "@/lib/seo";
 
@@ -25,6 +25,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const i = await find(params);
   const { lang, t } = await getText();
   return pageMeta(lang, casePath(i), t.seo.cases[i]);
+}
+
+// По-русски Intl даёт только официальные названия
+const SHORT_RU: Record<string, string> = { KR: "Южная Корея", ZA: "ЮАР" };
+
+function countries(lang: string) {
+  const names = new Intl.DisplayNames([lang], { type: "region", style: "short" });
+  return MORE_LEAK.map((code) => (lang === "ru" && SHORT_RU[code]) || (names.of(code) ?? code)).sort(new Intl.Collator(lang).compare).join(", ");
 }
 
 export default async function Case({ params }: Props) {
@@ -73,6 +81,7 @@ export default async function Case({ params }: Props) {
                 <li key={country}><b>{country}</b>{text}<Ref to={CRIME_LAWS[crime][n]} /></li>
               ))}
             </ul>
+            {crime === "leak" && <p><b>{t.crimes.leak.more}</b>{countries(lang)}.</p>}
             <p>{t.crimes[crime].note}</p>
           </div>
         </section>

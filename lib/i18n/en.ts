@@ -8,8 +8,13 @@ const save = [
 ];
 const police = [
   "Report it to the police",
-  "Check the list of countries below. If you are in one of them, go to the police and report a crime. Bring links, screenshots, messages and the number of the law. Ask for a report number: banks and exchanges will want it.",
+  "Check the list of countries below. If you are in one of them, go to the police and report a crime. Bring links, screenshots, messages and the number of the law. Ask for a report number: banks and exchanges will want it. If they won’t take the report, ask for a written refusal with the reason and challenge it.",
 ];
+const fbi = (law: string) => [
+  "File a report with the FBI",
+  `The IC3 centre takes online reports from citizens of any country. ${law} Give the law, links, usernames, payment details and amounts. You need to use your real name and address. Save a copy of the report right away.`,
+];
+const fbiLeak = fbi("Both are crimes in the US: 47 U.S.C. § 223(h) bans publishing private intimate recordings without consent, and 17 U.S.C. § 506 bans selling stolen ones. Large-scale sales carry up to five years in prison.");
 const money = [
   "Report to everyone who handles the money",
   "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. There is no need to write to the pirate: this is a leak and illegal pornography. Report it straight away to everyone who takes the money and say it plainly: “porn published without consent”. Visa and Mastercard require banks to make sure sites remove illegal content. Cite these rules if the site takes cards.",
@@ -24,7 +29,7 @@ const exchanges = [
 ];
 const services = [
   "Write to the pirate’s other services",
-  "ICANN Lookup shows the domain registrar and its abuse email. Write to the registrar, the host, the bot builder, the mailing service and the app store. The bot builder is often named in the bot’s description. Report the bot itself to abuse@telegram.org. Cloudflare passes reports on to the host and the site owner. You can hide your name from them in the General and Violent Threats and Harassment categories.",
+  "Most of these services ban porn altogether, so a link and a short letter are enough. ICANN Lookup shows the domain registrar and its abuse email. Write to the registrar, the host, the bot builder, the mailing service and the app store. The bot builder is often named in the bot’s description. Report the bot itself to abuse@telegram.org. Cloudflare passes reports on to the host and the site owner. You can hide your name from them in the General and Violent Threats and Harassment categories.",
 ];
 const ngo = [
   "Write to a human rights group",
@@ -259,7 +264,7 @@ const en: Dict = {
     {
       name: "FBI, IC3 centre",
       what: "Takes reports of serious online crime",
-      how: "Report blackmail, hacking, stolen money and large-scale sale of other people’s content here. Describe events by date, and list amounts, payment details, site addresses and everything you know about the offender. Save a copy on the last screen: you can’t get it later.",
+      how: "Report blackmail, intimate material published without consent, hacking, stolen money and large-scale sale of other people’s content here. Describe events by date, and list amounts, payment details, site addresses and everything you know about the offender. Save a copy on the last screen: you can’t get it later.",
       limit: "Citizens of any country can report, but with a real name and address. Files aren’t accepted, so keep them yourself. You may not get a reply: reports go to investigators, and they decide.",
       links: ["File a report"],
     },
@@ -284,26 +289,28 @@ const en: Dict = {
     leak: {
       title: "Where a leak is a crime",
       items: [
-        ["United States", "Up to two years in prison. The law doesn’t cover recordings you published for sale yourself: report those as piracy."],
-        ["United Kingdom", "In England and Wales, up to six months, or up to two years if the aim was to humiliate or frighten you. There is an exception for recordings already shared with the public with your consent."],
+        ["United States", "Up to two years in prison for publishing a private recording. Up to five for large-scale pirate sales."],
+        ["United Kingdom", "In England and Wales, up to six months, or up to two years if the aim was to humiliate or frighten you. Up to ten years for piracy for profit."],
         ["Ireland", "Up to one year in prison, or up to seven if they meant to harm you."],
-        ["Canada", "A prison sentence. Police will check whether you could expect the recording to stay private."],
+        ["Canada", "Up to ten years in prison for publishing without consent. Up to five for selling stolen recordings."],
         ["Australia", "Up to six years in prison. The law covers both real recordings and deepfakes."],
         ["Germany", "Up to two years in prison for publishing without permission. Up to five for trading in other people’s recordings."],
         ["France", "Up to two years in prison and a €60,000 fine, even if you agreed to be filmed."],
         ["Spain", "Up to one year in prison or a fine. Up to four years for piracy for profit."],
-        ["Italy", "One to six years in prison and a fine. The law covers recordings that were meant to stay private."],
+        ["Italy", "One to six years in prison and a fine. One to four years for online piracy for profit."],
         ["Netherlands", "Up to two years in prison if the person knew that publishing could harm you."],
         ["Portugal", "Up to five years in prison for publishing online without consent."],
         ["Brazil", "Four to ten years in prison for publishing or selling without consent."],
       ],
-      note: "If the leaked recordings were ones you sold by subscription, the police may not treat them as private. In that case, also report content theft for profit. By 14 June 2027, almost every EU country must make it a crime to publish intimate material without consent.",
+      more: "Also a crime in these countries",
+      note: "If recordings from your paid subscription were leaked, report two crimes at once: the leak and piracy. You opened them to subscribers, not to everyone, and selling other people’s work on a large scale is a crime in almost every country. Attach the pirate’s price page and proof that the recordings are yours.",
     },
     deepfake: {
       title: "Where a deepfake is a crime",
       items: [
         ["United States", "Up to two years in prison for publishing a fake that can’t be told apart from a real recording."],
         ["United Kingdom", "In England and Wales, the law also covers images that only appear to show you. Up to six months, or up to two years if the aim was to humiliate or frighten you."],
+        ["Canada", "Up to ten years in prison for publishing an intimate deepfake without consent."],
         ["Australia", "Up to six years in prison. It doesn’t matter whether the recording is real or made by software."],
         ["France", "Up to three years in prison and a €75,000 fine if the fake was posted online."],
         ["Italy", "One to five years in prison if the fake looks genuine and caused you harm."],
@@ -316,8 +323,9 @@ const en: Dict = {
         ["United States", "Up to two years in prison, both for threatening to post an intimate recording and for demanding money under threat of ruining your reputation."],
         ["United Kingdom", "In England and Wales, up to two years in prison for threatening to share an intimate recording."],
         ["Ireland", "Up to seven years in prison for threatening to publish an intimate recording with intent to harm."],
+        ["Canada", "Threatening to publish an intimate recording or deepfake is a crime."],
       ],
-      note: "Extortion is illegal almost everywhere. If your country isn’t listed, still ask a lawyer how to report it.",
+      note: "Extortion is illegal almost everywhere. If your country isn’t listed, report it anyway.",
     },
   },
 
@@ -500,18 +508,18 @@ const en: Dict = {
         title: "My private Telegram channel was leaked",
         steps: [
           ["Record the leak", "Save the t.me links to the channel, the bot and individual messages, and take screenshots showing the date and number of subscribers. Note exactly which recordings were copied." + " " + record],
-          ["Check whether the channel is public", "Telegram accepts copyright complaints about public channels, bots and stickers. It doesn’t review requests about private groups and chats."],
-          ["Send a copyright complaint", "Write to dmca@telegram.org. Without a name, contact details, exact links and two statements about your rights, the complaint may be rejected. The letter below has all of this: just fill in the gaps."],
+          ["Send a copyright complaint", "Write to dmca@telegram.org. Telegram accepts complaints about public channels, bots and stickers. The letter is ready: fill in the gaps."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
           ["Bring in a hotline", "Send the same links to Point de Contact and Hungary’s NMHH. They write to platforms and hosts themselves and demand removal. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
           police,
+          fbiLeak,
           ["If the channel is private, look for the way in", "People reach a private channel somehow: through a payment bot, a public post, a website or an X account. Report each entrance separately. Without new buyers, reselling makes no sense."],
           money,
           trace,
           exchanges,
           services,
         ],
-        warn: "Contact the platforms and services in this guide yourself. Before you take this to a government body, especially in countries like Russia, talk to a lawyer: you will have to name yourself as the creator.",
+        warn: "Contact the platforms and services in this guide yourself. If you are in Russia or another country that punishes LGBT people or porn, talk to a lawyer before you report to a government body.",
       },
       {
         title: "My video was posted on another site",
@@ -526,6 +534,7 @@ const en: Dict = {
           ["Remove the copy from search", "Google takes separate complaints about copyright and about non-consensual intimate images. The page may stay up, but it will be harder to find."],
           ["Bring in a hotline", "If you are in the recording and the site doesn’t reply, send the link to Point de Contact or NMHH marked “non-consensual intimate content”."],
           police,
+          fbiLeak,
           ["Write to lawyers", "The K&L Gates project handles cases of intimate material published without consent for free. You can apply from outside the US too."],
         ],
         warn: "A copy of the complaint, including your name, may be passed to the infringer or published. If you keep your name private, use a stage name or file through a representative.",
@@ -537,6 +546,7 @@ const en: Dict = {
           ["Report non-consensual intimate content", "Large platforms have a separate form for this, and it covers deepfakes. Cite your right to your own image: the copyright in someone else’s recording isn’t yours."],
           ["Cite the 48-hour rule", "Under the US Take It Down Act, platforms must remove such an image within 48 hours of a valid request. Mention this in your complaint if the platform operates in the US."],
           police,
+          fbi("In the US, publishing an intimate deepfake without consent is a crime with up to two years in prison: 47 U.S.C. § 223(h)."),
           ["Stop repeat uploads", "Download the fake and create a case with StopNCII. The service makes a digital fingerprint on your device, and the file never leaves it. Partner platforms will search for copies by the fingerprint."],
           ["Remove the fake from search", "Google removes non-consensual intimate images from its results, including fakes."],
           money,
@@ -562,7 +572,7 @@ const en: Dict = {
           ["Tell one person", "Choose someone you trust. Blackmail works because you face it alone."],
           ngo,
         ],
-        warn: "Before going to the police in your country, talk to a lawyer. They will tell you how to avoid revealing more than you need to.",
+        warn: "If you are in Russia or another country that punishes LGBT people or porn, talk to a lawyer before you report to a government body.",
       },
       {
         title: "My identity was exposed",
@@ -571,6 +581,7 @@ const en: Dict = {
           save,
           ["Report exposed personal data", "Most social networks list this reason in their forms. Add links to every post."],
           ["Bring in a hotline", "If the platform refuses, write to NMHH. The hotline takes complaints about personal data published without consent. Attach the link, a screenshot and the platform’s reply."],
+          fbi("Do this if intimate material was posted along with your data or someone is demanding money. Both are crimes in the US: 47 U.S.C. § 223(h) and 18 U.S.C. § 875(d)."),
           ngo,
           ["Break the link between accounts", "Change names, photos and the phone number wherever they lead to the real you. Check old accounts with the same username."],
         ],

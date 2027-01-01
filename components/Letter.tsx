@@ -3,145 +3,107 @@
 import { useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 
+// В письмах только то, без чего их не примут. Минимум для DMCA: 17 U.S.C. § 512(c)(3)(A), оба заявления о правах обязательны.
+const CRIME = `Publishing intimate material without consent and selling pirated copies for profit are crimes (47 U.S.C. § 223(h), 17 U.S.C. § 506).`;
+const LAUNDERING = `involves your company in the crime and in laundering its proceeds (18 U.S.C. §§ 2, 1956)`;
+
 const LETTERS = {
-  takedown: `Subject: Copyright infringement notice
+  takedown: `Subject: Illegal pornography on your service, remove within 48 hours
 
 Hello,
 
-I am the copyright owner of the works listed below. They were published without my permission.
+Your service hosts stolen pornography. These are my recordings, published without my consent.
 
-Original work: [title or description, link, date of first publication]
-Infringing copies: [direct links, one per line]
+Remove: [direct links, one per line]
+Original: [link or title]
 
-I have a good faith belief that this use is not authorized by the copyright owner, its agent, or the law. The information in this notice is accurate. Under penalty of perjury, I am the owner of the copyright or authorized to act on the owner's behalf.
+${CRIME} You now know about this content. Keeping it online involves your service in the crime and, if access is sold, in laundering the money.
 
-Please remove this material and confirm by reply.
+I believe in good faith that this use is not authorized by me, the copyright owner, its agent or the law. This notice is accurate. Under penalty of perjury, I am the copyright owner or authorized to act for the owner.
 
-Name:
-Address:
-Phone:
-Email:
-Signature:`,
-  appeal: `Subject: Appeal against account suspension, case [number]
+Please confirm the removal.
+
+Signature: [name or stage name]
+Email:`,
+  appeal: `Subject: Appeal, account [username]
 
 Hello,
 
-My account [username] was suspended on [date]. I ask you to review this decision.
+You suspended my account [username] on [date]. Please restore it or tell me which rule I broke, with which post, and whether a person made the decision.
 
-Please tell me:
-1. Which rule was broken.
-2. Which post or action broke it.
-3. Whether the decision was made by automated means.
+My explanation: [one or two sentences]
 
-My explanation: [two or three sentences]
-Attached documents: [list]
+[If you are in the EU, add:] This is a complaint under Article 20 of the Digital Services Act. Please also send the statement of reasons required by Article 17.
 
-[If you are in the EU, add:] Please send me the statement of reasons required by Article 17 of Regulation (EU) 2022/2065 (Digital Services Act) and treat this message as a complaint under Article 20.
-
-Please restore my account or send me a reasoned reply.
-
-Username:
 Email linked to the account:`,
-  payout: `Subject: Payout request for a suspended account, case [number]
+  payout: `Subject: Payout request, account [username]
 
 Hello,
 
-My account [username] was suspended on [date]. This request is only about my earnings. I have appealed the suspension separately.
+You suspended my account [username] on [date]. Please pay out my balance: [amount and currency].
 
-Please tell me:
-1. My current balance and any pending payouts.
-2. Which clause of your terms you rely on if you are holding this money.
-3. The date on which it will be paid.
+If you are holding the money, tell me the amount, the clause of your terms you rely on and the payment date.
 
-By my records, the amount due is [amount and currency]. My last payout was on [date].
-
-Username:
 Email linked to the account:`,
-  payments: `Subject: Your service is used to sell non-consensual pornography
+  payments: `Subject: You process payments for illegal pornography
 
 Hello,
 
-A seller uses your service to take payments for pornographic content published without my consent. I am the person shown in it [and the copyright owner].
+Your service takes payments for stolen pornography, published and sold without the consent of the person shown. I am that person.
 
-Where it is sold: [links to the site, channel or bot]
-How payment is taken: [payment page link, merchant name, account or card details shown to buyers]
-When I recorded this: [date]
-Evidence attached: [screenshots of the offer and the payment page]
-Police report: [number and country, if you have one]
+Where it is sold: [link to the site, channel or bot]
+How payment is taken: [payment page, merchant name or account details]
 
-I did not agree to this publication or sale. This is illegal content, not a dispute between me and the seller. If the seller accepts cards, Visa and Mastercard rules require illegal content to be removed.
+${CRIME} You now know about this seller. Processing further payments ${LAUNDERING}. Visa and Mastercard rules ban this content too.
 
-Please:
-1. Investigate this merchant and stop processing its payments if you confirm the violation.
-2. Keep the account and transaction records for the police.
-3. Forward this report to the acquiring bank or partner that serves the merchant.
-4. Confirm that you received this report and give me its number.
+Please stop the payments, freeze the money, keep the records for the police and confirm by reply. Do not share my details with the seller.
 
-The information in this report is accurate to the best of my knowledge.
-
-Name:
 Email:`,
-  crypto: `Subject: Wallet receiving proceeds from non-consensual pornography
+  crypto: `Subject: Wallet receiving proceeds of crime
 
 Hello,
 
-I am reporting a wallet that receives money from [the sale of pornographic content published without my consent / blackmail with intimate content]. I am the person shown in this content.
+This wallet receives money from [the sale of stolen pornography, published without the consent of the person shown / blackmail with intimate recordings]. I am the victim.
 
-Wallet shown to buyers or sent to me: [address]
-Network and coin: [for example, TRON, USDT]
-Where the address was published: [link, screenshot attached]
-Transfers that lead to your service: [transaction hash, date, amount, receiving address; one per line]
-Police report: [number, country and officer's contact, if you have one]
+Wallet: [address, network, coin]
+Where the address was given: [link or screenshot]
+Transfers to your service: [transaction hashes, one per line]
 
-This is what the public blockchain shows. I do not claim to know who owns the intermediate addresses.
+[For sales:] ${CRIME}
+[For blackmail:] Blackmail is a crime (18 U.S.C. § 875(d)).
 
-Please:
-1. Review the accounts linked to these addresses under your anti-money laundering rules.
-2. Restrict them if you confirm the violation.
-3. Keep the records and tell me how the police can request them.
-4. Confirm that you received this report and give me its number.
+You now know where this money comes from. Handling it further ${LAUNDERING}.
 
-Name:
+Please freeze the funds, review the linked accounts, keep the records for the police and confirm by reply.
+
 Email:`,
-  infrastructure: `Subject: Abuse report: non-consensual pornography on your service
+  infrastructure: `Subject: Abuse report: illegal pornography
 
 Hello,
 
-Your service is used to distribute pornographic content published without my consent. I am the person shown in it [and the copyright owner].
+Your customer uses your service to distribute stolen pornography, published without the consent of the person shown. I am that person.
 
-Your customer: [domain, IP address, bot username or account]
-Exact links: [one per line]
-Your role: [hosting, domain registrar, CDN, bot builder, email service, app store]
-Evidence attached: [screenshots with dates]
-Police report: [number and country, if you have one]
+Customer: [domain, bot or account]
+Links: [one per line]
 
-Please:
-1. Remove this content or disable access to it.
-2. Suspend the customer if this breaks your terms.
-3. Keep the customer's records for the police.
-4. Do not pass my name and contact details to the customer. If you have to, ask me first.
-5. Confirm that you received this report and give me its number.
+${CRIME} You now know about this customer. Serving them further ${LAUNDERING}. Illegal pornography breaks your terms as well.
 
-Name:
+Please suspend the customer, keep the records for the police and confirm by reply. Do not share my details with the customer.
+
 Email:`,
-  ngo: `Subject: Request for help, LGBTQ+ person at risk
+  ngo: `Subject: LGBTQ+ person at risk, request for help
 
 Hello,
 
-I am [gay / bisexual / trans / other], over 18, and I am in [country]. I need help because [I am being blackmailed / my identity was exposed / I am being threatened].
+I am LGBTQ+, over 18, in [country]. I need help because [I am being blackmailed / my identity was exposed / I am being threatened].
 
-What happened: [three or four sentences with dates]
-Who threatens me: [stranger, former partner, family, police]
-Why it is dangerous here: [for example, same-sex relations or adult content are punished by law]
-What I have already done: [reports, lawyer, move]
+What happened: [two or three sentences]
 What I need: [safe place, lawyer, digital security, help with leaving the country]
-Is it urgent: [yes or no, and why]
+Is it urgent: [yes or no]
 
-Please reply only to this address. Do not call me and do not contact my family, employer or local authorities.
+Please reply only to this address and do not contact my family, employer or local authorities.
 
-Safe way to reach me: [separate email or Signal]
-Languages I speak: [list]
-Name you can use: [a pseudonym is fine for the first message]`,
+Name you can use: [a pseudonym is fine]`,
 };
 
 export type LetterId = keyof typeof LETTERS;

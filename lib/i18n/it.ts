@@ -8,8 +8,13 @@ const save = [
 ];
 const police = [
   "Sporgi denuncia alla polizia",
-  "Guarda l’elenco dei Paesi qui sotto. Se ti trovi in uno di questi, vai alla polizia e denuncia il reato. Porta link, screenshot, messaggi e il numero dell’articolo di legge. Chiedi il numero della denuncia: lo vogliono banche ed exchange.",
+  "Guarda l’elenco dei Paesi qui sotto. Se ti trovi in uno di questi, vai alla polizia e denuncia il reato. Porta link, screenshot, messaggi e il numero dell’articolo di legge. Chiedi il numero della denuncia: lo vogliono banche ed exchange. Se non accettano la denuncia, chiedi un rifiuto scritto e motivato e contestalo.",
 ];
+const fbi = (law: string) => [
+  "Invia una denuncia all’FBI",
+  `Il centro IC3 riceve online denunce da cittadini di ogni paese. ${law} Indica la legge, link, nickname, dati di pagamento e importi. Servono nome vero e indirizzo. Salva subito una copia.`,
+];
+const fbiLeak = fbi("Negli Stati Uniti sono entrambi reati: 47 U.S.C. § 223(h) vieta di pubblicare video intimi privati senza consenso, 17 U.S.C. § 506 di vendere video rubati. Per la vendita su larga scala si rischiano fino a cinque anni di carcere.");
 const money = [
   "Scrivi a tutti quelli da cui passano i soldi",
   "Se l’accesso è a pagamento, guarda nella pagina di pagamento e nei dati del beneficiario chi incassa: una banca, una fintech, PayPal, un bot di pagamento. Non serve scrivere al pirata: è una diffusione illecita e pornografia illegale. Segnala subito a tutti quelli che incassano e scrivilo chiaro: «porno pubblicato senza consenso». Visa e Mastercard chiedono alle banche che i siti rimuovano i contenuti illegali. Cita queste regole se il sito accetta carte.",
@@ -24,7 +29,7 @@ const exchanges = [
 ];
 const services = [
   "Scrivi agli altri servizi del pirata",
-  "La ricerca ICANN mostra il registrar del dominio e la sua email per gli abusi. Scrivi al registrar, all’hosting, al servizio che crea i bot, a quello di mailing e allo store delle app. Chi ha creato il bot è spesso indicato nella sua descrizione. Segnala il bot stesso ad abuse@telegram.org. Cloudflare inoltra le segnalazioni all’hosting e al proprietario del sito. Puoi nascondere loro il tuo nome nelle categorie General e Violent Threats and Harassment.",
+  "La maggior parte di questi servizi vieta del tutto il porno, quindi bastano un link e una lettera breve. La ricerca ICANN mostra il registrar del dominio e la sua email per gli abusi. Scrivi al registrar, all’hosting, al servizio che crea i bot, a quello di mailing e allo store delle app. Chi ha creato il bot è spesso indicato nella sua descrizione. Segnala il bot stesso ad abuse@telegram.org. Cloudflare inoltra le segnalazioni all’hosting e al proprietario del sito. Puoi nascondere loro il tuo nome nelle categorie General e Violent Threats and Harassment.",
 ];
 const ngo = [
   "Scrivi a un’organizzazione per i diritti umani",
@@ -259,7 +264,7 @@ const it: Dict = {
     {
       name: "FBI, centro IC3",
       what: "Riceve denunce di reati gravi online",
-      how: "Qui si segnalano ricatti, hackeraggi, furti di denaro e vendita su larga scala di contenuti altrui. Descrivi i fatti in ordine di data e indica importi, dati di pagamento, indirizzi dei siti e tutto ciò che sai del responsabile. Salva una copia nell’ultima schermata: dopo non potrai più averla.",
+      how: "Qui si segnalano ricatti, materiale intimo pubblicato senza consenso, hackeraggi, furti di denaro e vendita su larga scala di contenuti altrui. Descrivi i fatti in ordine di data e indica importi, dati di pagamento, indirizzi dei siti e tutto ciò che sai del responsabile. Salva una copia nell’ultima schermata: dopo non potrai più averla.",
       limit: "Può denunciare un cittadino di qualsiasi paese, ma con nome vero e indirizzo. Non accettano file: conservali tu. Potresti non ricevere risposta: la denuncia passa agli investigatori, che decidono.",
       links: ["Invia una denuncia"],
     },
@@ -284,26 +289,28 @@ const it: Dict = {
     leak: {
       title: "Dove la diffusione è reato",
       items: [
-        ["Stati Uniti", "Fino a due anni di carcere. La legge non copre i video che hai pubblicato tu per venderli: quelli segnalali come pirateria."],
-        ["Regno Unito", "In Inghilterra e Galles fino a sei mesi, o fino a due anni se volevano umiliarti o spaventarti. C’è un’eccezione per i video già mostrati al pubblico con il tuo consenso."],
+        ["Stati Uniti", "Fino a due anni di carcere per la pubblicazione di un video privato. Fino a cinque per la vendita pirata su larga scala."],
+        ["Regno Unito", "In Inghilterra e Galles fino a sei mesi, o fino a due anni se volevano umiliarti o spaventarti. Fino a dieci anni per la pirateria a scopo di lucro."],
         ["Irlanda", "Fino a un anno di carcere, o fino a sette se volevano farti del male."],
-        ["Canada", "Pena detentiva. La polizia verificherà se potevi aspettarti che il video restasse privato."],
+        ["Canada", "Fino a dieci anni di carcere per la pubblicazione senza consenso. Fino a cinque per la vendita di video rubati."],
         ["Australia", "Fino a sei anni di carcere. La legge copre sia i video reali sia i deepfake."],
         ["Germania", "Fino a due anni di carcere per la pubblicazione senza permesso. Fino a cinque per il commercio di video altrui."],
         ["Francia", "Fino a due anni di carcere e 60.000 euro di multa, anche se avevi accettato di essere ripreso."],
         ["Spagna", "Fino a un anno di carcere o una multa. Fino a quattro anni per la pirateria a scopo di lucro."],
-        ["Italia", "Da uno a sei anni di carcere e una multa. La legge parla di video destinati a rimanere privati."],
+        ["Italia", "Da uno a sei anni di carcere e una multa. Da uno a quattro anni per la pirateria online a scopo di lucro."],
         ["Paesi Bassi", "Fino a due anni di carcere se la persona sapeva che la pubblicazione poteva danneggiarti."],
         ["Portogallo", "Fino a cinque anni di carcere per la pubblicazione online senza consenso."],
         ["Brasile", "Da quattro a dieci anni di carcere per la pubblicazione o la vendita senza consenso."],
       ],
-      note: "Se hanno diffuso video che vendevi in abbonamento, la polizia potrebbe non considerarli privati. In quel caso denuncia anche il furto di contenuti a scopo di lucro. Entro il 14 giugno 2027 quasi tutti i Paesi UE devono punire la pubblicazione di materiale intimo senza consenso.",
+      more: "È reato anche in questi Paesi",
+      note: "Se hanno diffuso video del tuo abbonamento a pagamento, denuncia subito due reati: la diffusione e la pirateria. Li hai aperti agli abbonati, non a tutti, e vendere opere altrui su larga scala è reato in quasi tutti i Paesi. Allega la pagina dei prezzi del pirata e le prove che i video sono tuoi.",
     },
     deepfake: {
       title: "Dove il deepfake è reato",
       items: [
         ["Stati Uniti", "Fino a due anni di carcere per chi pubblica un falso indistinguibile da un video reale."],
         ["Regno Unito", "In Inghilterra e Galles la legge copre anche le immagini in cui sembri soltanto tu. Fino a sei mesi, o fino a due anni se volevano umiliarti o spaventarti."],
+        ["Canada", "Fino a dieci anni di carcere per la pubblicazione di un deepfake intimo senza consenso."],
         ["Australia", "Fino a sei anni di carcere. Non importa se il video è reale o creato da un programma."],
         ["Francia", "Fino a tre anni di carcere e 75.000 euro di multa se il falso è stato messo online."],
         ["Italia", "Da uno a cinque anni di carcere se il falso sembra autentico e ti ha causato un danno."],
@@ -316,8 +323,9 @@ const it: Dict = {
         ["Stati Uniti", "Fino a due anni di carcere, sia per chi minaccia di pubblicare un video intimo sia per chi chiede soldi minacciando di rovinarti la reputazione."],
         ["Regno Unito", "In Inghilterra e Galles fino a due anni di carcere per chi minaccia di diffondere un video intimo."],
         ["Irlanda", "Fino a sette anni di carcere per chi minaccia di pubblicare un video intimo per farti del male."],
+        ["Canada", "Minacciare di pubblicare un video intimo o un deepfake è reato."],
       ],
-      note: "L’estorsione è vietata quasi ovunque. Se il tuo Paese non è nell’elenco, chiedi comunque a un avvocato come sporgere denuncia.",
+      note: "L’estorsione è vietata quasi ovunque. Se il tuo Paese non è nell’elenco, sporgi denuncia comunque.",
     },
   },
 
@@ -500,18 +508,18 @@ const it: Dict = {
         title: "Hanno diffuso il mio canale Telegram privato",
         steps: [
           ["Documenta il leak", "Salva i link t.me al canale, al bot e ai singoli messaggi e fai screenshot con data e numero di iscritti. Annota quali registrazioni sono state copiate." + " " + record],
-          ["Controlla se il canale è pubblico", "Telegram accetta reclami sul diritto d’autore per canali pubblici, bot e sticker. Non esamina quelli su gruppi e chat private."],
-          ["Invia un reclamo per diritto d’autore", "Scrivi a dmca@telegram.org. Senza nome, contatti, link esatti e due dichiarazioni sui tuoi diritti il reclamo può essere respinto. La lettera qui sotto contiene già tutto: completa gli spazi vuoti."],
+          ["Invia un reclamo per diritto d’autore", "Scrivi a dmca@telegram.org. Telegram accetta reclami su canali pubblici, bot e sticker. La lettera è pronta: completa gli spazi vuoti."],
           ["Se nel video ci sei tu, invia un secondo reclamo", "Hai permesso agli abbonati di guardare, non a chiunque di pubblicare. Quindi è anche contenuto intimo senza consenso. Per chi vive nell’UE Telegram ha un modulo a parte. Descrivi cosa si vede, perché è illegale e allega i link."],
           ["Coinvolgi una linea di assistenza", "Invia gli stessi link a Point de Contact e all’ungherese NMHH. Scrivono loro a piattaforme e hosting e chiedono la rimozione. Indica come motivo «contenuto intimo senza consenso»: la NMHH non si occupa di diritto d’autore."],
           police,
+          fbiLeak,
           ["Se il canale è privato, cerca l’ingresso", "In un canale privato si arriva da qualche parte: un bot di pagamento, un post pubblico, un sito o un account X. Segnala ogni ingresso separatamente: senza nuovi acquirenti la rivendita perde senso."],
           money,
           trace,
           exchanges,
           services,
         ],
-        warn: "Scrivi tu alle piattaforme e ai servizi di questa guida. Prima di rivolgerti a un ente pubblico, soprattutto in paesi come la Russia, parla con un avvocato: dovrai dichiararti autore.",
+        warn: "Scrivi tu alle piattaforme e ai servizi di questa guida. Se sei in Russia o in un altro Paese che punisce le persone LGBT o il porno, parla con un avvocato prima di rivolgerti a un ente pubblico.",
       },
       {
         title: "Hanno pubblicato il mio video su un altro sito",
@@ -526,6 +534,7 @@ const it: Dict = {
           ["Togli la copia dalla ricerca", "Google gestisce separatamente i reclami sul diritto d’autore e quelli sulle immagini intime senza consenso. La pagina può restare, ma sarà più difficile trovarla."],
           ["Coinvolgi una linea di assistenza", "Se nel video ci sei tu e il sito non risponde, invia il link a Point de Contact o alla NMHH con la nota «contenuto intimo senza consenso»."],
           police,
+          fbiLeak,
           ["Scrivi agli avvocati", "Il progetto di K&L Gates segue gratis casi di materiale intimo pubblicato senza consenso. Non serve vivere negli Stati Uniti."],
         ],
         warn: "Una copia del reclamo con il tuo nome può essere passata a chi ha violato i diritti o pubblicata. Se vuoi tenere nascosto il nome, usa quello d’arte o agisci tramite un rappresentante.",
@@ -537,6 +546,7 @@ const it: Dict = {
           ["Segnala un contenuto intimo senza consenso", "Le grandi piattaforme hanno un modulo dedicato, che comprende i deepfake. Richiama il diritto alla tua immagine: il diritto d’autore sul video di altri non è tuo."],
           ["Richiama le 48 ore", "Secondo la legge americana Take It Down Act, le piattaforme devono rimuovere un’immagine simile entro 48 ore da una richiesta corretta. Scrivilo se la piattaforma opera negli Stati Uniti."],
           police,
+          fbi("Negli Stati Uniti pubblicare un deepfake intimo senza consenso è reato, fino a due anni di carcere: 47 U.S.C. § 223(h)."),
           ["Ferma i nuovi caricamenti", "Scarica il falso e apri un caso su StopNCII. Il servizio crea l’impronta digitale sul tuo dispositivo e il file non ne esce. Le piattaforme partner cercheranno le copie con l’impronta."],
           ["Togli il falso dalla ricerca", "Google rimuove dai risultati le immagini intime senza consenso, anche quelle false."],
           money,
@@ -562,7 +572,7 @@ const it: Dict = {
           ["Parlane con una persona", "Scegli qualcuno di cui ti fidi. Il ricatto regge perché lo affronti da solo."],
           ngo,
         ],
-        warn: "Prima di rivolgerti alla polizia del tuo paese, parla con un avvocato: ti dirà come non rivelare più del necessario.",
+        warn: "Se sei in Russia o in un altro Paese che punisce le persone LGBT o il porno, parla con un avvocato prima di rivolgerti a un ente pubblico.",
       },
       {
         title: "Hanno svelato la mia identità",
@@ -571,6 +581,7 @@ const it: Dict = {
           save,
           ["Segnala la diffusione di dati personali", "Questo motivo c’è nei moduli di quasi tutti i social. Allega il link di ogni pubblicazione."],
           ["Coinvolgi una linea di assistenza", "Se la piattaforma rifiuta, scrivi alla NMHH. Accetta reclami sui dati personali pubblicati senza consenso. Allega il link, uno screenshot e la risposta della piattaforma."],
+          fbi("Fallo se insieme ai tuoi dati hanno pubblicato materiale intimo o se ti chiedono soldi. Negli Stati Uniti sono entrambi reati: 47 U.S.C. § 223(h) e 18 U.S.C. § 875(d)."),
           ngo,
           ["Spezza il legame tra gli account", "Cambia nomi, foto e numero di telefono dove portano alla tua vera identità. Controlla i vecchi account con lo stesso nickname."],
         ],

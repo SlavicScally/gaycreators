@@ -8,8 +8,13 @@ const save = [
 ];
 const police = [
   "Erstatte Anzeige bei der Polizei",
-  "Sieh dir die Länderliste unten an. Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Nimm Links, Screenshots, Nachrichten und die Nummer des Paragrafen mit. Lass dir das Aktenzeichen geben: Banken und Kryptobörsen fragen danach.",
+  "Sieh dir die Länderliste unten an. Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Nimm Links, Screenshots, Nachrichten und die Nummer des Paragrafen mit. Lass dir das Aktenzeichen geben: Banken und Kryptobörsen fragen danach. Nimmt man die Anzeige nicht auf, verlang eine schriftliche Ablehnung mit Begründung und geh dagegen vor.",
 ];
+const fbi = (law: string) => [
+  "Erstatte Anzeige beim FBI",
+  `Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. ${law} Nenn den Paragrafen, Links, Benutzernamen, Zahlungsdaten und Beträge. Du brauchst deinen echten Namen und deine Adresse. Speichere sofort eine Kopie.`,
+];
+const fbiLeak = fbi("In den USA ist beides strafbar: 47 U.S.C. § 223(h) verbietet, private intime Aufnahmen ohne Einwilligung zu veröffentlichen, 17 U.S.C. § 506 den Verkauf gestohlener Aufnahmen. Auf Verkauf in großem Stil stehen bis zu fünf Jahre Haft.");
 const money = [
   "Schreib allen, über die das Geld läuft",
   "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Dem Piraten musst du nicht schreiben: Das ist ein Leak und illegale Pornografie. Melde es sofort allen, die das Geld annehmen, und schreib es klar: „Porno, ohne Einwilligung veröffentlicht“. Visa und Mastercard verlangen von Banken, dass Websites illegale Inhalte löschen. Beruf dich auf diese Regeln, wenn die Seite Karten akzeptiert.",
@@ -24,7 +29,7 @@ const exchanges = [
 ];
 const services = [
   "Schreib an die übrigen Dienste des Piraten",
-  "Die ICANN-Suche zeigt den Registrar der Domain und seine Adresse für Beschwerden. Schreib ihm, dem Hoster, dem Bot-Baukasten, dem Mailingdienst und dem App-Store. Der Bot-Baukasten steht oft in der Beschreibung des Bots. Den Bot selbst meldest du an abuse@telegram.org. Cloudflare leitet Meldungen an den Hoster und den Betreiber der Seite weiter. In den Kategorien General und Violent Threats and Harassment kannst du deinen Namen vor ihnen verbergen.",
+  "Die meisten dieser Dienste verbieten Pornos ganz, ein Link und ein kurzer Brief genügen also. Die ICANN-Suche zeigt den Registrar der Domain und seine Adresse für Beschwerden. Schreib ihm, dem Hoster, dem Bot-Baukasten, dem Mailingdienst und dem App-Store. Der Bot-Baukasten steht oft in der Beschreibung des Bots. Den Bot selbst meldest du an abuse@telegram.org. Cloudflare leitet Meldungen an den Hoster und den Betreiber der Seite weiter. In den Kategorien General und Violent Threats and Harassment kannst du deinen Namen vor ihnen verbergen.",
 ];
 const ngo = [
   "Hol dir Hilfe bei einer NGO",
@@ -259,7 +264,7 @@ const de: Dict = {
     {
       name: "FBI, IC3-Zentrum",
       what: "Nimmt Anzeigen zu schweren Straftaten im Netz an",
-      how: "Hier meldest du Erpressung, Hacking, Gelddiebstahl und den Verkauf fremder Inhalte in großem Stil. Beschreib die Ereignisse nach Datum, nenn Beträge, Zahlungsdaten, Website-Adressen und alles, was du über die Täter weißt. Speichere auf der letzten Seite eine Kopie: Später bekommst du sie nicht mehr.",
+      how: "Hier meldest du Erpressung, ohne Einwilligung veröffentlichte intime Aufnahmen, Hacking, Gelddiebstahl und den Verkauf fremder Inhalte in großem Stil. Beschreib die Ereignisse nach Datum, nenn Beträge, Zahlungsdaten, Website-Adressen und alles, was du über die Täter weißt. Speichere auf der letzten Seite eine Kopie: Später bekommst du sie nicht mehr.",
       limit: "Anzeigen können Bürger jedes Landes, aber mit echtem Namen und Adresse. Dateien werden nicht angenommen, bewahr sie selbst auf. Vielleicht kommt keine Antwort: Die Anzeige geht an Ermittler, und sie entscheiden.",
       links: ["Anzeige einreichen"],
     },
@@ -284,26 +289,28 @@ const de: Dict = {
     leak: {
       title: "Wo ein Leak strafbar ist",
       items: [
-        ["USA", "Bis zu zwei Jahre Haft. Für Aufnahmen, die du selbst zum Verkauf veröffentlicht hast, gilt das Gesetz nicht: Zeig sie als Piraterie an."],
-        ["Vereinigtes Königreich", "In England und Wales bis zu sechs Monate, bis zu zwei Jahre, wenn man dich demütigen oder einschüchtern wollte. Ausgenommen sind Aufnahmen, die schon mit deiner Einwilligung öffentlich zu sehen waren."],
+        ["USA", "Bis zu zwei Jahre Haft für die Veröffentlichung einer privaten Aufnahme. Bis zu fünf für Piraterieverkauf in großem Stil."],
+        ["Vereinigtes Königreich", "In England und Wales bis zu sechs Monate, bis zu zwei Jahre, wenn man dich demütigen oder einschüchtern wollte. Für Piraterie aus Gewinnstreben bis zu zehn Jahre."],
         ["Irland", "Bis zu ein Jahr Haft, bis zu sieben, wenn man dir schaden wollte."],
-        ["Kanada", "Haftstrafe. Die Polizei prüft, ob du erwarten konntest, dass die Aufnahme privat bleibt."],
+        ["Kanada", "Bis zu zehn Jahre Haft für die Veröffentlichung ohne Einwilligung. Bis zu fünf für den Verkauf gestohlener Aufnahmen."],
         ["Australien", "Bis zu sechs Jahre Haft. Das Gesetz gilt für echte Aufnahmen und für Deepfakes."],
         ["Deutschland", "Bis zu zwei Jahre Haft für die Veröffentlichung ohne Erlaubnis. Bis zu fünf für den gewerbsmäßigen Handel mit fremden Aufnahmen."],
         ["Frankreich", "Bis zu zwei Jahre Haft und 60.000 Euro Geldstrafe, auch wenn du der Aufnahme zugestimmt hast."],
         ["Spanien", "Bis zu ein Jahr Haft oder Geldstrafe. Für Piraterie aus Gewinnstreben bis zu vier Jahre."],
-        ["Italien", "Ein bis sechs Jahre Haft und Geldstrafe. Das Gesetz meint Aufnahmen, die privat bleiben sollten."],
+        ["Italien", "Ein bis sechs Jahre Haft und Geldstrafe. Für Online-Piraterie aus Gewinnstreben ein bis vier Jahre."],
         ["Niederlande", "Bis zu zwei Jahre Haft, wenn die Person wusste, dass dir die Veröffentlichung schaden kann."],
         ["Portugal", "Bis zu fünf Jahre Haft für die Veröffentlichung im Internet ohne Einwilligung."],
         ["Brasilien", "Vier bis zehn Jahre Haft für Veröffentlichung oder Verkauf ohne Einwilligung."],
       ],
-      note: "Wurden Aufnahmen geleakt, die du im Abo verkauft hast, sieht die Polizei sie vielleicht nicht als privat an. Zeig dann auch den Diebstahl von Inhalten aus Gewinnstreben an. Bis zum 14. Juni 2027 müssen fast alle EU-Länder die Veröffentlichung intimer Aufnahmen ohne Einwilligung unter Strafe stellen.",
+      more: "Auch in diesen Ländern strafbar",
+      note: "Wurden Aufnahmen aus deinem Bezahlabo geleakt, zeig gleich zwei Straftaten an: den Leak und die Piraterie. Du hast sie für Abonnenten freigegeben, nicht für alle, und fremde Werke in großem Stil zu verkaufen ist in fast jedem Land strafbar. Leg die Preisseite des Piraten und Belege bei, dass die Aufnahmen dir gehören.",
     },
     deepfake: {
       title: "Wo ein Deepfake strafbar ist",
       items: [
         ["USA", "Bis zu zwei Jahre Haft für die Veröffentlichung einer Fälschung, die von einer echten Aufnahme nicht zu unterscheiden ist."],
         ["Vereinigtes Königreich", "In England und Wales gilt das Gesetz auch für Bilder, die nur so aussehen, als wärst du zu sehen. Bis zu sechs Monate, bis zu zwei Jahre, wenn man dich demütigen oder einschüchtern wollte."],
+        ["Kanada", "Bis zu zehn Jahre Haft für die Veröffentlichung eines intimen Deepfakes ohne Einwilligung."],
         ["Australien", "Bis zu sechs Jahre Haft. Egal, ob die Aufnahme echt ist oder von einem Programm stammt."],
         ["Frankreich", "Bis zu drei Jahre Haft und 75.000 Euro Geldstrafe, wenn die Fälschung ins Internet gestellt wurde."],
         ["Italien", "Ein bis fünf Jahre Haft, wenn die Fälschung echt wirkt und dir geschadet hat."],
@@ -316,8 +323,9 @@ const de: Dict = {
         ["USA", "Bis zu zwei Jahre Haft, sowohl für die Drohung, eine intime Aufnahme zu veröffentlichen, als auch für Geldforderungen unter der Drohung, deinen Ruf zu ruinieren."],
         ["Vereinigtes Königreich", "In England und Wales bis zu zwei Jahre Haft für die Drohung, eine intime Aufnahme zu verbreiten."],
         ["Irland", "Bis zu sieben Jahre Haft für die Drohung, eine intime Aufnahme zu veröffentlichen, um dir zu schaden."],
+        ["Kanada", "Mit der Veröffentlichung einer intimen Aufnahme oder eines Deepfakes zu drohen ist strafbar."],
       ],
-      note: "Erpressung ist fast überall verboten. Fehlt dein Land in der Liste, frag trotzdem einen Anwalt, wie du Anzeige erstattest.",
+      note: "Erpressung ist fast überall verboten. Fehlt dein Land in der Liste, erstatte trotzdem Anzeige.",
     },
   },
 
@@ -500,18 +508,18 @@ const de: Dict = {
         title: "Mein privater Telegram-Kanal wurde geleakt",
         steps: [
           ["Halte den Leak fest", "Speichere die t.me-Links zum Kanal, zum Bot und zu einzelnen Nachrichten und mach Screenshots mit Datum und Abonnentenzahl. Notier, welche Aufnahmen genau kopiert wurden." + " " + record],
-          ["Prüf, ob der Kanal öffentlich ist", "Telegram nimmt Urheberrechtsbeschwerden zu öffentlichen Kanälen, Bots und Stickern an. Anfragen zu privaten Gruppen und Chats bearbeitet es nicht."],
-          ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Ohne Namen, Kontaktdaten, genaue Links und zwei Erklärungen zu deinen Rechten kann die Beschwerde abgelehnt werden. Im Brief unten steht das alles schon, füll nur die Lücken aus."],
+          ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Telegram nimmt Beschwerden zu öffentlichen Kanälen, Bots und Stickern an. Der Brief ist fertig, füll die Lücken aus."],
           ["Bist du zu sehen, reich eine zweite Beschwerde ein", "Du hast deinen Abonnenten das Ansehen erlaubt, nicht die Veröffentlichung für alle. Also ist es auch intimer Inhalt ohne Zustimmung. Für Menschen in der EU hat Telegram ein eigenes Formular. Beschreib, was zu sehen ist und warum es illegal ist, und füg die Links hinzu."],
           ["Schalte eine Hotline ein", "Schick dieselben Links an Point de Contact und die ungarische NMHH. Sie schreiben selbst an Plattformen und Hoster und verlangen die Löschung. Gib als Grund „intimer Inhalt ohne Zustimmung“ an: Um Urheberrecht kümmert sich die NMHH nicht."],
           police,
+          fbiLeak,
           ["Ist der Kanal privat, such den Eingang", "Irgendwie kommen die Leute in den privaten Kanal: über einen Bezahl-Bot, einen öffentlichen Beitrag, eine Website oder ein Konto auf X. Melde jeden Eingang einzeln. Ohne neue Käufer lohnt sich der Weiterverkauf nicht."],
           money,
           trace,
           exchanges,
           services,
         ],
-        warn: "Bei den Plattformen und Diensten aus dieser Anleitung beschwerst du dich selbst. Bevor du damit zu einer Behörde gehst, vor allem in Ländern wie Russland, sprich mit einem Anwalt: Du musst dich dort als Urheber zu erkennen geben.",
+        warn: "Bei den Plattformen und Diensten aus dieser Anleitung beschwerst du dich selbst. Bist du in Russland oder einem anderen Land, das LGBT oder Pornos bestraft, sprich mit einem Anwalt, bevor du zu einer Behörde gehst.",
       },
       {
         title: "Mein Video steht auf einer anderen Website",
@@ -526,6 +534,7 @@ const de: Dict = {
           ["Entfern die Kopie aus der Suche", "Google nimmt Beschwerden zu Urheberrecht und zu intimen Bildern ohne Zustimmung getrennt an. Die Seite bleibt vielleicht online, ist aber schwerer zu finden."],
           ["Schalte eine Hotline ein", "Bist du zu sehen und die Website antwortet nicht, schick den Link mit dem Hinweis „intimer Inhalt ohne Zustimmung“ an Point de Contact oder die NMHH."],
           police,
+          fbiLeak,
           ["Schreib den Anwälten", "Das Projekt von K&L Gates bearbeitet kostenlos Fälle von intimem Material, das ohne Zustimmung veröffentlicht wurde. Du musst dafür nicht in den USA leben."],
         ],
         warn: "Eine Kopie der Beschwerde mit deinem Namen kann an den Verletzer gehen oder veröffentlicht werden. Willst du deinen Namen geheim halten, nimm den Künstlernamen oder lass dich vertreten.",
@@ -537,6 +546,7 @@ const de: Dict = {
           ["Melde intime Inhalte ohne Zustimmung", "Große Plattformen haben dafür ein eigenes Formular, das auch Deepfakes abdeckt. Beruf dich auf das Recht am eigenen Bild: Das Urheberrecht an einer fremden Aufnahme gehört nicht dir."],
           ["Verweis auf die 48 Stunden", "Nach dem US-Gesetz Take It Down Act müssen Plattformen ein solches Bild innerhalb von 48 Stunden nach einer korrekten Anfrage löschen. Erwähn das, wenn die Plattform in den USA tätig ist."],
           police,
+          fbi("In den USA ist es strafbar, einen intimen Deepfake ohne Einwilligung zu veröffentlichen, mit bis zu zwei Jahren Haft: 47 U.S.C. § 223(h)."),
           ["Stopp erneute Uploads", "Lade die Fälschung herunter und leg einen Fall bei StopNCII an. Der Fingerabdruck entsteht auf deinem Gerät, die Datei verlässt es nicht. Partnerplattformen suchen damit nach Kopien."],
           ["Entfern die Fälschung aus der Suche", "Google löscht intime Bilder ohne Zustimmung aus den Ergebnissen, auch gefälschte."],
           money,
@@ -562,7 +572,7 @@ const de: Dict = {
           ["Erzähl es einem Menschen", "Wähl jemanden, dem du vertraust. Erpressung funktioniert, weil du damit allein bist."],
           ngo,
         ],
-        warn: "Sprich mit einem Anwalt, bevor du in deinem Land zur Polizei gehst: Er sagt dir, wie du nicht mehr preisgibst als nötig.",
+        warn: "Bist du in Russland oder einem anderen Land, das LGBT oder Pornos bestraft, sprich mit einem Anwalt, bevor du zu einer Behörde gehst.",
       },
       {
         title: "Meine Identität wurde offengelegt",
@@ -571,6 +581,7 @@ const de: Dict = {
           save,
           ["Melde die Veröffentlichung persönlicher Daten", "Diesen Grund gibt es in den Formularen der meisten Netzwerke. Füg Links zu jedem Beitrag hinzu."],
           ["Schalte eine Hotline ein", "Lehnt die Plattform ab, schreib an die NMHH. Sie nimmt Beschwerden über persönliche Daten an, die ohne Zustimmung veröffentlicht wurden. Häng Link, Screenshot und die Antwort der Plattform an."],
+          fbi("Tu das, wenn mit deinen Daten auch intimes Material veröffentlicht wurde oder jemand Geld verlangt. Beides ist in den USA strafbar: 47 U.S.C. § 223(h) und 18 U.S.C. § 875(d)."),
           ngo,
           ["Trenn die Verbindung zwischen Konten", "Änder Namen, Fotos und Telefonnummer überall, wo sie zu deiner echten Person führen. Prüf alte Konten mit demselben Benutzernamen."],
         ],

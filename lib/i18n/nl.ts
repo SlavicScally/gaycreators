@@ -8,8 +8,13 @@ const save = [
 ];
 const police = [
   "Doe aangifte bij de politie",
-  "Bekijk de lijst met landen hieronder. Ben je in een van die landen, ga dan naar de politie en doe aangifte. Neem links, screenshots, berichten en het nummer van het wetsartikel mee. Vraag om het aangiftenummer: banken en cryptobeurzen willen het weten.",
+  "Bekijk de lijst met landen hieronder. Ben je in een van die landen, ga dan naar de politie en doe aangifte. Neem links, screenshots, berichten en het nummer van het wetsartikel mee. Vraag om het aangiftenummer: banken en cryptobeurzen willen het weten. Nemen ze de aangifte niet op, vraag dan om een schriftelijke weigering met reden en maak bezwaar.",
 ];
+const fbi = (law: string) => [
+  "Doe aangifte bij de FBI",
+  `Het IC3 neemt online aangiftes aan van burgers van elk land. ${law} Vermeld het wetsartikel, links, gebruikersnamen, betaalgegevens en bedragen. Je echte naam en adres zijn nodig. Bewaar meteen een kopie.`,
+];
+const fbiLeak = fbi("In de VS is allebei strafbaar: 47 U.S.C. § 223(h) verbiedt het publiceren van intieme privéopnames zonder toestemming, 17 U.S.C. § 506 de verkoop van gestolen opnames. Op grootschalige verkoop staat tot vijf jaar cel.");
 const money = [
   "Schrijf iedereen via wie het geld loopt",
   "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. De piraat hoef je niet te schrijven: dit is een lek en illegale pornografie. Meld het meteen bij iedereen die het geld ontvangt en schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’. Visa en Mastercard eisen van banken dat sites illegale content verwijderen. Verwijs naar die regels als de site kaarten accepteert.",
@@ -24,7 +29,7 @@ const exchanges = [
 ];
 const services = [
   "Schrijf de andere diensten van de piraat",
-  "Via ICANN vind je de registrar van het domein en het mailadres voor klachten. Schrijf de registrar, de host, de botbouwer, de mailingdienst en de appwinkel. De botbouwer staat vaak in de beschrijving van de bot. Meld de bot zelf bij abuse@telegram.org. Cloudflare stuurt meldingen door naar de host en de eigenaar van de site. In de categorieën General en Violent Threats and Harassment kun je je naam voor hen verbergen.",
+  "De meeste van deze diensten verbieden porno helemaal, dus een link en een korte brief volstaan. Via ICANN vind je de registrar van het domein en het mailadres voor klachten. Schrijf de registrar, de host, de botbouwer, de mailingdienst en de appwinkel. De botbouwer staat vaak in de beschrijving van de bot. Meld de bot zelf bij abuse@telegram.org. Cloudflare stuurt meldingen door naar de host en de eigenaar van de site. In de categorieën General en Violent Threats and Harassment kun je je naam voor hen verbergen.",
 ];
 const ngo = [
   "Schrijf een mensenrechtenorganisatie",
@@ -259,7 +264,7 @@ const nl: Dict = {
     {
       name: "FBI, IC3-centrum",
       what: "Neemt aangiftes op van ernstige online misdrijven",
-      how: "Hier meld je chantage, hacken, gestolen geld en grootschalige verkoop van andermans content. Beschrijf wat er gebeurde op datum en vermeld bedragen, betaalgegevens, adressen van sites en alles wat je over de dader weet. Bewaar op het laatste scherm een kopie: later kun je die niet meer krijgen.",
+      how: "Hier meld je chantage, intiem materiaal dat zonder toestemming is gepubliceerd, hacken, gestolen geld en grootschalige verkoop van andermans content. Beschrijf wat er gebeurde op datum en vermeld bedragen, betaalgegevens, adressen van sites en alles wat je over de dader weet. Bewaar op het laatste scherm een kopie: later kun je die niet meer krijgen.",
       limit: "Burgers van elk land kunnen aangifte doen, maar wel met echte naam en adres. Bestanden nemen ze niet aan, dus bewaar die zelf. Misschien krijg je geen antwoord: de aangifte gaat naar rechercheurs en zij beslissen.",
       links: ["Aangifte doen"],
     },
@@ -284,26 +289,28 @@ const nl: Dict = {
     leak: {
       title: "Waar lekken strafbaar is",
       items: [
-        ["Verenigde Staten", "Tot twee jaar cel. De wet geldt niet voor opnames die je zelf hebt gepubliceerd om te verkopen: meld die als piraterij."],
-        ["Verenigd Koninkrijk", "In Engeland en Wales tot zes maanden, of tot twee jaar als ze je wilden vernederen of bang maken. Er is een uitzondering voor opnames die al met jouw toestemming openbaar te zien waren."],
+        ["Verenigde Staten", "Tot twee jaar cel voor het publiceren van een privéopname. Tot vijf jaar voor grootschalige illegale verkoop."],
+        ["Verenigd Koninkrijk", "In Engeland en Wales tot zes maanden, of tot twee jaar als ze je wilden vernederen of bang maken. Tot tien jaar voor piraterij uit winstbejag."],
         ["Ierland", "Tot een jaar cel, of tot zeven jaar als ze je wilden schaden."],
-        ["Canada", "Celstraf. De politie kijkt of je mocht verwachten dat de opname privé zou blijven."],
+        ["Canada", "Tot tien jaar cel voor publiceren zonder toestemming. Tot vijf jaar voor de verkoop van gestolen opnames."],
         ["Australië", "Tot zes jaar cel. De wet geldt voor echte opnames én deepfakes."],
         ["Duitsland", "Tot twee jaar cel voor publiceren zonder toestemming. Tot vijf jaar voor handel in andermans opnames."],
         ["Frankrijk", "Tot twee jaar cel en 60.000 euro boete, ook als je met het filmen instemde."],
         ["Spanje", "Tot een jaar cel of een boete. Tot vier jaar voor piraterij uit winstbejag."],
-        ["Italië", "Een tot zes jaar cel en een boete. De wet gaat over opnames die privé moesten blijven."],
+        ["Italië", "Een tot zes jaar cel en een boete. Een tot vier jaar voor online piraterij uit winstbejag."],
         ["Nederland", "Tot twee jaar cel als iemand wist dat publiceren jou kon schaden."],
         ["Portugal", "Tot vijf jaar cel voor online publiceren zonder toestemming."],
         ["Brazilië", "Vier tot tien jaar cel voor publiceren of verkopen zonder toestemming."],
       ],
-      note: "Zijn er opnames gelekt die je via een abonnement verkocht, dan ziet de politie ze misschien niet als privé. Doe dan ook aangifte van diefstal van content uit winstbejag. Uiterlijk 14 juni 2027 moeten bijna alle EU-landen het publiceren van intieme beelden zonder toestemming strafbaar stellen.",
+      more: "Ook strafbaar in deze landen",
+      note: "Zijn er opnames uit je betaalde abonnement gelekt, doe dan meteen aangifte van twee misdrijven: het lek en piraterij. Je stelde ze open voor abonnees, niet voor iedereen, en andermans werk op grote schaal verkopen is in bijna elk land strafbaar. Voeg de prijspagina van de piraat toe en bewijs dat de opnames van jou zijn.",
     },
     deepfake: {
       title: "Waar een deepfake strafbaar is",
       items: [
         ["Verenigde Staten", "Tot twee jaar cel voor het publiceren van een vervalsing die niet van echt te onderscheiden is."],
         ["Verenigd Koninkrijk", "In Engeland en Wales geldt de wet ook voor beelden waarop jij het alleen lijkt te zijn. Tot zes maanden, of tot twee jaar als ze je wilden vernederen of bang maken."],
+        ["Canada", "Tot tien jaar cel voor het publiceren van een intieme deepfake zonder toestemming."],
         ["Australië", "Tot zes jaar cel. Het maakt niet uit of de opname echt is of door software is gemaakt."],
         ["Frankrijk", "Tot drie jaar cel en 75.000 euro boete als de vervalsing online is gezet."],
         ["Italië", "Een tot vijf jaar cel als de vervalsing echt lijkt en jou heeft geschaad."],
@@ -316,8 +323,9 @@ const nl: Dict = {
         ["Verenigde Staten", "Tot twee jaar cel, zowel voor dreigen een intieme opname te plaatsen als voor geld eisen onder dreiging je reputatie te ruïneren."],
         ["Verenigd Koninkrijk", "In Engeland en Wales tot twee jaar cel voor dreigen een intieme opname te verspreiden."],
         ["Ierland", "Tot zeven jaar cel voor dreigen een intieme opname te publiceren om je te schaden."],
+        ["Canada", "Dreigen een intieme opname of deepfake te publiceren is strafbaar."],
       ],
-      note: "Afpersing is bijna overal verboden. Staat jouw land er niet bij, vraag dan toch een advocaat hoe je aangifte doet.",
+      note: "Afpersing is bijna overal verboden. Staat jouw land er niet bij, doe dan toch aangifte.",
     },
   },
 
@@ -500,18 +508,18 @@ const nl: Dict = {
         title: "Mijn privékanaal op Telegram is gelekt",
         steps: [
           ["Leg het lek vast", "Bewaar de t.me-links naar het kanaal, de bot en losse berichten en maak screenshots met de datum en het aantal abonnees. Noteer welke opnames precies zijn gekopieerd." + " " + record],
-          ["Kijk of het kanaal openbaar is", "Telegram neemt auteursrechtklachten aan over openbare kanalen, bots en stickers. Verzoeken over besloten groepen en chats behandelt het niet."],
-          ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Zonder naam, contactgegevens, exacte links en twee verklaringen over je rechten kan de klacht worden afgewezen. In de brief hieronder staat dit allemaal al: vul de lege plekken in."],
+          ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Telegram neemt klachten aan over openbare kanalen, bots en stickers. De brief is klaar: vul de lege plekken in."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
           ["Schakel een meldpunt in", "Stuur dezelfde links naar Point de Contact en de Hongaarse NMHH. Zij schrijven zelf naar platforms en hosts en eisen verwijdering. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
           police,
+          fbiLeak,
           ["Is het kanaal besloten, zoek dan de ingang", "Mensen komen ergens binnen: via een betaalbot, een openbaar bericht, een site of een account op X. Meld elke ingang apart. Zonder nieuwe kopers heeft doorverkopen geen zin."],
           money,
           trace,
           exchanges,
           services,
         ],
-        warn: "Bij de platforms en diensten uit deze gids klaag je zelf. Praat met een advocaat voordat je naar een overheidsinstantie stapt, vooral in landen als Rusland: je moet jezelf dan als maker bekendmaken.",
+        warn: "Bij de platforms en diensten uit deze gids klaag je zelf. Ben je in Rusland of een ander land dat lhbt’ers of porno bestraft, praat dan met een advocaat voordat je naar een overheidsinstantie stapt.",
       },
       {
         title: "Mijn video staat op een andere site",
@@ -526,6 +534,7 @@ const nl: Dict = {
           ["Haal de kopie uit de zoekresultaten", "Google neemt klachten over auteursrecht en over intieme beelden zonder toestemming apart aan. De pagina blijft misschien staan, maar is moeilijker te vinden."],
           ["Schakel een meldpunt in", "Sta je zelf in beeld en antwoordt de site niet, stuur de link dan naar Point de Contact of de NMHH met de vermelding ‘intieme content zonder toestemming’."],
           police,
+          fbiLeak,
           ["Schrijf de advocaten", "Het project van K&L Gates behandelt gratis zaken over intiem materiaal dat zonder toestemming is gepubliceerd. Je hoeft daarvoor niet in de VS te wonen."],
         ],
         warn: "Een kopie van de klacht met je naam kan bij de overtreder terechtkomen of worden gepubliceerd. Wil je je naam geheimhouden, gebruik dan je artiestennaam of laat een vertegenwoordiger het doen.",
@@ -537,6 +546,7 @@ const nl: Dict = {
           ["Meld intieme content zonder toestemming", "Grote platforms hebben hier een apart formulier voor, en deepfakes vallen eronder. Beroep je op je portretrecht: het auteursrecht op andermans opname is niet van jou."],
           ["Wijs op de 48 uur", "Volgens de Amerikaanse Take It Down Act moeten platforms zo’n beeld binnen 48 uur na een correct verzoek verwijderen. Vermeld dit als het platform in de VS actief is."],
           police,
+          fbi("In de VS is het strafbaar om een intieme deepfake zonder toestemming te publiceren, met tot twee jaar cel: 47 U.S.C. § 223(h)."),
           ["Stop nieuwe uploads", "Download de vervalsing en maak een zaak aan bij StopNCII. De digitale vingerafdruk wordt op je apparaat gemaakt en het bestand gaat nergens heen. Partnerplatforms zoeken met die vingerafdruk naar kopieën."],
           ["Haal de vervalsing uit de zoekresultaten", "Google verwijdert intieme beelden zonder toestemming uit de resultaten, ook vervalste."],
           money,
@@ -562,7 +572,7 @@ const nl: Dict = {
           ["Vertel het aan één iemand", "Kies iemand die je vertrouwt. Chantage werkt doordat je er alleen voor staat."],
           ngo,
         ],
-        warn: "Praat met een advocaat voordat je in je eigen land naar de politie gaat: die vertelt je hoe je niet meer prijsgeeft dan nodig.",
+        warn: "Ben je in Rusland of een ander land dat lhbt’ers of porno bestraft, praat dan met een advocaat voordat je naar een overheidsinstantie stapt.",
       },
       {
         title: "Mijn identiteit is onthuld",
@@ -571,6 +581,7 @@ const nl: Dict = {
           save,
           ["Meld de onthulde persoonsgegevens", "Die reden staat in de formulieren van de meeste sociale netwerken. Voeg links naar elk bericht toe."],
           ["Schakel een meldpunt in", "Weigert het platform, schrijf dan de NMHH. Die neemt klachten aan over persoonsgegevens die zonder toestemming zijn gepubliceerd. Voeg de link, een screenshot en het antwoord van het platform toe."],
+          fbi("Doe dit als er samen met je gegevens intiem materiaal is gepubliceerd of als iemand geld eist. In de VS is allebei strafbaar: 47 U.S.C. § 223(h) en 18 U.S.C. § 875(d)."),
           ngo,
           ["Verbreek de band tussen accounts", "Wijzig namen, foto’s en je telefoonnummer overal waar ze naar de echte jij leiden. Controleer oude accounts met dezelfde gebruikersnaam."],
         ],
