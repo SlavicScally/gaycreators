@@ -33,34 +33,68 @@ const Pride = () => (
   </svg>
 );
 
-/** Правовой статус объединения: реквизиты строкой, под ними пронумерованные статьи */
+// Печать: знак сети одним цветом и надпись по кругу. Чёрная обводка разделяет ленты там, где они перекрещиваются
+const LEFT = "M322 250 273 201A85 85 0 1 0 153 321L313 481";
+const RIGHT = "M219 350 368 201A85 85 0 1 1 488 321L280 529";
+const Seal = () => (
+  <svg className="seal" viewBox="-101 -101 202 202" aria-hidden="true">
+    <defs>
+      <path id="seal-top" d="M-76 0A76 76 0 0 1 76 0" />
+      <path id="seal-bottom" d="M-88 0A88 88 0 0 0 88 0" />
+      <clipPath id="seal-a"><path d="M0 0h640v449H0z" /></clipPath>
+      <clipPath id="seal-b"><path d="M0 0h640v319H0zM330 319h310v177H200V450z" /></clipPath>
+    </defs>
+    <circle r="99.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+    <g transform="translate(0 2) scale(.2) translate(-320 -319)" fill="none" stroke="currentColor" strokeWidth="62">
+      <path clipPath="url(#seal-a)" d={LEFT} />
+      <g clipPath="url(#seal-b)">
+        <path className="seal__gap" strokeWidth="90" d="M240 329 368 201M420 389 280 529" />
+        <path d={RIGHT} />
+      </g>
+    </g>
+    <text textAnchor="middle"><textPath href="#seal-top" startOffset="50%">GAY CREATOR NETWORK</textPath></text>
+    <text textAnchor="middle"><textPath href="#seal-bottom" startOffset="50%">TEXAS ★ USA</textPath></text>
+  </svg>
+);
+
+/** Правовой статус объединения. Шапка со столбцом «§» — так оформляют судебные документы в Техасе */
 export default async function Legal() {
   const { t: { org } } = await getText();
   return (
     <section className="legal" aria-labelledby="legal">
-      <header>
-        <h2 id="legal">{org.title}</h2>
-        <p className="legal__flags"><Usa /><Texas /><Pride /></p>
-      </header>
-      <dl>
-        <div><dt>{org.form[0]}</dt><dd>{org.form[1]}</dd></div>
-        <div><dt>{org.place[0]}</dt><dd>{org.place[1]}</dd></div>
-        <div>
-          <dt>{org.law[0]}</dt>
-          <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
+      <div className="legal__caption">
+        <div className="legal__party">
+          <h2 id="legal">{org.title}</h2>
+          <p>{org.form[1]}</p>
+          <p className="legal__flags"><Usa /><Texas /><Pride /></p>
         </div>
-        <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
-        <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
-      </dl>
-      <div className="legal__text">
-        {org.sections.map(({ title, items }, i) => (
-          <article key={title}>
-            <h3><span>{i + 1}.</span> {title}</h3>
-            {items.map((text, n) => <p key={text}><span>{i + 1}.{n + 1}.</span> {text}</p>)}
-          </article>
-        ))}
+        <div className="legal__marks" aria-hidden="true">{"§ ".repeat(24)}</div>
+        <dl>
+          <div><dt>{org.country[0]}</dt><dd className="legal__place"><Usa />{org.country[1]}</dd></div>
+          <div><dt>{org.state[0]}</dt><dd className="legal__place"><Texas />{org.state[1]}</dd></div>
+          <div>
+            <dt>{org.law[0]}</dt>
+            <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
+          </div>
+          <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
+          <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
+        </dl>
       </div>
-      <p className="legal__rights">© {site.name}. {org.rights}.</p>
+      <div className="legal__body">
+        <Seal />
+        <div>
+          {org.sections.map(({ title, items }, i) => (
+            <details key={title} open={i === 0}>
+              <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
+              {items.map((text, n) => <p key={text}><span>{i + 1}.{n + 1}</span>{text}</p>)}
+            </details>
+          ))}
+        </div>
+      </div>
+      <div className="legal__rights">
+        <p>© {site.name}. {org.rights}.</p>
+        <p className="legal__place"><Usa /><Texas />{org.state[1]}, {org.country[1]}</p>
+      </div>
     </section>
   );
 }
