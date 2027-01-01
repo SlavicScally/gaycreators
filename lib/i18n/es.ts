@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Escribe a todos los que mueven el dinero",
-  "Si cobran por el acceso, mira en la página de pago y en los datos de cobro quién recibe el dinero: un banco, una fintech, PayPal, un bot de pagos. Escribe a cada uno. Visa pide las cartas que ya enviaste al pirata y una captura del pago; Mastercard, al menos tres de esas cartas. Pon «contenido íntimo publicado sin consentimiento» y no solo «porno»: si no, lo pagarán los creadores que venden lo suyo.",
+  "Si cobran por el acceso, mira en la página de pago y en los datos de cobro quién recibe el dinero: un banco, una fintech, PayPal, un bot de pagos. Escribe a cada uno. Visa pide las cartas que ya enviaste al pirata y una captura del pago; Mastercard, al menos tres de esas cartas. Dilo claro: «porno publicado sin consentimiento».",
 ];
 const trace = [
   "Sigue el rastro de las criptomonedas",

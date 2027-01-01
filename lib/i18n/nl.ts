@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Schrijf iedereen via wie het geld loopt",
-  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. Schrijf ze allemaal. Visa vraagt om de brieven die je al naar de piraat stuurde en een screenshot van de betaalpagina, Mastercard om minstens drie van die brieven. Schrijf ‘intieme beelden, zonder toestemming gepubliceerd’ en niet alleen ‘porno’: anders worden makers geraakt die hun eigen werk verkopen.",
+  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. Schrijf ze allemaal. Visa vraagt om de brieven die je al naar de piraat stuurde en een screenshot van de betaalpagina, Mastercard om minstens drie van die brieven. Schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’.",
 ];
 const trace = [
   "Volg waar de crypto naartoe gaat",

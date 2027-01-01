@@ -57,11 +57,11 @@ By my records, the amount due is [amount and currency]. My last payout was on [d
 
 Username:
 Email linked to the account:`,
-  payments: `Subject: Your service is used to sell non-consensual intimate content
+  payments: `Subject: Your service is used to sell non-consensual pornography
 
 Hello,
 
-A seller uses your service to take payments for intimate content published without my consent. I am the person shown in it [and the copyright owner].
+A seller uses your service to take payments for pornographic content published without my consent. I am the person shown in it [and the copyright owner].
 
 Where it is sold: [links to the site, channel or bot]
 How payment is taken: [payment page link, merchant name, account or card details shown to buyers]
@@ -69,7 +69,7 @@ When I recorded this: [date]
 Evidence attached: [screenshots of the offer and the payment page, notices already sent to the seller]
 Police report: [number and country, if you have one]
 
-I did not agree to this publication or sale. I am not complaining about adult content as such, only about the content listed here.
+I did not agree to this publication or sale.
 
 Please:
 1. Investigate this merchant and stop processing its payments if you confirm the violation.
@@ -81,7 +81,7 @@ The information in this report is accurate to the best of my knowledge.
 
 Name:
 Email:`,
-  crypto: `Subject: Wallet receiving proceeds from non-consensual intimate content
+  crypto: `Subject: Wallet receiving proceeds from non-consensual pornography
 
 Hello,
 
@@ -103,11 +103,11 @@ Please:
 
 Name:
 Email:`,
-  infrastructure: `Subject: Abuse report: non-consensual intimate content on your service
+  infrastructure: `Subject: Abuse report: non-consensual pornography on your service
 
 Hello,
 
-Your service is used to distribute intimate content published without my consent. I am the person shown in it [and the copyright owner].
+Your service is used to distribute pornographic content published without my consent. I am the person shown in it [and the copyright owner].
 
 Your customer: [domain, IP address, bot username or account]
 Exact links: [one per line]

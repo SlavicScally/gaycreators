@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Schreib allen, über die das Geld läuft",
-  "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Schreib jedem einzelnen. Visa verlangt die Briefe, die du dem Piraten schon geschickt hast, und einen Screenshot der Bezahlseite, Mastercard mindestens drei solche Briefe. Schreib „intime Inhalte, ohne Einwilligung veröffentlicht“ und nicht nur „Porno“: Sonst trifft es Creators, die ihre eigenen Aufnahmen verkaufen.",
+  "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Schreib jedem einzelnen. Visa verlangt die Briefe, die du dem Piraten schon geschickt hast, und einen Screenshot der Bezahlseite, Mastercard mindestens drei solche Briefe. Schreib es klar: „Porno, ohne Einwilligung veröffentlicht“.",
 ];
 const trace = [
   "Verfolge, wohin die Kryptowährung fließt",

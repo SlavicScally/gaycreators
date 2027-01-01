@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Report to everyone who handles the money",
-  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. Write to each of them. Visa asks for the letters you have already sent to the pirate and a screenshot of the checkout; Mastercard wants at least three such letters. Write “intimate content published without consent”, not just “porn”, or creators who sell their own work will suffer.",
+  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. Write to each of them. Visa asks for the letters you have already sent to the pirate and a screenshot of the checkout; Mastercard wants at least three such letters. Say it plainly: “porn published without consent”.",
 ];
 const trace = [
   "Trace where the crypto goes",
