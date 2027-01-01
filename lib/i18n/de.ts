@@ -791,6 +791,15 @@ const de: Dict = {
       ["Außenministerium der Vereinigten Staaten, Büro für Demokratie, Menschenrechte und Arbeit", "Stärkt demokratische Institutionen und die Zivilgesellschaft weltweit. Das Gesetz beauftragt es, NGOs zu unterstützen und die Vereinigungsfreiheit zu schützen."],
       ["FBI, Beschwerdestelle für Internetkriminalität (IC3)", "Bekämpft organisierte Kriminalität im Netz: Gruppen, die fremde Inhalte leaken und verkaufen, Geld waschen und Pornografie illegal verbreiten. Nimmt Anzeigen von Bürgern aller Länder an."],
     ],
+    // Доклады в УВКПЧ ООН. Контакты лежат в UN_OFFICE (lib/law)
+    un: {
+      title: "Berichte an die UN",
+      name: "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
+      text: "Gay Creator Network übermittelt dem UN-Menschenrechtsbüro regelmäßig Daten, Auswertungen und Berichte.",
+      topics: "Wir berichten über Verletzungen der Rechte von Creators, Leaks intimer Aufnahmen, Piraterie, Betrug und organisierte Kriminalität.",
+      role: "Über das Büro nehmen die UN-Ausschüsse Beschwerden über Menschenrechtsverletzungen in den Vertragsstaaten entgegen.",
+      labels: { address: "Adresse", phone: "Telefon", email: "E-Mail", complaint: "Beschwerde einreichen" },
+    },
     coords: "Koordinaten",
     site: "Website",
     rights: "Alle Rechte vorbehalten",

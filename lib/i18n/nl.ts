@@ -791,6 +791,15 @@ const nl: Dict = {
       ["Ministerie van Buitenlandse Zaken van de Verenigde Staten, bureau voor Democratie, Mensenrechten en Arbeid", "Versterkt democratische instellingen en het maatschappelijk middenveld wereldwijd. De wet draagt het op ngo’s te steunen en de vrijheid van vereniging te beschermen."],
       ["FBI, meldpunt voor internetcriminaliteit (IC3)", "Bestrijdt georganiseerde misdaad op internet: groepen die andermans content lekken en verkopen, geld witwassen en illegaal pornografie verspreiden. Neemt aangiften aan van burgers uit elk land."],
     ],
+    // Доклады в УВКПЧ ООН. Контакты лежат в UN_OFFICE (lib/law)
+    un: {
+      title: "Rapporten aan de VN",
+      name: "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
+      text: "Gay Creator Network stuurt het VN-Mensenrechtenbureau regelmatig gegevens, overzichten en rapporten.",
+      topics: "We rapporteren over schendingen van de rechten van creators, gelekte intieme opnamen, piraterij, fraude en georganiseerde misdaad.",
+      role: "Via het Bureau ontvangen VN-comités klachten over mensenrechtenschendingen in de verdragsstaten.",
+      labels: { address: "Adres", phone: "Telefoon", email: "E-mail", complaint: "Klacht indienen" },
+    },
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",

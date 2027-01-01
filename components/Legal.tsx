@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
-import { AUTHORITIES, FORMS, LAW } from "@/lib/law";
+import { AUTHORITIES, FORMS, LAW, UN_OFFICE } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -32,6 +32,7 @@ const Seal = () => (
 /** Правовой статус объединения. Слева — кто мы и о чём раздел, справа — реквизиты, статьи и органы */
 export default async function Legal() {
   const { t: { org, guide } } = await getText();
+  const { un } = org;
   return (
     <section className="legal" aria-labelledby="legal">
       <div className="legal__row">
@@ -78,11 +79,26 @@ export default async function Legal() {
           </div>
         </div>
       </div>
-      <div className="legal__row">
+      <div className="legal__row legal__row--offices">
         <div className="legal__side">
           <h3>{org.authorities}</h3>
           <p>{org.association}<Ref to={["firstAmendment", "naacp"]} /></p>
         </div>
+        <section className="un" aria-labelledby="un">
+          {/* Глобус свой: эмблему ООН можно ставить только с разрешения */}
+          <img src="/icon-globe.svg" alt="" loading="lazy" />
+          <h3 id="un">{un.title}</h3>
+          <p>{un.text} {un.topics}</p>
+          <h4>{un.name}</h4>
+          <p>{un.role}</p>
+        </section>
+        <dl className="un__contacts">
+          <div><dt>{un.labels.address}</dt><dd lang="en">{UN_OFFICE.address}</dd></div>
+          <div><dt>{un.labels.phone}</dt><dd><a href={`tel:${UN_OFFICE.phone.replaceAll(" ", "")}`}>{UN_OFFICE.phone}</a></dd></div>
+          <div><dt>{un.labels.email}</dt><dd><a href={`mailto:${UN_OFFICE.email}`}>{UN_OFFICE.email}</a></dd></div>
+          <div><dt>{org.site}</dt><dd><a href={UN_OFFICE.url} target="_blank" rel="noreferrer noopener">ohchr.org</a></dd></div>
+          <div><dt>{un.labels.complaint}</dt><dd><a href={UN_OFFICE.complaints} target="_blank" rel="noreferrer noopener">complaints.ohchr.org</a></dd></div>
+        </dl>
         {/* Иконки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
         <div className="legal__offices">
           {org.offices.map(([name, text], i) => {

@@ -467,6 +467,20 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal__list b { font-weight: 700; }
 .legal__list span:last-child { color: var(--mist); }
 .legal details p:last-child { margin-bottom: 1.8rem; }
+/* Органы и доклады в ООН стоят на общих строках: линия докладов вровень с линией Минюста, линия контактов вровень с линией ФБР */
+.legal__row--offices { grid-template-rows: repeat(4, auto); row-gap: 0; align-items: stretch; }
+.legal__row--offices > .legal__side { position: static; padding-bottom: 2rem; }
+.legal__offices { display: grid; grid-area: 1 / 2 / span 4; grid-template-rows: subgrid; }
+.un { grid-area: 2 / 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 0; border-top: 1px solid var(--hair); }
+/* Рисунок забирает свободную высоту */
+.un img { display: block; flex: 1 0 5rem; width: 100%; height: 0; max-height: 9rem; margin-bottom: 1.2rem; object-fit: contain; object-position: 0 50%; }
+.un p { margin-top: 0.7rem; color: var(--mist); line-height: 1.5; text-wrap: pretty; }
+.un h4 { margin-top: 1.3rem; font: 800 1.35rem / 1.1 var(--display), sans-serif; text-wrap: balance; }
+.un__contacts { grid-area: 4 / 1; align-content: space-between; }
+.legal .un__contacts > div { padding: 0.8rem 0; }
+.un__contacts > div:first-child { grid-column: 1 / -1; }
+.legal .un__contacts > div:first-child { padding-top: 2rem; }
+.legal .un__contacts > div:nth-last-child(-n+2) { padding-bottom: 0; }
 .legal__offices article { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem clamp(1.5rem, 2.6vw, 2.6rem); padding: 2rem 0; border-top: 1px solid var(--hair); line-height: 1.5; }
 .legal__offices article:last-child { padding-bottom: 0; }
 .legal__offices img { display: block; width: 5rem; }
@@ -555,6 +569,12 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .legal__row { grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; }
   .legal__row + .legal__row { padding-top: 3.5rem; }
   .legal__side { position: static; }
+  .legal__row--offices { grid-template-rows: none; }
+  .legal__offices, .un, .un__contacts { grid-area: auto; }
+  /* Органы сразу под своим заголовком, доклады в ООН после них */
+  .un { order: 1; margin-top: 2rem; }
+  .un__contacts { order: 2; }
+  .un img { flex: none; height: 7rem; }
   .seal { width: 10rem; }
   .legal__offices article { grid-template-columns: 4rem minmax(0, 1fr); padding: 1.8rem 0; }
   .legal__offices article:last-child { padding-bottom: 0; }
