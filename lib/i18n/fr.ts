@@ -809,8 +809,7 @@ const fr: Dict = {
       {
         title: "Statut",
         items: [
-          "Gay Creator Network (ci-après « l’Association ») est une association internationale indépendante à but non lucratif (Independent International Unincorporated Nonprofit Association, UNA). Créée par consentement mutuel de ses membres, elle agit sur le fondement du chapitre 252 du Code des organisations commerciales du Texas.",
-          "Une telle association naît du consentement mutuel d’au moins trois membres réunis dans un but commun non lucratif. Aucun enregistrement n’est exigé.",
+          "Gay Creator Network (ci-après « l’Association ») est une association internationale indépendante à but non lucratif (Independent International Unincorporated Nonprofit Association, UNA). Créée par consentement mutuel de ses membres, elle agit sur le fondement du chapitre 252 du Code des organisations commerciales du Texas. Le consentement de trois membres et un but commun non lucratif suffisent ; aucun enregistrement n’est exigé.",
           "L’Association a pour objet la protection des droits et des intérêts légitimes de ses membres, le plaidoyer collectif et la lutte contre la discrimination et les restrictions illicites de l’activité professionnelle et publique.",
           "L’Association est un sujet de droit à part entière, distinct de ses membres. La seule qualité de membre n’engage pas sa responsabilité pour les obligations de l’Association.",
           "Les tribunaux fédéraux américains reconnaissent une association non constituée en société comme partie à un procès. Elle y agit sous son propre nom.",

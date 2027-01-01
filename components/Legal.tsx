@@ -31,7 +31,7 @@ const Seal = () => (
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
-  [["una"], ["unaDefinition"], ["defenders"], ["unaEntity"], ["federalRule17"], []],
+  [["una", "unaDefinition"], ["defenders"], ["unaEntity"], ["federalRule17"], []],
   [
     ["unaSue"], ["unaMembers", "hunt"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
     ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],

@@ -809,8 +809,7 @@ const de: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen.",
-          "Eine solche Vereinigung entsteht durch das gegenseitige Einvernehmen von mindestens drei Mitgliedern zu einem gemeinsamen nichtkommerziellen Zweck. Eine Registrierung ist dafür nicht nötig.",
+          "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen. Dafür genügen das Einvernehmen von drei Mitgliedern und ein gemeinsamer nichtkommerzieller Zweck, eine Registrierung ist nicht nötig.",
           "Zweck der Vereinigung sind der Schutz der Rechte und berechtigten Interessen ihrer Mitglieder, die kollektive Interessenvertretung sowie das Vorgehen gegen Diskriminierung und rechtswidrige Einschränkungen beruflicher und gesellschaftlicher Tätigkeit.",
           "Die Vereinigung ist ein eigenständiges Rechtssubjekt, getrennt von ihren Mitgliedern. Die Mitgliedschaft allein begründet keine Haftung für Verbindlichkeiten der Vereinigung.",
           "US-Bundesgerichte erkennen eine nicht eingetragene Vereinigung als Verfahrenspartei an. Sie tritt im Prozess unter ihrem eigenen Namen auf.",

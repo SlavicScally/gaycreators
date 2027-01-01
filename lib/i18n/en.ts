@@ -809,8 +809,7 @@ const en: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code.",
-          "Such an association is formed by the mutual consent of three or more members for a common nonprofit purpose. No registration is required.",
+          "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code. The consent of three members and a common nonprofit purpose are sufficient; no registration is required.",
           "The purpose of the Association is to protect the rights and legitimate interests of its members, to conduct collective advocacy, and to counter discrimination and unlawful restrictions on professional and public activity.",
           "The Association is a legal entity separate from its members. Membership alone does not make a member liable for the Association’s obligations.",
           "U.S. federal courts recognize an unincorporated association as a party to a case. It takes part in proceedings under its own name.",

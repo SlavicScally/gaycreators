@@ -809,8 +809,7 @@ const nl: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties.",
-          "Zo’n vereniging ontstaat door wederzijdse instemming van drie of meer leden voor een gemeenschappelijk doel zonder winstoogmerk. Registratie is niet vereist.",
+          "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties. Instemming van drie leden en een gemeenschappelijk doel zonder winstoogmerk volstaan; registratie is niet vereist.",
           "De Vereniging heeft tot doel de rechten en gerechtvaardigde belangen van haar leden te beschermen, collectieve belangen te behartigen en discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten tegen te gaan.",
           "De Vereniging is een zelfstandig rechtssubject, los van haar leden. Lidmaatschap alleen maakt een lid niet aansprakelijk voor verplichtingen van de Vereniging.",
           "Amerikaanse federale rechtbanken erkennen een vereniging die niet als vennootschap is opgericht als procespartij. Zij treedt in het proces onder haar eigen naam op.",
