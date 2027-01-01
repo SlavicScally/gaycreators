@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Legal from "@/components/Legal";
 import { casePath, SCAM_PATH } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
@@ -34,6 +35,7 @@ export default async function Footer() {
           <a href={site.direct} target="_blank" rel="noreferrer noopener">{t.nav.write}</a>
         </div>
       </nav>
+      <Legal />
       <p className="footer__name" aria-hidden="true">Gay Creator Network</p>
     </footer>
   );

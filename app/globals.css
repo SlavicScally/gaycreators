@@ -408,11 +408,30 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .consent p { flex-basis: 100%; }
 .consent button { background: none; border: 0; padding: 0.5rem 0; cursor: pointer; font-weight: 700; text-decoration: underline; }
 
-.footer { background: var(--black); padding: 5rem var(--pad) 0; overflow: hidden; }
+.footer { background: var(--black); padding: 5rem var(--pad) 0; overflow: clip; }
 .footer nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 4vw; }
 .footer nav h2 { font-size: 1.9rem; letter-spacing: 0; margin-bottom: 0.8rem; }
 .footer nav a { display: block; width: fit-content; padding: 0.45rem 0; color: var(--mist); text-decoration: none; }
 .footer nav a:hover { color: var(--white); text-decoration: underline; }
+/* Правовой статус: слева текст, справа карточка с реквизитами */
+.legal { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 3rem 5vw; align-items: start; margin-top: 4.5rem; padding-top: 3.5rem; border-top: 2px solid var(--line); }
+.legal h2 { font-size: clamp(2.4rem, 3.6vw, 4rem); margin-bottom: 2rem; }
+.legal article { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: 1rem; }
+.legal article + article { margin-top: 1.6rem; }
+.legal__icon { font-size: 1.4rem; line-height: 1.6rem; }
+.legal h3 { font-size: 1.6rem; }
+.legal article p { grid-column: 2; margin-top: 0.4rem; max-width: 46rem; color: var(--mist); font-size: 1rem; line-height: 1.55; }
+.legal__card { --c: 2rem; position: sticky; top: calc(var(--top) + 1.5rem); padding: 2rem clamp(1.3rem, 2.2vw, 2.2rem) 2.2rem; background: #120630; font-size: 1rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.legal__flags { display: flex; gap: 0.7rem; }
+.flag { display: block; width: 3.6rem; height: auto; }
+.legal__org { margin-top: 1.3rem; font: 900 2.2rem / 0.95 var(--display), sans-serif; }
+.legal dl { margin-top: 1.2rem; }
+.legal dl > div { padding: 0.8rem 0; border-top: 2px solid var(--line); }
+.legal dt { display: flex; gap: 0.6rem; color: var(--mist); }
+.legal dd { margin-top: 0.15rem; font-weight: 700; overflow-wrap: break-word; }
+.legal dd a { font-weight: 400; }
+.legal dd a:hover { color: var(--cyan); }
+.legal__rights { padding: 1rem 1.6rem 0 0; border-top: 2px solid var(--line); color: var(--mist); }
 .footer__name {
   font: 900 13.6vw / 0.95 var(--display), sans-serif; letter-spacing: -0.02em; white-space: nowrap;
   margin: 3rem 0 0; padding-bottom: 0.06em;
@@ -482,7 +501,8 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   /* На узком экране хватает «Назад», раздела, в котором лежит страница, и списка «Разделы» */
   .trail ol > li:not(:nth-last-child(2)) { display: none; }
   .trail ol > li:nth-last-child(2)::before { display: none; }
-  .footer nav { grid-template-columns: minmax(0, 1fr); }
+  .footer nav, .legal { grid-template-columns: minmax(0, 1fr); }
+  .legal__card { position: static; }
   .btn { min-height: 3.4rem; }
 
   /* Сначала окно, в котором виден знак, затем текст на чёрном */

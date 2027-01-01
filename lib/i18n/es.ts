@@ -704,6 +704,23 @@ const es: Dict = {
     manual: "El navegador no ha permitido copiar. Selecciona la carta y cópiala a mano.",
   },
 
+  org: {
+    title: "Estatus jurídico",
+    sections: [
+      ["La asociación", "Gay Creator Network es una asociación internacional independiente sin ánimo de lucro (Independent International Unincorporated Nonprofit Association): una agrupación voluntaria de personas físicas, sin constitución como sociedad, creada por consentimiento mutuo de sus miembros para un fin común no lucrativo, vinculado a la protección de los derechos e intereses legítimos de sus miembros, la incidencia colectiva y la lucha contra la discriminación y las restricciones ilícitas de la actividad profesional y pública."],
+      ["Base jurídica", "El modelo jurídico y organizativo de la asociación se basa en el Capítulo 252 del Código de Organizaciones Empresariales de Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations). En particular, el § 252.007 prevé el derecho de la asociación a participar en nombre propio en procedimientos judiciales, administrativos y otros procedimientos públicos, incluida la presentación de reclamaciones en interés de sus miembros."],
+      ["Principios", "La asociación actúa exclusivamente con fines no lucrativos, no reparte beneficios entre sus miembros, no establece cuotas obligatorias y no exige que los miembros le cedan sus derechos patrimoniales exclusivos sobre los resultados de su actividad intelectual. La afiliación es voluntaria y se basa en los principios de igualdad, autonomía organizativa, autogobierno interno, garantías procedimentales en los asuntos disciplinarios y derecho a recurrir las decisiones adoptadas."],
+      ["Ámbitos de actividad", "Las principales actividades son la defensa colectiva de los intereses legítimos de los miembros, la preparación de peticiones y declaraciones, la interlocución con autoridades públicas, organizaciones internacionales, asociaciones profesionales y entidades privadas, la documentación de presuntas vulneraciones de derechos y la coordinación de iniciativas de defensa de los derechos humanos."],
+      ["Derecho aplicable", "El régimen jurídico de la asociación se determina por las disposiciones aplicables de la legislación del estado de Texas, dentro de los límites de su aplicabilidad jurídica; cuando la asociación actúa en el territorio de otros Estados, se tienen en cuenta las normas nacionales correspondientes y las obligaciones internacionales de dichos Estados."],
+    ],
+    form: ["Forma", "Asociación internacional independiente sin ánimo de lucro (UNA)"],
+    place: ["Jurisdicción", "Estado de Texas, EE. UU."],
+    law: ["Derecho", "Derecho de los Estados Unidos"],
+    coords: "Coordenadas",
+    site: "Sitio web",
+    rights: "Todos los derechos reservados",
+  },
+
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
   scam: {
     button: "Alerta de estafa",

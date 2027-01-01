@@ -86,6 +86,7 @@ const SOURCES = {
   nl254: { name: "Wetboek van Strafrecht, art. 254ba", url: "https://wetten.overheid.nl/jci1.3:c:BWBR0001854&artikel=254ba" },
   pt193: { name: "Código Penal, art. 193 (Lei 26/2023)", url: "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3649&tabela=leis&ficha=1&pagina=1&so_miolo=" },
   br218: { name: "Código Penal, art. 218-C", url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" },
+  una: { name: "Texas Business Organizations Code, Chapter 252", url: "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf" },
   fsc: { name: "Free Speech Coalition, 2023", url: "https://www.freespeechcoalition.com/banks" },
   kluger: { name: "Kluger, DeNisi. Psychological Bulletin, 1996", url: "https://doi.org/10.1037/0033-2909.119.2.254" },
   barrett: { name: "Barrett. Social Cognitive and Affective Neuroscience, 2017", url: "https://doi.org/10.1093/scan/nsw154" },

@@ -704,6 +704,23 @@ const en: Dict = {
     manual: "Your browser blocked copying. Select the letter and copy it manually.",
   },
 
+  org: {
+    title: "Legal status",
+    sections: [
+      ["The association", "Gay Creator Network is an Independent International Unincorporated Nonprofit Association: a voluntary unincorporated association of individuals, established by the mutual consent of its members for a common nonprofit purpose, namely protecting the rights and legitimate interests of its members, collective advocacy, and countering discrimination and unlawful restrictions on professional and public activity."],
+      ["Legal basis", "The association’s legal and organizational model is based on Chapter 252 of the Texas Business Organizations Code (Unincorporated Nonprofit Associations). In particular, § 252.007 provides for the right of an association to participate in its own name in judicial, administrative and other governmental proceedings, including asserting claims on behalf of its members."],
+      ["Principles", "The association operates exclusively for nonprofit purposes, does not distribute profits among its members, does not charge mandatory membership dues and does not require members to transfer to it their exclusive economic rights in the results of their intellectual work. Membership is voluntary and based on the principles of equality, organizational autonomy, internal self-governance, due process in disciplinary matters and the right to appeal decisions."],
+      ["Areas of activity", "The association’s main activities are the collective protection of members’ legitimate interests, the preparation of petitions and statements, engagement with public authorities, international organizations, professional associations and private entities, the documentation of alleged rights violations and the coordination of human rights initiatives."],
+      ["Applicable law", "The legal regime of the association is determined by the applicable provisions of Texas law to the extent of their legal applicability; when the association operates in the territory of other states, the relevant national rules and international obligations of those states are taken into account."],
+    ],
+    form: ["Form", "Independent international unincorporated nonprofit association (UNA)"],
+    place: ["Jurisdiction", "State of Texas, USA"],
+    law: ["Law", "United States law"],
+    coords: "Coordinates",
+    site: "Website",
+    rights: "All rights reserved",
+  },
+
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
   scam: {
     button: "Scam alert",

@@ -704,6 +704,23 @@ const nl: Dict = {
     manual: "Je browser blokkeerde het kopiëren. Selecteer de brief en kopieer die zelf.",
   },
 
+  org: {
+    title: "Juridische status",
+    sections: [
+      ["De vereniging", "Gay Creator Network is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association): een vrijwillig samenwerkingsverband van natuurlijke personen zonder oprichting als vennootschap, tot stand gekomen met wederzijdse instemming van de leden voor een gemeenschappelijk niet-commercieel doel: bescherming van de rechten en gerechtvaardigde belangen van de leden, collectieve belangenbehartiging en het tegengaan van discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten."],
+      ["Rechtsgrondslag", "Het juridische en organisatorische model van de vereniging is gebaseerd op hoofdstuk 252 van het Texaanse wetboek voor organisaties (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations). In het bijzonder voorziet § 252.007 in het recht van de vereniging om op eigen naam deel te nemen aan gerechtelijke, bestuurlijke en andere overheidsprocedures, waaronder het instellen van vorderingen in het belang van de leden."],
+      ["Beginselen", "De vereniging werkt uitsluitend voor niet-commerciële doeleinden, verdeelt geen winst onder de leden, heft geen verplichte contributie en verlangt niet dat leden hun exclusieve exploitatierechten op de resultaten van hun intellectuele werk aan haar overdragen. Het lidmaatschap is vrijwillig en berust op de beginselen van gelijkheid, organisatorische autonomie, intern zelfbestuur, een behoorlijke procedure in tuchtzaken en het recht om tegen genomen besluiten in beroep te gaan."],
+      ["Werkterreinen", "De belangrijkste activiteiten zijn de collectieve bescherming van de gerechtvaardigde belangen van de leden, het opstellen van verzoeken en verklaringen, contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen, het documenteren van vermeende rechtenschendingen en het coördineren van mensenrechteninitiatieven."],
+      ["Toepasselijk recht", "Het juridische regime van de vereniging wordt bepaald door de toepasselijke bepalingen van het recht van de staat Texas, binnen de grenzen van hun juridische toepasselijkheid; bij activiteiten op het grondgebied van andere staten wordt rekening gehouden met de desbetreffende nationale regels en de internationale verplichtingen van die staten."],
+    ],
+    form: ["Rechtsvorm", "Onafhankelijke internationale vereniging zonder winstoogmerk (UNA)"],
+    place: ["Jurisdictie", "Staat Texas, VS"],
+    law: ["Recht", "Recht van de Verenigde Staten"],
+    coords: "Coördinaten",
+    site: "Website",
+    rights: "Alle rechten voorbehouden",
+  },
+
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
   scam: {
     button: "Scam-alarm",

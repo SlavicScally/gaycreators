@@ -704,6 +704,23 @@ const de: Dict = {
     manual: "Der Browser hat das Kopieren blockiert. Markier den Brief und kopier ihn von Hand.",
   },
 
+  org: {
+    title: "Rechtsstatus",
+    sections: [
+      ["Die Vereinigung", "Gay Creator Network ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association): ein freiwilliger, nicht als Körperschaft eingetragener Zusammenschluss natürlicher Personen, gegründet im gegenseitigen Einvernehmen der Mitglieder zur Verwirklichung eines gemeinsamen nichtkommerziellen Zwecks: Schutz der Rechte und berechtigten Interessen der Mitglieder, kollektive Interessenvertretung sowie Einsatz gegen Diskriminierung und rechtswidrige Einschränkungen beruflicher und gesellschaftlicher Tätigkeit."],
+      ["Rechtsgrundlage", "Das rechtliche und organisatorische Modell der Vereinigung beruht auf Kapitel 252 des texanischen Gesetzbuchs über Organisationen (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations). Insbesondere sieht § 252.007 das Recht der Vereinigung vor, sich im eigenen Namen an gerichtlichen, behördlichen und anderen staatlichen Verfahren zu beteiligen und dabei auch Ansprüche im Interesse der Mitglieder geltend zu machen."],
+      ["Grundsätze", "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke, schüttet keine Gewinne an Mitglieder aus, erhebt keine verpflichtenden Mitgliedsbeiträge und verlangt keine Übertragung der ausschließlichen Verwertungsrechte der Mitglieder an den Ergebnissen ihrer geistigen Tätigkeit. Die Mitgliedschaft ist freiwillig und beruht auf den Grundsätzen der Gleichberechtigung, der organisatorischen Autonomie, der inneren Selbstverwaltung, eines ordnungsgemäßen Verfahrens in Disziplinarfragen und des Rechts, getroffene Entscheidungen anzufechten."],
+      ["Tätigkeitsbereiche", "Haupttätigkeiten sind der kollektive Schutz der berechtigten Interessen der Mitglieder, die Ausarbeitung von Eingaben und Erklärungen, die Zusammenarbeit mit Behörden, internationalen Organisationen, Berufsverbänden und privaten Akteuren, die Dokumentation mutmaßlicher Rechtsverletzungen und die Koordination von Menschenrechtsinitiativen."],
+      ["Anwendbares Recht", "Die Rechtsverhältnisse der Vereinigung richten sich nach den anwendbaren Bestimmungen des Rechts des Bundesstaates Texas im Rahmen ihrer rechtlichen Anwendbarkeit; bei Tätigkeiten auf dem Gebiet anderer Staaten werden die jeweiligen nationalen Vorschriften und die völkerrechtlichen Verpflichtungen dieser Staaten berücksichtigt."],
+    ],
+    form: ["Rechtsform", "Unabhängige internationale nichtkommerzielle Vereinigung (UNA)"],
+    place: ["Rechtsordnung", "Bundesstaat Texas, USA"],
+    law: ["Recht", "Recht der Vereinigten Staaten"],
+    coords: "Koordinaten",
+    site: "Website",
+    rights: "Alle Rechte vorbehalten",
+  },
+
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы
   scam: {
     button: "Scam-Alarm",
