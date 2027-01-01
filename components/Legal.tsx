@@ -37,13 +37,19 @@ const NORMS: LawKey[][][] = [
     ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],
   ],
   [["udhrAssociation", "iccprAssociation"], ["roberts"], [], ["barrash"], [], ["naacp", "bates"], []],
-  [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], [], ["dmca"], []],
-  [["una"], ["treatyGermany", "treatyNetherlands"]],
+  [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], ["dmca"], []],
+  [
+    ["una"], ["treatyGermany", "treatyNetherlands"], [], [],
+    ["hrcComplaint", "echrApplication", "romeStatute", "magnitsky"], ["gorzelik", "animalDefenders", "usNgo"], ["vienna"],
+  ],
 ];
+
+// Международные акты к пункту 5.4. Порядок тот же, что в словарях, в org.acts
+const ACTS: LawKey[] = ["udhrAssociation", "iccprAssociation", "echr", "defenders", "copenhagen", "vienna"];
 
 /** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
-  const { t: { org, guide } } = await getText();
+  const { lang, t: { org, guide } } = await getText();
   const { un } = org;
   return (
     <div className="legal">
@@ -106,7 +112,7 @@ export default async function Legal() {
                         ))}
                       </ul>
                     )}
-                    {i === 4 && n === 3 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                    {i === 4 && n === 3 && <ul className="legal__list">{org.acts.map((act, k) => <li key={act}><a href={LAW[ACTS[k]].by?.[lang] ?? LAW[ACTS[k]].url} target="_blank" rel="noreferrer noopener">{act}</a></li>)}</ul>}
                   </Fragment>
                 ))}
               </details>

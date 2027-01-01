@@ -140,5 +140,4 @@ export const suit: Desk[] = [{ label: "court", letter: L.suit }];
 export const payout: Desk[] = [{ label: "platform", letter: L.payout }];
 export const ngo: Desk[] = [
   { name: "Rainbow Railroad", form: URLS.rainbow, letter: L.ngo },
-  { name: "Access Now", form: URLS.accessNow, letter: L.ngo },
 ];

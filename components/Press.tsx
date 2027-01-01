@@ -1,66 +1,79 @@
-import { CASES } from "@/lib/cases";
-import { press, type PressKind } from "@/lib/i18n/press";
+import { letters, PRESS_TEXT, type PressKind } from "@/lib/i18n/press";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
-import { ALLIES, fits, INVESTIGATORS, LOCAL, MEDIA, pick, type Local } from "@/lib/press";
+import { HELPERS, LOCAL, MEDIA, pick, UNIONS, type Local, type Slug } from "@/lib/press";
 import Letter from "./Letter";
 
-type Slug = (typeof CASES)[number]["slug"];
-const KIND: Record<Slug, PressKind> = {
-  "telegram-leak": "leak", "stolen-content": "leak", deepfake: "deepfake", blackmail: "threat", doxxing: "doxxing", "account-banned": "ban",
-};
+type Kind = "report" | "pitch" | "support";
+type Item = { step: [title: string, how: string]; list: Local[]; near?: boolean; letter?: Kind };
+type Block = { title: string; why: string; items: Item[] };
 
-export const pressFor = (lang: Locale, slug: Slug) => press(lang, KIND[slug]);
+// При шантаже и раскрытии личности огласка вредит, поэтому этих ситуаций здесь нет
+const KIND: Partial<Record<Slug, PressKind>> = { "telegram-leak": "leak", "stolen-content": "leak", deepfake: "deepfake", "account-banned": "ban" };
 
-/** Последний блок каждой инструкции: рассказать о деле журналистам, НКО и профсоюзам. from — сколько шагов было раньше */
+/** Помощь пострадавшим и огласка. Пустые блоки не показываем */
+function blocksFor(lang: Locale, slug: Slug): Block[] {
+  const p = PRESS_TEXT[lang];
+  const local = LOCAL[lang];
+  const kind = KIND[slug];
+  const ban = kind === "ban";
+  const helpers = pick(local.helpers, HELPERS, p.about, slug, lang);
+  const blocks: Block[] = [];
+  if (!ban && helpers.list.length > 0) blocks.push({ title: p.help.title, why: p.help.why, items: [{ step: p.help.step, list: helpers.list }] });
+  if (kind) {
+    blocks.push({
+      title: p.title,
+      why: ban ? p.why : p.network,
+      items: [
+        { step: p.write, list: [], near: true, letter: "report" },
+        { step: [p.journalists, ban ? p.ban : p.crime], ...pick(local.media, MEDIA, p.about, slug, lang), letter: "pitch" },
+        ...(ban ? [{ step: p.union, ...pick(local.unions, UNIONS, p.about, slug, lang), letter: "support" as const }] : []),
+        { step: p.comment, list: [] },
+      ],
+    });
+  }
+  return blocks;
+}
+
+export const pressSteps = (lang: Locale, slug: Slug) => blocksFor(lang, slug).flatMap((b) => b.items.map((i) => i.step));
+
+/** Последние блоки инструкции. from — сколько шагов было раньше */
 export default function Press({ lang, slug, from, t }: { lang: Locale; slug: Slug; from: number; t: Dict["guide"] }) {
-  const { t: p, steps, own, en } = pressFor(lang, slug);
-  const letter = { sample: t.sample, fill: t.fill, copy: t.copy, copied: t.copied, manual: t.manual };
-  const local = (list: Local[]) => list.filter((o) => fits(o, slug, lang));
-  const media = local(LOCAL[lang].media);
-  const allies = local(LOCAL[lang].allies);
-  // near: есть местные адресаты, им нужно письмо на языке страницы
-  const groups: { list: Local[]; letter?: "pitch" | "support"; near?: boolean }[] = [
-    { list: [] },
-    { list: pick(INVESTIGATORS, p.about, slug, lang), letter: "pitch" },
-    { list: [...media, ...pick(MEDIA, p.about, slug, lang)], letter: "pitch", near: media.length > 0 },
-    { list: [...allies, ...pick(ALLIES, p.about, slug, lang)], letter: "support", near: allies.length > 0 },
-    { list: [] },
-  ];
-  return (
-    <section className="guide__block">
-      <h3>{p.title}</h3><p className="guide__why">{p.why}</p>
-      <ol start={from + 1} style={{ counterReset: `s ${from}` }}>
-        {steps.map(([title, how], n) => {
-          const { list, letter: kind, near } = groups[n];
-          return (
-            <li key={title} id={`step-${from + n + 1}`}>
-              <div>
-                <h3>{title}</h3>
-                <p>{how}</p>
-                {n === 0 && <Letter text={own.report} lang={lang} t={{ ...letter, sample: p.sample.report }} />}
-                {n === 0 && lang !== "en" && <Letter text={en.report} t={letter} />}
-                {kind && near && lang !== "en" && <Letter text={own[kind]} lang={lang} t={{ ...letter, sample: p.sample[kind] }} />}
-                {kind && <Letter text={en[kind]} t={lang === "en" ? { ...letter, sample: p.sample[kind] } : letter} />}
-                {list.length > 0 && (
-                  <div className="desks">
-                    {list.map((o) => (
-                      <div key={o.name}>
-                        <h4>{o.name}</h4>
-                        <div className="outs">
-                          {o.to && <a href={`mailto:${o.to}`}>{o.to}</a>}
-                          {o.form && <a href={o.form} target="_blank" rel="noreferrer noopener" aria-label={`${t.form}: ${o.name}`}>{t.form}</a>}
-                        </div>
-                        <p>{o.about}</p>
+  const kind = KIND[slug];
+  const text = kind && letters(lang, kind);
+  const label = { sample: t.sample, fill: t.fill, copy: t.copy, copied: t.copied, manual: t.manual };
+  const samples = PRESS_TEXT[lang].sample;
+  const blocks = blocksFor(lang, slug).map((b, i, all) => ({ ...b, start: from + all.slice(0, i).flatMap((x) => x.items).length }));
+  return blocks.map(({ title, why, items, start }) => (
+    <section key={title} className="guide__block">
+      <h3>{title}</h3><p className="guide__why">{why}</p>
+      <ol start={start + 1} style={{ counterReset: `s ${start}` }}>
+        {items.map(({ step: [name, how], list, near, letter }, n) => (
+          <li key={name} id={`step-${start + n + 1}`}>
+            <div>
+              <h3>{name}</h3>
+              <p>{how}</p>
+              {/* Местным адресатам письмо на языке страницы, остальным на английском */}
+              {text && letter && near && lang !== "en" && <Letter text={text.own[letter]} lang={lang} t={{ ...label, sample: samples[letter] }} />}
+              {text && letter && <Letter text={text.en[letter]} t={lang === "en" ? { ...label, sample: samples[letter] } : label} />}
+              {list.length > 0 && (
+                <div className="desks">
+                  {list.map((o) => (
+                    <div key={o.name}>
+                      <h4>{o.name}</h4>
+                      <div className="outs">
+                        {o.to && <a href={`mailto:${o.to}`}>{o.to}</a>}
+                        {o.form && <a href={o.form} target="_blank" rel="noreferrer noopener" aria-label={`${t.form}: ${o.name}`}>{t.form}</a>}
                       </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </li>
-          );
-        })}
+                      <p>{o.about}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
       </ol>
     </section>
-  );
+  ));
 }

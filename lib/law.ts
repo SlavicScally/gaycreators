@@ -31,6 +31,12 @@ const eurLex = (id: string): Source => {
   };
 };
 
+const echrDoc = (code: string) => `https://www.echr.coe.int/documents/d/echr/convention_${code}`;
+const echr: Source = {
+  url: echrDoc("ENG"),
+  by: { ru: echrDoc("RUS"), de: echrDoc("DEU"), es: echrDoc("SPA"), fr: echrDoc("FRA"), it: echrDoc("ITA"), nl: echrDoc("NLD"), pt: echrDoc("POR") },
+};
+
 const BOC = "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf";
 // Источники, на которые ссылается сайт: нормы права, правила площадок и исследования.
 const SOURCES = {
@@ -74,6 +80,15 @@ const SOURCES = {
   // Уголовные законы о публикации интимных материалов без согласия
   usNcii: { name: "47 U.S.C. § 223(h)", url: "https://www.law.cornell.edu/uscode/text/47/223" },
   una: { name: "Texas Business Organizations Code, Chapter 252", url: BOC },
+  echr,
+  echrApplication: echr,
+  vienna: { url: "https://treaties.un.org/doc/publication/unts/volume%201155/volume-1155-i-18232-english.pdf" },
+  copenhagen: { url: "https://www.osce.org/files/f/documents/9/c/14304.pdf" },
+  hrcComplaint: { url: `${OHCHR}/en/hr-bodies/hrc/complaint-procedure/hrc-complaint-procedure-index` },
+  romeStatute: { url: "https://www.icc-cpi.int/sites/default/files/2024-05/Rome-Statute-eng.pdf" },
+  magnitsky: { name: "Global Magnitsky Act, 22 U.S.C. § 10102(c)", url: "https://www.law.cornell.edu/uscode/text/22/10102" },
+  gorzelik: { name: "Gorzelik and Others v. Poland, 44158/98", url: "https://hudoc.echr.coe.int/eng?i=001-61637" },
+  animalDefenders: { name: "Animal Defenders International v. the United Kingdom, 48876/08", url: "https://hudoc.echr.coe.int/eng?i=001-119244" },
   unaDefinition: { name: "Texas Business Organizations Code, § 252.001", url: BOC },
   federalRule17: { name: "Federal Rules of Civil Procedure, Rule 17(b)", url: "https://www.law.cornell.edu/rules/frcp/rule_17" },
   roberts: { name: "Roberts v. United States Jaycees, 468 U.S. 609", url: "https://www.law.cornell.edu/supremecourt/text/468/609" },
