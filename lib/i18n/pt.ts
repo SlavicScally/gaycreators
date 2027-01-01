@@ -697,6 +697,17 @@ const pt: Dict = {
   },
 
   builder: {
+    form: {
+      title: "Solicitação de entrada",
+      lead: "É assim que se entra na Gay Creator Network. Verificamos cada pessoa para que não haja estranhos entre os membros.",
+      stages: ["Responda às perguntas", "Envie a solicitação por Telegram ou e-mail", "Nós verificamos"],
+      sheet: "Sua solicitação",
+      rows: { age: "Idade", role: "Atividade", closed: "Conteúdo exclusivo", invite: "Convite", proof: "Verificação", links: "Páginas", nick: "Nome" },
+      check: "Leia a carta e corrija se precisar. Depois confirme os dados e escolha para onde enviar.",
+      mail: "Enviar por e-mail",
+      mailOk: "Carta copiada. Se o e-mail abriu vazio, cole nele. Endereço: {}",
+      subject: "Solicitação de entrada",
+    },
     questions: {
       age: { title: "Você tem 18 anos ou mais?", options: ["Sim", "Não"] },
       role: {
@@ -798,25 +809,24 @@ const pt: Dict = {
       {
         title: "Status",
         items: [
-          "A Gay Creator Network (doravante, “Associação”) é uma associação internacional independente sem fins lucrativos (Independent International Unincorporated Nonprofit Association, UNA).",
-          "A Associação é uma união voluntária de pessoas físicas, não constituída como sociedade, criada por consentimento mútuo dos membros.",
+          "A Gay Creator Network (doravante, “Associação”) é uma associação internacional independente sem fins lucrativos (Independent International Unincorporated Nonprofit Association, UNA). Foi criada por consentimento mútuo dos membros e atua com base no Capítulo 252 do Código de Organizações do Texas.",
           "A Associação tem por finalidade a proteção dos direitos e interesses legítimos de seus membros, a defesa coletiva de causas e o combate à discriminação e às restrições ilícitas da atividade profissional e pública.",
+          "A Associação é um sujeito de direito próprio, distinto de seus membros. A simples condição de membro não gera responsabilidade pelas obrigações da Associação.",
+          "A Associação atua exclusivamente para fins não lucrativos. Não há distribuição de lucros entre os membros nem contribuições obrigatórias.",
         ],
       },
       {
-        title: "Base jurídica",
+        title: "Direitos da Associação",
         items: [
-          "O modelo jurídico e organizacional da Associação baseia-se no Capítulo 252 do Código de Organizações do Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
-          "Nos termos do § 252.007(a), a Associação pode, em nome próprio, instaurar processos judiciais, administrativos e outros procedimentos públicos, neles intervir, participar e exercer sua defesa.",
-          "Nos termos do § 252.007(b), a Associação pode apresentar pretensões em nome próprio no interesse de seus membros.",
-        ],
-      },
-      {
-        title: "Caráter não lucrativo",
-        items: [
-          "A Associação atua exclusivamente para fins não lucrativos. Não há distribuição de lucros entre os membros.",
-          "Não são cobradas contribuições obrigatórias.",
-          "A condição de membro não implica a transferência à Associação dos direitos patrimoniais exclusivos dos membros sobre os resultados de sua atividade intelectual.",
+          "Processar e defender-se em juízo em nome próprio. Participar de processos judiciais, administrativos e outros procedimentos públicos, de arbitragem e mediação.",
+          "Representar os interesses de seus membros: apresentar pretensões em defesa deles em nome próprio.",
+          "Ter patrimônio: adquirir, onerar e transferir bens móveis e imóveis em nome próprio e recebê-los por contrato, testamento ou trust.",
+          "Apresentar pretensões patrimoniais: exigir o cumprimento de contratos e a reparação de danos.",
+          "Cobrar na justiça federal dos EUA o triplo do dano que o crime organizado causou à sua atividade ou ao seu patrimônio.",
+          "Denunciar crimes à polícia, às promotorias distritais, à Procuradoria-Geral do Texas, ao FBI e ao Departamento de Justiça dos EUA. A retaliação contra quem fornece às autoridades policiais informações verdadeiras sobre um crime federal é punida com até 10 anos de prisão.",
+          "Dirigir-se ao Congresso e ao Departamento de Estado dos EUA em defesa da democracia, dos direitos humanos e da liberdade de associação.",
+          "Unir-se a outras ONGs e agir em conjunto com elas.",
+          "Pedir a rejeição de ações movidas em resposta às suas manifestações, às suas petições às autoridades ou à sua associação.",
         ],
       },
       {
@@ -825,6 +835,7 @@ const pt: Dict = {
           "A adesão à Associação é voluntária.",
           "A adesão fundamenta-se nos princípios de igualdade, autonomia organizacional e autogestão interna.",
           "As questões disciplinares são apreciadas com observância do devido processo. Cabe recurso das decisões tomadas.",
+          "A condição de membro não implica a transferência à Associação dos direitos patrimoniais exclusivos dos membros sobre os resultados de sua atividade intelectual.",
         ],
       },
       {
@@ -833,14 +844,9 @@ const pt: Dict = {
           "Defesa coletiva dos interesses legítimos dos membros e elaboração de petições e declarações.",
           "Interlocução com autoridades públicas, organizações internacionais, associações profissionais e entidades privadas.",
           "Documentação de violações de direitos e coordenação de iniciativas de defesa dos direitos humanos.",
-        ],
-      },
-      {
-        title: "Agente DMCA",
-        items: [
           "A Associação é a agente DMCA autorizada de todos os seus membros e, com base nos contratos firmados com eles, de parceiros externos.",
           "Nos termos do 17 U.S.C. § 512(c)(3), a Associação tem legitimidade para enviar, em nome do titular dos direitos, notificações de violação de direitos autorais e exigir a remoção do material ou o bloqueio do acesso a ele.",
-          "A Associação representa seus membros e parceiros perante plataformas on-line, provedores de hospedagem, mecanismos de busca e outros prestadores de serviços. Os direitos exclusivos permanecem com o titular.",
+          "A Associação representa seus membros e parceiros perante plataformas on-line, provedores de hospedagem, mecanismos de busca e outros prestadores de serviços.",
         ],
       },
       {
@@ -853,7 +859,7 @@ const pt: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
     countries: ["França", "Inglaterra e País de Gales", "Alemanha", "Espanha", "Países Baixos"],
     acts: [
       "Declaração Universal dos Direitos Humanos, art. 20",

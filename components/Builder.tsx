@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 import type { Locale } from "@/lib/i18n/locales";
-import { site } from "@/lib/site";
+import { APPLY_MAIL, site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { leave } from "./Exit";
 import Heart from "./Heart";
@@ -26,6 +26,13 @@ const isQuestion = (id: StepId): id is keyof Text["questions"] => id in OPTIONS;
 
 const put = (template: string, value: string) => template.replace("{}", () => value);
 
+/** Письмо целиком в адресе mailto. Слишком длинный адрес Windows не открывает, тогда остаётся тема, а текст вставляют сами */
+const mailto = (subject: string, text: string) => {
+  const head = `mailto:${APPLY_MAIL}?subject=${encodeURIComponent(subject)}`;
+  const full = `${head}&body=${encodeURIComponent(text.replace(/\r?\n/g, "\r\n"))}`;
+  return full.length < 2000 || !/Windows/.test(navigator.userAgent) ? full : head;
+};
+
 const tap = () => navigator.vibrate?.(12);
 
 export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t: Text; program: string; exitUrl: string }) {
@@ -42,8 +49,10 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   const [stop, setStop] = useState<StopId | null>(null);
   const [draft, setDraft] = useState("");
   const [pledge, setPledge] = useState(false);
+  const [way, setWay] = useState<"tg" | "mail">("tg");
   const { box, sent, setSent, copy } = useCopy();
   const heading = useRef<HTMLHeadingElement>(null);
+  const form = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
   const shown = useRef("age");
 
@@ -59,9 +68,10 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
     if (shown.current === now) return;
     shown.current = now;
     heading.current?.focus({ preventScroll: true });
-    const section = heading.current?.closest("section");
+    // Вопрос ушёл за край экрана: возвращаем бланк под шапку
+    const top = heading.current?.getBoundingClientRect().top ?? 0;
     const bar = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-    if (section && Math.abs(section.getBoundingClientRect().top - bar) > 40) section.scrollIntoView({ block: "start" });
+    if (top < bar || top > innerHeight * 0.6) form.current?.scrollIntoView({ block: "start" });
   }, [at, stop]);
 
   const say = t.letter;
@@ -127,92 +137,164 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   const options = isQuestion(at) ? OPTIONS[at] : [];
   const linksReady = invited ? inviter.trim() !== "" : proofs.every((p) => links[p]?.trim());
   const halt = stop && t.stops[stop];
+  const done = at === "letter";
+  const stage = done ? 1 : 0;
+
+  // Строки бланка повторяют шаги. Открыть можно любую, до которой уже дошли
+  const passed: Record<StepId, boolean> = {
+    age: picked.age === "yes", role: picked.role === "yes", closed: !!closed, invite: !!picked.invite,
+    proof: proofs.length > 0, links: linksReady, letter: false,
+  };
+  const reach = steps.findIndex((s) => !passed[s]);
+  const chosen = (id: keyof Text["questions"]) => t.questions[id].options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
+  const values: Record<Exclude<StepId, "letter">, string | undefined> = {
+    age: picked.age === "yes" ? "18+" : chosen("age"),
+    role: chosen("role"),
+    closed: closed ?? chosen("closed"),
+    invite: chosen("invite"),
+    proof: proofs.join(", "),
+    links: (invited ? [inviter, page] : proofs.map((p) => links[p] ?? "")).map((v) => v.trim()).filter(Boolean).join("\n"),
+  };
+  const rows = [
+    ...steps.filter((s) => s !== "letter").map((s) => ({ id: s, step: s, label: s === "links" && invited ? t.inviter : t.form.rows[s], value: values[s] })),
+    { id: "nick", step: "links" as const, label: t.form.rows.nick, value: nick.trim() },
+  ];
 
   return (
-    <div className="quiz" data-stop={stop ? "" : undefined} data-done={at === "letter" || undefined}>
-      <div className="quiz__side">
-        <Heart progress={index / (steps.length - 1)} mood={stop ? "stop" : at === "letter" ? "done" : "go"} />
-        <p className="quiz__count">
-          {halt ? t.stopped : at === "letter" ? t.ready : t.count.replace("{n}", String(index + 1)).replace("{m}", String(steps.length - 1))}
-        </p>
-      </div>
+    <div className="quiz">
+      <header className="quiz__head" id="apply">
+        <h2>{t.form.title}</h2>
+        <p className="lead">{t.form.lead}</p>
+      </header>
+      <ol className="stages">
+        {t.form.stages.map((s, i) => (
+          <li key={s} aria-current={i === stage ? "step" : undefined} data-past={i < stage || undefined}>{s}</li>
+        ))}
+      </ol>
 
-      <div className="quiz__ask" key={stop ?? at} data-back={back || undefined} data-leave={leaving || undefined}>
-        {halt ? <>
-          <h2 ref={heading} tabIndex={-1}>{halt.title}</h2>
-          <p className="lead">{halt.text}</p>
-          {halt.todo.length > 0 && <ol className="todo">{halt.todo.map((t) => <li key={t}>{t}</li>)}</ol>}
-          {stop === "young" ? (
-            <button type="button" className="leave" onClick={() => leave(exitUrl)}>
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <path d="M27 6H8v36h19" />
-                <path className="leave__arrow" d="M18 24h25M33 13l11 11-11 11" />
-              </svg>
-              {t.leave}
-            </button>
-          ) : <>
-            <p><b>{t.free}</b></p>
-            <div className="actions">
-              <Link className="btn" href={`/${lang}/protection/`}>{t.guides}</Link>
-              <a className="btn btn--sos" href={program} target="_blank" rel="noreferrer noopener">{t.program}</a>
-              {stop === "fan" && <a className="btn btn--dark" href={site.channel} target="_blank" rel="noreferrer noopener">{t.openChannel}</a>}
-            </div>
-            <button type="button" className="back" onClick={() => go(at, true)}>{t.change}</button>
-          </>}
-        </> : <>
-          {q && <>
-            <h2 ref={heading} tabIndex={-1}>{q.title}</h2>
-            <div className="choice">
-              {options.map((o, i) => (
-                <button key={o.id} type="button" aria-pressed={picked[at] === o.id} onClick={() => answer(o)}>
-                  {q.options[i]}
+      <div className="quiz__form" ref={form} data-done={done || undefined}>
+        <div className="quiz__main">
+          <p className="quiz__count">
+            {halt ? t.stopped : done ? t.ready : t.count.replace("{n}", String(index + 1)).replace("{m}", String(steps.length - 1))}
+          </p>
+          <div className="quiz__bar" aria-hidden="true">
+            {steps.slice(0, -1).map((s, i) => <i key={s} data-on={i < index || undefined} data-now={i === index || undefined} />)}
+          </div>
+
+          <div className="quiz__ask" key={stop ?? at} data-back={back || undefined} data-leave={leaving || undefined}>
+            {halt ? <>
+              <h3 ref={heading} tabIndex={-1}>{halt.title}</h3>
+              <p className="lead">{halt.text}</p>
+              {halt.todo.length > 0 && <ol className="todo">{halt.todo.map((t) => <li key={t}>{t}</li>)}</ol>}
+              {stop === "young" ? (
+                <button type="button" className="leave" onClick={() => leave(exitUrl)}>
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M27 6H8v36h19" />
+                    <path className="leave__arrow" d="M18 24h25M33 13l11 11-11 11" />
+                  </svg>
+                  {t.leave}
                 </button>
-              ))}
+              ) : <>
+                <p><b>{t.free}</b></p>
+                <div className="actions">
+                  <Link className="btn" href={`/${lang}/protection/`}>{t.guides}</Link>
+                  <a className="btn btn--sos" href={program} target="_blank" rel="noreferrer noopener">{t.program}</a>
+                  {stop === "fan" && <a className="btn btn--dark" href={site.channel} target="_blank" rel="noreferrer noopener">{t.openChannel}</a>}
+                </div>
+                <button type="button" className="back" onClick={() => go(at, true)}>{t.change}</button>
+              </>}
+            </> : <>
+              {q && <>
+                <h3 ref={heading} tabIndex={-1}>{q.title}</h3>
+                <div className="choice">
+                  {options.map((o, i) => (
+                    <button key={o.id} type="button" aria-pressed={picked[at] === o.id} onClick={() => answer(o)}>
+                      {q.options[i]}
+                    </button>
+                  ))}
+                </div>
+              </>}
+
+              {at === "proof" && <>
+                <h3 ref={heading} tabIndex={-1}>{t.proofTitle}</h3>
+                <p>{t.proofText}</p>
+                {chips(allProofs, proofs, setProofs)}
+                <div className="quiz__nav">
+                  <button type="button" className="btn" disabled={!proofs.length} onClick={next}>{t.next}</button>
+                  <button type="button" className="back" onClick={() => { setProofs([]); setBack(false); setStop("noProof"); track("apply_stop", { step: at }); }}>{t.noAccount}</button>
+                </div>
+              </>}
+
+              {at === "links" && (
+                <form onSubmit={(e) => { e.preventDefault(); if (linksReady) next(); }}>
+                  <h3 ref={heading} tabIndex={-1}>{invited ? t.whoInvited : t.giveLinks}</h3>
+                  {invited && input("inviter", t.inviter, inviter, setInviter)}
+                  {invited && input("page", t.page, page, setPage)}
+                  {!invited && proofs.map((p, i) => input(`link${i}`, p, links[p] ?? "", (v) => setLinks({ ...links, [p]: v })))}
+                  {input("nick", t.nick, nick, setNick)}
+                  <button className="btn" disabled={!linksReady}>{t.next}</button>
+                </form>
+              )}
+
+              {at === "letter" && <>
+                <h3 ref={heading} tabIndex={-1}>{t.sendTitle}</h3>
+                <p>{t.form.check}</p>
+                <p><b>{t.real}</b></p>
+                <label className="check check--oath">
+                  <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
+                  <span>{t.oath}</span>
+                </label>
+                <div className="actions">
+                  {pledge ? <>
+                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(draft); }}>{t.send}</a>
+                    <a className="btn btn--mail" href={mailto(t.form.subject, draft)} onClick={() => { setWay("mail"); copy(draft); }}>{t.form.mail}</a>
+                  </> : <>
+                    <button type="button" className="btn btn--send" disabled>{t.send}</button>
+                    <button type="button" className="btn btn--mail" disabled>{t.form.mail}</button>
+                  </>}
+                </div>
+                <p role="status" className="quiz__hint">
+                  {sent === "ok" && (way === "mail" ? put(t.form.mailOk, APPLY_MAIL) : t.ok)}
+                  {sent === "manual" && (way === "mail" ? `${t.manual} ${APPLY_MAIL}` : t.manual)}
+                </p>
+              </>}
+
+              {index > 0 && <button type="button" className="back quiz__back" onClick={() => go(steps[index - 1], true)}>{t.back}</button>}
+            </>}
+          </div>
+        </div>
+
+        <aside className="sheet" aria-label={t.form.sheet}>
+          <div className="sheet__head">
+            <div>
+              <p className="sheet__org">{site.name}</p>
+              <p className="sheet__title">{t.form.sheet}</p>
             </div>
-          </>}
-
-          {at === "proof" && <>
-            <h2 ref={heading} tabIndex={-1}>{t.proofTitle}</h2>
-            <p>{t.proofText}</p>
-            {chips(allProofs, proofs, setProofs)}
-            <div className="quiz__nav">
-              <button type="button" className="btn" disabled={!proofs.length} onClick={next}>{t.next}</button>
-              <button type="button" className="back" onClick={() => { setProofs([]); setBack(false); setStop("noProof"); track("apply_stop", { step: at }); }}>{t.noAccount}</button>
-            </div>
-          </>}
-
-          {at === "links" && (
-            <form onSubmit={(e) => { e.preventDefault(); if (linksReady) next(); }}>
-              <h2 ref={heading} tabIndex={-1}>{invited ? t.whoInvited : t.giveLinks}</h2>
-              {invited && input("inviter", t.inviter, inviter, setInviter)}
-              {invited && input("page", t.page, page, setPage)}
-              {!invited && proofs.map((p, i) => input(`link${i}`, p, links[p] ?? "", (v) => setLinks({ ...links, [p]: v })))}
-              {input("nick", t.nick, nick, setNick)}
-              <button className="btn" disabled={!linksReady}>{t.next}</button>
-            </form>
-          )}
-
-          {at === "letter" && <>
-            <h2 ref={heading} tabIndex={-1}>{t.sendTitle}</h2>
-            <p>{t.sendText}</p>
-            <textarea ref={box} className="quiz__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
+            <Heart progress={index / (steps.length - 1)} mood={stop ? "stop" : done ? "done" : "go"} />
+          </div>
+          {done ? (
+            <textarea ref={box} className="sheet__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
               aria-label={t.letterLabel} rows={14} spellCheck={false} />
-            <p><b>{t.real}</b></p>
-            <label className="check check--oath">
-              <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
-              <span>{t.oath}</span>
-            </label>
-            {pledge
-              ? <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}>{t.send}</a>
-              : <button type="button" className="btn btn--send" disabled>{t.send}</button>}
-            <p role="status" className="quiz__hint">
-              {sent === "ok" && t.ok}
-              {sent === "manual" && t.manual}
-            </p>
-          </>}
-
-          {index > 0 && <button type="button" className="back quiz__back" onClick={() => go(steps[index - 1], true)}>{t.back}</button>}
-        </>}
+          ) : (
+            <ul>
+              {rows.map(({ id, step, label, value }) => {
+                const open = stop !== "young" && steps.indexOf(step) <= reach;
+                const now = step === at;
+                const line = <>
+                  <span className="sheet__label">{label}</span>
+                  <span className="sheet__value">{value && <b key={step === "links" ? id : value}>{value}</b>}</span>
+                </>;
+                return (
+                  <li key={id} data-now={now || undefined}>
+                    {open && (!now || stop)
+                      ? <button type="button" title={t.change} onClick={() => go(step, true)}>{line}</button>
+                      : <div>{line}</div>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </aside>
       </div>
     </div>
   );

@@ -697,6 +697,17 @@ const en: Dict = {
   },
 
   builder: {
+    form: {
+      title: "Membership application",
+      lead: "This is how you become a member of Gay Creator Network. We check everyone to keep outsiders away from our members.",
+      stages: ["Answer the questions", "Send your application by Telegram or email", "We check it"],
+      sheet: "Your application",
+      rows: { age: "Age", role: "Work", closed: "Exclusive content", invite: "Invitation", proof: "Verification", links: "Pages", nick: "Name" },
+      check: "Read the letter and edit it if needed. Then confirm the details and choose where to send it.",
+      mail: "Send by email",
+      mailOk: "Letter copied. If the email opened empty, paste it there. Address: {}",
+      subject: "Membership application",
+    },
     questions: {
       age: { title: "Are you 18 or older?", options: ["Yes", "No"] },
       role: {
@@ -798,25 +809,24 @@ const en: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA).",
-          "The Association is a voluntary unincorporated association of individuals, established by the mutual consent of its members.",
+          "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code.",
           "The purpose of the Association is to protect the rights and legitimate interests of its members, to conduct collective advocacy, and to counter discrimination and unlawful restrictions on professional and public activity.",
+          "The Association is a legal entity separate from its members. Membership alone does not make a member liable for the Association’s obligations.",
+          "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members and no dues are mandatory.",
         ],
       },
       {
-        title: "Legal basis",
+        title: "Rights of the Association",
         items: [
-          "The legal and organizational model of the Association is based on Chapter 252 of the Texas Business Organizations Code (Unincorporated Nonprofit Associations).",
-          "Pursuant to § 252.007(a), the Association may, in its own name, institute, defend, intervene in and participate in judicial, administrative and other governmental proceedings.",
-          "Pursuant to § 252.007(b), the Association may assert claims in its own name on behalf of its members.",
-        ],
-      },
-      {
-        title: "Nonprofit character",
-        items: [
-          "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members.",
-          "No mandatory membership dues are imposed.",
-          "Membership does not entail the transfer to the Association of members’ exclusive economic rights in the results of their intellectual activity.",
+          "Sue and defend itself in court in its own name. Take part in judicial, administrative and other governmental proceedings, arbitration and mediation.",
+          "Represent the interests of its members by asserting claims on their behalf in its own name.",
+          "Own property: acquire, hold, encumber and transfer real and personal property in its own name, and receive it under a contract, will or trust.",
+          "Assert property claims: enforce contracts and recover damages.",
+          "Recover in U.S. federal court three times the damage that organized crime has caused to its business or property.",
+          "Report crimes to the police, district attorneys, the Attorney General of Texas, the FBI and the U.S. Department of Justice. Retaliation for giving law enforcement truthful information about a federal offense is punishable by up to 10 years in prison.",
+          "Petition the U.S. Congress and the U.S. Department of State in defense of democracy, human rights and freedom of association.",
+          "Join forces with other nonprofits and act together with them.",
+          "Move to dismiss lawsuits filed in response to its speech, petitions to the authorities or association.",
         ],
       },
       {
@@ -825,6 +835,7 @@ const en: Dict = {
           "Membership in the Association is voluntary.",
           "Membership is founded on the principles of equality, organizational autonomy and internal self-governance.",
           "Disciplinary matters are subject to due process. Decisions may be appealed.",
+          "Membership does not entail the transfer to the Association of members’ exclusive economic rights in the results of their intellectual activity.",
         ],
       },
       {
@@ -833,14 +844,9 @@ const en: Dict = {
           "Collective protection of members’ legitimate interests and preparation of petitions and statements.",
           "Engagement with public authorities, international organizations, professional associations and private entities.",
           "Documentation of rights violations and coordination of human rights initiatives.",
-        ],
-      },
-      {
-        title: "DMCA agent",
-        items: [
           "The Association is the authorized DMCA agent for all of its members and, under the agreements concluded with them, for external partners.",
           "Under 17 U.S.C. § 512(c)(3), the Association is entitled to send notices of claimed infringement on behalf of the rights holder and to demand that material be removed or access to it disabled.",
-          "The Association represents its members and partners before online platforms, hosting providers, search engines and other service providers. Exclusive rights remain with the rights holder.",
+          "The Association represents its members and partners before online platforms, hosting providers, search engines and other service providers.",
         ],
       },
       {
@@ -853,7 +859,7 @@ const en: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
     countries: ["France", "England and Wales", "Germany", "Spain", "Netherlands"],
     acts: [
       "Universal Declaration of Human Rights, Art. 20",

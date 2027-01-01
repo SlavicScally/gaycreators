@@ -697,6 +697,17 @@ const nl: Dict = {
   },
 
   builder: {
+    form: {
+      title: "Lid worden",
+      lead: "Zo word je lid van Gay Creator Network. We controleren iedereen, zodat er geen vreemden tussen de leden komen.",
+      stages: ["Beantwoord de vragen", "Stuur je aanmelding via Telegram of e-mail", "Wij controleren die"],
+      sheet: "Jouw aanmelding",
+      rows: { age: "Leeftijd", role: "Werk", closed: "Exclusieve content", invite: "Uitnodiging", proof: "Verificatie", links: "Pagina’s", nick: "Naam" },
+      check: "Lees de brief en pas die zo nodig aan. Bevestig daarna de gegevens en kies waar je de brief heen stuurt.",
+      mail: "Via e-mail versturen",
+      mailOk: "Brief gekopieerd. Is de e-mail leeg, plak de brief er dan in. Adres: {}",
+      subject: "Aanmelding als lid",
+    },
     questions: {
       age: { title: "Ben je 18 jaar of ouder?", options: ["Ja", "Nee"] },
       role: {
@@ -798,25 +809,24 @@ const nl: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA).",
-          "De Vereniging is een vrijwillig samenwerkingsverband van natuurlijke personen zonder oprichting als vennootschap, tot stand gekomen met wederzijdse instemming van de leden.",
+          "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties.",
           "De Vereniging heeft tot doel de rechten en gerechtvaardigde belangen van haar leden te beschermen, collectieve belangen te behartigen en discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten tegen te gaan.",
+          "De Vereniging is een zelfstandig rechtssubject, los van haar leden. Lidmaatschap alleen maakt een lid niet aansprakelijk voor verplichtingen van de Vereniging.",
+          "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld en er is geen verplichte contributie.",
         ],
       },
       {
-        title: "Rechtsgrondslag",
+        title: "Rechten van de Vereniging",
         items: [
-          "Het juridische en organisatorische model van de Vereniging is gebaseerd op hoofdstuk 252 van het Texaanse wetboek voor organisaties (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
-          "Op grond van § 252.007(a) kan de Vereniging op eigen naam gerechtelijke, bestuurlijke en andere overheidsprocedures instellen, daarin tussenkomen, daaraan deelnemen en daarin verweer voeren.",
-          "Op grond van § 252.007(b) kan de Vereniging op eigen naam vorderingen instellen in het belang van haar leden.",
-        ],
-      },
-      {
-        title: "Niet-commercieel karakter",
-        items: [
-          "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld.",
-          "Er wordt geen verplichte contributie geheven.",
-          "Het lidmaatschap houdt geen overdracht aan de Vereniging in van de exclusieve exploitatierechten van leden op de resultaten van hun intellectuele werk.",
+          "Op eigen naam procederen en zich in rechte verdedigen. Deelnemen aan gerechtelijke, bestuurlijke en andere overheidsprocedures, arbitrage en mediation.",
+          "De belangen van haar leden vertegenwoordigen: op eigen naam vorderingen instellen om hen te beschermen.",
+          "Eigendom bezitten: onroerende en roerende zaken op eigen naam verwerven, bezwaren en overdragen, en deze ontvangen via een overeenkomst, testament of trust.",
+          "Vermogensrechtelijke vorderingen instellen: nakoming van overeenkomsten en schadevergoeding afdwingen.",
+          "Bij een Amerikaanse federale rechtbank driemaal de schade vorderen die de georganiseerde misdaad aan haar activiteiten of eigendom heeft toegebracht.",
+          "Aangifte doen van misdrijven bij de politie, districtsaanklagers, de procureur-generaal van Texas, de FBI en het Amerikaanse ministerie van Justitie. Op vergelding voor het geven van waarheidsgetrouwe informatie aan opsporingsdiensten over een federaal misdrijf staat tot 10 jaar cel.",
+          "Zich tot het Congres en het ministerie van Buitenlandse Zaken van de VS wenden ter verdediging van democratie, mensenrechten en vrijheid van vereniging.",
+          "Zich met andere ngo’s verenigen en samen met hen optreden.",
+          "Verzoeken om afwijzing van rechtszaken die zijn aangespannen als reactie op haar uitingen, verzoeken aan de overheid of vereniging.",
         ],
       },
       {
@@ -825,6 +835,7 @@ const nl: Dict = {
           "Het lidmaatschap van de Vereniging is vrijwillig.",
           "Het lidmaatschap berust op de beginselen van gelijkheid, organisatorische autonomie en intern zelfbestuur.",
           "Tuchtzaken worden volgens een behoorlijke procedure behandeld. Tegen genomen besluiten staat beroep open.",
+          "Het lidmaatschap houdt geen overdracht aan de Vereniging in van de exclusieve exploitatierechten van leden op de resultaten van hun intellectuele werk.",
         ],
       },
       {
@@ -833,14 +844,9 @@ const nl: Dict = {
           "Collectieve bescherming van de gerechtvaardigde belangen van de leden en het opstellen van verzoeken en verklaringen.",
           "Contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen.",
           "Documentatie van rechtenschendingen en coördinatie van mensenrechteninitiatieven.",
-        ],
-      },
-      {
-        title: "DMCA-agent",
-        items: [
           "De Vereniging is de gemachtigde DMCA-agent van al haar leden en, op grond van de met hen gesloten overeenkomsten, van externe partners.",
           "Op grond van 17 U.S.C. § 512(c)(3) is de Vereniging bevoegd om namens de rechthebbende kennisgevingen van auteursrechtinbreuk te versturen en te eisen dat materiaal wordt verwijderd of de toegang ertoe wordt geblokkeerd.",
-          "De Vereniging vertegenwoordigt haar leden en partners bij onlineplatforms, hostingproviders, zoekmachines en andere dienstverleners. De exclusieve rechten blijven bij de rechthebbende.",
+          "De Vereniging vertegenwoordigt haar leden en partners bij onlineplatforms, hostingproviders, zoekmachines en andere dienstverleners.",
         ],
       },
       {
@@ -853,7 +859,7 @@ const nl: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
     countries: ["Frankrijk", "Engeland en Wales", "Duitsland", "Spanje", "Nederland"],
     acts: [
       "Universele Verklaring van de Rechten van de Mens, art. 20",

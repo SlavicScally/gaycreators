@@ -697,6 +697,17 @@ const de: Dict = {
   },
 
   builder: {
+    form: {
+      title: "Aufnahmeantrag",
+      lead: "So wirst du Mitglied im Gay Creator Network. Wir prüfen alle, damit keine Fremden unter die Mitglieder geraten.",
+      stages: ["Beantworte die Fragen", "Schick den Antrag per Telegram oder E-Mail", "Wir prüfen ihn"],
+      sheet: "Dein Antrag",
+      rows: { age: "Alter", role: "Tätigkeit", closed: "Exklusive Inhalte", invite: "Einladung", proof: "Verifizierung", links: "Seiten", nick: "Name" },
+      check: "Lies den Brief und ändere ihn bei Bedarf. Bestätige dann die Angaben und wähl, wohin du ihn schickst.",
+      mail: "Per E-Mail senden",
+      mailOk: "Brief kopiert. Falls die E-Mail leer ist, füg ihn dort ein. Adresse: {}",
+      subject: "Aufnahmeantrag",
+    },
     questions: {
       age: { title: "Bist du mindestens 18?", options: ["Ja", "Nein"] },
       role: {
@@ -798,25 +809,24 @@ const de: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA).",
-          "Die Vereinigung ist ein freiwilliger, nicht als Körperschaft eingetragener Zusammenschluss natürlicher Personen, gegründet im gegenseitigen Einvernehmen der Mitglieder.",
+          "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen.",
           "Zweck der Vereinigung sind der Schutz der Rechte und berechtigten Interessen ihrer Mitglieder, die kollektive Interessenvertretung sowie das Vorgehen gegen Diskriminierung und rechtswidrige Einschränkungen beruflicher und gesellschaftlicher Tätigkeit.",
+          "Die Vereinigung ist ein eigenständiges Rechtssubjekt, getrennt von ihren Mitgliedern. Die Mitgliedschaft allein begründet keine Haftung für Verbindlichkeiten der Vereinigung.",
+          "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke. Gewinne werden nicht an Mitglieder ausgeschüttet, Pflichtbeiträge gibt es nicht.",
         ],
       },
       {
-        title: "Rechtsgrundlage",
+        title: "Rechte der Vereinigung",
         items: [
-          "Das rechtliche und organisatorische Modell der Vereinigung beruht auf Kapitel 252 des texanischen Gesetzbuchs über Organisationen (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
-          "Gemäß § 252.007(a) kann die Vereinigung im eigenen Namen gerichtliche, behördliche und andere staatliche Verfahren einleiten, ihnen beitreten, sich an ihnen beteiligen und sich in ihnen verteidigen.",
-          "Gemäß § 252.007(b) kann die Vereinigung im eigenen Namen Ansprüche im Interesse ihrer Mitglieder geltend machen.",
-        ],
-      },
-      {
-        title: "Nichtkommerzieller Charakter",
-        items: [
-          "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke. Gewinne werden nicht an Mitglieder ausgeschüttet.",
-          "Verpflichtende Mitgliedsbeiträge werden nicht erhoben.",
-          "Mit der Mitgliedschaft ist keine Übertragung der ausschließlichen Verwertungsrechte der Mitglieder an den Ergebnissen ihrer geistigen Tätigkeit auf die Vereinigung verbunden.",
+          "Im eigenen Namen klagen und sich vor Gericht verteidigen. Sich an gerichtlichen, behördlichen und anderen staatlichen Verfahren, an Schiedsverfahren und Mediation beteiligen.",
+          "Die Interessen der Mitglieder vertreten: im eigenen Namen Ansprüche zu ihrem Schutz geltend machen.",
+          "Eigentum besitzen: unbewegliches und bewegliches Vermögen im eigenen Namen erwerben, belasten und veräußern sowie durch Vertrag, Testament oder aus einem Trust erhalten.",
+          "Vermögensansprüche geltend machen: die Erfüllung von Verträgen und Schadensersatz durchsetzen.",
+          "Vor einem US-Bundesgericht das Dreifache des Schadens einklagen, den organisierte Kriminalität ihrer Tätigkeit oder ihrem Vermögen zugefügt hat.",
+          "Straftaten bei Polizei, Bezirksstaatsanwaltschaften, der Generalstaatsanwaltschaft von Texas, dem FBI und dem Justizministerium der Vereinigten Staaten anzeigen. Auf Vergeltung für wahrheitsgemäße Angaben gegenüber Strafverfolgern über eine Bundesstraftat stehen bis zu 10 Jahre Haft.",
+          "Sich zum Schutz von Demokratie, Menschenrechten und Vereinigungsfreiheit an den Kongress und das Außenministerium der Vereinigten Staaten wenden.",
+          "Sich mit anderen NGOs zusammenschließen und gemeinsam mit ihnen handeln.",
+          "Die Abweisung von Klagen beantragen, die als Reaktion auf ihre Äußerungen, ihre Eingaben an Behörden oder ihren Zusammenschluss erhoben wurden.",
         ],
       },
       {
@@ -825,6 +835,7 @@ const de: Dict = {
           "Die Mitgliedschaft in der Vereinigung ist freiwillig.",
           "Die Mitgliedschaft beruht auf den Grundsätzen der Gleichberechtigung, der organisatorischen Autonomie und der inneren Selbstverwaltung.",
           "Disziplinarfragen werden in einem ordnungsgemäßen Verfahren behandelt. Getroffene Entscheidungen sind anfechtbar.",
+          "Mit der Mitgliedschaft ist keine Übertragung der ausschließlichen Verwertungsrechte der Mitglieder an den Ergebnissen ihrer geistigen Tätigkeit auf die Vereinigung verbunden.",
         ],
       },
       {
@@ -833,14 +844,9 @@ const de: Dict = {
           "Kollektiver Schutz der berechtigten Interessen der Mitglieder sowie Ausarbeitung von Eingaben und Erklärungen.",
           "Zusammenarbeit mit Behörden, internationalen Organisationen, Berufsverbänden und privaten Akteuren.",
           "Dokumentation von Rechtsverletzungen und Koordination von Menschenrechtsinitiativen.",
-        ],
-      },
-      {
-        title: "DMCA-Agent",
-        items: [
           "Die Vereinigung ist bevollmächtigter DMCA-Agent aller ihrer Mitglieder sowie, auf Grundlage der mit ihnen geschlossenen Verträge, externer Partner.",
           "Gemäß 17 U.S.C. § 512(c)(3) ist die Vereinigung berechtigt, im Namen des Rechteinhabers Meldungen über Urheberrechtsverletzungen zu versenden und die Entfernung von Inhalten oder die Sperrung des Zugangs zu ihnen zu verlangen.",
-          "Die Vereinigung vertritt ihre Mitglieder und Partner gegenüber Online-Plattformen, Hosting-Anbietern, Suchmaschinen und anderen Diensteanbietern. Die ausschließlichen Rechte verbleiben beim Rechteinhaber.",
+          "Die Vereinigung vertritt ihre Mitglieder und Partner gegenüber Online-Plattformen, Hosting-Anbietern, Suchmaschinen und anderen Diensteanbietern.",
         ],
       },
       {
@@ -853,7 +859,7 @@ const de: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
     countries: ["Frankreich", "England und Wales", "Deutschland", "Spanien", "Niederlande"],
     acts: [
       "Allgemeine Erklärung der Menschenrechte, Art. 20",

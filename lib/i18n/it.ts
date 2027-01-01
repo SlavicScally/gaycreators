@@ -697,6 +697,17 @@ const it: Dict = {
   },
 
   builder: {
+    form: {
+      title: "Richiesta di adesione",
+      lead: "Così si entra in Gay Creator Network. Verifichiamo ogni persona per tenere gli estranei lontani dai membri.",
+      stages: ["Rispondi alle domande", "Invia la richiesta via Telegram o email", "La verifichiamo"],
+      sheet: "La tua richiesta",
+      rows: { age: "Età", role: "Attività", closed: "Contenuti esclusivi", invite: "Invito", proof: "Verifica", links: "Pagine", nick: "Nome" },
+      check: "Leggi la lettera e correggila se serve. Poi conferma i dati e scegli dove inviarla.",
+      mail: "Invia via email",
+      mailOk: "Lettera copiata. Se l’email si è aperta vuota, incollala lì. Indirizzo: {}",
+      subject: "Richiesta di adesione",
+    },
     questions: {
       age: { title: "Hai almeno 18 anni?", options: ["Sì", "No"] },
       role: {
@@ -798,25 +809,24 @@ const it: Dict = {
       {
         title: "Status",
         items: [
-          "Gay Creator Network (di seguito «Associazione») è un’associazione internazionale indipendente senza scopo di lucro (Independent International Unincorporated Nonprofit Association, UNA).",
-          "L’Associazione è un’unione volontaria di persone fisiche, non costituita in società, istituita per mutuo consenso dei membri.",
+          "Gay Creator Network (di seguito «Associazione») è un’associazione internazionale indipendente senza scopo di lucro (Independent International Unincorporated Nonprofit Association, UNA). È istituita per mutuo consenso dei membri e opera in base al Capitolo 252 del Codice delle organizzazioni del Texas.",
           "L’Associazione ha per scopo la tutela dei diritti e degli interessi legittimi dei propri membri, l’advocacy collettiva e il contrasto della discriminazione e delle restrizioni illecite dell’attività professionale e pubblica.",
+          "L’Associazione è un soggetto di diritto autonomo, distinto dai suoi membri. La sola qualità di membro non comporta responsabilità per le obbligazioni dell’Associazione.",
+          "L’Associazione opera esclusivamente per fini non lucrativi. Non distribuisce utili tra i membri e non prevede quote obbligatorie.",
         ],
       },
       {
-        title: "Base giuridica",
+        title: "Diritti dell’Associazione",
         items: [
-          "Il modello giuridico e organizzativo dell’Associazione si fonda sul Capitolo 252 del Codice delle organizzazioni del Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
-          "Ai sensi del § 252.007(a), l’Associazione può, in nome proprio, promuovere procedimenti giudiziari, amministrativi e altri procedimenti pubblici, intervenirvi, parteciparvi e difendersi.",
-          "Ai sensi del § 252.007(b), l’Associazione può far valere pretese in nome proprio nell’interesse dei propri membri.",
-        ],
-      },
-      {
-        title: "Carattere non lucrativo",
-        items: [
-          "L’Associazione opera esclusivamente per fini non lucrativi. Non sono distribuiti utili tra i membri.",
-          "Non sono previste quote associative obbligatorie.",
-          "L’adesione non comporta il trasferimento all’Associazione dei diritti patrimoniali esclusivi dei membri sui risultati della loro attività intellettuale.",
+          "Agire e difendersi in giudizio in nome proprio. Partecipare a procedimenti giudiziari, amministrativi e altri procedimenti pubblici, ad arbitrati e mediazioni.",
+          "Rappresentare gli interessi dei membri: far valere pretese a loro tutela in nome proprio.",
+          "Possedere beni: acquistare, gravare e trasferire beni mobili e immobili in nome proprio e riceverli per contratto, testamento o trust.",
+          "Far valere pretese patrimoniali: ottenere l’adempimento dei contratti e il risarcimento dei danni.",
+          "Chiedere a un tribunale federale degli USA il triplo del danno causato dalla criminalità organizzata alla sua attività o ai suoi beni.",
+          "Denunciare reati alla polizia, alle procure distrettuali, alla Procura generale del Texas, all’FBI e al Dipartimento di Giustizia degli USA. Le ritorsioni contro chi fornisce alle forze dell’ordine informazioni veritiere su un reato federale sono punite con la reclusione fino a 10 anni.",
+          "Rivolgersi al Congresso e al Dipartimento di Stato degli USA in difesa della democrazia, dei diritti umani e della libertà di associazione.",
+          "Unirsi ad altre ONG e agire insieme a loro.",
+          "Chiedere il rigetto delle cause intentate in risposta alle sue dichiarazioni, alle sue istanze alle autorità o al suo associarsi.",
         ],
       },
       {
@@ -825,6 +835,7 @@ const it: Dict = {
           "L’adesione all’Associazione è volontaria.",
           "L’adesione si fonda sui principi di uguaglianza, autonomia organizzativa e autogoverno interno.",
           "Le questioni disciplinari sono esaminate nel rispetto del giusto procedimento. Le decisioni adottate sono impugnabili.",
+          "L’adesione non comporta il trasferimento all’Associazione dei diritti patrimoniali esclusivi dei membri sui risultati della loro attività intellettuale.",
         ],
       },
       {
@@ -833,14 +844,9 @@ const it: Dict = {
           "Tutela collettiva degli interessi legittimi dei membri e preparazione di istanze e dichiarazioni.",
           "Rapporti con autorità pubbliche, organizzazioni internazionali, associazioni professionali e soggetti privati.",
           "Documentazione delle violazioni dei diritti e coordinamento di iniziative per la difesa dei diritti umani.",
-        ],
-      },
-      {
-        title: "Agente DMCA",
-        items: [
           "L’Associazione è l’agente DMCA autorizzato di tutti i suoi membri e, in forza dei contratti stipulati con loro, dei partner esterni.",
           "Ai sensi del 17 U.S.C. § 512(c)(3), l’Associazione è legittimata a inviare, per conto del titolare dei diritti, notifiche di violazione del diritto d’autore e a esigere la rimozione dei materiali o la disabilitazione dell’accesso agli stessi.",
-          "L’Associazione rappresenta membri e partner presso piattaforme online, fornitori di hosting, motori di ricerca e altri prestatori di servizi. I diritti esclusivi restano in capo al titolare.",
+          "L’Associazione rappresenta membri e partner presso piattaforme online, fornitori di hosting, motori di ricerca e altri prestatori di servizi.",
         ],
       },
       {
@@ -853,7 +859,7 @@ const it: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
     countries: ["Francia", "Inghilterra e Galles", "Germania", "Spagna", "Paesi Bassi"],
     acts: [
       "Dichiarazione universale dei diritti umani, art. 20",

@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
-import { AUTHORITIES, FORMS, LAW } from "@/lib/law";
+import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
 
@@ -28,6 +28,18 @@ const Seal = () => (
     <text textAnchor="middle"><textPath href="#seal-bottom" startOffset="50%">TEXAS ★ USA</textPath></text>
   </svg>
 );
+
+// Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
+const NORMS: LawKey[][][] = [
+  [["una"], [], ["unaEntity"], []],
+  [
+    ["unaSue"], ["unaMembers"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
+    ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],
+  ],
+  [],
+  [[], [], [], [], ["dmca"], []],
+  [],
+];
 
 /** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
@@ -78,19 +90,23 @@ export default async function Legal() {
           </dl>
           <div className="legal__body">
             {org.sections.map(({ title, items }, i) => (
-              <details key={title} open={i === 0}>
+              <details key={title} open={i < 2}>
                 <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
                 {items.map((text, n) => (
                   <Fragment key={text}>
-                    <p><span>{i + 1}.{n + 1}</span>{text}</p>
-                    {i === 6 && n === 1 && (
+                    <div className="legal__item">
+                      <span>{i + 1}.{n + 1}</span>
+                      <p>{text}</p>
+                      {NORMS[i][n]?.length > 0 && <Ref to={NORMS[i][n]} />}
+                    </div>
+                    {i === 4 && n === 1 && (
                       <ul className="legal__list">
                         {FORMS.map(([lang, form, norm], k) => (
                           <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
                         ))}
                       </ul>
                     )}
-                    {i === 6 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                    {i === 4 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
                   </Fragment>
                 ))}
               </details>

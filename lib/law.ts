@@ -31,6 +31,7 @@ const eurLex = (id: string): Source => {
   };
 };
 
+const BOC = "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf";
 // Источники, на которые ссылается сайт: нормы права, правила площадок и исследования.
 const SOURCES = {
   udhr,
@@ -66,10 +67,18 @@ const SOURCES = {
   kz: { url: "https://www.azattyqasia.org/a/tokaev-podpisal-spornyy-zakonoproekt-o-zaprete-propagandy-lgbt-/33636497.html" },
   // Уголовные законы о публикации интимных материалов без согласия
   usNcii: { name: "47 U.S.C. § 223(h)", url: "https://www.law.cornell.edu/uscode/text/47/223" },
-  una: { name: "Texas Business Organizations Code, Chapter 252", url: "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf" },
-  texasFraud: { name: "Texas Business & Commerce Code, § 17.47", url: "https://texas.public.law/statutes/tex._bus._and_com._code_section_17.47" },
+  una: { name: "Texas Business Organizations Code, Chapter 252", url: BOC },
+  unaProperty: { name: "Texas Business Organizations Code, § 252.004", url: BOC },
+  unaEntity: { name: "Texas Business Organizations Code, § 252.006", url: BOC },
+  unaSue: { name: "Texas Business Organizations Code, § 252.007(a)", url: BOC },
+  unaMembers: { name: "Texas Business Organizations Code, § 252.007(b)", url: BOC },
+  texasPetition: { name: "Texas Constitution, Art. I, § 27", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.1.htm" },
+  texasSlapp: { name: "Texas Civil Practice & Remedies Code, § 27.003", url: "https://statutes.capitol.texas.gov/docs/CP/pdf/CP.27.pdf" },
+  usRicoSuit: { name: "18 U.S.C. § 1964(c)", url: "https://www.law.cornell.edu/uscode/text/18/1964" },
+  usRetaliation: { name: "18 U.S.C. § 1513(e)", url: "https://www.law.cornell.edu/uscode/text/18/1513" },
+  texasFraud: { name: "Texas Business & Commerce Code, § 17.47", url: "https://texas.public.law/statutes/tex._bus._and_com._code_section_17.47" },
   texasVictims: { name: "Texas Code of Criminal Procedure, Art. 56B.101", url: "https://texas.public.law/statutes/tex._code_of_crim._proc._article_56b.101" },
-  texasCharity: { name: "Texas Property Code, § 123.002", url: "https://texas.public.law/statutes/tex._prop._code_section_123.002" },
+  texasCharity: { name: "Texas Property Code, § 123.002", url: "https://texas.public.law/statutes/tex._prop._code_section_123.002" },
   usRights: { name: "18 U.S.C. § 241", url: "https://www.law.cornell.edu/uscode/text/18/241" },
   usRico: { name: "18 U.S.C. § 1962", url: "https://www.law.cornell.edu/uscode/text/18/1962" },
   usLaundering: { name: "18 U.S.C. § 1956", url: "https://www.law.cornell.edu/uscode/text/18/1956" },
