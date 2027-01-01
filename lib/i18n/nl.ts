@@ -262,6 +262,8 @@ const nl: Dict = {
       ic3: "Aangifte doen bij het IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Tekst van de digitaledienstenverordening",
+      dsaBodies: "Lijst van EU-geschilleninstanties",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const nl: Dict = {
       {
         title: "Mijn account is geblokkeerd",
         steps: [
-          ["Bewaar het bericht over de blokkade", "Noteer de datum, het zaaknummer, je saldo en je laatste berichten."],
-          ["Maak bezwaar", "Vraag welke regel is overtreden en met welk bericht. Schrijf kort en zonder verwijten."],
-          ["Eis je uitbetaling apart", "Verdiend geld en toegang tot je account zijn verschillende kwesties. Stel ze in aparte verzoeken aan de orde."],
-          ["Beroep je op EU-recht", "In de EU moet een platform een blokkade motiveren (artikel 17 van de digitaledienstenverordening). Alle platforms behalve de kleine moeten je klacht bovendien door een mens laten beoordelen (artikel 20)."],
+          ["Controleer of het bericht echt is", "Open geen links uit de e-mail. Ga zelf naar het platform, via de app of je eigen bladwijzer. Werkt je account gewoon, dan proberen oplichters met de e-mail je wachtwoord te krijgen."],
+          ["Bewaar het bericht over de blokkade", "Maak screenshots van het bericht en het inlogscherm. Noteer de datum, het zaaknummer, de genoemde reden en je laatste berichten."],
+          ["Download je uitbetalingsgeschiedenis", "Kun je nog inloggen, bewaar dan je saldo, de lijst met uitbetalingen en je belastingdocumenten. Lukt dat niet meer, verzamel dan bankafschriften en e-mails over overboekingen."],
+          ["Verzamel documenten die bij de reden passen", "Leeftijdscontrole mislukt: een geldig identiteitsbewijs. Vraag over iemand met wie je filmde: diens toestemming en leeftijdsbewijs. Auteursrechtklacht: de originele bestanden met opnamedatum. Upload documenten alleen via het formulier van het platform zelf."],
+          ["Maak bezwaar", "Vraag welke regel is overtreden en met welk bericht. Schrijf kort, zonder verwijten, en voeg je documenten toe. Antwoord in hetzelfde gesprek, zodat het zaaknummer behouden blijft."],
+          ["Vraag apart om je uitbetaling", "Toegang tot je account en verdiend geld zijn verschillende kwesties. Vraag in een tweede verzoek hoe hoog je saldo is, op grond van welke regel het wordt vastgehouden en wanneer het wordt uitbetaald."],
+          ["Beroep je op EU-recht", "Ben je in de EU, dan moet het platform uitleggen waarom het je account heeft gesloten of uitbetalingen heeft stopgezet: dat staat in artikel 17 van de digitaledienstenverordening. Volgens artikel 20 kun je het besluit minstens zes maanden gratis aanvechten bij het platform zelf, en software mag niet als enige over je klacht beslissen. Artikel 20 en 21 gelden niet voor kleine platforms."],
+          ["Afgewezen? Ga naar een onafhankelijke instantie", "Met artikel 21 van dezelfde wet kun je het geschil voorleggen aan een instantie die door een EU-land is gecertificeerd. Voor jou is dat gratis of kost het een symbolisch bedrag. Een besluit duurt meestal tot 90 dagen, in complexe zaken tot 180. Het is niet bindend voor het platform. Kijk in de lijst of de instantie geschillen met jouw platform behandelt."],
+          ["Vertel je abonnees waar ze je vinden", "Zet op je andere sociale media waar je nu publiceert. Open geen nieuw account op hetzelfde platform voordat je de regels over opnieuw registreren hebt gelezen: het kan gelden als omzeiling van de blokkade."],
         ],
         warn: "",
       },

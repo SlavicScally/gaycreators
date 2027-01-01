@@ -262,6 +262,8 @@ const it: Dict = {
       ic3: "Invia una denuncia all’IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Testo del Regolamento sui servizi digitali",
+      dsaBodies: "Elenco degli organismi UE",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const it: Dict = {
       {
         title: "Hanno bloccato il mio account",
         steps: [
-          ["Conserva l’avviso di blocco", "Annota data, numero della pratica, saldo e ultime pubblicazioni."],
-          ["Presenta ricorso", "Chiedi quale regola è stata violata e con quale pubblicazione. Scrivi in breve e senza accuse."],
-          ["Chiedi il pagamento a parte", "I soldi guadagnati e l’accesso all’account sono questioni diverse. Affrontale in richieste separate."],
-          ["Richiama la legge UE", "Nell’UE la piattaforma deve motivare il blocco (articolo 17 del Regolamento sui servizi digitali) e tutte, tranne le piccole, devono anche esaminare il reclamo con l’intervento di una persona (articolo 20)."],
+          ["Controlla che l’avviso sia autentico", "Non aprire i link nell’email. Vai tu sulla piattaforma, dall’app o dal tuo segnalibro. Se l’account funziona, l’email è una truffa per rubarti la password."],
+          ["Conserva l’avviso di blocco", "Fai screenshot dell’avviso e della schermata di accesso. Annota data, numero della pratica, motivo indicato e ultime pubblicazioni."],
+          ["Scarica lo storico dei pagamenti", "Se riesci ancora a entrare, salva saldo, elenco dei pagamenti e documenti fiscali. Se non riesci più, raccogli estratti conto ed email sui bonifici."],
+          ["Prepara i documenti in base al motivo", "Verifica dell’età non superata: un documento d’identità valido. Dubbi su chi ha girato con te: il suo consenso e la prova della sua età. Reclamo per copyright: i file originali con la data delle riprese. Carica i documenti solo dal modulo della piattaforma."],
+          ["Presenta ricorso", "Chiedi quale regola è stata violata e con quale pubblicazione. Scrivi in breve, senza accuse, e allega i documenti. Rispondi nella stessa conversazione per non perdere il numero della pratica."],
+          ["Chiedi il pagamento a parte", "L’accesso all’account e i soldi guadagnati sono questioni diverse. In una seconda richiesta chiedi a quanto ammonta il saldo, quale regola permette di trattenerlo e quando lo verseranno."],
+          ["Richiama la legge UE", "Se sei nell’UE, la piattaforma deve spiegare perché ha chiuso l’account o fermato i pagamenti: lo dice l’articolo 17 del Regolamento sui servizi digitali. L’articolo 20 ti dà almeno sei mesi per contestare gratis la decisione presso la piattaforma, e sul reclamo non può decidere solo un software. Gli articoli 20 e 21 non valgono per le piattaforme piccole."],
+          ["Se rifiutano, vai da un organismo indipendente", "L’articolo 21 della stessa legge ti permette di portare la controversia a un organismo certificato da un paese UE. Per te è gratis o ha un costo simbolico. La decisione arriva di solito entro 90 giorni, o entro 180 nei casi complessi. Non è vincolante per la piattaforma. Controlla nell’elenco se l’organismo accetta controversie con la tua."],
+          ["Di’ agli abbonati dove trovarti", "Scrivi sugli altri social dove pubblichi adesso. Non aprire un nuovo account sulla stessa piattaforma prima di leggere le sue regole sulle nuove iscrizioni: potrebbe essere considerato un modo per aggirare il blocco."],
         ],
         warn: "",
       },

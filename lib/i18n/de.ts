@@ -262,6 +262,8 @@ const de: Dict = {
       ic3: "Anzeige beim IC3 einreichen",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Text des Gesetzes über digitale Dienste",
+      dsaBodies: "Liste der EU-Streitbeilegungsstellen",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const de: Dict = {
       {
         title: "Mein Konto wurde gesperrt",
         steps: [
-          ["Sichere die Nachricht über die Sperre", "Notier Datum, Fallnummer, Guthaben und deine letzten Beiträge."],
-          ["Leg Widerspruch ein", "Frag, welche Regel durch welchen Beitrag verletzt wurde. Schreib kurz und ohne Vorwürfe."],
-          ["Fordere die Auszahlung getrennt", "Verdientes Geld und der Zugang zum Konto sind zwei verschiedene Fragen. Stell sie in getrennten Anfragen."],
-          ["Beruf dich auf EU-Recht", "In der EU muss die Plattform eine Sperre begründen (Artikel 17 des Gesetzes über digitale Dienste). Alle außer kleinen Plattformen müssen deine Beschwerde außerdem unter menschlicher Beteiligung prüfen (Artikel 20)."],
+          ["Prüf, ob die Nachricht echt ist", "Öffne keine Links aus der E-Mail. Geh selbst auf die Plattform, über die App oder dein eigenes Lesezeichen. Funktioniert dein Konto, wollen Betrüger mit der E-Mail an dein Passwort."],
+          ["Sichere die Nachricht über die Sperre", "Mach Screenshots von der Nachricht und vom Login-Bildschirm. Notier Datum, Fallnummer, genannten Grund und deine letzten Beiträge."],
+          ["Lade deine Auszahlungshistorie herunter", "Kommst du noch ins Konto, sichere Guthaben, Auszahlungsliste und Steuerunterlagen. Wenn nicht, sammle Kontoauszüge und E-Mails zu Überweisungen."],
+          ["Bereite Unterlagen passend zum Grund vor", "Altersprüfung nicht bestanden: ein gültiger Ausweis. Frage zu einem Drehpartner: seine Einwilligung und sein Altersnachweis. Urheberrechtsbeschwerde: Originaldateien mit Drehdatum. Lade Unterlagen nur über das Formular der Plattform selbst hoch."],
+          ["Leg Widerspruch ein", "Frag, welche Regel durch welchen Beitrag verletzt wurde. Schreib kurz und ohne Vorwürfe und häng deine Unterlagen an. Antworte im selben Verlauf, damit die Fallnummer erhalten bleibt."],
+          ["Fordere die Auszahlung getrennt", "Der Zugang zum Konto und dein verdientes Geld sind zwei verschiedene Fragen. Frag in einer zweiten Anfrage, wie hoch dein Guthaben ist, nach welcher Regel es einbehalten wird und wann es ausgezahlt wird."],
+          ["Beruf dich auf EU-Recht", "Bist du in der EU, muss die Plattform erklären, warum sie dein Konto geschlossen oder Auszahlungen gestoppt hat: Das steht in Artikel 17 des Gesetzes über digitale Dienste. Nach Artikel 20 kannst du die Entscheidung mindestens sechs Monate lang kostenlos bei der Plattform anfechten, und über deine Beschwerde darf nicht allein eine Software entscheiden. Für kleine Plattformen gelten Artikel 20 und 21 nicht."],
+          ["Abgelehnt? Geh zu einer unabhängigen Stelle", "Nach Artikel 21 desselben Gesetzes kannst du den Streit einer Stelle vorlegen, die ein EU-Land zertifiziert hat. Für dich ist das kostenlos oder kostet eine symbolische Gebühr. Die Entscheidung dauert in der Regel bis zu 90 Tage, in komplexen Fällen bis zu 180. Für die Plattform ist sie nicht bindend. Prüf in der Liste, ob die Stelle Fälle mit deiner Plattform annimmt."],
+          ["Sag deinen Abonnenten, wo sie dich finden", "Schreib in deinen anderen Netzwerken, wo du jetzt veröffentlichst. Eröffne auf derselben Plattform kein neues Konto, bevor du ihre Regeln zur erneuten Anmeldung gelesen hast: Es kann als Umgehung der Sperre gelten."],
         ],
         warn: "",
       },

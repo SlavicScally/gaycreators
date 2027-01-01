@@ -262,6 +262,8 @@ const pt: Dict = {
       ic3: "Fazer denúncia ao IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Texto do Regulamento dos Serviços Digitais",
+      dsaBodies: "Lista de órgãos da UE",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const pt: Dict = {
       {
         title: "Bloquearam minha conta",
         steps: [
-          ["Guarde o aviso de bloqueio", "Anote a data, o número do atendimento, o saldo e as últimas publicações."],
-          ["Entre com um recurso", "Pergunte qual regra foi violada e por qual publicação. Escreva pouco e sem acusações."],
-          ["Cobre o pagamento à parte", "O dinheiro ganho e o acesso à conta são questões diferentes. Trate delas em pedidos separados."],
-          ["Cite a lei da UE", "Na UE, a plataforma deve justificar o bloqueio (artigo 17 do Regulamento dos Serviços Digitais) e todas, exceto as pequenas, também devem analisar a reclamação com participação humana (artigo 20)."],
+          ["Confira se o aviso é verdadeiro", "Não abra os links do e-mail. Entre na plataforma por conta própria, pelo aplicativo ou pelo seu favorito. Se a conta funciona, o e-mail é um golpe para roubar sua senha."],
+          ["Guarde o aviso de bloqueio", "Tire prints do aviso e da tela de login. Anote a data, o número do atendimento, o motivo informado e as últimas publicações."],
+          ["Baixe o histórico de pagamentos", "Se ainda consegue entrar, salve o saldo, a lista de pagamentos e os documentos fiscais. Se não consegue mais, junte extratos bancários e e-mails sobre as transferências."],
+          ["Prepare os documentos de acordo com o motivo", "Falha na verificação de idade: um documento de identidade válido. Dúvida sobre quem gravou com você: o consentimento e a prova de idade da pessoa. Reclamação de direitos autorais: os arquivos originais com a data da gravação. Envie documentos só pelo formulário da própria plataforma."],
+          ["Entre com um recurso", "Pergunte qual regra foi violada e por qual publicação. Escreva pouco, sem acusações, e anexe os documentos. Responda na mesma conversa para não perder o número do atendimento."],
+          ["Cobre o pagamento à parte", "O acesso à conta e o dinheiro ganho são questões diferentes. Em um segundo pedido, pergunte qual é o seu saldo, qual regra permite retê-lo e quando ele será pago."],
+          ["Cite a lei da UE", "Se você está na UE, a plataforma deve explicar por que encerrou sua conta ou suspendeu os pagamentos: é o artigo 17 do Regulamento dos Serviços Digitais. O artigo 20 dá pelo menos seis meses para contestar a decisão de graça na própria plataforma, e um programa não pode decidir sozinho sobre a reclamação. Os artigos 20 e 21 não valem para plataformas pequenas."],
+          ["Recusaram? Procure um órgão independente", "O artigo 21 da mesma lei permite levar a disputa a um órgão certificado por um país da UE. Para você, é de graça ou custa um valor simbólico. A decisão costuma sair em até 90 dias, ou em até 180 nos casos complexos. Ela não obriga a plataforma. Veja na lista se o órgão aceita disputas com a sua."],
+          ["Diga aos assinantes onde encontrar você", "Avise nas outras redes onde você publica agora. Não abra outra conta na mesma plataforma antes de ler as regras dela sobre novo cadastro: isso pode ser visto como tentativa de burlar o bloqueio."],
         ],
         warn: "",
       },

@@ -262,6 +262,8 @@ const fr: Dict = {
       ic3: "Déposer une plainte à l’IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Texte du règlement sur les services numériques",
+      dsaBodies: "Liste des organismes de l’UE",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const fr: Dict = {
       {
         title: "Mon compte a été bloqué",
         steps: [
-          ["Conserve l’avis de blocage", "Note la date, le numéro de dossier, ton solde et tes dernières publications."],
-          ["Fais appel", "Demande quelle règle a été enfreinte et par quelle publication. Écris court, sans accuser."],
-          ["Réclame ton versement à part", "L’argent gagné et l’accès au compte sont deux questions différentes. Pose-les dans deux demandes séparées."],
-          ["Invoque le droit de l’UE", "Dans l’UE, la plateforme doit motiver le blocage (article 17 du règlement sur les services numériques) et toutes, sauf les petites, doivent aussi faire examiner ta réclamation avec intervention humaine (article 20)."],
+          ["Vérifie que l’avis est authentique", "N’ouvre pas les liens de l’e-mail. Va toi-même sur la plateforme, par l’application ou ton propre favori. Si ton compte fonctionne, l’e-mail est une arnaque pour voler ton mot de passe."],
+          ["Conserve l’avis de blocage", "Fais des captures de l’avis et de l’écran de connexion. Note la date, le numéro de dossier, le motif indiqué et tes dernières publications."],
+          ["Télécharge l’historique de tes versements", "Si tu peux encore te connecter, enregistre ton solde, la liste des versements et tes documents fiscaux. Sinon, rassemble tes relevés bancaires et les e-mails sur les virements."],
+          ["Prépare les documents selon le motif", "Vérification d’âge échouée : une pièce d’identité valide. Question sur un partenaire de tournage : son consentement et la preuve de son âge. Plainte pour droit d’auteur : les fichiers originaux avec la date de tournage. N’envoie ces documents que par le formulaire de la plateforme."],
+          ["Fais appel", "Demande quelle règle a été enfreinte et par quelle publication. Écris court, sans accuser, et joins tes documents. Réponds dans le même fil pour ne pas perdre le numéro de dossier."],
+          ["Réclame ton versement à part", "L’accès au compte et l’argent gagné sont deux questions différentes. Dans une seconde demande, demande le montant de ton solde, la règle qui permet de le retenir et la date du versement."],
+          ["Invoque le droit de l’UE", "Si tu es dans l’UE, la plateforme doit expliquer pourquoi elle a fermé ton compte ou arrêté tes versements : c’est l’article 17 du règlement sur les services numériques. L’article 20 te donne au moins six mois pour contester gratuitement la décision auprès de la plateforme, et un logiciel ne peut pas trancher seul. Les articles 20 et 21 ne s’appliquent pas aux petites plateformes."],
+          ["En cas de refus, saisis un organisme indépendant", "L’article 21 du même texte te permet de porter le litige devant un organisme certifié par un pays de l’UE. Pour toi, c’est gratuit ou à un tarif symbolique. La décision prend en général jusqu’à 90 jours, ou 180 pour un dossier complexe. Elle n’oblige pas la plateforme. Vérifie dans la liste que l’organisme traite les litiges avec la tienne."],
+          ["Dis à tes abonnés où te trouver", "Indique sur tes autres réseaux où tu publies maintenant. N’ouvre pas de nouveau compte sur la même plateforme avant d’avoir lu ses règles sur la réinscription : cela peut passer pour un contournement du blocage."],
         ],
         warn: "",
       },

@@ -262,6 +262,8 @@ const es: Dict = {
       ic3: "Presentar denuncia en IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Texto del Reglamento de Servicios Digitales",
+      dsaBodies: "Lista de organismos de la UE",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const es: Dict = {
       {
         title: "Han bloqueado mi cuenta",
         steps: [
-          ["Guarda el aviso de bloqueo", "Anota la fecha, el número de caso, el saldo y tus últimas publicaciones."],
-          ["Presenta un recurso", "Pregunta qué norma se incumplió y con qué publicación. Escribe breve y sin acusaciones."],
-          ["Reclama el pago por separado", "El dinero ganado y el acceso a la cuenta son asuntos distintos. Plantéalos en peticiones separadas."],
-          ["Cita la ley de la UE", "En la UE, la plataforma debe justificar el bloqueo (artículo 17 del Reglamento de Servicios Digitales) y todas, salvo las pequeñas, deben además revisar tu reclamación con intervención humana (artículo 20)."],
+          ["Comprueba que el aviso es auténtico", "No abras los enlaces del correo. Entra en la plataforma por tu cuenta, desde la aplicación o tu marcador. Si la cuenta funciona, el correo es una estafa para robarte la contraseña."],
+          ["Guarda el aviso de bloqueo", "Haz capturas del aviso y de la pantalla de acceso. Anota la fecha, el número de caso, el motivo indicado y tus últimas publicaciones."],
+          ["Descarga tu historial de pagos", "Si aún puedes entrar, guarda el saldo, la lista de pagos y los documentos fiscales. Si ya no puedes, reúne extractos bancarios y correos sobre las transferencias."],
+          ["Prepara los documentos según el motivo", "Verificación de edad fallida: un documento de identidad vigente. Dudas sobre alguien que grabó contigo: su consentimiento y la prueba de su edad. Reclamación de derechos de autor: los archivos originales con la fecha de grabación. Sube los documentos solo por el formulario de la propia plataforma."],
+          ["Presenta un recurso", "Pregunta qué norma se incumplió y con qué publicación. Escribe breve, sin acusaciones, y adjunta los documentos. Responde en la misma conversación para no perder el número de caso."],
+          ["Reclama el pago por separado", "El acceso a la cuenta y el dinero ganado son asuntos distintos. En una segunda petición, pregunta cuánto saldo tienes, qué norma permite retenerlo y cuándo lo pagarán."],
+          ["Cita la ley de la UE", "Si estás en la UE, la plataforma debe explicar por qué cerró tu cuenta o detuvo tus pagos: es el artículo 17 del Reglamento de Servicios Digitales. El artículo 20 te da al menos seis meses para reclamar gratis ante la propia plataforma, y tu reclamación no puede resolverla solo un programa. Los artículos 20 y 21 no se aplican a las plataformas pequeñas."],
+          ["Si te dicen que no, acude a un organismo independiente", "El artículo 21 de la misma ley te permite llevar el conflicto a un organismo certificado por un país de la UE. Para ti es gratis o tiene un coste simbólico. La decisión suele tardar hasta 90 días, o hasta 180 en casos complejos. No es vinculante para la plataforma. Comprueba en la lista si el organismo acepta conflictos con la tuya."],
+          ["Di a tus suscriptores dónde encontrarte", "Publica en tus otras redes dónde subes contenido ahora. No abras otra cuenta en la misma plataforma sin leer antes sus normas sobre nuevos registros: pueden considerarlo una forma de eludir el bloqueo."],
         ],
         warn: "",
       },

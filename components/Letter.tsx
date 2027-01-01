@@ -3,7 +3,8 @@
 import { useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 
-const LETTER = `Subject: Copyright infringement notice
+const LETTERS = {
+  takedown: `Subject: Copyright infringement notice
 
 Hello,
 
@@ -20,21 +21,59 @@ Name:
 Address:
 Phone:
 Email:
-Signature:`;
+Signature:`,
+  appeal: `Subject: Appeal against account suspension, case [number]
+
+Hello,
+
+My account [username] was suspended on [date]. I ask you to review this decision.
+
+Please tell me:
+1. Which rule was broken.
+2. Which post or action broke it.
+3. Whether the decision was made by automated means.
+
+My explanation: [two or three sentences]
+Attached documents: [list]
+
+[If you are in the EU, add:] Please send me the statement of reasons required by Article 17 of Regulation (EU) 2022/2065 (Digital Services Act) and treat this message as a complaint under Article 20.
+
+Please restore my account or send me a reasoned reply.
+
+Username:
+Email linked to the account:`,
+  payout: `Subject: Payout request for a suspended account, case [number]
+
+Hello,
+
+My account [username] was suspended on [date]. This request is only about my earnings. I have appealed the suspension separately.
+
+Please tell me:
+1. My current balance and any pending payouts.
+2. Which clause of your terms you rely on if you are holding this money.
+3. The date on which it will be paid.
+
+By my records, the amount due is [amount and currency]. My last payout was on [date].
+
+Username:
+Email linked to the account:`,
+};
+
+export type LetterId = keyof typeof LETTERS;
 
 type Text = Pick<Dict["guide"], "sample" | "copy" | "copied" | "manual">;
 
-export default function Letter({ t }: { t: Text }) {
+export default function Letter({ id, t }: { id: LetterId; t: Text }) {
   const [state, setState] = useState<"copy" | "copied" | "manual">("copy");
   return (
     <details className="sample">
       <summary>{t.sample}</summary>
-      <pre lang="en">{LETTER}</pre>
+      <pre lang="en">{LETTERS[id]}</pre>
       <button
         type="button"
         className="btn"
         onClick={() =>
-          navigator.clipboard.writeText(LETTER).then(
+          navigator.clipboard.writeText(LETTERS[id]).then(
             () => setState("copied"),
             () => setState("manual"),
           )

@@ -3,7 +3,7 @@ import { casePath } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
-import Letter from "./Letter";
+import Letter, { type LetterId } from "./Letter";
 
 type Text = Dict["guide"];
 type LinkId = keyof Text["links"];
@@ -19,16 +19,18 @@ const HREF: Record<Exclude<LinkId, "watermark">, string> = {
   ic3: URLS.ic3,
   pdc: URLS.pdc,
   nmhh: URLS.nmhh,
+  dsa: URLS.dsa,
+  dsaBodies: URLS.dsaBodies,
 };
 
 // Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases
-type Extra = { links?: LinkId[]; letter?: true };
+type Extra = { links?: LinkId[]; letter?: LetterId };
 const HOTLINES: LinkId[] = ["pdc", "nmhh"];
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [{}, {}, { links: ["telegram"], letter: true }, { links: ["telegramDsa"] }, { links: HOTLINES }, {}, { links: ["watermark"] }, {}],
+  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, {}, { links: ["watermark"] }, {}],
   // Выложили на другом сайте
-  [{}, { links: ["dmca"], letter: true }, {}, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, { links: ["klgates"] }],
+  [{}, { links: ["dmca"], letter: "takedown" }, {}, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, { links: ["klgates"] }],
   // Дипфейк
   [{}, {}, {}, { links: ["ncii"] }, { links: ["googleIntimate"] }, { links: [...HOTLINES, "klgates"] }],
   // Шантаж
@@ -36,7 +38,7 @@ const PLAN: Extra[][] = [
   // Раскрыли личность
   [{}, {}, {}, { links: ["nmhh"] }, {}],
   // Заблокировали аккаунт
-  [{}, {}, {}, {}],
+  [{}, {}, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
 ];
 
 export function Links({ to }: { to: [string, string][] }) {
@@ -78,7 +80,7 @@ export default function Guide({ lang, t, active }: { lang: Locale; t: Text; acti
                   <h3>{title}</h3>
                   <p>{how}</p>
                   {links && <Links to={links.map((id) => [t.links[id], id === "watermark" ? `/${lang}/protection/#prepare` : HREF[id]])} />}
-                  {letter && <Letter t={{ sample, copy, copied, manual }} />}
+                  {letter && <Letter id={letter} t={{ sample, copy, copied, manual }} />}
                 </div>
               </li>
             );

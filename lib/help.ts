@@ -9,6 +9,8 @@ export const URLS = {
   nmhh: "https://english.nmhh.hu/article/190112/Content_published_without_consent",
   pdc: "https://www.pointdecontact.net/signaler/",
   ic3: "https://www.ic3.gov/",
+  dsa: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+  dsaBodies: "https://digital-strategy.ec.europa.eu/en/policies/dsa-out-court-dispute-settlement",
   klgates: "https://www.cyberrightsproject.com/ContactUs.aspx",
   ccri: "https://cybercivilrights.org/professionals-helping-victims/",
   someturva: "https://www.someturva.fi/en-fi/",

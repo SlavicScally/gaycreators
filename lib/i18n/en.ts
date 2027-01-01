@@ -262,6 +262,8 @@ const en: Dict = {
       ic3: "File a report with IC3",
       pdc: "Point de Contact",
       nmhh: "NMHH",
+      dsa: "Text of the Digital Services Act",
+      dsaBodies: "List of EU dispute bodies",
     },
     cases: [
       {
@@ -329,10 +331,15 @@ const en: Dict = {
       {
         title: "My account was banned",
         steps: [
-          ["Save the ban notice", "Write down the date, the case number, your balance and your latest posts."],
-          ["File an appeal", "Ask which rule was broken and by which post. Keep it short, without accusations."],
-          ["Demand your payout separately", "Money you have earned and access to your account are different issues. Raise them in separate requests."],
-          ["Cite EU law", "In the EU a platform must give reasons for a ban (Article 17 of the Digital Services Act), and all but small platforms must also have a human involved in reviewing your complaint (Article 20)."],
+          ["Check that the notice is real", "Don’t open links in the email. Go to the platform yourself, through the app or your own bookmark. If your account works, the email is a scam to get your password."],
+          ["Save the ban notice", "Take screenshots of the notice and the login screen. Write down the date, the case number, the reason given and your latest posts."],
+          ["Download your payout history", "If you can still log in, save your balance, payout list and tax documents. If you can’t, collect bank statements and emails about transfers."],
+          ["Prepare documents that match the reason", "Failed age check: a valid ID. Question about a co-performer: their consent and proof of age. Copyright complaint: original files with the filming date. Upload documents only through the platform’s own form."],
+          ["File an appeal", "Ask which rule was broken and by which post. Keep it short, without accusations, and attach your documents. Reply in the same thread so the case number isn’t lost."],
+          ["Ask for your payout separately", "Access to your account and the money you have earned are different issues. In a second request, ask how much is on your balance, which rule allows them to hold it and when they will pay it."],
+          ["Cite EU law", "If you are in the EU, the platform must explain why it closed your account or stopped your payouts: that is Article 17 of the Digital Services Act. Article 20 gives you at least six months to challenge the decision within the platform for free, and software alone can’t decide your complaint. Articles 20 and 21 don’t apply to small platforms."],
+          ["Refused? Go to an independent body", "Article 21 of the same law lets you take the dispute to a body certified by an EU country. It is free for creators or costs a nominal fee. A decision usually takes up to 90 days, or up to 180 in complex cases. It is not binding on the platform. Check in the list whether the body takes disputes with your platform."],
+          ["Tell your subscribers where to find you", "Post on your other social media where you are publishing now. Don’t open a new account on the same platform until you have read its rules on registering again: it may be treated as evading the ban."],
         ],
         warn: "",
       },
