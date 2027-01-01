@@ -465,8 +465,8 @@ const es: Dict = {
     manual: "Selecciona el texto y cópialo a mano",
     form: "Abrir el formulario",
     notes: {
-      mastercard: "Adjunta tres avisos DMCA que ya hayas enviado al sitio, una captura del pago con el logotipo de Mastercard y una prueba de autoría.",
-      visa: "Pega el texto en Detailed Description of the Violation. Adjunta en PDF una captura del pago con el logotipo de Visa, la prueba de autoría, los avisos enviados y una declaración firmada.",
+      mastercard: "Adjunta una captura de la página de pago con el logotipo de Mastercard.",
+      visa: "Elige Consumer y luego Merchant Practices. Pega el texto en Comments. En Issuer Name escribe Not a cardholder.",
       unionpay: "En la página de contacto elige la región donde opera el pirata y envía el texto al correo de esa oficina. Adjunta una captura del pago con el logotipo de UnionPay.",
       bank: "Busca el correo en la web del banco, en Complaints, Fraud o Report abuse.",
       exchange: "Indica el número de tu denuncia policial. Con él, la plataforma congela el dinero a petición de los investigadores.",

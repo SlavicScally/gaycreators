@@ -465,8 +465,8 @@ const nl: Dict = {
     manual: "Selecteer de tekst en kopieer die zelf",
     form: "Formulier openen",
     notes: {
-      mastercard: "Voeg drie DMCA-meldingen toe die je al naar de site hebt gestuurd, een screenshot van de betaling met het Mastercard-logo en bewijs dat jij de maker bent.",
-      visa: "Plak de tekst in Detailed Description of the Violation. Voeg pdf’s toe: een screenshot van de betaling met het Visa-logo, bewijs dat jij de maker bent, de verstuurde meldingen en een ondertekende verklaring.",
+      mastercard: "Voeg een screenshot van de betaalpagina met het Mastercard-logo toe.",
+      visa: "Kies Consumer en daarna Merchant Practices. Plak de tekst in Comments. Vul bij Issuer Name in: Not a cardholder.",
       unionpay: "Kies op de contactpagina de regio waar de piraat actief is en stuur de tekst naar het e-mailadres van dat kantoor. Voeg een screenshot van de betaling met het UnionPay-logo toe.",
       bank: "Zoek het e-mailadres op de site van de bank onder Complaints, Fraud of Report abuse.",
       exchange: "Vermeld het nummer van je aangifte. Daarmee bevriest de beurs het geld op verzoek van de recherche.",

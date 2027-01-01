@@ -20,17 +20,19 @@ const bank = (kind: Kind): Desk => ({ label: "bank", note: "bank", letter: L.pay
 
 /** Переводы на счёт: для шантажа, где карт и продавца нет */
 export const transfers = (kind: Kind): Desk[] => [
-  pay("PayPal", "paypal", kind, { form: "https://www.paypal.com/us/cshelp/aupviolation" }),
+  pay("PayPal", "paypal", kind, { form: "https://www.paypal.com/ie/cshelp/aupviolation" }),
   pay("Wise", "wise", kind, { to: "scamreport@wise.com" }),
   pay("Revolut", "revolut", kind, { to: "report-fraud@revolut.com" }),
   bank(kind),
 ];
 
+// Только каналы для незаконных операций. Формы об авторских правах не подходят: там требуют DMCA-жалобы и доказательства авторства.
+// bram@mastercard.com: адрес для всех незаконных операций, кроме пиратства, из формы Mastercard для правоохранительных органов.
 export const cards = (kind: Kind): Desk[] => [
-  pay("Mastercard", "mastercard", kind, { to: "ipinquiries@mastercard.com", form: "https://www.mastercard.com/us/en/anti-piracy-policy.html", note: "mastercard" }),
-  pay("Visa", "visa", kind, { form: "https://usa.visa.com/Forms/report-ip-abuse-form.html", note: "visa" }),
+  pay("Mastercard", "mastercard", kind, { to: "bram@mastercard.com", note: "mastercard" }),
+  pay("Visa", "visa", kind, { form: "https://usa.visa.com/Forms/contact-us-form.html", note: "visa" }),
   pay("UnionPay", "unionpay", kind, { form: "https://www.unionpayintl.com/en/aboutUs/companyProfile/contactUs/", note: "unionpay" }),
-  pay("Stripe", "stripe", kind, { to: "complaints@stripe.com", form: "https://support.stripe.com/ip-notice-case-request" }),
+  pay("Stripe", "stripe", kind, { to: "complaints@stripe.com", form: "https://stripe.com/complaints" }),
   ...transfers(kind),
 ];
 

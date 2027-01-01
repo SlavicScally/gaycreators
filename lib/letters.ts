@@ -5,7 +5,7 @@
 export type Kind = "leak" | "deepfake" | "threat" | "doxxing";
 
 const WHAT: Record<Kind, string> = {
-  leak: "stolen pornography: my recordings, published and sold without my consent",
+  leak: "illegal pornography: intimate recordings of me, published and sold without my consent",
   deepfake: "sexual deepfakes of me, made and published without my consent",
   threat: "blackmail: I am being threatened with publication of my intimate recordings unless I pay",
   doxxing: "my personal data, published without my consent to harm me",
@@ -16,8 +16,10 @@ const CRIME: Record<Kind, string> = {
   threat: "Blackmail is a crime (18 U.S.C. § 875(d)). Threatening to publish intimate recordings is a crime too (47 U.S.C. § 223(h)).",
   doxxing: "[If intimate material was published:] This is a crime under 47 U.S.C. § 223(h).\n[If money is demanded:] This is a crime under 18 U.S.C. § 875(d).",
 };
-// Дипфейка нет в перечне преступлений, с которых начинается отмывание (18 U.S.C. § 1956(c)(7)), поэтому там только соучастие
-const LAUNDERING = (kind: Kind) => kind === "deepfake"
+// Платёжным системам, банкам и биржам пишем о порно без согласия, а не о пиратстве: авторство доказывать не нужно
+const NO_CONSENT: Record<Kind, string> = { ...CRIME, leak: "Publishing intimate recordings without consent is a crime (47 U.S.C. § 223(h))." };
+// Дипфейка и слива нет в перечне преступлений, с которых начинается отмывание (18 U.S.C. § 1956(c)(7)), поэтому там только соучастие
+const LAUNDERING = (kind: Kind) => kind === "deepfake" || kind === "leak"
   ? "involves your company in the crime (18 U.S.C. § 2)"
   : "involves your company in the crime and in laundering its proceeds (18 U.S.C. §§ 2, 1956)";
 
@@ -55,12 +57,11 @@ export const payments = (to: string, duty: Duty, kind: Kind) => text(
     ? "Account the money is demanded to: [name, card, IBAN or account]\nAmount and date: [amount, currency, date]\nThreats: [link or username, attach screenshots]"
     : `Seller: [website, channel or bot]
 Links to the content: [one per line]
-How payment is taken: [payment page, merchant name, card, IBAN or account]${kind === "leak" ? "\nOriginal: [link or title]" : ""}`,
-  CRIME[kind],
+How payment is taken: [payment page, merchant name, card, IBAN or account]`,
+  NO_CONSENT[kind],
   `${DUTY[duty]} From this letter you know where the money comes from. Processing further payments ${LAUNDERING(kind)}.`,
   "I demand that you:\n1. Stop the payments and block the account.\n2. Freeze the money.\n3. Keep all records for the police.\n4. Confirm by reply.",
   "Do not share my details with the account holder.",
-  ...(kind === "leak" ? [OWNER] : []),
   OATH,
   SIGN,
 );
@@ -74,7 +75,7 @@ export const crypto = (to: string, kind: Kind) => text(
 Where the address was given: [link, attach a screenshot]
 Transfers to your service: [transaction hashes, one per line]
 Police report number: [number, country]`,
-  CRIME[kind],
+  NO_CONSENT[kind],
   `${DUTY.exchange} From this letter you know where the money comes from. Handling it further ${LAUNDERING(kind)}.`,
   "I demand that you:\n1. Freeze the funds.\n2. Review and block the linked accounts.\n3. Keep all records for the police.\n4. Confirm by reply.",
   OATH,
@@ -218,8 +219,8 @@ Threats or demands: [quote, amount]`,
 };
 const SUSPECT = `Suspect: [usernames, Telegram IDs, links, email, phone, name if known]
 Money: [card, bank, PayPal, wallet address, transaction hashes, amounts]
-Harm to me: [lost income, threats, other]
-Evidence I keep: screenshots, screen recordings, messages, original files.`;
+Harm to me: [threats, financial loss, other]
+Evidence I keep: screenshots, screen recordings, messages.`;
 
 /** ФБР, IC3 */
 export const fbi = (kind: Kind) => text(
@@ -248,15 +249,25 @@ export const ftc = text(
   SIGN,
 );
 
+/** Полиции не говорим, что человек снимает порно: ни платной страницы, ни подписчиков, ни авторства */
+const POLICE_STORY: Record<Kind, string> = {
+  ...STORY,
+  leak: `An unknown person published my private intimate recordings without my consent and takes money for access.
+
+Where: [links, one per line]
+When I found out: [date]
+Price: [amount]`,
+};
+
 /** Полиция любой страны */
 export const police = (kind: Kind) => text(
   "To: [police station, city, country]\nFrom: [full name, date of birth, address, phone]",
   "REPORT OF A CRIME",
-  STORY[kind],
+  POLICE_STORY[kind],
   SUSPECT,
   "This is a crime under [law and article of your country, see the list below].",
   "I ask you to:\n1. Register this report and give me its number.\n2. Open a criminal case and identify the offender.\n3. Request data from the platforms, banks and exchanges named here, and freeze the money.\n4. Recognise me as the victim and inform me of your decision in writing.",
-  "Attached: screenshots, list of links, messages, proof of authorship.",
+  "Attached: screenshots, list of links, messages.",
   "I have been warned of criminal liability for a knowingly false report. The facts stated here are true.",
   "Date: [day, month, year]\nSignature: [your full legal name]",
 );
