@@ -15,7 +15,8 @@ export default function Analytics({ t }: { t: Dict["consent"] }) {
 
   useEffect(() => {
     if (!site.gaId) return;
-    const saved = localStorage.getItem(KEY);
+    let saved: string | null = null;
+    try { saved = localStorage.getItem(KEY); } catch { /* хранилище закрыто, спросим ещё раз */ }
     if (saved === "yes") start();
     else if (!saved) setAsk(true);
   }, []);
@@ -38,7 +39,7 @@ export default function Analytics({ t }: { t: Dict["consent"] }) {
 
   if (!ask) return null;
   const answer = (yes: boolean) => {
-    localStorage.setItem(KEY, yes ? "yes" : "no");
+    try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch { /* ответ действует до перезагрузки */ }
     if (yes) { start(); view(path); }
     setAsk(false);
   };

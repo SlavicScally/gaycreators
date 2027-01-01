@@ -26,6 +26,18 @@ jobs:
       - uses: actions/configure-pages@v6
       - run: npm ci
       - run: npm run build
+      # У кого-то открыта вкладка с прошлой версией сайта, и ей нужны её скрипты. Держим их ещё 7 дней
+      - uses: actions/cache@v6
+        with:
+          path: kept
+          key: static-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: static-
+      - name: Файлы прошлых версий
+        run: |
+          mkdir -p kept
+          find kept -type f -mtime +7 -delete
+          cp -r out/_next/static/. kept/
+          cp -r kept/. out/_next/static/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out
