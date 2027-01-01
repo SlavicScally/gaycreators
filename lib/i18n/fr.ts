@@ -412,6 +412,37 @@ const fr: Dict = {
     write: ["Comment écrire le premier message", "Fais court : ce qui s’est passé, qui te menace, où tu es et de quelle aide tu as besoin. Envoie des documents quand on t’aura répondu et qu’on te les demandera. Ouvre une adresse e-mail à part."],
     warn: "Si tu es en Russie : ILGA World y est déclarée « organisation indésirable » et le site de Rainbow Railroad est bloqué. Participer à l’action de ces organisations ou leur envoyer de l’argent est puni. Avant d’écrire, vérifie la liste du ministère de la Justice, qui change, et parle à un avocat.",
   },
+  safety: {
+    title: "Prendre contact en sécurité",
+    more: "Comment vérifier et quoi utiliser",
+    items: [
+      {
+        title: "Vérifie l’organisation",
+        text: "Ouvre la liste sur le site du ministère russe de la Justice et tape le nom dans le champ de recherche au-dessus du tableau, d’abord dans la langue d’origine, puis en russe. Au 29 décembre 2026, seule ILGA World y figure parmi les organisations de cette page. Vérifie la seconde liste de la même façon.",
+        links: ["Liste des organisations « indésirables »", "Liste des organisations extrémistes"],
+      },
+      {
+        title: "Ouvre une messagerie sûre",
+        text: "Utilise seulement Tuta et Proton Mail. Yandex, Mail.ru et les autres boîtes russes ne conviennent pas : la loi les oblige à livrer des données aux services de sécurité.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Choisis une messagerie instantanée",
+        text: "Écris seulement sur Signal, Session, Delta Chat ou dans un échange secret Telegram. Les discussions ordinaires de Telegram ne sont pas chiffrées de bout en bout. Session et Delta Chat ne demandent pas de numéro de téléphone.",
+        links: ["Signal", "Session", "Delta Chat", "Échange secret Telegram"],
+      },
+      {
+        title: "Active un VPN",
+        text: "En Russie et dans les autres pays qui censurent, il te faut un VPN. Active Amnezia ou Cryptostorm avant d’ouvrir un site ou une messagerie. Si le site d’Amnezia est bloqué, télécharge l’application depuis le miroir.",
+        links: ["Amnezia", "Cryptostorm", "Miroir d’Amnezia"],
+      },
+      {
+        title: "Paie en crypto via Monero",
+        text: "Les cartes et virements affichent ton nom. Paie seulement en crypto et convertis-la d’abord en Monero : il masque l’expéditeur, le destinataire et le montant. Cryptostorm accepte Monero directement. En Russie, envoyer de l’argent à une organisation « indésirable » est puni quelle que soit la monnaie.",
+        links: ["Portefeuilles Monero"],
+      },
+    ],
+  },
 
   guide: {
     title: "Que s’est-il passé ?",

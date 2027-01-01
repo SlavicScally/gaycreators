@@ -58,3 +58,16 @@ export const EVIDENCE = [
   { name: "Page Vault", url: "https://www.page-vault.com/ondemand/" },
   { name: "OpenTimestamps", url: "https://opentimestamps.org/" },
 ];
+
+// Безопасная связь. Тексты лежат в словарях, в разделе safety.items, в том же порядке
+const MINJUST = "https://minjust.gov.ru/ru/pages/";
+export const SAFETY_URLS: string[][] = [
+  [
+    `${MINJUST}perechen-inostrannyh-i-mezhdunarodnyh-organizacij-deyatelnost-kotoryh-priznana-nezhelatelnoj-na-territorii-rossijskoj-federacii/`,
+    `${MINJUST}perechen-organizacij-priznannyh-v-sootvetstvii-s-zakonodatelstvom-rossijskoj-federacii-ekstremistskimi/`,
+  ],
+  ["https://tuta.com/", "https://proton.me/mail"],
+  ["https://signal.org/download/", "https://getsession.org/download", "https://delta.chat/", "https://telegram.org/faq#q-how-do-i-start-a-secret-chat"],
+  ["https://amnezia.org/", "https://cryptostorm.is/", "https://storage.googleapis.com/amnezia/amnezia.org"],
+  ["https://www.getmonero.org/downloads/"],
+];

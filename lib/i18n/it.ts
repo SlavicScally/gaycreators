@@ -412,6 +412,37 @@ const it: Dict = {
     write: ["Come scrivere il primo messaggio", "In breve: che cosa è successo, chi ti minaccia, dove sei e di quale aiuto hai bisogno. Manda i documenti quando ti rispondono e te li chiedono. Apri una casella email separata."],
     warn: "Se sei in Russia: lì ILGA World è dichiarata «organizzazione indesiderabile» e il sito di Rainbow Railroad è bloccato. Partecipare alle attività di queste organizzazioni o inviare loro denaro è punito. Prima di scrivere controlla l’elenco del ministero della Giustizia, che cambia, e parla con un avvocato.",
   },
+  safety: {
+    title: "Come contattarle in sicurezza",
+    more: "Come controllare e cosa usare",
+    items: [
+      {
+        title: "Controlla l’organizzazione",
+        text: "Apri l’elenco sul sito del ministero della Giustizia russo e scrivi il nome nel campo di ricerca sopra la tabella, prima nella lingua originale e poi in russo. Al 29 dicembre 2026, tra le organizzazioni di questa pagina c’è solo ILGA World. Controlla allo stesso modo il secondo elenco.",
+        links: ["Elenco delle organizzazioni «indesiderabili»", "Elenco delle organizzazioni estremiste"],
+      },
+      {
+        title: "Apri una casella sicura",
+        text: "Usa solo Tuta e Proton Mail. Yandex, Mail.ru e le altre caselle russe non vanno bene: la legge le obbliga a consegnare dati ai servizi di sicurezza.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Scegli l’app di messaggistica",
+        text: "Scrivi solo su Signal, Session, Delta Chat o in una chat segreta di Telegram. Le chat normali di Telegram non hanno la crittografia end-to-end. Session e Delta Chat non chiedono il numero di telefono.",
+        links: ["Signal", "Session", "Delta Chat", "Chat segreta di Telegram"],
+      },
+      {
+        title: "Attiva una VPN",
+        text: "In Russia e negli altri paesi con la censura ti serve una VPN. Attiva Amnezia o Cryptostorm prima di aprire un sito o un’app di messaggistica. Se il sito di Amnezia è bloccato, scarica l’app dal mirror.",
+        links: ["Amnezia", "Cryptostorm", "Mirror di Amnezia"],
+      },
+      {
+        title: "Paga in cripto tramite Monero",
+        text: "Carte e bonifici mostrano il tuo nome. Paga solo in cripto e prima convertila in Monero: nasconde mittente, destinatario e importo. Cryptostorm accetta Monero direttamente. In Russia inviare denaro a un’organizzazione «indesiderabile» è punito in qualsiasi valuta.",
+        links: ["Portafogli Monero"],
+      },
+    ],
+  },
 
   guide: {
     title: "Che cosa è successo?",

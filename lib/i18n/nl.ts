@@ -412,6 +412,37 @@ const nl: Dict = {
     write: ["Zo schrijf je het eerste bericht", "Kort: wat er is gebeurd, wie je bedreigt, waar je bent en welke hulp je nodig hebt. Stuur documenten pas als ze antwoorden en erom vragen. Maak hiervoor een apart mailadres aan."],
     warn: "Ben je in Rusland: ILGA World is daar een ‘ongewenste organisatie’ en de site van Rainbow Railroad is geblokkeerd. Meewerken aan zulke organisaties of ze geld sturen is strafbaar. Controleer voor je schrijft de lijst van het ministerie van Justitie, die verandert, en praat met een advocaat.",
   },
+  safety: {
+    title: "Zo neem je veilig contact op",
+    more: "Zo controleer je en schrijf je",
+    items: [
+      {
+        title: "Controleer de organisatie",
+        text: "Open de lijst op de site van het Russische ministerie van Justitie en typ de naam in het zoekveld boven de tabel, eerst in de oorspronkelijke taal en dan in het Russisch. Op 29 december 2026 stond van de organisaties op deze pagina alleen ILGA World erop. Controleer de tweede lijst net zo.",
+        links: ["Lijst van ‘ongewenste’ organisaties", "Lijst van extremistische organisaties"],
+      },
+      {
+        title: "Maak een veilig mailadres",
+        text: "Gebruik alleen Tuta en Proton Mail. Yandex, Mail.ru en andere Russische aanbieders zijn niet geschikt: de wet verplicht ze gegevens aan de veiligheidsdiensten te geven.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Kies een berichtenapp",
+        text: "Schrijf alleen via Signal, Session, Delta Chat of een geheime chat in Telegram. Gewone Telegram-chats zijn niet end-to-end versleuteld. Session en Delta Chat vragen geen telefoonnummer.",
+        links: ["Signal", "Session", "Delta Chat", "Geheime chat in Telegram"],
+      },
+      {
+        title: "Zet een VPN aan",
+        text: "In Rusland en andere landen met censuur heb je een VPN nodig. Zet Amnezia of Cryptostorm aan voordat je een site of berichtenapp opent. Is de site van Amnezia geblokkeerd, download de app dan via de mirror.",
+        links: ["Amnezia", "Cryptostorm", "Mirror van Amnezia"],
+      },
+      {
+        title: "Betaal met crypto via Monero",
+        text: "Kaarten en overschrijvingen tonen je naam. Betaal alleen met crypto en wissel die eerst om in Monero: dat verbergt afzender, ontvanger en bedrag. Cryptostorm neemt Monero rechtstreeks aan. Geld sturen naar een ‘ongewenste’ organisatie is in Rusland in elke valuta strafbaar.",
+        links: ["Monero-wallets"],
+      },
+    ],
+  },
 
   guide: {
     title: "Wat is er gebeurd?",

@@ -73,7 +73,7 @@ export function Links({ to }: { to: [string, string][] }) {
   return (
     <div className="outs">
       {to.map(([label, url]) =>
-        url.startsWith("/") ? (
+        /^[/#]/.test(url) ? (
           <Link key={label} href={url}>{label}</Link>
         ) : (
           <a key={label} href={url} target="_blank" rel="noreferrer noopener">{label}</a>

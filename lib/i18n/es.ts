@@ -412,6 +412,37 @@ const es: Dict = {
     write: ["Cómo escribir el primer mensaje", "Sé breve: qué pasó, quién te amenaza, dónde estás y qué ayuda necesitas. Envía documentos cuando te respondan y te los pidan. Abre una cuenta de correo aparte para esto."],
     warn: "Si estás en Rusia: allí ILGA World está declarada «organización indeseable» y el sitio de Rainbow Railroad está bloqueado. Participar en la labor de esas organizaciones o enviarles dinero se castiga. Antes de escribir, revisa la lista del Ministerio de Justicia, que cambia, y consulta a un abogado.",
   },
+  safety: {
+    title: "Cómo contactar de forma segura",
+    more: "Cómo comprobarlo y qué usar",
+    items: [
+      {
+        title: "Comprueba la organización",
+        text: "Abre la lista en la web del Ministerio de Justicia ruso y escribe el nombre en el buscador sobre la tabla, primero en el idioma original y luego en ruso. A 29 de diciembre de 2026, de las organizaciones de esta página solo figura ILGA World. Revisa igual la segunda lista.",
+        links: ["Lista de organizaciones «indeseables»", "Lista de organizaciones extremistas"],
+      },
+      {
+        title: "Abre un correo seguro",
+        text: "Usa solo Tuta y Proton Mail. Yandex, Mail.ru y otros correos rusos no sirven: la ley los obliga a entregar datos a los servicios de seguridad.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Elige la mensajería",
+        text: "Escribe solo por Signal, Session, Delta Chat o un chat secreto de Telegram. Los chats normales de Telegram no tienen cifrado de extremo a extremo. Session y Delta Chat no piden número de teléfono.",
+        links: ["Signal", "Session", "Delta Chat", "Chat secreto de Telegram"],
+      },
+      {
+        title: "Activa una VPN",
+        text: "En Rusia y otros países con censura necesitas una VPN. Activa Amnezia o Cryptostorm antes de abrir una web o la mensajería. Si la web de Amnezia está bloqueada, descarga la aplicación desde la réplica.",
+        links: ["Amnezia", "Cryptostorm", "Réplica de Amnezia"],
+      },
+      {
+        title: "Paga en cripto a través de Monero",
+        text: "Las tarjetas y transferencias muestran tu nombre. Paga solo en cripto y cámbiala antes a Monero: oculta remitente, destinatario e importe. Cryptostorm acepta Monero directamente. En Rusia, enviar dinero a una organización «indeseable» se castiga en cualquier moneda.",
+        links: ["Monederos de Monero"],
+      },
+    ],
+  },
 
   guide: {
     title: "¿Qué ha pasado?",

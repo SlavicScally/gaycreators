@@ -412,6 +412,37 @@ const de: Dict = {
     write: ["So schreibst du die erste Nachricht", "Kurz: was passiert ist, wer dich bedroht, wo du bist und welche Hilfe du brauchst. Schick Dokumente erst, wenn du eine Antwort hast und darum gebeten wirst. Leg dafür ein eigenes E-Mail-Konto an."],
     warn: "Falls du in Russland bist: ILGA World gilt dort als „unerwünschte Organisation“, und die Website von Rainbow Railroad ist gesperrt. Wer bei solchen Organisationen mitmacht oder ihnen Geld schickt, macht sich strafbar. Prüf vor dem Schreiben die Liste des Justizministeriums, sie ändert sich, und sprich mit einem Anwalt.",
   },
+  safety: {
+    title: "So nimmst du sicher Kontakt auf",
+    more: "So prüfst und schreibst du",
+    items: [
+      {
+        title: "Prüf die Organisation",
+        text: "Öffne die Liste auf der Website des russischen Justizministeriums und gib den Namen in das Suchfeld über der Tabelle ein, erst in der Originalsprache, dann auf Russisch. Am 29. Dezember 2026 stand von den Organisationen auf dieser Seite nur ILGA World darin. Prüf die zweite Liste genauso.",
+        links: ["Liste „unerwünschter“ Organisationen", "Liste extremistischer Organisationen"],
+      },
+      {
+        title: "Leg ein sicheres Postfach an",
+        text: "Nutz nur Tuta und Proton Mail. Yandex, Mail.ru und andere russische Anbieter taugen nicht: Das Gesetz verpflichtet sie, Daten an die Geheimdienste herauszugeben.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Wähl einen Messenger",
+        text: "Schreib nur über Signal, Session, Delta Chat oder in einem geheimen Telegram-Chat. Normale Telegram-Chats sind nicht Ende-zu-Ende-verschlüsselt. Session und Delta Chat verlangen keine Telefonnummer.",
+        links: ["Signal", "Session", "Delta Chat", "Geheimer Chat in Telegram"],
+      },
+      {
+        title: "Schalte ein VPN ein",
+        text: "In Russland und anderen Ländern mit Zensur brauchst du ein VPN. Schalte Amnezia oder Cryptostorm ein, bevor du eine Website oder den Messenger öffnest. Ist die Seite von Amnezia gesperrt, lade die App von der Spiegelseite.",
+        links: ["Amnezia", "Cryptostorm", "Spiegelseite von Amnezia"],
+      },
+      {
+        title: "Zahl mit Krypto über Monero",
+        text: "Karten und Überweisungen zeigen deinen Namen. Zahl nur mit Krypto und tausch sie vorher in Monero: Es verbirgt Absender, Empfänger und Betrag. Cryptostorm nimmt Monero direkt an. Wer in Russland einer „unerwünschten“ Organisation Geld schickt, macht sich in jeder Währung strafbar.",
+        links: ["Monero-Wallets"],
+      },
+    ],
+  },
 
   guide: {
     title: "Was ist passiert?",

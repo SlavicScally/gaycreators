@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import Letter from "@/components/Letter";
 import Ref from "@/components/Ref";
 import { casePath, LAWS } from "@/lib/cases";
-import { EVIDENCE, HELP_URLS, NGO_URLS, URLS } from "@/lib/help";
+import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS, URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
 
@@ -118,9 +118,27 @@ export default async function Protection() {
             <div>
               <p>{t.ngo.write[1]}</p>
               <Letter id="ngo" t={{ sample, copy, copied, manual }} />
-              <p className="guide__warn">{t.ngo.warn}</p>
+              <div className="guide__warn">
+                <p>{t.ngo.warn}</p>
+                <Links to={[[t.safety.items[0].links[0], SAFETY_URLS[0][0]], [t.safety.more, "#safety"]]} />
+              </div>
             </div>
           </article>
+        </div>
+      </section>
+
+      <section className="solid" id="safety">
+        <h2 className="wide">{t.safety.title}</h2>
+        <div className="demands help">
+          {t.safety.items.map((s, i) => (
+            <article key={s.title}>
+              <h3>{s.title}</h3>
+              <div>
+                <p>{s.text}</p>
+                <Links to={s.links.map((label, n) => [label, SAFETY_URLS[i][n]])} />
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

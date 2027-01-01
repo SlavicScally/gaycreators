@@ -412,6 +412,37 @@ const en: Dict = {
     write: ["How to write the first message", "Keep it short: what happened, who is threatening you, where you are and what help you need. Send documents once they reply and ask for them. Open a separate email account for this."],
     warn: "If you are in Russia: ILGA World is designated an “undesirable organisation” there, and the Rainbow Railroad website is blocked. Taking part in the work of such organisations or sending them money is punishable. Before you write, check the Ministry of Justice list, which keeps changing, and talk to a lawyer.",
   },
+  safety: {
+    title: "How to get in touch safely",
+    more: "How to check and what to use",
+    items: [
+      {
+        title: "Check the organisation",
+        text: "Open the list on the Russian Ministry of Justice website and type the name into the search field above the table, first in the original language, then in Russian. As of 29 December 2026, ILGA World is the only organisation from this page on it. Check the second list the same way.",
+        links: ["“Undesirable” organisations list", "Extremist organisations list"],
+      },
+      {
+        title: "Open a safe email account",
+        text: "Use only Tuta and Proton Mail. Yandex, Mail.ru and other Russian providers won’t do: the law obliges them to hand data to the security services.",
+        links: ["Tuta", "Proton Mail"],
+      },
+      {
+        title: "Choose a messenger",
+        text: "Write only in Signal, Session, Delta Chat or a Telegram secret chat. Ordinary Telegram chats are not end-to-end encrypted. Session and Delta Chat don’t ask for a phone number.",
+        links: ["Signal", "Session", "Delta Chat", "Telegram secret chat"],
+      },
+      {
+        title: "Turn on a VPN",
+        text: "In Russia and other countries with censorship you need a VPN. Turn on Amnezia or Cryptostorm before you open a website or messenger. If the Amnezia site is blocked, download the app from the mirror.",
+        links: ["Amnezia", "Cryptostorm", "Amnezia mirror"],
+      },
+      {
+        title: "Pay in crypto through Monero",
+        text: "Cards and bank transfers show your name. Pay only in crypto and exchange it for Monero first: it hides the sender, the recipient and the amount. Cryptostorm takes Monero directly. In Russia, sending money to an “undesirable” organisation is punishable in any currency.",
+        links: ["Monero wallets"],
+      },
+    ],
+  },
 
   guide: {
     title: "What happened?",
