@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Écris à tous ceux par qui passe l’argent",
-  "Si l’accès est payant, regarde sur la page de paiement et dans les coordonnées bancaires qui encaisse : une banque, une fintech, PayPal, un bot de paiement. Écris à chacun. Visa demande les lettres déjà envoyées au pirate et une capture du paiement ; Mastercard, au moins trois de ces lettres. Dis-le clairement : « porno publié sans consentement ».",
+  "Si l’accès est payant, regarde sur la page de paiement et dans les coordonnées bancaires qui encaisse : une banque, une fintech, PayPal, un bot de paiement. Inutile d’écrire au pirate : c’est une fuite et de la pornographie illégale. Signale-le tout de suite à tous ceux qui encaissent et dis-le clairement : « porno publié sans consentement ». Visa et Mastercard exigent des banques que les sites retirent les contenus illégaux. Cite ces règles si le site accepte les cartes.",
 ];
 const trace = [
   "Suis la trace des cryptomonnaies",
@@ -381,8 +381,8 @@ const fr: Dict = {
       dsa: "Texte du règlement sur les services numériques",
       dsaBodies: "Liste des organismes de l’UE",
       paypal: "Signaler à PayPal",
-      visa: "Signaler à Visa",
-      mastercard: "Signaler à Mastercard",
+      visa: "Règles de Visa",
+      mastercard: "Règles de Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",

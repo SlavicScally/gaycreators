@@ -66,10 +66,10 @@ A seller uses your service to take payments for pornographic content published w
 Where it is sold: [links to the site, channel or bot]
 How payment is taken: [payment page link, merchant name, account or card details shown to buyers]
 When I recorded this: [date]
-Evidence attached: [screenshots of the offer and the payment page, notices already sent to the seller]
+Evidence attached: [screenshots of the offer and the payment page]
 Police report: [number and country, if you have one]
 
-I did not agree to this publication or sale.
+I did not agree to this publication or sale. This is illegal content, not a dispute between me and the seller. If the seller accepts cards, Visa and Mastercard rules require illegal content to be removed.
 
 Please:
 1. Investigate this merchant and stop processing its payments if you confirm the violation.

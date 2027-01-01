@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Schrijf iedereen via wie het geld loopt",
-  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. Schrijf ze allemaal. Visa vraagt om de brieven die je al naar de piraat stuurde en een screenshot van de betaalpagina, Mastercard om minstens drie van die brieven. Schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’.",
+  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. De piraat hoef je niet te schrijven: dit is een lek en illegale pornografie. Meld het meteen bij iedereen die het geld ontvangt en schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’. Visa en Mastercard eisen van banken dat sites illegale content verwijderen. Verwijs naar die regels als de site kaarten accepteert.",
 ];
 const trace = [
   "Volg waar de crypto naartoe gaat",
@@ -381,8 +381,8 @@ const nl: Dict = {
       dsa: "Tekst van de digitaledienstenverordening",
       dsaBodies: "Lijst van EU-geschilleninstanties",
       paypal: "Melden bij PayPal",
-      visa: "Melden bij Visa",
-      mastercard: "Melden bij Mastercard",
+      visa: "Regels van Visa",
+      mastercard: "Regels van Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",

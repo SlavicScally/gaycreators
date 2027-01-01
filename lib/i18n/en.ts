@@ -10,7 +10,7 @@ const police = [
 ];
 const money = [
   "Report to everyone who handles the money",
-  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. Write to each of them. Visa asks for the letters you have already sent to the pirate and a screenshot of the checkout; Mastercard wants at least three such letters. Say it plainly: “porn published without consent”.",
+  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. There is no need to write to the pirate: this is a leak and illegal pornography. Report it straight away to everyone who takes the money and say it plainly: “porn published without consent”. Visa and Mastercard require banks to make sure sites remove illegal content. Cite these rules if the site takes cards.",
 ];
 const trace = [
   "Trace where the crypto goes",
@@ -381,8 +381,8 @@ const en: Dict = {
       dsa: "Text of the Digital Services Act",
       dsaBodies: "List of EU dispute bodies",
       paypal: "Report to PayPal",
-      visa: "Report to Visa",
-      mastercard: "Report to Mastercard",
+      visa: "Visa rules",
+      mastercard: "Mastercard rules",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
