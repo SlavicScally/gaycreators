@@ -80,9 +80,9 @@ const es: Dict = {
   notFound: { title: "Esta página no existe", text: "Puede que haya una errata en la dirección o que la página se haya retirado.", home: "Ir al inicio" },
 
   seo: {
-    home: { title: "Comunidad de creadores gais de contenido adulto", text: "Comunidad privada de creadores LGBTQIA+ de OnlyFans, Fansly, JustFor.Fans y Telegram. Nos ayudamos a proteger el contenido, crecer y defender nuestros derechos." },
+    home: { title: "Comunidad de creadores gais de contenido adulto", text: "Comunidad privada de creadores gais y LGBTQIA+ de distintas plataformas y webs para adultos. Nos ayudamos a proteger el contenido, crecer y defender derechos." },
     position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Trabajo, derechos de autor, privacidad y anonimato: qué normas internacionales protegen a los creadores de contenido adulto y qué cambios pedimos." },
-    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Guías para creadores de OnlyFans, Fansly y Telegram: filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos. Y quién ayuda gratis." },
+    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Guías para creadores de cualquier plataforma o web para adultos: filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos. Y quién ayuda gratis." },
     scam: { title: "Estafa en Telegram: denuncia a un estafador o perfil falso", text: "¿Un perfil falso vende vídeos íntimos ajenos o pagaste por un canal privado y no te dieron acceso? Avísanos y alertaremos a la gente en nuestros canales." },
     cases: [
       { title: "Han filtrado mi canal privado de Telegram: qué hacer", text: "Cómo eliminar contenido filtrado de Telegram: qué pruebas guardar, dónde enviar la reclamación por derechos de autor y qué hacer si el canal con las copias es privado." },
@@ -96,7 +96,7 @@ const es: Dict = {
 
   home: {
     title: "Los derechos de los creadores de contenido adulto son\u00a0derechos humanos",
-    lead: "Gay Creator Network es una comunidad privada y sin ánimo de lucro de creadores de contenido adulto gais y LGBTQIA+, y de sus aliados. Publicamos en OnlyFans, Fansly, JustFor.Fans y Telegram. Protegemos la autoría y la imagen de los miembros, verificamos a los socios comerciales y defendemos a los creadores ante plataformas y legisladores.",
+    lead: "Gay Creator Network es una comunidad privada y sin ánimo de lucro de creadores de contenido adulto gais y LGBTQIA+, y de sus aliados. Publicamos en distintas plataformas para adultos, webs y redes sociales. Protegemos la autoría y la imagen de los miembros, verificamos a los socios comerciales y defendemos a los creadores ante plataformas y legisladores.",
     how: "Cómo unirse",
     sos: "SOS: necesito ayuda",
     why: {

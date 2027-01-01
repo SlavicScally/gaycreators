@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import { REDIRECT } from "@/lib/i18n/detect";
 import en from "@/lib/i18n/en";
-import { SITE, translations } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { pageMeta, SITE, translations } from "@/lib/seo";
 import { Csp, fonts, verification } from "../shell";
 
 export { viewport } from "../shell";
 
+// Мессенджеры скрипт не выполняют: для ссылки без языка они берут превью отсюда, на английском
+const home = pageMeta("en", "/", en.seo.home);
+
 export const metadata: Metadata = {
-  title: site.name,
-  description: en.seo.home.text,
+  ...home,
+  openGraph: { ...home.openGraph, url: `${SITE}/` },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   referrer: "no-referrer",
   verification,
   alternates: { canonical: `${SITE}/`, languages: translations("/") },

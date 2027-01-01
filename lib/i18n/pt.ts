@@ -80,9 +80,9 @@ const pt: Dict = {
   notFound: { title: "Esta página não existe", text: "Talvez haja um erro no endereço ou a página tenha sido removida.", home: "Ir para o início" },
 
   seo: {
-    home: { title: "Comunidade de criadores gays de conteúdo adulto", text: "Comunidade privada de criadores LGBTQIA+ do OnlyFans, Fansly, JustFor.Fans e Telegram. A gente se ajuda a proteger o conteúdo, crescer e defender direitos." },
+    home: { title: "Comunidade de criadores gays de conteúdo adulto", text: "Comunidade privada de criadores gays e LGBTQIA+ de diferentes plataformas e sites adultos. A gente se ajuda a proteger o conteúdo, crescer e defender direitos." },
     position: { title: "Direitos de criadores de conteúdo adulto: nossa posição", text: "Trabalho, direito autoral, privacidade e anonimato: quais normas internacionais protegem criadores de conteúdo adulto e que mudanças defendemos." },
-    protection: { title: "Vazamento, chantagem ou bloqueio: o que o criador deve fazer", text: "Guias para criadores do OnlyFans, Privacy, Fansly e Telegram: vazamento, roubo de vídeos, deepfake, sextorsão, doxxing e bloqueio. E quem ajuda de graça." },
+    protection: { title: "Vazamento, chantagem ou bloqueio: o que o criador deve fazer", text: "Guias para criadores de qualquer plataforma ou site adulto: vazamento, roubo de vídeos, deepfake, sextorsão, doxxing e bloqueio. E quem ajuda de graça." },
     scam: { title: "Golpe no Telegram: denuncie um golpista ou perfil falso", text: "Um perfil falso vende vídeos íntimos de outra pessoa ou você pagou por um canal privado e não recebeu acesso? Denuncie e avisaremos as pessoas nos nossos canais." },
     cases: [
       { title: "Vazaram meu canal privado no Telegram: o que fazer", text: "Como remover conteúdo vazado do Telegram: quais provas guardar, para onde enviar a denúncia de direitos autorais e o que fazer se o canal com as cópias for privado." },
@@ -96,7 +96,7 @@ const pt: Dict = {
 
   home: {
     title: "Direitos de criadores adultos são\u00a0direitos humanos",
-    lead: "A Gay Creator Network é uma comunidade privada e sem fins lucrativos de criadores de conteúdo adulto gays e LGBTQIA+, e de seus aliados. Publicamos no OnlyFans, Fansly, JustFor.Fans e Telegram. Protegemos a autoria e a imagem dos membros, verificamos parceiros e representamos os criadores diante de plataformas e legisladores.",
+    lead: "A Gay Creator Network é uma comunidade privada e sem fins lucrativos de criadores de conteúdo adulto gays e LGBTQIA+, e de seus aliados. Publicamos em diferentes plataformas adultas, sites e redes sociais. Protegemos a autoria e a imagem dos membros, verificamos parceiros e representamos os criadores diante de plataformas e legisladores.",
     how: "Como participar",
     sos: "SOS: preciso de ajuda",
     why: {

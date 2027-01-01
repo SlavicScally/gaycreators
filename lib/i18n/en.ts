@@ -80,9 +80,9 @@ const en: Dict = {
   notFound: { title: "This page doesn’t exist", text: "There may be a typo in the address, or the page was removed.", home: "Go to home page" },
 
   seo: {
-    home: { title: "Community for Gay Adult Content Creators", text: "A private community of LGBTQIA+ creators on OnlyFans, Fansly, JustFor.Fans and Telegram. We help each other protect content, promote our work and defend our rights." },
+    home: { title: "Community for Gay Adult Content Creators", text: "A private community of gay and LGBTQIA+ creators from different adult platforms and sites. We help each other protect content, grow and defend our rights." },
     position: { title: "Adult content creators’ rights: our legal position", text: "Work, copyright, privacy and anonymity: the international law that protects adult content creators, and the changes we are pushing for." },
-    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Step-by-step guides for OnlyFans, Fansly and Telegram creators: leaks, stolen videos, deepfakes, sextortion, doxxing and bans. Plus who can help for free." },
+    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Step-by-step guides for creators on any adult platform or site: leaks, stolen videos, deepfakes, sextortion, doxxing and bans. Plus who can help for free." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
     cases: [
       { title: "Private Telegram channel leaked: what to do", text: "How to remove leaked content from Telegram: what evidence to save, where to send a copyright complaint, and what to do if the channel with copies is private." },
@@ -96,7 +96,7 @@ const en: Dict = {
 
   home: {
     title: "Adult creators’ rights are\u00a0human rights",
-    lead: "Gay Creator Network is a private non-profit community of gay and other LGBTQIA+ adult content creators and their allies. We publish on OnlyFans, Fansly, JustFor.Fans and Telegram. We protect our members’ authorship and image, vet partners, and speak up for creators before platforms and lawmakers.",
+    lead: "Gay Creator Network is a private non-profit community of gay and other LGBTQIA+ adult content creators and their allies. We publish on different adult platforms, websites and social media. We protect our members’ authorship and image, vet partners, and speak up for creators before platforms and lawmakers.",
     how: "How to join",
     sos: "SOS: I need help",
     why: {

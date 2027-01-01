@@ -80,9 +80,9 @@ const nl: Dict = {
   notFound: { title: "Deze pagina bestaat niet", text: "Misschien staat er een typefout in het adres of is de pagina verwijderd.", home: "Naar de startpagina" },
 
   seo: {
-    home: { title: "Community voor gay adult creators", text: "Besloten community van LHBTQIA+ creators op OnlyFans, Fansly, JustFor.Fans en Telegram. We helpen elkaar met contentbescherming, promotie en onze rechten." },
+    home: { title: "Community voor gay adult creators", text: "Besloten community van gay en LHBTQIA+ creators van verschillende adult platforms en sites. We helpen elkaar met contentbescherming, promotie en onze rechten." },
     position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Werk, auteursrecht, privacy en anonimiteit: welke internationale regels adult creators beschermen en welke veranderingen we willen." },
-    protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Stappenplannen voor creators op OnlyFans, Fansly en Telegram: lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades. En wie gratis helpt." },
+    protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Stappenplannen voor creators op elk adult platform of elke site: lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades. En wie gratis helpt." },
     scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
     cases: [
       { title: "Privékanaal op Telegram gelekt: wat te doen?", text: "Gelekte content van Telegram laten verwijderen: welk bewijs je bewaart, waar je de auteursrechtklacht indient en wat je doet als het kanaal met kopieën besloten is." },
@@ -96,7 +96,7 @@ const nl: Dict = {
 
   home: {
     title: "Rechten van adult creators zijn mensenrechten",
-    lead: "Gay Creator Network is een besloten, niet-commerciële community van homo- en andere LHBTQIA+ adult creators en hun bondgenoten. We publiceren op OnlyFans, Fansly, JustFor.Fans en Telegram. We beschermen het werk en het portret van onze leden, controleren zakenpartners en komen op voor creators bij platforms en wetgevers.",
+    lead: "Gay Creator Network is een besloten, niet-commerciële community van homo- en andere LHBTQIA+ adult creators en hun bondgenoten. We publiceren op verschillende adult platforms, websites en sociale media. We beschermen het werk en het portret van onze leden, controleren zakenpartners en komen op voor creators bij platforms en wetgevers.",
     how: "Zo doe je mee",
     sos: "SOS: ik heb hulp nodig",
     why: {

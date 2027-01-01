@@ -14,6 +14,12 @@ export const translations = (path: string) => ({
   "x-default": path === "/" ? `${SITE}/` : `${SITE}/en${path}`,
 });
 
+/** Обложка ссылки в мессенджерах и соцсетях. Исходник: design/cover.html. При замене картинки меняй имя файла, иначе мессенджеры покажут старую из кэша */
+export const COVER = {
+  url: `${SITE}/cover.jpg`, width: 1200, height: 630, type: "image/jpeg",
+  alt: "Gay Creator Network. Adult creators’ rights are human rights",
+};
+
 export function pageMeta(lang: Locale, path: string, { title, text }: { title: string; text: string }): Metadata {
   return {
     // Шаблон из layout на главную не действует, поэтому название дописываем здесь
@@ -28,9 +34,9 @@ export function pageMeta(lang: Locale, path: string, { title, text }: { title: s
       locale: OG[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => OG[l]),
       url: `${SITE}/${lang}${path}`,
-      images: [{ url: `${SITE}/og.png`, width: 1200, height: 630, alt: site.name }],
+      images: [COVER],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", title, description: text, images: [COVER] },
   };
 }
 
