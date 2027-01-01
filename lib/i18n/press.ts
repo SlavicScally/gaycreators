@@ -11,7 +11,6 @@ type Text = {
   steps: [Step, Step, Step, Step, Step];
   /** Второй шаг для блокировки аккаунта */
   ban: string;
-  send: string;
   sample: { report: string; pitch: string; support: string };
   about: Record<PressId, string>;
   /** Тема письма и первая фраза */
@@ -29,10 +28,9 @@ const ru: Text = {
     ["Напиши журналистам-расследователям", "Они разбирают преступные сети: кто владеет каналами, через чьи карты и кошельки идут деньги. Отправь короткое письмо всем, а полный отчёт — тем, кто ответит. Укажи, где ещё ты видел тех же людей, ботов и реквизиты."],
     ["Расскажи СМИ", "Технологические издания пишут о площадках, ЛГБТ-медиа — о правах сообщества, отраслевые — о пиратстве и условиях для авторов. Предложи готовую историю: что случилось, чем это доказано и кто не ответил на твои жалобы."],
     ["Подключи НКО и профсоюзы", "Отправь отчёт тем, кто защищает авторов, секс-работников, работников платформ и цифровые права. Попроси публично высказаться, написать площадке и властям, посоветовать юриста и журналиста."],
-    ["Дай комментарий и дополняй отчёт", "До разговора письменно договорись об условиях: имя, лицо и голос не показывать, цитаты прислать тебе на проверку. Опубликуй открытую версию отчёта у себя и дополняй её: кто ответил, что удалили, чем закончилась проверка. Ссылки на статьи отправь полиции, площадке и суду, а отчёт пришли в Объединение."],
+    ["Дай комментарий и дополняй отчёт", "До разговора письменно договорись об условиях: имя, лицо и голос не показывать, цитаты прислать тебе на проверку. Опубликуй открытую версию отчёта у себя и дополняй её: кто ответил, что удалили, чем закончилась проверка. Ссылки на статьи отправь полиции, площадке и суду."],
   ],
   ban: "Они изучают, как площадки обращаются с людьми и деньгами. Отправь короткое письмо всем, а полный отчёт — тем, кто ответит. Укажи, скольких ещё авторов заблокировали так же и сколько денег удержали.",
-  send: "Прислать отчёт в GCN",
   sample: { report: "Образец полного отчёта", pitch: "Письмо в редакцию на русском", support: "Письмо в НКО и профсоюз на русском" },
   about: {
     occrp: "Расследует организованную преступность и коррупцию по всему миру.",
@@ -152,10 +150,9 @@ const en: Text = {
     ["Write to investigative journalists", "They take criminal networks apart: who owns the channels, whose cards and wallets the money goes through. Send a short letter to all of them and the full report to those who reply. Say where else you have seen the same people, bots and payment details."],
     ["Tell the media", "Tech outlets cover platforms, LGBTQ+ media cover the community’s rights, trade press covers piracy and creators’ conditions. Offer a ready story: what happened, what proves it and who ignored your complaints."],
     ["Bring in non-profits and unions", "Send the report to those who defend creators, sex workers, platform workers and digital rights. Ask them to speak out, write to the platform and the authorities, and recommend a lawyer and a journalist."],
-    ["Give a comment and keep the report updated", "Before you talk, agree on the terms in writing: no name, face or voice, and your quotes sent to you for checking. Publish the public version of the report on your own pages and keep adding to it: who replied, what was removed, how the investigation ended. Send links to the articles to the police, the platform and the court, and send the report to GCN."],
+    ["Give a comment and keep the report updated", "Before you talk, agree on the terms in writing: no name, face or voice, and your quotes sent to you for checking. Publish the public version of the report on your own pages and keep adding to it: who replied, what was removed, how the investigation ended. Send links to the articles to the police, the platform and the court."],
   ],
   ban: "They look into how platforms treat people and money. Send a short letter to all of them and the full report to those who reply. Say how many other creators were banned the same way and how much money was withheld.",
-  send: "Send the report to GCN",
   sample: { report: "Full report template", pitch: "Letter to a newsroom", support: "Letter to a non-profit or union" },
   about: {
     occrp: "Investigates organised crime and corruption worldwide.",
@@ -275,10 +272,9 @@ const es: Text = {
     ["Escribe a periodistas de investigación", "Ellos desmontan redes criminales: quién es dueño de los canales y por qué tarjetas y carteras pasa el dinero. Envía una carta breve a todos y el informe completo a quienes respondan. Indica dónde más has visto a las mismas personas, bots y datos de pago."],
     ["Cuéntalo a los medios", "Los medios de tecnología escriben sobre plataformas, los LGBT sobre los derechos de la comunidad y los del sector sobre piratería y condiciones de los creadores. Ofrece una historia lista: qué pasó, qué lo demuestra y quién ignoró tus reclamaciones."],
     ["Suma a ONG y sindicatos", "Envía el informe a quienes defienden a creadores, trabajadores sexuales, trabajadores de plataformas y derechos digitales. Pídeles que se pronuncien, que escriban a la plataforma y a las autoridades y que te recomienden abogado y periodista."],
-    ["Da tu testimonio y actualiza el informe", "Antes de hablar, acuerda las condiciones por escrito: sin nombre, cara ni voz, y que te envíen tus citas para revisarlas. Publica la versión pública en tus perfiles y complétala: quién respondió, qué se eliminó, cómo acabó la investigación. Envía los enlaces de los artículos a la policía, a la plataforma y al juzgado, y el informe a GCN."],
+    ["Da tu testimonio y actualiza el informe", "Antes de hablar, acuerda las condiciones por escrito: sin nombre, cara ni voz, y que te envíen tus citas para revisarlas. Publica la versión pública en tus perfiles y complétala: quién respondió, qué se eliminó, cómo acabó la investigación. Envía los enlaces de los artículos a la policía, a la plataforma y al juzgado."],
   ],
   ban: "Ellos investigan cómo tratan las plataformas a las personas y el dinero. Envía una carta breve a todos y el informe completo a quienes respondan. Indica a cuántos creadores más bloquearon igual y cuánto dinero retuvieron.",
-  send: "Enviar el informe a GCN",
   sample: { report: "Modelo de informe completo", pitch: "Carta a una redacción en español", support: "Carta a una ONG o sindicato en español" },
   about: {
     occrp: "Investiga el crimen organizado y la corrupción en todo el mundo.",
@@ -398,10 +394,9 @@ const fr: Text = {
     ["Écris à des journalistes d’investigation", "Ils démontent les réseaux criminels : à qui sont les canaux, par quelles cartes et quels portefeuilles passe l’argent. Envoie une lettre courte à tous, et le rapport complet à ceux qui répondent. Indique où tu as vu ailleurs les mêmes personnes, bots et coordonnées de paiement."],
     ["Parles-en aux médias", "Les médias tech couvrent les plateformes, les médias LGBT les droits de la communauté, la presse du secteur le piratage et les conditions des créateurs. Propose une histoire prête : ce qui s’est passé, ce qui le prouve et qui a ignoré tes plaintes."],
     ["Fais appel aux ONG et aux syndicats", "Envoie le rapport à ceux qui défendent les créateurs, les travailleurs du sexe, les travailleurs des plateformes et les droits numériques. Demande-leur de prendre position, d’écrire à la plateforme et aux autorités, et de te conseiller un avocat et un journaliste."],
-    ["Témoigne et tiens le rapport à jour", "Avant de parler, fixe les conditions par écrit : ni nom, ni visage, ni voix, et tes citations envoyées pour relecture. Publie la version publique sur tes pages et complète-la : qui a répondu, ce qui a été supprimé, comment l’enquête s’est terminée. Envoie les liens des articles à la police, à la plateforme et au tribunal, et le rapport à GCN."],
+    ["Témoigne et tiens le rapport à jour", "Avant de parler, fixe les conditions par écrit : ni nom, ni visage, ni voix, et tes citations envoyées pour relecture. Publie la version publique sur tes pages et complète-la : qui a répondu, ce qui a été supprimé, comment l’enquête s’est terminée. Envoie les liens des articles à la police, à la plateforme et au tribunal."],
   ],
   ban: "Ils enquêtent sur la façon dont les plateformes traitent les gens et l’argent. Envoie une lettre courte à tous, et le rapport complet à ceux qui répondent. Indique combien d’autres créateurs ont été bloqués de la même façon et combien d’argent a été retenu.",
-  send: "Envoyer le rapport à GCN",
   sample: { report: "Modèle de rapport complet", pitch: "Lettre à une rédaction en français", support: "Lettre à une ONG ou un syndicat en français" },
   about: {
     occrp: "Enquête sur le crime organisé et la corruption dans le monde entier.",
@@ -521,10 +516,9 @@ const de: Text = {
     ["Schreib investigativen Journalisten", "Sie zerlegen kriminelle Netzwerke: wem die Kanäle gehören, über wessen Karten und Wallets das Geld läuft. Schick allen einen kurzen Brief und den vollständigen Bericht denen, die antworten. Schreib, wo du dieselben Personen, Bots und Zahlungsdaten noch gesehen hast."],
     ["Erzähl es den Medien", "Techmedien schreiben über Plattformen, LGBTQ-Medien über die Rechte der Community, Fachmedien über Piraterie und die Bedingungen für Creator. Biete eine fertige Geschichte an: was passiert ist, was es beweist und wer deine Beschwerden ignoriert hat."],
     ["Hol NGOs und Gewerkschaften dazu", "Schick den Bericht an Organisationen, die Creator, Sexarbeitende, Plattformbeschäftigte und digitale Rechte verteidigen. Bitte sie, sich öffentlich zu äußern, an Plattform und Behörden zu schreiben und dir Anwälte und Journalisten zu empfehlen."],
-    ["Gib einen Kommentar und führ den Bericht weiter", "Vereinbare vor dem Gespräch schriftlich die Bedingungen: kein Name, kein Gesicht, keine Stimme, und deine Zitate bekommst du zur Prüfung. Veröffentliche die öffentliche Fassung auf deinen Seiten und ergänze sie: wer geantwortet hat, was gelöscht wurde, wie die Ermittlung ausging. Schick Links zu den Artikeln an Polizei, Plattform und Gericht und den Bericht an GCN."],
+    ["Gib einen Kommentar und führ den Bericht weiter", "Vereinbare vor dem Gespräch schriftlich die Bedingungen: kein Name, kein Gesicht, keine Stimme, und deine Zitate bekommst du zur Prüfung. Veröffentliche die öffentliche Fassung auf deinen Seiten und ergänze sie: wer geantwortet hat, was gelöscht wurde, wie die Ermittlung ausging. Schick Links zu den Artikeln an Polizei, Plattform und Gericht."],
   ],
   ban: "Sie untersuchen, wie Plattformen mit Menschen und Geld umgehen. Schick allen einen kurzen Brief und den vollständigen Bericht denen, die antworten. Schreib, wie viele andere Creator genauso gesperrt wurden und wie viel Geld einbehalten wurde.",
-  send: "Bericht an GCN schicken",
   sample: { report: "Vorlage für den vollständigen Bericht", pitch: "Brief an eine Redaktion auf Deutsch", support: "Brief an NGO oder Gewerkschaft auf Deutsch" },
   about: {
     occrp: "Recherchiert weltweit zu organisierter Kriminalität und Korruption.",
@@ -644,10 +638,9 @@ const it: Text = {
     ["Scrivi ai giornalisti d’inchiesta", "Smontano le reti criminali: di chi sono i canali, su quali carte e wallet passano i soldi. Manda una lettera breve a tutti e il rapporto completo a chi risponde. Indica dove altro hai visto le stesse persone, gli stessi bot e gli stessi dati di pagamento."],
     ["Raccontalo ai media", "Le testate tech scrivono di piattaforme, quelle LGBT dei diritti della comunità, quelle di settore di pirateria e condizioni dei creator. Proponi una storia pronta: cosa è successo, cosa lo prova e chi ha ignorato i tuoi reclami."],
     ["Coinvolgi ONG e sindacati", "Manda il rapporto a chi difende creator, sex worker, lavoratori delle piattaforme e diritti digitali. Chiedi di prendere posizione, di scrivere alla piattaforma e alle autorità e di consigliarti un avvocato e un giornalista."],
-    ["Rilascia un commento e aggiorna il rapporto", "Prima di parlare concorda le condizioni per iscritto: niente nome, volto o voce, e le tue citazioni inviate a te per la verifica. Pubblica la versione pubblica sulle tue pagine e aggiornala: chi ha risposto, cosa è stato rimosso, com’è finita l’indagine. Manda i link degli articoli alla polizia, alla piattaforma e al tribunale, e il rapporto a GCN."],
+    ["Rilascia un commento e aggiorna il rapporto", "Prima di parlare concorda le condizioni per iscritto: niente nome, volto o voce, e le tue citazioni inviate a te per la verifica. Pubblica la versione pubblica sulle tue pagine e aggiornala: chi ha risposto, cosa è stato rimosso, com’è finita l’indagine. Manda i link degli articoli alla polizia, alla piattaforma e al tribunale."],
   ],
   ban: "Indagano su come le piattaforme trattano le persone e i soldi. Manda una lettera breve a tutti e il rapporto completo a chi risponde. Indica quanti altri creator sono stati bloccati allo stesso modo e quanti soldi sono stati trattenuti.",
-  send: "Invia il rapporto a GCN",
   sample: { report: "Modello di rapporto completo", pitch: "Lettera a una redazione in italiano", support: "Lettera a una ONG o a un sindacato in italiano" },
   about: {
     occrp: "Indaga su criminalità organizzata e corruzione in tutto il mondo.",
@@ -767,10 +760,9 @@ const nl: Text = {
     ["Schrijf onderzoeksjournalisten", "Zij pluizen criminele netwerken uit: van wie de kanalen zijn en via welke kaarten en wallets het geld loopt. Stuur iedereen een korte brief en het volledige verslag aan wie antwoordt. Vermeld waar je dezelfde mensen, bots en betaalgegevens nog meer zag."],
     ["Vertel het de media", "Techmedia schrijven over platforms, lhbti-media over de rechten van de gemeenschap, vakmedia over piraterij en de positie van makers. Bied een kant-en-klaar verhaal aan: wat er gebeurde, wat het bewijst en wie je klachten negeerde."],
     ["Schakel ngo’s en vakbonden in", "Stuur het verslag naar wie opkomt voor makers, sekswerkers, platformwerkers en digitale rechten. Vraag hun zich uit te spreken, het platform en de autoriteiten te schrijven en een advocaat en een journalist aan te raden."],
-    ["Geef commentaar en houd het verslag bij", "Leg vóór het gesprek de voorwaarden schriftelijk vast: geen naam, gezicht of stem, en je citaten krijg je ter controle. Zet de openbare versie op je eigen pagina’s en vul die aan: wie antwoordde, wat werd verwijderd, hoe het onderzoek afliep. Stuur links naar de artikelen aan de politie, het platform en de rechtbank, en het verslag aan GCN."],
+    ["Geef commentaar en houd het verslag bij", "Leg vóór het gesprek de voorwaarden schriftelijk vast: geen naam, gezicht of stem, en je citaten krijg je ter controle. Zet de openbare versie op je eigen pagina’s en vul die aan: wie antwoordde, wat werd verwijderd, hoe het onderzoek afliep. Stuur links naar de artikelen aan de politie, het platform en de rechtbank."],
   ],
   ban: "Zij onderzoeken hoe platforms met mensen en geld omgaan. Stuur iedereen een korte brief en het volledige verslag aan wie antwoordt. Vermeld hoeveel andere makers op dezelfde manier zijn geblokkeerd en hoeveel geld is ingehouden.",
-  send: "Verslag naar GCN sturen",
   sample: { report: "Voorbeeld van een volledig verslag", pitch: "Brief aan een redactie in het Nederlands", support: "Brief aan een ngo of vakbond in het Nederlands" },
   about: {
     occrp: "Onderzoekt wereldwijd georganiseerde misdaad en corruptie.",
@@ -890,10 +882,9 @@ const pt: Text = {
     ["Escreva a jornalistas investigativos", "Eles desmontam redes criminosas: quem é dono dos canais e por quais cartões e carteiras passa o dinheiro. Envie uma carta curta a todos e o relatório completo a quem responder. Diga onde mais você viu as mesmas pessoas, bots e dados de pagamento."],
     ["Conte à mídia", "Veículos de tecnologia escrevem sobre plataformas, a mídia LGBT sobre os direitos da comunidade e a imprensa do setor sobre pirataria e condições dos criadores. Ofereça uma história pronta: o que aconteceu, o que prova isso e quem ignorou suas reclamações."],
     ["Acione ONGs e sindicatos", "Envie o relatório a quem defende criadores, trabalhadores sexuais, trabalhadores de plataformas e direitos digitais. Peça que se manifestem, escrevam à plataforma e às autoridades e indiquem um advogado e um jornalista."],
-    ["Dê um depoimento e atualize o relatório", "Antes de falar, combine as condições por escrito: sem nome, rosto ou voz, e suas citações enviadas a você para conferir. Publique a versão pública nas suas páginas e complete com o tempo: quem respondeu, o que foi removido, como terminou a investigação. Envie os links das matérias à polícia, à plataforma e à Justiça, e o relatório à GCN."],
+    ["Dê um depoimento e atualize o relatório", "Antes de falar, combine as condições por escrito: sem nome, rosto ou voz, e suas citações enviadas a você para conferir. Publique a versão pública nas suas páginas e complete com o tempo: quem respondeu, o que foi removido, como terminou a investigação. Envie os links das matérias à polícia, à plataforma e à Justiça."],
   ],
   ban: "Eles investigam como as plataformas tratam pessoas e dinheiro. Envie uma carta curta a todos e o relatório completo a quem responder. Diga quantos outros criadores foram bloqueados do mesmo jeito e quanto dinheiro foi retido.",
-  send: "Enviar o relatório à GCN",
   sample: { report: "Modelo de relatório completo", pitch: "Carta a uma redação em português", support: "Carta a uma ONG ou sindicato em português" },
   about: {
     occrp: "Investiga crime organizado e corrupção no mundo todo.",

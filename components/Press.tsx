@@ -3,7 +3,6 @@ import { press, type PressKind } from "@/lib/i18n/press";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
 import { ALLIES, fits, INVESTIGATORS, LOCAL, MEDIA, pick, type Local } from "@/lib/press";
-import { site } from "@/lib/site";
 import Letter from "./Letter";
 
 type Slug = (typeof CASES)[number]["slug"];
@@ -56,9 +55,6 @@ export default function Press({ lang, slug, from, t }: { lang: Locale; slug: Slu
                       </div>
                     ))}
                   </div>
-                )}
-                {n === steps.length - 1 && (
-                  <div className="outs"><a href={site.direct} target="_blank" rel="noreferrer noopener">{p.send}</a></div>
                 )}
               </div>
             </li>
