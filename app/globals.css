@@ -300,7 +300,12 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 
 /* Жалоба на скамера */
 .report__fields { display: grid; gap: 1.5rem; }
-.report__fields .btn { justify-self: start; }
+.report .report__extra { max-width: none; margin: 0 0 2rem; }
+.report__extra > summary { padding-block: 1.1rem; font: 800 clamp(1.5rem, 2vw, 2.1rem) / 1.02 var(--display), sans-serif; }
+.report__extra > .demands { padding: 0 1rem; }
+.report h3 + p { margin-top: 0.8rem; color: var(--mist); font-size: 1em; }
+
+.report > .quiz__hint { margin-bottom: 1rem; }
 .report__fields textarea { field-sizing: content; }
 .report .sample { margin-top: 0; }
 .report .sample .todo { padding: 0.4rem 1rem 1.4rem; }

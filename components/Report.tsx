@@ -9,18 +9,17 @@ type Text = Dict["scam"];
 type Field = keyof Text["fields"];
 type Send = Pick<Dict["builder"], "sendTitle" | "sendText" | "letterLabel" | "send" | "ok" | "manual">;
 
-// Поля по разделам формы. В том же порядке они идут в жалобе
-const WHERE: Field[] = ["name", "id", "accounts", "bots", "channels"];
-const MORE: Field[] = ["other", "real", "paid", "details"];
-const LONG: Field[] = ["id", "accounts", "bots", "channels", "other", "details"];
-/** Кроме ID нужно хотя бы одно из этих полей */
-const LINKS: Field[] = ["accounts", "bots", "channels"];
+// Обязательны канал, его ID, вид обмана и рассказ (details). Остальное человек добавляет по желанию
+const MAIN: Field[] = ["channel", "id"];
+const MORE: Field[] = ["name", "accounts", "bots", "other", "real", "paid"];
+const LONG: Field[] = ["accounts", "bots", "other", "details"];
 
 /** Жалоба на скамера. Сервера у сайта нет: человек сам отправляет готовый текст в личные сообщения канала */
 export default function Report({ t, send }: { t: Text; send: Send }) {
   const [who, setWho] = useState<number | null>(null);
   const [what, setWhat] = useState<number[]>([]);
   const [values, setValues] = useState<Partial<Record<Field, string>>>({});
+  const [extra, setExtra] = useState(false);
   const [draft, setDraft] = useState<string | null>(null);
   const { box, sent, setSent, copy } = useCopy();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -35,7 +34,7 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
   }, [done]);
 
   const value = (f: Field) => values[f]?.trim() ?? "";
-  const ready = who !== null && what.length > 0 && /\d{5}/.test(value("id").replace(/[\s.,]/g, "")) && LINKS.some(value);
+  const ready = value("channel") !== "" && what.length > 0 && value("details") !== "" && /\d{5}/.test(value("id").replace(/[\s.,]/g, ""));
 
   const compose = () => {
     const entry = (label: string, text: string) => {
@@ -44,9 +43,12 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
     };
     return [
       "🚨 SCAM ALERT",
-      who !== null && `${t.who.title}\n${t.who.options[who]}`,
+      `${t.main}\n${MAIN.map((f) => entry(t.fields[f], value(f))).join("\n")}`,
       `${t.what.title}\n${t.what.options.filter((_, i) => what.includes(i)).map((o) => `• ${o}`).join("\n")}`,
-      ...[...WHERE, ...MORE].filter(value).map((f) => entry(t.fields[f], value(f))),
+      entry(t.fields.details, value("details")),
+      who !== null && `${t.who.title}\n${t.who.options[who]}`,
+      ...MORE.filter(value).map((f) => entry(t.fields[f], value(f))),
+      t.attached,
     ].filter(Boolean).join("\n\n");
   };
 
@@ -72,7 +74,8 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
   if (done) return (
     <div className="report report--done">
       <h2 ref={heading} tabIndex={-1} id="report">{send.sendTitle}</h2>
-      <p>{send.sendText} {t.shots}</p>
+      <p>{send.sendText}</p>
+      <p className="guide__warn">{t.shots}</p>
       <textarea ref={box} className="quiz__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
         aria-label={send.letterLabel} rows={14} spellCheck={false} />
       <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}>{send.send}</a>
@@ -89,38 +92,45 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
       <h2 ref={heading} tabIndex={-1} id="report" className="wide">{t.title}</h2>
       <div className="demands">
         <article>
-          <h3 id="scam-who">{t.who.title}</h3>
-          {chips("scam-who", t.who.options, (i) => who === i, setWho)}
-        </article>
-        <article>
-          <h3 id="scam-what">{t.what.title}</h3>
-          <div className="report__fields">
-            <p>{t.what.hint}</p>
-            {chips("scam-what", t.what.options, (i) => what.includes(i), (i) => setWhat(what.includes(i) ? what.filter((x) => x !== i) : [...what, i]))}
+          <div>
+            <h3>{t.main}</h3>
+            <p>{t.rule}</p>
           </div>
-        </article>
-        <article>
-          <h3>{t.where}</h3>
           <div className="report__fields">
-            <p className="guide__warn">{t.rule}</p>
+            {MAIN.map(input)}
             <details className="sample">
               <summary>{t.findId.title}</summary>
               <ol className="todo">
                 {t.findId.items.map(([title, text]) => <li key={title}><div><b>{title}</b><p>{text}</p></div></li>)}
               </ol>
             </details>
-            {WHERE.map(input)}
           </div>
         </article>
         <article>
-          <h3>{t.more}</h3>
+          <h3 id="scam-what">{t.what.title}</h3>
           <div className="report__fields">
-            {MORE.map(input)}
-            {!ready && <p id="scam-need" className="quiz__hint">{t.need}</p>}
-            <button className="btn" disabled={!ready} aria-describedby={ready ? undefined : "scam-need"}>{t.submit}</button>
+            <p>{t.what.hint}</p>
+            {chips("scam-what", t.what.options, (i) => what.includes(i), (i) => setWhat(what.includes(i) ? what.filter((x) => x !== i) : [...what, i]))}
+            {input("details")}
           </div>
         </article>
       </div>
+      <details className="sample report__extra" open={extra} onToggle={(e) => setExtra(e.currentTarget.open)}>
+        <summary>{t.extra}</summary>
+        {/* todos: блок свёрнут, поэтому Motion его не анимирует */}
+        <div className="demands todos">
+          <article>
+            <h3 id="scam-who">{t.who.title}</h3>
+            {chips("scam-who", t.who.options, (i) => who === i, (i) => setWho(who === i ? null : i))}
+          </article>
+          <article>
+            <h3>{t.more}</h3>
+            <div className="report__fields">{MORE.map(input)}</div>
+          </article>
+        </div>
+      </details>
+      {!ready && <p id="scam-need" className="quiz__hint">{t.need}</p>}
+      <button className="btn" disabled={!ready} aria-describedby={ready ? undefined : "scam-need"}>{t.submit}</button>
     </form>
   );
 }
