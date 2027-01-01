@@ -7,6 +7,7 @@ import * as D from "@/lib/desks";
 import type { Kind } from "@/lib/letters";
 import { RUSSIA, russia } from "@/lib/russia";
 import Letter from "./Letter";
+import Press from "./Press";
 
 type Text = Dict["guide"];
 type LinkId = keyof Text["links"];
@@ -217,6 +218,7 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
         </ol>
         </section>
         ))}
+        <Press lang={lang} slug={CASES[active].slug} from={current.steps.length} t={t} />
         {current.warn && <p className="guide__warn">{current.warn}</p>}
       </div>
     </div>

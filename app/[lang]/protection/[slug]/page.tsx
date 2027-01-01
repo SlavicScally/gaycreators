@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Prepare from "@/components/Prepare";
+import { pressFor } from "@/components/Press";
 import Ref from "@/components/Ref";
 import Rights from "@/components/Rights";
 import Trail from "@/components/Trail";
@@ -57,7 +58,7 @@ export default async function Case({ params }: Props) {
         {
           "@type": "HowTo", name: title, description: text, url, inLanguage: lang, image: cover(lang).url,
           publisher: { "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` },
-          step: t.guide.cases[i].steps.map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
+          step: [...t.guide.cases[i].steps, ...pressFor(lang, slug).steps].map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
         },
       ]} />
       <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} sections={[
