@@ -81,8 +81,7 @@ export default async function Home() {
           <Items items={h.leak.items} refs={LEAK} />
           <div className="actions">
             <Link href={`/${lang}/protection/#guide`} className="btn">{h.leak.act}</Link>
-            <Link href={`/${lang}/protection/#prepare`} className="btn btn--dark">{h.leak.prepare}</Link>
-            <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn btn--dark">{t.builder.program}</a>
+            <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn btn--dark">{h.leak.prepare}</a>
           </div>
         </div>
       </section>
