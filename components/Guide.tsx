@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { casePath, SCAM_PATH } from "@/lib/cases";
+import { CASES, casePath, SCAM_PATH } from "@/lib/cases";
 import { EVIDENCE, URLS } from "@/lib/help";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
@@ -19,6 +19,9 @@ const HREF: Partial<Record<LinkId, string>> = {
   ncii: URLS.ncii,
   dsa: URLS.dsa,
   dsaBodies: URLS.dsaBodies,
+  dataEu: URLS.dataEu,
+  dataUk: URLS.dataUk,
+  moneyClaim: URLS.moneyClaim,
   tronscan: URLS.tronscan,
   etherscan: URLS.etherscan,
   metasleuth: URLS.metasleuth,
@@ -76,8 +79,14 @@ const PLAN: Extra[][][] = [
   [[{}, PROOF, {}, {}, NGO], [{ links: ["ncii"] }, { desks: D.blackmail }, SCAM], money("threat"), crime("threat")],
   // Раскрыли личность
   [[{}, PROOF, NGO], [{ desks: D.doxxing }, SCAM, { desks: [D.nmhh("doxxing")] }, {}], [], [fbi("doxxing")]],
-  // Заблокировали аккаунт. Блок один, поэтому без заголовка
-  [[{}, PROOF, {}, {}, { desks: D.appeal }, { desks: D.payout }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}]],
+  // Заблокировали аккаунт. Блоки свои, из guide.banBlocks: сначала, площадка, органы, правозащитники, суд
+  [
+    [{}, PROOF, {}, {}, {}],
+    [{}, { desks: D.appeal }, { desks: D.payout }, { links: ["dataEu", "dataUk"], desks: D.access }],
+    [{ links: ["dsa"], desks: D.coordinator }, { links: ["dsaBodies"], desks: D.settlement }, { desks: D.britain }, { desks: D.america }, { desks: D.equality }, { desks: D.labour }],
+    [{ desks: D.un }, { desks: D.allies }],
+    [{ desks: D.claim }, {}, { links: ["moneyClaim"], desks: D.suit }],
+  ],
 ];
 
 export function Links({ to }: { to: [string, string][] }) {
@@ -99,6 +108,7 @@ const Mail = ({ to }: { to: string }) => <a href={`mailto:${to}`}>{to}</a>;
 /** Шаги одной ситуации и список остальных */
 export default function Guide({ lang, t, evidence, all, active }: { lang: Locale; t: Text; evidence: Dict["evidence"]; all: string; active: number }) {
   const current = t.cases[active];
+  const heads = CASES[active].slug === "account-banned" ? t.banBlocks : t.blocks;
   // from — сколько шагов было до этого блока: нумерация сквозная
   const blocks = PLAN[active].map((steps, b, all) => ({ steps, from: all.slice(0, b).flat().length }));
   const href = (id: LinkId) =>
@@ -126,8 +136,8 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
       <div className="guide__steps">
         <h2 id="guide">{t.steps}</h2>
         {blocks.map(({ steps, from }, b) => steps.length > 0 && (
-        <section key={t.blocks[b].title} className="guide__block">
-        {blocks.length > 1 && <><h3>{t.blocks[b].title}</h3><p className="guide__why">{t.blocks[b].why}</p></>}
+        <section key={heads[b].title} className="guide__block">
+        <h3>{heads[b].title}</h3><p className="guide__why">{heads[b].why}</p>
         <ol start={from + 1} style={{ counterReset: `s ${from}` }}>
           {steps.map(({ links, desks, evidence: certify, russia: kind }, n) => {
             const i = from + n;

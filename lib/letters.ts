@@ -346,35 +346,195 @@ export const lawyers = (kind: Kind) => text(
   "Name you can use: [a pseudonym is fine]\nEmail: [your email]",
 );
 
-export const appeal = `Subject: Appeal, account [username]
+// Блокировка аккаунта. Условия площадок, законы и адреса сверены 01.01.2027.
+// Регламент 2019/1150 защищает авторов как предпринимателей, директива 2024/2831 — тех, кто предпринимателем не считается (ст. 11(5)).
+const BANNED = "Account or channel: [username or link]\nBlocked on: [date]\nReason given: [quote it, or “none”]\nCase number: [number]\nMoney held: [amount and currency, or “none”]";
+const LAWFUL = "My content is legal. Everyone in it is an adult and agreed to be filmed and published.";
+const EU_LAW = "[If you are in the EU:] Digital Services Act, Regulation (EU) 2022/2065: Article 17 requires a clear and specific statement of reasons, Article 20 a free complaint procedure that is not decided by software alone. Regulation (EU) 2019/1150, Article 4: reasons and 30 days’ notice before an account is closed.";
+const UK_LAW = "[If you are in the UK:] Regulation 2019/1150 as retained in UK law, Article 4, enforceable in court under SI 2020/609: reasons and 30 days’ notice. Online Safety Act 2023, section 21: a working complaints procedure. Equality Act 2010, section 29: no discrimination in services.";
 
-Hello,
+/** Кто отвечает и по какому праву. Суды и право взяты из условий площадок */
+const PLATFORM = {
+  onlyfans: "Your terms promise a statement of reasons and the right to dispute the decision. They are governed by the law of England and Wales, and I am ready to go to court there.",
+  mintstars: "Your terms are governed by the law of England and Wales, and I am ready to go to court there.",
+  fansly: "You are a Maryland company and subject to US law. Section 5 of the FTC Act (15 U.S.C. § 45) prohibits unfair and deceptive practices, and every contract must be performed in good faith.",
+  telegram: "Your guidance for EU users prohibits illegal sexual content: child abuse, bestiality and publication without consent. My channel contains none of this. The same guidance promises the least restrictive measure and the approval of a human moderator for critical restrictions.",
+  other: "You must apply your own terms in good faith and without discrimination.",
+} as const;
 
-You suspended my account [username] on [date]. Please restore it or tell me which rule I broke, with which post, and whether a person made the decision.
+/** Апелляция площадке */
+export const appeal = (to: string, platform: keyof typeof PLATFORM) => text(
+  "Subject: Appeal against a ban, account [username]",
+  `To: ${to}`,
+  "You blocked my account. I appeal this decision. The account is my workplace and my income.",
+  BANNED,
+  `${LAWFUL} [One or two sentences about the reason they gave. List the documents you attach.]`,
+  PLATFORM[platform],
+  EU_LAW,
+  UK_LAW,
+  "I demand that you:\n1. Restore the account.\n2. Name the rule, the post and the facts behind the decision.\n3. Have a person review it and tell me whether software made the decision.\n4. Keep my content, messages, subscriber list and payment records.\n5. Reply within 14 days.",
+  "If you refuse, I will complain to the regulators and go to court.",
+  SIGN,
+);
 
-My explanation: [one or two sentences]
+export const payout = text(
+  "Subject: Payout request, account [username]",
+  "You blocked my account on [date] and hold money I earned: [amount and currency].",
+  "This money is payment for content that subscribers have already received. Closing an account does not cancel your debt to me.",
+  "I demand that you:\n1. Pay the full balance within 14 days to [payout method on file].\n2. Send a statement of all earnings, fees, refunds and deductions.\n3. If you hold any part, name the amount, the clause of your terms, the facts and the payment date.",
+  "If you do not pay, I will claim the debt, interest and costs in court.",
+  SIGN,
+);
 
-[If you are in the EU, add:] This is a complaint under Article 20 of the Digital Services Act. Please also send the statement of reasons required by Article 17.
+/** Запрос своих данных. GDPR, ст. 15 и 22: ответ за месяц */
+export const access = text(
+  "Subject: Data access request, account [username]",
+  "I request my personal data under Article 15 of the GDPR [in the UK: UK GDPR].",
+  "Please send me:\n1. The full record of the decision to block my account: reasons, reports, internal notes, labels and risk scores.\n2. Whether software took part in the decision, by what logic, and the name of the company that supplied it.\n3. Who received data about me, including banks, card networks and other platforms.\n4. My content, messages, earnings and payouts in a machine-readable file (Article 20).",
+  "If software alone made the decision, I contest it and ask for human review under Article 22(3) [in the UK: the equivalent safeguards of UK data protection law].",
+  "The time limit is one month (Article 12(3)). Do not delete my data while this request and my dispute are open.",
+  SIGN,
+);
 
-${OATH}
+const COMPLAINT = "Platform: [name, company, country]";
+const DONE = "What I did: I appealed on [date]. The platform [did not reply / refused, quote the reply].";
+const TRUE = "The facts stated here are true. Copies of the notice, my appeal and the replies are attached.";
 
-Date: [day, month, year]
-Signature: [your name]
-Email linked to the account: [your email]`;
+/** Координатор цифровых услуг страны ЕС, ст. 53 DSA */
+export const coordinator = text(
+  "Subject: Complaint under Article 53 of the Digital Services Act",
+  "To: Digital Services Coordinator of [your country]",
+  "I complain about an online platform that blocked me and broke its duties under Regulation (EU) 2022/2065.",
+  `${COMPLAINT}\n${BANNED}`,
+  LAWFUL,
+  DONE,
+  "Breaches [keep what applies]:\nArticle 14(4): the rules were applied without care, objectivity and regard for freedom of expression.\nArticle 17: no clear and specific statement of reasons.\nArticle 20: no working complaint procedure, or software alone decided.\nArticle 21: the platform refuses to take part in dispute settlement.",
+  "I ask you to examine the complaint, pass it to the coordinator of the country where the platform or its representative is established, and inform me of the progress. [For Telegram:] Its representative is in Belgium, so the competent authority is BIPT.",
+  TRUE,
+  SIGN,
+);
 
-export const payout = `Subject: Payout request, account [username]
+/** Независимый орган по ст. 21 DSA */
+export const settlement = (to: string) => text(
+  `To: ${to}`,
+  "I request dispute settlement under Article 21 of the Digital Services Act.",
+  `${COMPLAINT}\n${BANNED}`,
+  LAWFUL,
+  DONE,
+  "The decision is wrong because: [the rule does not prohibit my content / no reason was given / the facts are wrong].",
+  "Please find that the decision breaks the platform’s own terms and Articles 14 and 17 of the Act, and that the account must be restored.",
+  TRUE,
+  SIGN,
+);
 
-Hello,
+export const ofcom = text(
+  "I report a platform whose complaints procedure does not work for blocked users.",
+  `${COMPLAINT}\n${BANNED}`,
+  LAWFUL,
+  DONE,
+  "Under section 21 of the Online Safety Act 2023 the service must run a complaints procedure that is easy to use and leads to appropriate action, including for users it has suspended or banned. Under section 22 it must have particular regard to freedom of expression.",
+  "Please check how this service handles appeals by adult creators and use my case as evidence.",
+  TRUE,
+);
 
-You suspended my account [username] on [date]. Please pay out my balance: [amount and currency].
+export const cma = text(
+  "Subject: Unfair practices of an online platform towards creators",
+  "To: Competition and Markets Authority",
+  "I report a platform that closes the accounts of creators who earn through it and holds their money.",
+  `${COMPLAINT}\n${BANNED}`,
+  DONE,
+  "Concerns:\n1. Accounts are closed without reasons or notice (Article 4 of Regulation 2019/1150 as retained in UK law).\n2. The terms let the platform keep earned money at its own discretion.\n3. Subscribers lose access to content they have paid for.\n4. Creators have few other platforms to go to.",
+  "Please review the terms and practices of this platform and the market for adult creator platforms.",
+  TRUE,
+  SIGN,
+);
 
-If you are holding the money, tell me the amount, the clause of your terms you rely on and the payment date.
+/** FTC и генеральные прокуроры штатов */
+export const consumer = (to: string) => text(
+  `To: ${to}`,
+  "I report an unfair and deceptive business practice. The company took a share of my sales, then blocked my account and [keeps my money / gives no reason].",
+  `Company: [name and address]\n${BANNED}`,
+  LAWFUL,
+  DONE,
+  "Why it is unfair or deceptive:\n1. The company promised creators an account, payouts and support, and did not keep the promise.\n2. It gives no clear reason and no real appeal.\n3. It keeps money for content already delivered.\n4. Subscribers lose what they paid for.",
+  "This breaks section 5 of the FTC Act (15 U.S.C. § 45) and state law on unfair and deceptive practices. Please investigate the company, obtain a written answer from it and help me recover the money.",
+  TRUE,
+  SIGN,
+);
 
-${OATH}
+export const equality = text(
+  "Subject: Discrimination by an online platform",
+  "To: [equality body of your country]",
+  "I ask for help with discrimination. A platform refused to serve me because of [my sexual orientation / my gender / my lawful work in adult content].",
+  `${COMPLAINT}\n${BANNED}`,
+  "Signs of discrimination: [similar straight accounts are still online / the same rule is not applied to others / the wording of the notice]. Links or screenshots: [list].",
+  DONE,
+  "[In the UK:] Equality Act 2010, sections 13, 19 and 29. [In other countries:] the national law on equal treatment in services.",
+  "Please tell me my rights, contact the platform, and give me your written opinion, which I will submit to the court.",
+  TRUE,
+  SIGN,
+);
 
-Date: [day, month, year]
-Signature: [your name]
-Email linked to the account: [your email]`;
+/** Трудовые органы: работа через цифровые платформы */
+export const labour = text(
+  "Subject: Platform worker’s account deactivated without reasons",
+  "To: [labour inspectorate or labour ministry of your country]",
+  "I work through a digital platform. It sets the rules and its fee, controls access to clients, takes payments and pays me. It deactivated my account and cut off my income.",
+  `${COMPLAINT}\n${BANNED}`,
+  DONE,
+  "Standards on deactivation:\nILO Decent Work in the Platform Economy Convention, 2026 (No. 193): Article 15 on a written explanation and review with human involvement, Article 17 against deactivation on discriminatory or otherwise unlawful grounds.\n[If you are in the EU and not registered as a business:] Directive (EU) 2024/2831, Articles 10 and 11: a person must decide, the reasons must be given in writing, a request for review must be answered within two weeks.",
+  "Please establish my status, check the platform and give me your written opinion on whether the deactivation is lawful.",
+  TRUE,
+  SIGN,
+);
+
+/** Специальные процедуры ООН: эксперты пишут и правительствам, и компаниям */
+export const un = text(
+  "To: Special Rapporteur on freedom of opinion and expression; Independent Expert on protection against violence and discrimination based on sexual orientation and gender identity; Working Group on business and human rights",
+  "I report a violation of human rights by a company. It blocked my account for lawful adult content and cut off my income.",
+  `${COMPLAINT}\n${BANNED}`,
+  LAWFUL,
+  DONE,
+  "Complaints to state bodies: [body, date, reply]",
+  "Rights affected:\nFreedom of expression: International Covenant on Civil and Political Rights, Article 19.\nNon-discrimination: the same Covenant, Articles 2 and 26.\nRight to work: International Covenant on Economic, Social and Cultural Rights, Article 6.\nThe company’s duty to respect rights and provide remedy: UN Guiding Principles on Business and Human Rights, Principles 11, 22 and 29.",
+  "Please write to the company and to the government of [country of the company], ask for an explanation and call for remedy.",
+  "My name may be disclosed to the company and the government: [yes or no].",
+);
+
+/** НКО и профсоюзам: заключение и участие в деле */
+export const ally = text(
+  "Subject: Adult creator blocked by a platform, request for support",
+  "Hello,",
+  "I am an adult content creator in [country]. A platform blocked my account and cut off my income. I am preparing complaints to the regulators and a court case.",
+  `${COMPLAINT}\n${BANNED}`,
+  LAWFUL,
+  "Complaints filed so far: [body, date, reply]",
+  "I ask you to:\n1. Write to the platform in support of my appeal.\n2. Give me a written opinion on how such bans affect the rights of creators. I will submit it to the court.\n3. Recommend a lawyer.\n4. Join the case or bring your own. [For non-profits registered in the EU:] Article 14 of Regulation (EU) 2019/1150 lets non-profit organisations that represent business users sue a platform in their own name.",
+  "Name you can use: [a pseudonym is fine]\nEmail: [your email]",
+);
+
+/** Досудебная претензия */
+export const claim = text(
+  "Subject: Letter before action, account [username]",
+  "To: [company and registered address], legal department",
+  "I will bring a claim against you unless you settle this dispute within 14 days.",
+  BANNED,
+  "Facts: I have used your platform since [date] and followed its terms. You blocked the account [without reasons / for a reason that is not true]. I appealed on [date]. You [did not reply / refused].",
+  "Grounds:\n1. Breach of contract: the account was closed contrary to your own terms.\n2. Debt: you hold money I earned.\n3. Breach of the law: [Regulation (EU) 2019/1150, Article 4 / Regulation (EU) 2022/2065, Articles 14, 17 and 20 / Equality Act 2010, section 29 / 15 U.S.C. § 45 and state law].",
+  "I demand that you:\n1. Restore the account.\n2. Pay [amount and currency] with interest.\n3. Compensate lost income: [average monthly income × months].\n4. Keep all records about my account.",
+  "I am ready for mediation if you propose a date within these 14 days. Complaints have been sent to: [list of bodies].",
+  SIGN,
+);
+
+/** Основа иска: её дополнит юрист */
+export const suit = text(
+  "Claimant: [your name and address]\nDefendant: [company and registered address]\nValue of the claim: [amount and currency]",
+  "1. The defendant runs the platform [name]. The claimant earned money on it under a contract made on [date].\n2. On [date] the defendant blocked the account [username]. Reason given: [quote, or “none”].\n3. The claimant’s content is legal and follows the defendant’s terms.\n4. The defendant gave no [clear reasons / 30 days’ notice / real appeal].\n5. The defendant holds [amount and currency] earned by the claimant.\n6. The claimant loses about [amount] a month.",
+  "The defendant broke the contract and [Regulation (EU) 2019/1150, Article 4 / Regulation (EU) 2022/2065, Articles 14, 17 and 20 / Equality Act 2010, section 29 / state law].",
+  "The claimant asks the court to:\n1. Declare the ban unlawful.\n2. Order the defendant to restore the account.\n3. Order payment of the balance, lost income, interest and costs.",
+  "Evidence:\n1. Terms on the date of the contract and on the date of the ban.\n2. Ban notice, appeal and replies.\n3. Payout history and bank statements.\n4. Replies from regulators: [list].\n5. Opinions of human rights organisations: [list].",
+  "Date: [day, month, year]\nSignature: [your name]",
+);
 
 export const ngo = `Subject: LGBTQ+ person at risk, request for help
 

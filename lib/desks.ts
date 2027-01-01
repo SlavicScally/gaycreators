@@ -78,7 +78,44 @@ export const googleIntimate: Desk = { label: "googleIntimate", form: URLS.google
 export const googleCopyright: Desk = { label: "google", form: URLS.google, letter: L.googleCopyright };
 export const blackmail: Desk[] = [{ label: "platform", letter: L.blackmail }];
 export const doxxing: Desk[] = [{ label: "platform", letter: L.doxxing }];
-export const appeal: Desk[] = [{ label: "platform", letter: L.appeal }];
+// Блокировка аккаунта. Почты площадок взяты из их условий, адреса органов — с их сайтов, 01.01.2027.
+export const appeal: Desk[] = [
+  { name: "OnlyFans", to: "support@onlyfans.com", note: "onlyfans", letter: L.appeal("Fenix International Limited (OnlyFans)", "onlyfans") },
+  { name: "Fansly", to: "support@fansly.com", letter: L.appeal("Select Media LLC (Fansly)", "fansly") },
+  { name: "MintStars", to: "support@mintstars.co.uk", letter: L.appeal("Mintstars Ltd", "mintstars") },
+  { name: "Telegram", form: "https://t.me/EURegulation", note: "telegramEu", letter: L.appeal("Telegram", "telegram") },
+  { label: "platform", letter: L.appeal("[name of the platform]", "other") },
+];
+export const access: Desk[] = [{ label: "platform", letter: L.access }];
+export const coordinator: Desk[] = [{ label: "coordinator", form: URLS.dsaCoordinators, note: "coordinator", letter: L.coordinator }];
+export const settlement: Desk[] = [
+  { name: "ADROIT", form: "https://adroit.legal/", note: "adroit", letter: L.settlement("ADROIT") },
+  { name: "Central European Appeals Hub", to: "info@ceappeals.online", form: "https://ceappeals.online/en/home/", note: "ceah", letter: L.settlement("Central European Appeals Hub") },
+  { name: "ADR Center", form: "https://ods.adrcenter.com/", note: "adrCenter", letter: L.settlement("ADR Center") },
+];
+export const britain: Desk[] = [
+  { name: "Ofcom", form: "https://www.ofcom.org.uk/complaints/online-services-sites-apps/sites-and-apps/safety-measures", note: "ofcom", letter: L.ofcom },
+  { name: "Competition and Markets Authority (CMA)", to: "general.enquiries@cma.gov.uk", form: "https://www.gov.uk/guidance/contact-the-cma", note: "cma", letter: L.cma },
+];
+export const america: Desk[] = [
+  { label: "ftc", form: "https://reportfraud.ftc.gov/", note: "ftcReport", letter: L.consumer("Federal Trade Commission") },
+  { label: "maryland", form: "https://oag.maryland.gov/i-need-to/Pages/business-complaints.aspx", note: "maryland", letter: L.consumer("Office of the Attorney General of Maryland, Consumer Protection Division") },
+  { label: "florida", form: "https://www.myfloridalegal.com/how-to-contact-us/file-a-complaint", note: "florida", letter: L.consumer("Office of the Attorney General of Florida") },
+];
+export const equality: Desk[] = [
+  { name: "Equality Advisory and Support Service", form: "https://www.equalityadvisoryservice.com/", note: "eass", letter: L.equality },
+  { label: "equality", form: URLS.equalityBodies, note: "equality", letter: L.equality },
+];
+export const labour: Desk[] = [{ label: "labour", note: "labour", letter: L.labour }];
+export const un: Desk[] = [{ label: "un", form: "https://spsubmission.ohchr.org/", note: "un", letter: L.un }];
+export const allies: Desk[] = [
+  { name: "Free Speech Coalition", form: "https://www.freespeechcoalition.com/contact-us", note: "fsc", letter: L.ally },
+  { name: "Woodhull Freedom Foundation", form: "https://www.woodhullfoundation.org/get-involved/contact-us/", note: "woodhull", letter: L.ally },
+  { name: "European Sex Workers’ Rights Alliance", form: "https://www.eswalliance.org/contact_page_new", note: "eswa", letter: L.ally },
+  { name: "United Voices of the World", form: "https://www.uvwunion.org.uk/en/home/", note: "uvw", letter: L.ally },
+];
+export const claim: Desk[] = [{ label: "platform", letter: L.claim }];
+export const suit: Desk[] = [{ label: "court", letter: L.suit }];
 export const payout: Desk[] = [{ label: "platform", letter: L.payout }];
 export const ngo: Desk[] = [
   { name: "Rainbow Railroad", form: URLS.rainbow, letter: L.ngo },

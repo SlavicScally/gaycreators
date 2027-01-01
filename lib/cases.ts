@@ -63,7 +63,7 @@ export const CASES = [
   { slug: "deepfake", law: [2], crime: "deepfake", prepare: true },
   { slug: "blackmail", law: [3], crime: "threat", prepare: false },
   { slug: "doxxing", law: [4], crime: null, prepare: false },
-  { slug: "account-banned", law: [], crime: null, prepare: true },
+  { slug: "account-banned", law: [6], crime: null, prepare: true },
 ] as const satisfies { slug: string; law: number[]; crime: keyof typeof CRIME_LAWS | null; prepare: boolean }[];
 
 export const casePath = (i: number) => `/protection/${CASES[i].slug}/`;
@@ -71,6 +71,7 @@ export const casePath = (i: number) => `/protection/${CASES[i].slug}/`;
 /** Источники к пунктам protection.law.items, в том же порядке */
 export const LAWS: LawKey[][] = [
   ["dmca", "berne"], ["usCriminal", "trips"], ["takeItDown", "violence"], ["usExtortion"], ["iccpr", "udhrPrivacy"], ["beijing"],
+  ["dsaBan", "p2b", "platformWork", "ilo193", "ukSafety", "ukEquality"],
 ];
 
 /** Жалоба на скамера или фейк */

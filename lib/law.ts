@@ -53,6 +53,13 @@ const SOURCES = {
   yogyakarta: { url: "https://yogyakartaprinciples.org/principle-36-yp10/" },
   gdpr: eurLex("reg/2016/679"),
   violence: eurLex("dir/2024/1385"),
+  // Блокировка аккаунтов
+  dsaBan: { ...eurLex("reg/2022/2065"), name: "(EU) 2022/2065 (DSA), Art. 14, 17, 20, 21, 53" },
+  p2b: { ...eurLex("reg/2019/1150"), name: "(EU) 2019/1150, Art. 4, 11, 14" },
+  platformWork: { ...eurLex("dir/2024/2831"), name: "(EU) 2024/2831, Art. 10, 11" },
+  ilo193: { name: "ILO C193, Art. 15, 17", url: "https://www.ilo.org/sites/default/files/2026-06/ILC114-Instrument%20C.193-EN.pdf" },
+  ukSafety: { name: "Online Safety Act 2023, s. 21", url: "https://www.legislation.gov.uk/ukpga/2023/50/section/21" },
+  ukEquality: { name: "Equality Act 2010, s. 29", url: "https://www.legislation.gov.uk/ukpga/2010/15/section/29" },
   ilga: { url: "https://database.ilga.org/criminalisation-consensual-same-sex-sexual-acts" },
   uk242: { url: "https://www.zakonrf.info/uk/242/" },
   koap621: { url: "https://www.zakonrf.info/koap/6.21/" },
