@@ -72,7 +72,7 @@ Google Analytics включается только после согласия �
 | `page_view` | открыли страницу | `content_group`: home, manifest, protection, guide |
 | `apply_step` | перешли к следующему шагу заявки | `step` |
 | `apply_stop` | ответ не подошёл | `step` |
-| `generate_lead` | нажали «Отправить заявку», ключевое | |
+| `generate_lead` | нажали «Скопировать и открыть Telegram», ключевое | |
 | `telegram_open` | открыли Telegram по другой ссылке, ключевое | `place`, `target` |
 
 У всех своих событий есть `site_language`. Ответы, ссылки и текст заявки в события не передавать.
