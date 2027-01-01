@@ -116,7 +116,7 @@ export function buildShapes(): Record<ShapeName, Shape> {
   );
 
   const copyright = make(
-    { path: arc(0, 0, 196, 45, -315), z: () => 0, hw: 27 },
+    { path: arc(0, 0, 196, 45, -316), z: () => 0, hw: 27 },
     { path: arc(0, 0, 88, -42, -318), z: () => 0, hw: 27 },
   );
 

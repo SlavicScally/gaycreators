@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 // Появление блоков при прокрутке. Прячем только то, что ниже экрана, и только если скрипт работает.
 const TARGETS =
-  "main h2:not(.quiz h2, .guide h2), .facts > div, .formula li, .limits li, .rules li, .demands:not(.todos) article, .answer, .footer__name";
+  "main h2:not(.quiz h2, .guide h2), section:not(.chapter--hero, .chapter--page) .lead:not(.quiz *), .facts > div, .formula li, .limits li, .rules li, .demands:not(.todos) article, .answer, .footer__name";
 
 export default function Motion() {
   const pathname = usePathname();
@@ -14,8 +14,6 @@ export default function Motion() {
     let waiting: HTMLElement[] = [];
     for (const el of document.querySelectorAll<HTMLElement>(TARGETS)) {
       if (el.dataset.m || el.getBoundingClientRect().top < innerHeight) continue;
-      const order = el.parentElement ? [...el.parentElement.children].filter((c) => c.tagName === el.tagName).indexOf(el) : 0;
-      el.style.setProperty("--i", String(el.matches("h2") ? 0 : Math.min(order, 5)));
       el.dataset.m = "wait";
       waiting.push(el);
     }
@@ -23,10 +21,14 @@ export default function Motion() {
     let raf = 0;
     const check = () => {
       raf = 0;
-      const line = innerHeight * 0.92;
+      const line = innerHeight * 0.9;
       const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
       const show = waiting.filter((el) => atEnd || el.getBoundingClientRect().top < line);
-      for (const el of show) el.dataset.m = "in";
+      // Что показалось вместе, выходит по очереди
+      show.forEach((el, i) => {
+        el.style.setProperty("--i", String(Math.min(i, 7)));
+        el.dataset.m = "in";
+      });
       waiting = waiting.filter((el) => !show.includes(el));
       if (!waiting.length) stop();
     };

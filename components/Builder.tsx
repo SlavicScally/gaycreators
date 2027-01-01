@@ -37,6 +37,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   const [page, setPage] = useState("");
   const [at, setAt] = useState<StepId>("age");
   const [back, setBack] = useState(false);
+  const [leaving, setLeaving] = useState(false);
   const [stop, setStop] = useState<StopId | null>(null);
   const [draft, setDraft] = useState("");
   const [pledge, setPledge] = useState(false);
@@ -77,6 +78,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   const go = (to: StepId, backwards = false) => {
     clearTimeout(timer.current);
     setBack(backwards);
+    setLeaving(false);
     setStop(null);
     setSent("");
     if (to === "letter") setPledge(false);
@@ -85,13 +87,15 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
   };
   const next = () => { tap(); go(steps[index + 1]); };
 
-  // Ответ сначала подсвечивается, потом сменяется вопрос
+  // Ответ подсвечивается, вопрос уходит, приходит следующий. Длительности записаны в globals.css у data-leave
   const answer = (o: Option) => {
     setPicked({ ...picked, [at]: o.id });
+    setLeaving(true);
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
       if (o.stop) {
         setBack(false);
+        setLeaving(false);
         setStop(o.stop);
         // Возраст в статистику не отправляем
         if (o.stop !== "young") track("apply_stop", { step: at });
@@ -99,7 +103,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
       }
       tap();
       go(at === "invite" ? (o.id === "yes" ? "links" : "proof") : steps[index + 1]);
-    }, 260);
+    }, 420);
   };
   useEffect(() => { if (at === "letter") setDraft(letter); }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -145,7 +149,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
         </p>
       </div>
 
-      <div className="quiz__ask" key={stop ?? at} data-back={back || undefined}>
+      <div className="quiz__ask" key={stop ?? at} data-back={back || undefined} data-leave={leaving || undefined}>
         {halt ? <>
           <h2 ref={heading} tabIndex={-1}>{halt.title}</h2>
           <p className="lead">{halt.text}</p>

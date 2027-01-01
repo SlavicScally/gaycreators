@@ -52,7 +52,8 @@ void main() {
   d = min(d, (uGrow * 1.02 - vBand.y) * 900.);
   float a = clamp(d * uPx + .5, 0., 1.);
   if (a < .01) discard;
-  vec3 col = ramp(vBand.y + vBand.x * .035);
+  // К концам перекос гаснет, иначе на замкнутом кольце виден шов
+  vec3 col = ramp(vBand.y + vBand.x * .035 * sin(3.1416 * vBand.y));
   float turn = vLight.x;
   col *= mix(.16, 1., smoothstep(0., .95, abs(turn)));
   if (turn < 0.) col = mix(col, col.bgr * vec3(.75, .5, 1.), .55);
@@ -68,7 +69,7 @@ void main() {
 
 const hex = (s: string) => [1, 3, 5].map((i) => parseInt(s.slice(i, i + 2), 16) / 255);
 const STOPS = [
-  ["#12005e", "#8a12ff", "#ff45f4", "#f030ff", "#b408ff", "#7a00f5", "#25008c"],
+  ["#12005e", "#8a12ff", "#ff45f4", "#f030ff", "#b408ff", "#7a00f5", "#12005e"],
   ["#e04cff", "#7b2dff", "#4a62ff", "#00e4ff", "#0aa8ff", "#2b3cff", "#a414ff"],
 ].map((b) => new Float32Array(b.flatMap(hex)));
 
@@ -118,6 +119,7 @@ export default function Ribbon() {
 
     let W = 0, H = 0;
     let stops: { el: HTMLElement; shape: ShapeName }[] = [];
+    let trail: HTMLElement | null = null;
     let from: Shape = shapes.heart, to: Shape = shapes.heart;
     let mix = 0, shownMix = 0;
     let grow = calm ? 1 : 0;
@@ -215,9 +217,9 @@ export default function Ribbon() {
     };
 
     const frame = (now: number) => {
-      // В покое хватает 30 кадров в секунду: это бережёт батарею телефона
+      // Телефону в покое хватает 30 кадров в секунду: это бережёт батарею
       const busy = grow < 1 || Math.abs(shownMix - mix) > 0.002 || Math.abs(speed) > 0.01 || scrollY !== lastY;
-      if (!busy && now - last < 30) {
+      if (W <= 860 && !busy && now - last < 30) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -233,19 +235,21 @@ export default function Ribbon() {
       const swayX = calm ? 0 : Math.sin(clock * 0.55) * 0.22, swayY = calm ? 0 : Math.cos(clock * 0.43) * 0.16;
       tx = lerp(tx, px + swayX, k * 0.6);
       ty = lerp(ty, py + swayY + speed * 1.5, k * 0.6);
-      grow = Math.min(1, grow + dt / 1.5);
+      grow = Math.min(1, grow + dt / 2);
 
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform2f(uView, W, H);
-      gl.uniform1f(uGrow, 1 - Math.pow(1 - grow, 3));
+      gl.uniform1f(uGrow, grow < 0.5 ? 4 * grow ** 3 : 1 - Math.pow(2 - 2 * grow, 3) / 2);
       gl.uniform1f(uTime, clock);
       const wide = W > 860;
-      const scale = wide ? Math.min((W * 0.47) / 470, (H * 0.84) / 470) : Math.min((W * 0.82) / 470, (H * 0.33) / 470);
+      // На внутренних страницах знак стоит по центру места под шапкой, иначе она его обрезает
+      const top = trail ? Math.max(0, trail.getBoundingClientRect().bottom) : 0;
+      const scale = wide ? Math.min((W * 0.45) / 470, ((H - top) * 0.84) / 470) : Math.min((W * 0.82) / 470, (H * 0.33) / 470);
       gl.uniform1f(uPx, (scale * canvas.width) / W);
       const ox = wide ? W * 0.725 : W * 0.5;
-      const oy = wide ? H * 0.52 : 92 + H * 0.17;
+      const oy = wide ? top + (H - top) * (trail ? 0.5 : 0.52) : 108 + H * 0.17;
       drawBand(0, shownMix, ox, oy, scale);
       drawBand(1, shownMix, ox, oy, scale);
 
@@ -274,6 +278,7 @@ export default function Ribbon() {
       wake();
     };
     rescan.current = () => {
+      trail = document.querySelector(".trail");
       stops = [...document.querySelectorAll<HTMLElement>("[data-shape]")].map((el) => ({
         el,
         shape: el.dataset.shape as ShapeName,

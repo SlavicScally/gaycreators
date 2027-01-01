@@ -14,7 +14,7 @@ export default function Logo() {
           <stop offset="1" stopColor="#00eaff" />
         </linearGradient>
         <clipPath id="ca"><path d="M0 0h640v449H0z" /></clipPath>
-        <clipPath id="cb"><path d="M0 0h640v319H0zM330 319h310v177H0V400z" /></clipPath>
+        <clipPath id="cb"><path d="M0 0h640v319H0zM330 319h310v177H200V450z" /></clipPath>
       </defs>
       <g fill="none" strokeWidth="66">
         <path clipPath="url(#ca)" stroke="url(#la)" d="M322 250 273 201A85 85 0 1 0 153 321L313 481" />
