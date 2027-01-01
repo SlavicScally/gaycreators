@@ -120,6 +120,7 @@ const en: Dict = {
         ["Filming and promotion", "Light, sound and editing, choosing a platform, verification and bans, finding and keeping subscribers."],
         ["Money", "Prices and discounts, earning beyond subscriptions, payouts with lower fees, and taxes."],
         ["Networking", "Creators from different countries and platforms, partners for shoots and shout-outs."],
+        ["Your own DMCA agent", "The Association is the authorized DMCA agent for all members: on your behalf, it demands that sites, hosts and search engines remove stolen content."],
         ["You are not alone", "We gather evidence and write complaints together, and support each other through blackmail, outing and burnout."],
       ],
     },
@@ -217,7 +218,7 @@ const en: Dict = {
       title: "Which law to cite",
       lead: "When writing to a platform or host, cite US law: large services outside America accept those complaints too. Add the conventions to show that most countries recognise your right.",
       items: [
-        ["Someone stole content you sell", "Cite the DMCA. After a valid notice the platform must remove the copy quickly or risk being sued itself. You don’t need to register the recording: all 182 members of the Berne Convention have agreed on that."],
+        ["Someone stole content you sell", "Cite the DMCA. After a valid notice the platform must remove the copy quickly or risk being sued itself. You don’t need to register the recording: all 182 members of the Berne Convention have agreed on that. For members and contractual partners, GCN can file the notice as their DMCA agent."],
         ["A pirate is making money from it", "In the US, wilful piracy for profit is a crime. WTO countries are also required to punish piracy on a commercial scale."],
         ["Someone posted a private video or a deepfake", "Under the Take It Down Act, a platform must remove it within 48 hours of a request and look for copies. Publishing it without consent is a crime. The rule doesn’t cover content made for sale: use the DMCA there."],
         ["You are being blackmailed", "Threatening someone’s reputation for money is a federal crime in the US, with up to two years in prison. Cite this section in your report to the FBI."],
@@ -524,7 +525,7 @@ const en: Dict = {
         title: "My video was posted on another site",
         steps: [
           save,
-          ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text."],
+          ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text. If you are a GCN member or contractual partner, the Association can send the notice on your behalf as your DMCA agent."],
           ["Repeat after 48 hours", "Most sites reply within a few days. If they stay silent, send a second letter, and a third after another 48 hours. Copy the site’s payment partners on the fourth: losing payments costs a pirate more than deleting a file."],
           scam,
           money,
@@ -748,6 +749,14 @@ const en: Dict = {
         ],
       },
       {
+        title: "DMCA agent",
+        items: [
+          "The Association is the authorized DMCA agent for all of its members and, under the agreements concluded with them, for external partners.",
+          "Under 17 U.S.C. § 512(c)(3), the Association is entitled to send notices of claimed infringement on behalf of the rights holder and to demand that material be removed or access to it disabled.",
+          "The Association represents its members and partners before online platforms, hosting providers, search engines and other service providers. Exclusive rights remain with the rights holder.",
+        ],
+      },
+      {
         title: "Governing law",
         items: [
           "The legal regime of the Association is governed by the laws of the State of Texas, USA.",
@@ -757,7 +766,7 @@ const en: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
     countries: ["France", "England and Wales", "Germany", "Spain", "Netherlands"],
     acts: [
       "Universal Declaration of Human Rights, Art. 20",
@@ -770,6 +779,7 @@ const en: Dict = {
     country: ["Country", "United States of America"],
     state: ["State", "Texas"],
     law: ["Law", "Laws of the United States and the State of Texas"],
+    dmca: ["DMCA", "Authorized agent for members and contractual partners"],
     coords: "Coordinates",
     site: "Website",
     rights: "All rights reserved",

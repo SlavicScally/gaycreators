@@ -47,6 +47,10 @@ export default async function Legal() {
             <dt>{org.law[0]}</dt>
             <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
           </div>
+          <div>
+            <dt>{org.dmca[0]}</dt>
+            <dd>{org.dmca[1]}<a href={LAW.dmca.url} target="_blank" rel="noreferrer noopener" lang="en">17 U.S.C. § 512</a></dd>
+          </div>
           <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
           <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
         </dl>
@@ -60,14 +64,14 @@ export default async function Legal() {
               {items.map((text, n) => (
                 <Fragment key={text}>
                   <p><span>{i + 1}.{n + 1}</span>{text}</p>
-                  {i === 5 && n === 1 && (
+                  {i === 6 && n === 1 && (
                     <ul className="legal__list">
                       {FORMS.map(([lang, form, norm], k) => (
                         <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
                       ))}
                     </ul>
                   )}
-                  {i === 5 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                  {i === 6 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
                 </Fragment>
               ))}
             </details>

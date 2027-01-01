@@ -120,6 +120,7 @@ const de: Dict = {
         ["Dreh und Werbung", "Licht, Ton und Schnitt, Wahl der Plattform, Verifizierung und Sperren, Abonnenten gewinnen und halten."],
         ["Geld", "Preise und Rabatte, Einnahmen neben Abos, Auszahlung mit niedrigeren Gebühren und Steuern."],
         ["Netzwerk", "Creators aus verschiedenen Ländern und von verschiedenen Plattformen, Partner für Drehs und gegenseitige Werbung."],
+        ["Dein eigener DMCA-Agent", "Die Vereinigung ist bevollmächtigter DMCA-Agent aller Mitglieder: In deinem Namen verlangt sie von Websites, Hostern und Suchmaschinen, gestohlene Inhalte zu löschen."],
         ["Du bist nicht allein", "Wir sammeln zusammen Beweise, schreiben Beschwerden und stehen uns bei Erpressung, Outing und Burnout bei."],
       ],
     },
@@ -217,7 +218,7 @@ const de: Dict = {
       title: "Auf welches Recht du dich berufst",
       lead: "Schreib Plattformen und Hostern mit Verweis auf US-Recht: Große Dienste akzeptieren solche Beschwerden auch außerhalb Amerikas. Nenne zusätzlich die Übereinkommen, um zu zeigen, dass die meisten Länder dein Recht anerkennen.",
       items: [
-        ["Inhalte gestohlen, die du verkaufst", "Beruf dich auf den DMCA. Nach einer korrekten Beschwerde muss die Plattform die Kopie schnell entfernen, sonst droht ihr selbst eine Klage. Registrieren musst du die Aufnahme nicht: Das haben die 182 Mitglieder der Berner Übereinkunft so beschlossen."],
+        ["Inhalte gestohlen, die du verkaufst", "Beruf dich auf den DMCA. Nach einer korrekten Beschwerde muss die Plattform die Kopie schnell entfernen, sonst droht ihr selbst eine Klage. Registrieren musst du die Aufnahme nicht: Das haben die 182 Mitglieder der Berner Übereinkunft so beschlossen. Für Mitglieder und Vertragspartner kann GCN die Beschwerde als deren DMCA-Agent einreichen."],
         ["Der Pirat verdient daran", "In den USA ist vorsätzliche Piraterie zu Gewinnzwecken eine Straftat. Auch WTO-Länder müssen Piraterie in gewerblichem Ausmaß bestrafen."],
         ["Privates Video oder Deepfake veröffentlicht", "Nach dem Take It Down Act muss die Plattform es innerhalb von 48 Stunden nach der Anfrage löschen und nach Kopien suchen. Die Veröffentlichung ohne Zustimmung ist strafbar. Für Inhalte, die du verkaufst, gilt die Regel nicht: Dort brauchst du den DMCA."],
         ["Du wirst erpresst", "Wer für Geld droht, den Ruf eines Menschen zu schädigen, begeht in den USA eine Bundesstraftat. Darauf stehen bis zu zwei Jahre Haft. Nenne diesen Paragrafen in deiner Anzeige beim FBI."],
@@ -524,7 +525,7 @@ const de: Dict = {
         title: "Mein Video steht auf einer anderen Website",
         steps: [
           save,
-          ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text."],
+          ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text. Bist du Mitglied oder Vertragspartner von GCN, kann die Vereinigung die Beschwerde als dein DMCA-Agent in deinem Namen senden."],
           ["Hak nach 48 Stunden nach", "Die meisten Websites antworten innerhalb weniger Tage. Bleibt es still, schick einen zweiten Brief und nach weiteren 48 Stunden einen dritten. Beim vierten setz die Zahlungspartner der Website in Kopie: Zahlungen zu verlieren kostet einen Piraten mehr, als eine Datei zu löschen."],
           scam,
           money,
@@ -748,6 +749,14 @@ const de: Dict = {
         ],
       },
       {
+        title: "DMCA-Agent",
+        items: [
+          "Die Vereinigung ist bevollmächtigter DMCA-Agent aller ihrer Mitglieder sowie, auf Grundlage der mit ihnen geschlossenen Verträge, externer Partner.",
+          "Gemäß 17 U.S.C. § 512(c)(3) ist die Vereinigung berechtigt, im Namen des Rechteinhabers Meldungen über Urheberrechtsverletzungen zu versenden und die Entfernung von Inhalten oder die Sperrung des Zugangs zu ihnen zu verlangen.",
+          "Die Vereinigung vertritt ihre Mitglieder und Partner gegenüber Online-Plattformen, Hosting-Anbietern, Suchmaschinen und anderen Diensteanbietern. Die ausschließlichen Rechte verbleiben beim Rechteinhaber.",
+        ],
+      },
+      {
         title: "Anwendbares Recht",
         items: [
           "Die Rechtsverhältnisse der Vereinigung richten sich nach dem Recht des Bundesstaates Texas, USA.",
@@ -757,7 +766,7 @@ const de: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
     countries: ["Frankreich", "England und Wales", "Deutschland", "Spanien", "Niederlande"],
     acts: [
       "Allgemeine Erklärung der Menschenrechte, Art. 20",
@@ -770,6 +779,7 @@ const de: Dict = {
     country: ["Land", "Vereinigte Staaten von Amerika"],
     state: ["Bundesstaat", "Texas"],
     law: ["Recht", "Recht der Vereinigten Staaten und des Bundesstaates Texas"],
+    dmca: ["DMCA", "Bevollmächtigter Agent der Mitglieder und Vertragspartner"],
     coords: "Koordinaten",
     site: "Website",
     rights: "Alle Rechte vorbehalten",

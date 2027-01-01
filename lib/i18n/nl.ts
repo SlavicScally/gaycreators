@@ -120,6 +120,7 @@ const nl: Dict = {
         ["Filmen en promotie", "Licht, geluid en montage, platformkeuze, verificatie en blokkades, abonnees werven en houden."],
         ["Geld", "Prijzen en kortingen, inkomsten naast abonnementen, uitbetaling met lagere kosten en belasting."],
         ["Netwerken", "Creators uit verschillende landen en van verschillende platforms, partners voor opnames en wederzijdse promotie."],
+        ["Je eigen DMCA-agent", "De Vereniging is de gemachtigde DMCA-agent van alle leden: namens jou eist ze dat sites, hosts en zoekmachines gestolen content verwijderen."],
         ["Je staat er niet alleen voor", "Samen verzamelen we bewijs, schrijven we klachten en steunen we elkaar bij chantage, het onthullen van je identiteit en burn-out."],
       ],
     },
@@ -217,7 +218,7 @@ const nl: Dict = {
       title: "Op welk recht je je beroept",
       lead: "Schrijf platforms en hostingbedrijven over Amerikaanse wetten: grote diensten buiten Amerika accepteren zulke klachten ook. Voeg de verdragen toe om te laten zien dat de meeste landen je recht erkennen.",
       items: [
-        ["Content gestolen die je verkoopt", "Beroep je op de DMCA. Na een geldige klacht moet het platform de kopie snel verwijderen, anders kan het zelf voor de rechter komen. Je hoeft de opname niet te registreren: dat hebben de 182 leden van de Berner Conventie zo afgesproken."],
+        ["Content gestolen die je verkoopt", "Beroep je op de DMCA. Na een geldige klacht moet het platform de kopie snel verwijderen, anders kan het zelf voor de rechter komen. Je hoeft de opname niet te registreren: dat hebben de 182 leden van de Berner Conventie zo afgesproken. Voor leden en contractpartners kan GCN de klacht indienen als hun DMCA-agent."],
         ["De piraat verdient eraan", "In de VS is opzettelijke piraterij uit winstbejag een misdrijf. Ook WTO-landen moeten piraterij op commerciële schaal bestraffen."],
         ["Privévideo of deepfake geplaatst", "Volgens de Take It Down Act moet het platform de video binnen 48 uur na een verzoek verwijderen en kopieën opsporen. Publiceren zonder toestemming is een misdrijf. Voor content die je verkoopt geldt deze regel niet: daar heb je de DMCA nodig."],
         ["Je wordt gechanteerd", "Iemands reputatie bedreigen voor geld is in de VS een federaal misdrijf, met maximaal twee jaar cel. Noem dit artikel in je aangifte bij de FBI."],
@@ -524,7 +525,7 @@ const nl: Dict = {
         title: "Mijn video staat op een andere site",
         steps: [
           save,
-          ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst."],
+          ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst. Ben je lid of contractpartner van GCN, dan kan de Vereniging de klacht namens jou versturen als je DMCA-agent."],
           ["Herhaal na 48 uur", "De meeste sites antwoorden binnen een paar dagen. Blijft het stil, stuur dan een tweede brief en na nog eens 48 uur een derde. Zet bij de vierde de betaalpartners van de site in de cc: betalingen verliezen kost een piraat meer dan een bestand verwijderen."],
           scam,
           money,
@@ -748,6 +749,14 @@ const nl: Dict = {
         ],
       },
       {
+        title: "DMCA-agent",
+        items: [
+          "De Vereniging is de gemachtigde DMCA-agent van al haar leden en, op grond van de met hen gesloten overeenkomsten, van externe partners.",
+          "Op grond van 17 U.S.C. § 512(c)(3) is de Vereniging bevoegd om namens de rechthebbende kennisgevingen van auteursrechtinbreuk te versturen en te eisen dat materiaal wordt verwijderd of de toegang ertoe wordt geblokkeerd.",
+          "De Vereniging vertegenwoordigt haar leden en partners bij onlineplatforms, hostingproviders, zoekmachines en andere dienstverleners. De exclusieve rechten blijven bij de rechthebbende.",
+        ],
+      },
+      {
         title: "Toepasselijk recht",
         items: [
           "Het juridische regime van de Vereniging wordt beheerst door het recht van de staat Texas, VS.",
@@ -757,7 +766,7 @@ const nl: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
     countries: ["Frankrijk", "Engeland en Wales", "Duitsland", "Spanje", "Nederland"],
     acts: [
       "Universele Verklaring van de Rechten van de Mens, art. 20",
@@ -770,6 +779,7 @@ const nl: Dict = {
     country: ["Land", "Verenigde Staten van Amerika"],
     state: ["Staat", "Texas"],
     law: ["Recht", "Recht van de Verenigde Staten en de staat Texas"],
+    dmca: ["DMCA", "Gemachtigd agent van leden en contractpartners"],
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",

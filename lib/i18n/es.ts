@@ -120,6 +120,7 @@ const es: Dict = {
         ["Grabación y promoción", "Luz, sonido y edición, elección de plataforma, verificación y bloqueos, cómo atraer y conservar suscriptores."],
         ["Dinero", "Precios y descuentos, ingresos más allá de las suscripciones, cobros con menos comisión e impuestos."],
         ["Contactos", "Creadores de distintos países y plataformas, gente con quien grabar y promocionarse."],
+        ["Tu propio agente DMCA", "La Asociación es el agente DMCA autorizado de todos los miembros: en tu nombre exige a webs, alojamientos y buscadores que retiren el contenido robado."],
         ["No estás solo", "Juntos reunimos pruebas y redactamos denuncias, y nos apoyamos ante el chantaje, la exposición de la identidad y el agotamiento."],
       ],
     },
@@ -217,7 +218,7 @@ const es: Dict = {
       title: "Qué ley citar",
       lead: "Al escribir a plataformas y servicios de alojamiento, cita las leyes de EE. UU.: los grandes servicios de otros países también aceptan esas reclamaciones. Añade los convenios para mostrar que la mayoría de los países reconoce tu derecho.",
       items: [
-        ["Han robado contenido que vendes", "Cita la DMCA. Tras una reclamación correcta, la plataforma debe retirar la copia con rapidez o se arriesga a responder ante un juez. No hace falta registrar la grabación: así lo acordaron los 182 miembros del Convenio de Berna."],
+        ["Han robado contenido que vendes", "Cita la DMCA. Tras una reclamación correcta, la plataforma debe retirar la copia con rapidez o se arriesga a responder ante un juez. No hace falta registrar la grabación: así lo acordaron los 182 miembros del Convenio de Berna. Por los miembros y socios por contrato, GCN puede presentar la reclamación como su agente DMCA."],
         ["El pirata gana dinero con ello", "En EE. UU., la piratería intencionada con ánimo de lucro es delito. Los países de la OMC también deben castigar la piratería a escala comercial."],
         ["Han publicado un vídeo privado o un deepfake", "Según la Take It Down Act, la plataforma debe retirarlo en 48 horas desde la petición y buscar copias. Publicarlo sin consentimiento es delito. Esta norma no cubre el contenido hecho para vender: ahí necesitas la DMCA."],
         ["Te chantajean", "Amenazar la reputación de alguien a cambio de dinero es un delito federal en EE. UU., con hasta dos años de prisión. Cita este artículo en tu denuncia al FBI."],
@@ -524,7 +525,7 @@ const es: Dict = {
         title: "Han publicado mi vídeo en otro sitio",
         steps: [
           save,
-          ["Prepara una reclamación DMCA", "Digital Media Copyright Alliance la prepara gratis a partir de un formulario, con cartas para el sitio y su alojamiento. Puedes usar tu nombre artístico y una dirección de trabajo. Si prefieres escribirla tú, usa el texto ya preparado."],
+          ["Prepara una reclamación DMCA", "Digital Media Copyright Alliance la prepara gratis a partir de un formulario, con cartas para el sitio y su alojamiento. Puedes usar tu nombre artístico y una dirección de trabajo. Si prefieres escribirla tú, usa el texto ya preparado. Si eres miembro o socio por contrato de GCN, la Asociación puede enviar la reclamación en tu nombre como tu agente DMCA."],
           ["Repite a las 48 horas", "La mayoría de los sitios responde en unos días. Si callan, envía una segunda carta y, 48 horas después, una tercera. En la cuarta pon en copia a los socios de pago del sitio: a un pirata le cuesta más quedarse sin cobros que borrar un archivo."],
           scam,
           money,
@@ -748,6 +749,14 @@ const es: Dict = {
         ],
       },
       {
+        title: "Agente DMCA",
+        items: [
+          "La Asociación es el agente DMCA autorizado de todos sus miembros y, en virtud de los contratos celebrados con ellos, de los socios externos.",
+          "Conforme al 17 U.S.C. § 512(c)(3), la Asociación está facultada para enviar, en nombre del titular de los derechos, notificaciones de infracción de derechos de autor y exigir la retirada del material o la inhabilitación del acceso a este.",
+          "La Asociación representa a sus miembros y socios externos ante plataformas en línea, proveedores de alojamiento, buscadores y otros proveedores de servicios. Los derechos exclusivos siguen perteneciendo a su titular.",
+        ],
+      },
+      {
         title: "Derecho aplicable",
         items: [
           "El régimen jurídico de la Asociación se rige por la legislación del estado de Texas, EE. UU.",
@@ -757,7 +766,7 @@ const es: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
     countries: ["Francia", "Inglaterra y Gales", "Alemania", "España", "Países Bajos"],
     acts: [
       "Declaración Universal de Derechos Humanos, art. 20",
@@ -770,6 +779,7 @@ const es: Dict = {
     country: ["País", "Estados Unidos de América"],
     state: ["Estado", "Texas"],
     law: ["Derecho", "Derecho de los Estados Unidos y del estado de Texas"],
+    dmca: ["DMCA", "Agente autorizado de los miembros y socios por contrato"],
     coords: "Coordenadas",
     site: "Sitio web",
     rights: "Todos los derechos reservados",

@@ -120,6 +120,7 @@ const fr: Dict = {
         ["Tournage et promotion", "Lumière, son et montage, choix de la plateforme, vérification et blocages, comment attirer et garder des abonnés."],
         ["Argent", "Prix et remises, revenus en dehors des abonnements, versements avec moins de frais et impôts."],
         ["Un réseau", "Des créateurs de différents pays et plateformes, des partenaires de tournage et de promotion croisée."],
+        ["Ton propre agent DMCA", "L’Association est l’agent DMCA autorisé de tous ses membres : en ton nom, elle exige des sites, hébergeurs et moteurs de recherche le retrait des contenus volés."],
         ["Tu n’es pas seul", "Ensemble, nous réunissons les preuves, rédigeons les plaintes et nous soutenons face au chantage, à la révélation de l’identité et à l’épuisement."],
       ],
     },
@@ -217,7 +218,7 @@ const fr: Dict = {
       title: "Quel droit invoquer",
       lead: "Face aux plateformes et aux hébergeurs, cite le droit américain : les grands services acceptent ces demandes même hors des États-Unis. Ajoute les conventions pour montrer que la plupart des pays reconnaissent ton droit.",
       items: [
-        ["On a volé du contenu que tu vends", "Cite le DMCA. Après une demande valable, la plateforme doit vite retirer la copie, sinon elle risque d’en répondre en justice. Pas besoin d’enregistrer l’œuvre : les 182 membres de la Convention de Berne en ont décidé ainsi."],
+        ["On a volé du contenu que tu vends", "Cite le DMCA. Après une demande valable, la plateforme doit vite retirer la copie, sinon elle risque d’en répondre en justice. Pas besoin d’enregistrer l’œuvre : les 182 membres de la Convention de Berne en ont décidé ainsi. Pour ses membres et partenaires sous contrat, GCN peut envoyer la demande en tant qu’agent DMCA."],
         ["Le pirate gagne de l’argent avec", "Aux États-Unis, le piratage volontaire à but lucratif est une infraction pénale. Les pays de l’OMC doivent aussi punir le piratage à l’échelle commerciale."],
         ["On a publié une vidéo privée ou un deepfake", "Selon le Take It Down Act, la plateforme doit la retirer dans les 48 heures suivant la demande et rechercher les copies. La publier sans accord est une infraction. Cette règle ne couvre pas le contenu destiné à la vente : il faut alors le DMCA."],
         ["On te fait chanter", "Menacer la réputation de quelqu’un pour de l’argent est une infraction fédérale aux États-Unis, passible de deux ans de prison. Cite cet article dans ta plainte au FBI."],
@@ -524,7 +525,7 @@ const fr: Dict = {
         title: "Ma vidéo a été publiée sur un autre site",
         steps: [
           save,
-          ["Rédige une demande DMCA", "Digital Media Copyright Alliance la prépare gratuitement à partir d’un formulaire, avec les lettres au site et à l’hébergeur. Tu peux indiquer ton nom de scène et une adresse professionnelle. Si tu préfères l’écrire, utilise le texte prêt."],
+          ["Rédige une demande DMCA", "Digital Media Copyright Alliance la prépare gratuitement à partir d’un formulaire, avec les lettres au site et à l’hébergeur. Tu peux indiquer ton nom de scène et une adresse professionnelle. Si tu préfères l’écrire, utilise le texte prêt. Si tu es membre ou partenaire sous contrat de GCN, l’Association peut envoyer la demande en ton nom en tant qu’agent DMCA."],
           ["Relance après 48 heures", "La plupart des sites répondent en quelques jours. En cas de silence, envoie une deuxième lettre, puis une troisième 48 heures plus tard. Mets les partenaires de paiement du site en copie de la quatrième : perdre ses paiements coûte plus cher à un pirate que supprimer un fichier."],
           scam,
           money,
@@ -748,6 +749,14 @@ const fr: Dict = {
         ],
       },
       {
+        title: "Agent DMCA",
+        items: [
+          "L’Association est l’agent DMCA autorisé de tous ses membres ainsi que, en vertu des contrats conclus avec eux, de ses partenaires externes.",
+          "Conformément au 17 U.S.C. § 512(c)(3), l’Association est habilitée à adresser, au nom du titulaire des droits, des notifications d’atteinte au droit d’auteur et à exiger le retrait des contenus ou le blocage de leur accès.",
+          "L’Association représente ses membres et partenaires auprès des plateformes en ligne, des hébergeurs, des moteurs de recherche et des autres prestataires de services. Les droits exclusifs restent acquis à leur titulaire.",
+        ],
+      },
+      {
         title: "Droit applicable",
         items: [
           "Le régime juridique de l’Association est régi par le droit de l’État du Texas, États-Unis.",
@@ -757,7 +766,7 @@ const fr: Dict = {
         ],
       },
     ],
-    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 7.2 и 7.3. Порядок стран как в FORMS (lib/law)
     countries: ["France", "Angleterre et pays de Galles", "Allemagne", "Espagne", "Pays-Bas"],
     acts: [
       "Déclaration universelle des droits de l’homme, art. 20",
@@ -770,6 +779,7 @@ const fr: Dict = {
     country: ["Pays", "États-Unis d’Amérique"],
     state: ["État", "Texas"],
     law: ["Droit", "Droit des États-Unis et de l’État du Texas"],
+    dmca: ["DMCA", "Agent autorisé des membres et des partenaires sous contrat"],
     coords: "Coordonnées géographiques",
     site: "Site web",
     rights: "Tous droits réservés",
