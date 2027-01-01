@@ -885,6 +885,17 @@ const it: Dict = {
       role: "Tramite l’Ufficio, i comitati dell’ONU ricevono denunce di violazioni dei diritti umani negli Stati parte.",
       labels: { address: "Indirizzo", phone: "Telefono", email: "E-mail", complaint: "Presentare una denuncia" },
     },
+    mail: {
+      title: "Contatti ufficiali",
+      items: [
+        ["Domande generali", "Domande sull’Associazione e tutto ciò che qui non ha un indirizzo dedicato."],
+        ["Adesione e membri", "Richieste di adesione, domande dei membri sull’adesione e sui propri dati, ricorsi contro le decisioni dell’Associazione."],
+        ["Rispetto delle regole", "Reclami su membri e partner che violano le regole dell’Associazione o la legge."],
+        ["Collaborazioni", "Proposte di servizi, piattaforme, avvocati e altre ONG."],
+        ["Stampa", "Richieste di giornalisti e redazioni: commenti, interviste, posizione dell’Associazione."],
+        ["Autorità", "Richieste ufficiali di polizia, tribunali e altri enti pubblici."],
+      ],
+    },
     coords: "Coordinate",
     site: "Sito web",
     rights: "Tutti i diritti riservati",

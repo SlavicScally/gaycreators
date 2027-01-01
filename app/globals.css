@@ -462,6 +462,14 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal dt { margin-bottom: 0.35rem; color: var(--mist); font-size: 0.9em; }
 .legal dd { overflow-wrap: break-word; text-wrap: pretty; }
 .legal dd a[lang] { display: block; width: fit-content; margin-top: 0.2rem; }
+/* Почты: пояснения разной длины, адреса стоят в одну линию по нижнему краю */
+.mail { margin-top: 2.5rem; }
+.legal .mail h3 { margin-bottom: 1.5rem; font-size: clamp(2.2rem, 3.3vw, 3.6rem); }
+.mail ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
+.mail li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.3rem 0 1.6rem; border-top: 1px solid var(--hair); line-height: 1.5; }
+.mail h4 { font-size: 1.7rem; }
+.mail p { margin: 0.5rem 0 0.9rem; color: var(--mist); }
+.mail a { margin-top: auto; font-weight: 700; }
 .legal__body { margin-top: 2.5rem; border-top: 1px solid var(--hair); }
 .legal details + details { border-top: 1px solid var(--hair); }
 .legal details p, .legal summary { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); }

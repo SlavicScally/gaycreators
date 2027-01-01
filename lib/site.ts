@@ -11,3 +11,6 @@ export const site = {
   /** Коды подтверждения сайта из Google Search Console, Яндекс Вебмастера и Bing Webmaster Tools */
   verify: { google: "hmpylq47WyAUzevmiT5zAXToiodk7FD6EtsSjkBz4IM", yandex: "", bing: "" },
 };
+
+/** Почтовые ящики на gaycreators.org для блока «Официальные контакты» в подвале. Подписи к ним — org.mail в словарях */
+export const MAIL = ["contact", "members", "compliance", "partnerships", "press", "legal"].map((box) => `${box}@gaycreators.org`);

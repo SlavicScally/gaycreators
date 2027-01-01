@@ -3,7 +3,7 @@ import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
 import { AUTHORITIES, FORMS, LAW, UN_OFFICE } from "@/lib/law";
 import { getText } from "@/lib/i18n";
-import { site } from "@/lib/site";
+import { MAIL, site } from "@/lib/site";
 
 // Печать: знак сети одним цветом и надпись по кругу. Чёрная обводка разделяет ленты там, где они перекрещиваются
 const LEFT = "M322 250 273 201A85 85 0 1 0 153 321L313 481";
@@ -57,6 +57,18 @@ export default async function Legal() {
             <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
             <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
           </dl>
+          <section className="mail" aria-labelledby="contacts">
+            <h3 id="contacts">{org.mail.title}</h3>
+            <ul>
+              {org.mail.items.map(([name, text], i) => (
+                <li key={name}>
+                  <h4>{name}</h4>
+                  <p>{text}</p>
+                  <a href={`mailto:${MAIL[i]}`}>{MAIL[i]}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <div className="legal__body">
             {org.sections.map(({ title, items }, i) => (
               <details key={title} open={i === 0}>

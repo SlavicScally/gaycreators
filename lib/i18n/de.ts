@@ -885,6 +885,17 @@ const de: Dict = {
       role: "Über das Büro nehmen die UN-Ausschüsse Beschwerden über Menschenrechtsverletzungen in den Vertragsstaaten entgegen.",
       labels: { address: "Adresse", phone: "Telefon", email: "E-Mail", complaint: "Beschwerde einreichen" },
     },
+    mail: {
+      title: "Offizielle Kontakte",
+      items: [
+        ["Allgemeine Fragen", "Fragen zur Vereinigung und alles, wofür es hier keine eigene Adresse gibt."],
+        ["Aufnahme und Mitgliedschaft", "Aufnahmeanträge, Fragen von Mitgliedern zur Mitgliedschaft und zu ihren Daten, Einsprüche gegen Entscheidungen der Vereinigung."],
+        ["Einhaltung der Regeln", "Beschwerden über Mitglieder und Partner, die gegen die Regeln der Vereinigung oder das Gesetz verstoßen."],
+        ["Für Partner", "Kooperationsangebote von Diensten, Plattformen, Anwälten und anderen NGOs."],
+        ["Presse", "Anfragen von Journalisten und Redaktionen: Kommentare, Interviews, Position der Vereinigung."],
+        ["Behörden", "Offizielle Anfragen von Polizei, Gerichten und anderen staatlichen Stellen."],
+      ],
+    },
     coords: "Koordinaten",
     site: "Website",
     rights: "Alle Rechte vorbehalten",

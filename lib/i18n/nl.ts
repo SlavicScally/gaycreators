@@ -885,6 +885,17 @@ const nl: Dict = {
       role: "Via het Bureau ontvangen VN-comités klachten over mensenrechtenschendingen in de verdragsstaten.",
       labels: { address: "Adres", phone: "Telefoon", email: "E-mail", complaint: "Klacht indienen" },
     },
+    mail: {
+      title: "Officiële contacten",
+      items: [
+        ["Algemene vragen", "Vragen over de Vereniging en alles waarvoor hier geen apart adres staat."],
+        ["Aanmelding en lidmaatschap", "Aanmeldingen, vragen van leden over het lidmaatschap en hun gegevens, bezwaar tegen besluiten van de Vereniging."],
+        ["Naleving van de regels", "Klachten over leden en partners die de regels van de Vereniging of de wet overtreden."],
+        ["Samenwerking", "Voorstellen van diensten, platforms, advocaten en andere ngo’s."],
+        ["Pers", "Verzoeken van journalisten en redacties: commentaar, interviews, het standpunt van de Vereniging."],
+        ["Overheid en politie", "Officiële verzoeken van politie, rechtbanken en andere overheidsinstanties."],
+      ],
+    },
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",

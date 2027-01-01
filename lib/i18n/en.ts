@@ -885,6 +885,17 @@ const en: Dict = {
       role: "Through the Office, UN committees receive complaints about human rights violations in States parties.",
       labels: { address: "Address", phone: "Phone", email: "Email", complaint: "File a complaint" },
     },
+    mail: {
+      title: "Official contacts",
+      items: [
+        ["General questions", "Questions about the Association and anything that has no separate address here."],
+        ["Joining and membership", "Applications to join, members’ questions about membership and their data, appeals against the Association’s decisions."],
+        ["Compliance", "Complaints about members and partners who break the Association’s rules or the law."],
+        ["Partnerships", "Proposals from services, platforms, lawyers and other non-profits."],
+        ["Press", "Requests from journalists and newsrooms: comments, interviews, the Association’s position."],
+        ["Government and police", "Official requests from police, courts and other public authorities."],
+      ],
+    },
     coords: "Coordinates",
     site: "Website",
     rights: "All rights reserved",

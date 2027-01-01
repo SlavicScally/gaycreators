@@ -885,6 +885,17 @@ const es: Dict = {
       role: "A través de la Oficina, los comités de la ONU reciben denuncias de violaciones de derechos humanos en los Estados partes.",
       labels: { address: "Dirección", phone: "Teléfono", email: "Correo", complaint: "Presentar una denuncia" },
     },
+    mail: {
+      title: "Contactos oficiales",
+      items: [
+        ["Preguntas generales", "Preguntas sobre la Asociación y todo lo que no tiene aquí una dirección propia."],
+        ["Ingreso y membresía", "Solicitudes de ingreso, preguntas de los miembros sobre la membresía y sus datos, recursos contra decisiones de la Asociación."],
+        ["Cumplimiento de las normas", "Quejas sobre miembros y socios que incumplen las normas de la Asociación o la ley."],
+        ["Colaboraciones", "Propuestas de servicios, plataformas, abogados y otras ONG."],
+        ["Prensa", "Solicitudes de periodistas y redacciones: comentarios, entrevistas, postura de la Asociación."],
+        ["Autoridades", "Solicitudes oficiales de la policía, los tribunales y otros organismos públicos."],
+      ],
+    },
     coords: "Coordenadas",
     site: "Sitio web",
     rights: "Todos los derechos reservados",

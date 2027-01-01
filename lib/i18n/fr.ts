@@ -885,6 +885,17 @@ const fr: Dict = {
       role: "Par l’intermédiaire du Haut-Commissariat, les comités de l’ONU reçoivent les plaintes pour violation des droits de l’homme dans les États parties.",
       labels: { address: "Adresse", phone: "Téléphone", email: "E-mail", complaint: "Déposer une plainte" },
     },
+    mail: {
+      title: "Contacts officiels",
+      items: [
+        ["Questions générales", "Questions sur l’Association et tout ce qui n’a pas d’adresse dédiée ici."],
+        ["Adhésion et membres", "Demandes d’adhésion, questions des membres sur leur adhésion et leurs données, recours contre les décisions de l’Association."],
+        ["Respect des règles", "Plaintes contre des membres ou des partenaires qui enfreignent les règles de l’Association ou la loi."],
+        ["Partenariats", "Propositions de services, de plateformes, d’avocats et d’autres ONG."],
+        ["Presse", "Demandes de journalistes et de rédactions : commentaires, interviews, position de l’Association."],
+        ["Autorités", "Demandes officielles de la police, des tribunaux et d’autres autorités publiques."],
+      ],
+    },
     coords: "Coordonnées géographiques",
     site: "Site web",
     rights: "Tous droits réservés",
