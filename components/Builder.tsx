@@ -6,6 +6,7 @@ import type { Dict } from "@/lib/i18n/ru";
 import type { Locale } from "@/lib/i18n/locales";
 import { site } from "@/lib/site";
 import { track } from "@/lib/track";
+import { leave } from "./Exit";
 import Heart from "./Heart";
 
 type StepId = "age" | "role" | "closed" | "invite" | "proof" | "links" | "letter";
@@ -26,7 +27,7 @@ const put = (template: string, value: string) => template.replace("{}", () => va
 
 const tap = () => navigator.vibrate?.(12);
 
-export default function Builder({ lang, t, protection }: { lang: Locale; t: Text; protection: string }) {
+export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t: Text; program: string; exitUrl: string }) {
   const allProofs = ["OnlyFans", "Fansly", "JustFor.Fans", ...t.proofs];
   const [picked, setPicked] = useState<Partial<Record<StepId, string>>>({});
   const [proofs, setProofs] = useState<string[]>([]);
@@ -149,13 +150,23 @@ export default function Builder({ lang, t, protection }: { lang: Locale; t: Text
           <h2 ref={heading} tabIndex={-1}>{halt.title}</h2>
           <p className="lead">{halt.text}</p>
           {halt.todo.length > 0 && <ol className="todo">{halt.todo.map((t) => <li key={t}>{t}</li>)}</ol>}
-          {stop === "fan" && (
+          {stop === "young" ? (
+            <button type="button" className="leave" onClick={() => leave(exitUrl)}>
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M27 6H8v36h19" />
+                <path className="leave__arrow" d="M18 24h25M33 13l11 11-11 11" />
+              </svg>
+              {t.leave}
+            </button>
+          ) : <>
+            <p><b>{t.free}</b></p>
             <div className="actions">
-              <a className="btn" href={site.channel} target="_blank" rel="noreferrer noopener">{t.openChannel}</a>
-              <Link className="btn btn--dark" href={`/${lang}/protection/`}>{protection}</Link>
+              <Link className="btn" href={`/${lang}/protection/`}>{t.guides}</Link>
+              <a className="btn btn--sos" href={program} target="_blank" rel="noreferrer noopener">{t.program}</a>
+              {stop === "fan" && <a className="btn btn--dark" href={site.channel} target="_blank" rel="noreferrer noopener">{t.openChannel}</a>}
             </div>
-          )}
-          <button type="button" className="back" onClick={() => go(at, true)}>{t.change}</button>
+            <button type="button" className="back" onClick={() => go(at, true)}>{t.change}</button>
+          </>}
         </> : <>
           {q && <>
             <h2 ref={heading} tabIndex={-1}>{q.title}</h2>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import Builder from "@/components/Builder";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
+import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { pageMeta, SITE } from "@/lib/seo";
@@ -142,7 +143,7 @@ export default async function Home() {
       </section>
 
       <section className="solid solid--quiz" id="apply">
-        <Builder lang={lang} t={t.builder} protection={t.nav.protection} />
+        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} />
       </section>
 
       <section className="flood flood--ultra">

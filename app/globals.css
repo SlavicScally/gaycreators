@@ -317,6 +317,24 @@ body:has(.trail) .chapter--page { min-height: calc(100svh - 9.8rem); padding-top
 
 .btn:disabled { background: #352a55; transform: none; color: #a79dc6; cursor: not-allowed; }
 a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --h: 4.6rem; font-size: clamp(1.6rem, 2.2vw, 2.2rem); }
+/* Выход для тех, кому нет 18: цвета сердца, стрелка уходит в дверь */
+.leave {
+  --h: 6rem;
+  display: inline-flex; align-items: center; gap: 1.2rem; max-width: 100%; min-height: var(--h);
+  padding: 0.8rem calc(var(--h) * 0.75 + 1rem) 0.9rem 1.6rem; border: 0; cursor: pointer; text-align: left;
+  color: var(--black); font: 800 clamp(1.9rem, 3vw, 3rem) / 1 var(--display), sans-serif;
+  background: linear-gradient(100deg, #ff45f4, #e04cff 30%, #7f9bff 62%, #00e4ff) 0 0 / 200% 100%;
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--h)) 100%, 0 100%);
+  touch-action: manipulation; transition: background-position 0.5s cubic-bezier(0.3, 0.8, 0.2, 1), transform 0.12s;
+}
+.leave svg { flex: none; width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 6; overflow: visible; }
+.leave__arrow { transition: transform 0.3s cubic-bezier(0.3, 0.8, 0.2, 1); }
+.leave:active { transform: scale(0.97); }
+.leave:focus-visible { outline: 3px solid var(--black); outline-offset: -8px; }
+@media (hover: hover) {
+  .leave:hover { background-position: 100% 0; }
+  .leave:hover .leave__arrow { transform: translateX(0.35rem); }
+}
 .back { background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; padding: 0.7rem 0; }
 
 

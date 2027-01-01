@@ -24,7 +24,7 @@ export default function Exit({ t, url }: { t: Dict["exit"]; url: string }) {
   );
 }
 
-function leave(url: string) {
+export function leave(url: string) {
   document.documentElement.style.visibility = "hidden";
   location.replace(url);
 }
