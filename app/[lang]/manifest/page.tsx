@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
+import Trail from "@/components/Trail";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { crumbs, pageMeta } from "@/lib/seo";
@@ -21,6 +22,7 @@ export default async function Manifest() {
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.position, "/manifest/"]])]} />
+      <Trail to={[[t.nav.position]]} />
       <section className="chapter chapter--page" data-shape="section">
         <div className="chapter__text">
           <h1>{t.seo.position.title}</h1>

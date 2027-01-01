@@ -39,6 +39,15 @@ const it: Dict = {
   language: "Lingua",
   exit: { label: "Esci subito dal sito", full: "Esci subito", short: "Esci" },
   nav: {
+    sos: "SOS: aiuto",
+    start: "Home",
+    back: "Indietro",
+    path: "Ti trovi qui",
+    all: "Tutte le situazioni",
+    full: "Guida completa con lettere e link",
+    here: "Anche in questa pagina",
+    helpGroup: "Aiuto",
+    community: "Comunità",
     home: "Gay Creator Network, vai alla home",
     main: "Menu principale",
     more: "Altro sul sito",
@@ -78,6 +87,7 @@ const it: Dict = {
     title: "I diritti dei creator per adulti sono\u00a0diritti umani",
     lead: "Gay Creator Network è una comunità privata e senza scopo di lucro di creator per adulti gay e LGBTQIA+, e dei loro alleati. Pubblichiamo su OnlyFans, Fansly, JustFor.Fans e Telegram. Proteggiamo le opere e l’immagine dei membri, verifichiamo i partner e rappresentiamo i creator davanti a piattaforme e legislatori.",
     how: "Come entrare",
+    sos: "SOS: ho bisogno di aiuto",
     why: {
       title: "Perché un creator ha bisogno dei suoi",
       lead: "Un creator LGBTQIA+ affronta due pregiudizi insieme: su chi è e su come si guadagna da vivere. Le leggi cambiano da paese a paese, ma le difficoltà si somigliano.",
@@ -188,7 +198,6 @@ const it: Dict = {
 
   protection: {
     lead: "Sei situazioni, i passi per ciascuna e le organizzazioni che aiutano gratis. Non serve entrare nella comunità.",
-    choose: "Scegli la situazione",
     who: "Chi può aiutarti",
     prepare: {
       title: "Proteggi i contenuti prima di pubblicarli",

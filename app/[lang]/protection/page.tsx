@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Links } from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Letter from "@/components/Letter";
 import Ref from "@/components/Ref";
-import { casePath, LAWS } from "@/lib/cases";
+import Trail from "@/components/Trail";
+import { CASES, casePath, LAWS } from "@/lib/cases";
 import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS, URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
@@ -20,58 +22,37 @@ export default async function Protection() {
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
-      <section className="chapter chapter--page" data-shape="copyright">
+      <Trail to={[[t.nav.sos]]} />
+      <section className="chapter chapter--page chapter--sos" data-shape="copyright">
         <div className="chapter__text">
           <h1>{t.seo.protection.title}</h1>
           <p className="lead">{p.lead}</p>
-          <div className="actions">
-            <a href="#guide" className="btn">{p.choose}</a>
-            <a href="#help" className="btn btn--dark">{p.who}</a>
-          </div>
+          <nav className="pick" aria-label={t.guide.group}>
+            {t.guide.cases.map((c, i) => <a key={c.title} href={`#${CASES[i].slug}`}>{c.title}</a>)}
+          </nav>
         </div>
       </section>
+
       <section className="solid" id="guide">
-        <h2 className="wide">{t.guide.title}</h2>
-        <div className="demands">
+        <div className="onpage">
+          <p>{t.nav.here}:</p>
+          <Links to={[
+            [p.who, "#help"], [t.ngo.title, "#ngo"], [t.evidence.title, "#evidence"],
+            [t.safety.title, "#safety"], [p.prepare.title, "#prepare"], [p.law.title, "#law"],
+          ]} />
+        </div>
+        <h2 className="wide">{t.guide.steps}</h2>
+        <div className="demands todos">
           {t.guide.cases.map((c, i) => (
-            <article key={c.title}>
+            <article key={c.title} id={CASES[i].slug}>
               <h3>{c.title}</h3>
               <div>
-                <p>{t.seo.cases[i].text}</p>
-                <Links to={[[t.seo.cases[i].title, `/${lang}${casePath(i)}`]]} />
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="flood flood--magenta" id="prepare">
-        <div className="limits">
-          <h2>{p.prepare.title}</h2>
-          <p className="lead">{p.prepare.lead}</p>
-          <ul>
-            {p.prepare.items.map(([title, text]) => (
-              <li key={title}><b>{title}</b>{text}</li>
-            ))}
-          </ul>
-          <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn">{p.prepare.button}</a>
-        </div>
-      </section>
-
-      <section className="solid" id="evidence">
-        <h2 className="wide">{t.evidence.title}</h2>
-        <p className="lead">{t.evidence.lead}</p>
-        <div className="demands help">
-          {t.evidence.items.map((e, i) => (
-            <article key={e.where}>
-              <div>
-                <h3>{e.where}</h3>
-                <p className="help__name">{EVIDENCE[i].name}</p>
-              </div>
-              <div>
-                <p>{e.how}</p>
-                <p className="help__limit">{e.price}</p>
-                <Links to={[[t.evidence.open, EVIDENCE[i].url]]} />
+                <ol className="todo">
+                  {c.steps.map(([title], n) => (
+                    <li key={title}><Link href={`/${lang}${casePath(i)}#step-${n + 1}`}>{title}</Link></li>
+                  ))}
+                </ol>
+                <Link href={`/${lang}${casePath(i)}`} className="btn">{t.nav.full}</Link>
               </div>
             </article>
           ))}
@@ -127,6 +108,26 @@ export default async function Protection() {
         </div>
       </section>
 
+      <section className="solid" id="evidence">
+        <h2 className="wide">{t.evidence.title}</h2>
+        <p className="lead">{t.evidence.lead}</p>
+        <div className="demands help">
+          {t.evidence.items.map((e, i) => (
+            <article key={e.where}>
+              <div>
+                <h3>{e.where}</h3>
+                <p className="help__name">{EVIDENCE[i].name}</p>
+              </div>
+              <div>
+                <p>{e.how}</p>
+                <p className="help__limit">{e.price}</p>
+                <Links to={[[t.evidence.open, EVIDENCE[i].url]]} />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="solid" id="safety">
         <h2 className="wide">{t.safety.title}</h2>
         <div className="demands help">
@@ -142,7 +143,20 @@ export default async function Protection() {
         </div>
       </section>
 
-      <section className="flood flood--ultra">
+      <section className="flood flood--magenta" id="prepare">
+        <div className="limits">
+          <h2>{p.prepare.title}</h2>
+          <p className="lead">{p.prepare.lead}</p>
+          <ul>
+            {p.prepare.items.map(([title, text]) => (
+              <li key={title}><b>{title}</b>{text}</li>
+            ))}
+          </ul>
+          <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn">{p.prepare.button}</a>
+        </div>
+      </section>
+
+      <section className="flood flood--ultra" id="law">
         <div className="limits">
           <h2>{p.law.title}</h2>
           <p className="lead">{p.law.lead}</p>

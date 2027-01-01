@@ -41,6 +41,7 @@ export default async function Home() {
           <div className="actions">
             <a href="#join" className="btn">{h.how}</a>
             <Link href={`/${lang}/manifest/`} className="btn btn--dark">{t.nav.position}</Link>
+            <Link href={`/${lang}/protection/`} className="btn btn--sos">{h.sos}</Link>
           </div>
         </div>
       </section>

@@ -3,6 +3,7 @@ import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 import Languages from "./Languages";
 import Logo from "./Logo";
+import Menu from "./Menu";
 
 export default async function Header() {
   const { lang, t } = await getText();
@@ -12,13 +13,16 @@ export default async function Header() {
         <Logo />
         <span>Gay Creator<br />Network</span>
       </Link>
-      <nav aria-label={t.nav.main}>
-        <Link href={`/${lang}/#about`}>{t.nav.about}</Link>
-        <Link href={`/${lang}/#goals`}>{t.nav.goals}</Link>
-        <Link href={`/${lang}/#talk`}>{t.nav.talk}</Link>
-        <Link href={`/${lang}/#join`}>{t.nav.join}</Link>
-        <a href={site.channel} target="_blank" rel="noreferrer noopener">{t.nav.channel}</a>
-      </nav>
+      <Menu
+        label={t.nav.main}
+        items={[
+          { href: `/${lang}/protection/`, label: t.nav.sos, sos: true },
+          { href: `/${lang}/#about`, label: t.nav.about },
+          { href: `/${lang}/#join`, label: t.nav.join },
+          { href: `/${lang}/manifest/`, label: t.nav.position },
+        ]}
+        channel={{ href: site.channel, label: t.nav.channel }}
+      />
       <Languages current={lang} label={t.language} />
     </header>
   );

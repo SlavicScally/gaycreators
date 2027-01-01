@@ -54,6 +54,30 @@ main, .footer { position: relative; z-index: 1; }
 .header nav a:hover { border-color: var(--white); }
 .header nav a[aria-current] { border-color: var(--magenta); }
 
+.header nav .sos { --h: 2.4rem; display: flex; align-items: center; min-height: var(--h); padding: 0 calc(var(--h) * 0.7 + 0.5rem) 0.1rem 1rem; border: 0; background: var(--magenta); color: var(--black); font-weight: 700; clip-path: polygon(0 0, 100% 0, calc(100% - var(--h)) 100%, 0 100%); }
+.header nav .sos:hover { background: var(--white); }
+.header nav .sos:focus-visible { outline: 3px solid var(--violet); outline-offset: -5px; }
+
+/* На внутренних страницах под шапкой закреплена строка с «Назад» и путём */
+body:has(.trail) .header { position: relative; background: var(--black); }
+html:has(.trail) { scroll-padding-top: 3.6rem; }
+body:has(.trail) .exit { top: 0.4rem; }
+.trail {
+  position: sticky; z-index: 3; top: 0; display: flex; align-items: center; gap: 1.6rem; min-height: 3.6rem;
+  padding: 0 11.5rem 0 var(--pad); background: #120630; font-size: 0.94rem;
+}
+.trail__back { flex: none; display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; font-weight: 700; text-decoration: none; }
+.trail__back::before { content: ""; width: 0.6rem; height: 0.6rem; border: solid currentColor; border-width: 0 0 3px 3px; rotate: 45deg; }
+.trail__back:hover { color: var(--cyan); }
+.trail nav { min-width: 0; }
+.trail ol { display: flex; white-space: nowrap; }
+.trail li { display: flex; align-items: center; min-width: 0; flex: none; color: var(--mist); }
+.trail li:last-child { flex: 0 1 auto; }
+.trail li + li::before { content: "/"; margin: 0 0.7rem; }
+.trail li a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.trail li a:hover { color: var(--white); text-decoration: underline; }
+.trail li span { overflow: hidden; text-overflow: ellipsis; color: var(--white); }
+
 /* Выбор языка. Справа оставлено место для кнопки «Быстро уйти» */
 .langs { position: relative; margin-left: auto; margin-right: 11.5rem; }
 .langs summary {
@@ -96,6 +120,7 @@ main, .footer { position: relative; z-index: 1; }
 .exit { white-space: nowrap; }
 .exit__short { display: none; }
 .btn--dark { --a: #2c1a5e; --b: var(--cyan); color: var(--white); }
+.btn--sos { --a: var(--magenta); --b: var(--white); color: var(--black); }
 .btn:active, .exit:active { transform: scale(0.97); }
 @media (hover: hover) {
   .btn:hover { background-position: 0 0; }
@@ -116,6 +141,17 @@ main, .footer { position: relative; z-index: 1; }
 /* Глава: текст слева, знак справа */
 .chapter { min-height: 135vh; padding: 9rem var(--pad); display: flex; align-items: center; }
 .chapter--hero, .chapter--page { min-height: 100svh; padding-block: 7rem 2.5rem; }
+body:has(.trail) .chapter--page { min-height: calc(100svh - 9.8rem); padding-top: 2.5rem; }
+.chapter--sos h1 { font-size: clamp(2.5rem, 4.4vw, 5rem); }
+.pick { border-bottom: 2px solid #4a3690; }
+.pick a {
+  display: block; padding: 0.75rem 0 0.85rem; border-top: 2px solid #4a3690; text-decoration: none;
+  font: 800 clamp(1.5rem, 2vw, 2.1rem) / 1.02 var(--display), sans-serif;
+}
+.pick a::after { content: " →"; color: var(--magenta); }
+.pick a:hover { color: var(--cyan); }
+.onpage { margin-bottom: clamp(3rem, 6vw, 5rem); }
+.onpage p { color: var(--mist); }
 .chapter__text { width: min(47%, 52rem); }
 .chapter__text > * + * { margin-top: 1.8rem; }
 
@@ -204,6 +240,12 @@ main, .footer { position: relative; z-index: 1; }
 .sample pre { font: inherit; font-size: 0.92em; white-space: pre-wrap; overflow-wrap: anywhere; padding: 0.2rem 1rem 1rem; color: var(--mist); }
 .sample .btn { margin: 0 1rem 1.2rem; }
 .solid > .lead { margin-bottom: 2.5rem; }
+.todos .todo { gap: 0.5rem; margin-bottom: 1.8rem; }
+.todos .todo li { align-items: center; grid-template-columns: 2.6rem 1fr; }
+.todos .todo li::before { font-size: 2rem; }
+.todos .todo a { display: block; padding: 0.3rem 0; font-size: 1.1em; }
+.todos .todo a:hover { color: var(--cyan); }
+.todos .btn { padding-block: 0.6rem 0.7rem; }
 .help p + p { margin-top: 0.8rem; }
 .help .help__name { color: var(--mist); margin-top: 0.7rem; }
 .help .help__limit { color: var(--mist); font-size: 1em; }
@@ -286,7 +328,10 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --h: 4
 .consent button { background: none; border: 0; padding: 0.5rem 0; cursor: pointer; font-weight: 700; text-decoration: underline; }
 
 .footer { background: var(--black); padding: 5rem var(--pad) 0; overflow: hidden; }
-.footer nav { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; }
+.footer nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 4vw; }
+.footer nav h2 { font-size: 1.9rem; letter-spacing: 0; margin-bottom: 0.8rem; }
+.footer nav a { display: block; width: fit-content; padding: 0.45rem 0; color: var(--mist); text-decoration: none; }
+.footer nav a:hover { color: var(--white); text-decoration: underline; }
 .footer__name {
   font: 900 13.6vw / 0.95 var(--display), sans-serif; letter-spacing: -0.02em; white-space: nowrap;
   margin: 3rem 0 0; padding-bottom: 0.06em;
@@ -337,15 +382,31 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.1em -25%, -1.5em 125%, -1
   .header { gap: 1.4rem; }
   .header nav { gap: 1rem; }
 }
+/* Меню не помещается рядом с языком и кнопкой выхода: уходит во вторую строку */
+@media (max-width: 1040px) {
+  .header { flex-wrap: wrap; row-gap: 0.7rem; }
+  .header nav { order: 1; width: 100%; gap: 1.6rem; }
+  .header nav a { padding: 0.65rem 0; }
+  .header nav .sos { padding-block: 0 0.1rem; }
+}
 @media (max-width: 860px) {
   .header { flex-wrap: wrap; gap: 0.7rem 1.4rem; padding-top: 0.9rem; }
   .brand { font-size: 1.15rem; }
   .langs { margin-right: 6.6rem; }
   .langs ul { right: -3rem; }
   .logo { width: 2.7rem; }
-  .header nav { order: 1; width: 100%; flex-wrap: wrap; justify-content: space-between; gap: 0 0.5rem; font-size: 0.94rem; }
+  /* Меню в одну строку, остаток сдвигается пальцем */
+  .header nav { order: 1; width: calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); gap: 1.2rem; overflow-x: auto; scrollbar-width: none; font-size: 0.94rem; }
+  .header nav a { flex: none; }
   .header nav a { padding: 0.65rem 0; }
   .exit { top: 0.7rem; font-size: 1.15rem; --h: 2.75rem; padding-right: 1rem; }
+  .header nav .sos { padding-left: 0.7rem; }
+  body:has(.trail) .exit { top: 0.4rem; }
+  .trail { padding-right: 6.6rem; gap: 1rem; }
+  /* На узком экране хватает «Назад» и раздела, в котором лежит страница */
+  .trail li:not(:nth-last-child(-n + 2)), .trail li:nth-child(n + 3) { display: none; }
+  .trail li:nth-last-child(2)::before { display: none; }
+  .footer nav { grid-template-columns: minmax(0, 1fr); }
   .exit__full { display: none; }
   .exit__short { display: inline; }
   .btn { min-height: 3.4rem; }
@@ -353,6 +414,8 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.1em -25%, -1.5em 125%, -1
   /* Сначала окно, в котором виден знак, затем текст на чёрном */
   .chapter { display: block; min-height: 0; padding: 46svh 0 0; }
   .chapter--hero, .chapter--page { min-height: 100svh; padding: calc(33svh + 96px) 0 0; }
+  /* Здесь ищут шаги, а не знак: текст начинается сразу под строкой пути */
+  body:has(.trail) .chapter--page { min-height: 0; padding-top: 0; }
   .chapter__text { width: auto; background: var(--black); padding: 1rem var(--pad) 3.5rem; }
   .chapter__text > * + * { margin-top: 1.3rem; }
   .chapter--hero h1, .chapter--page h1 { font-size: clamp(2.5rem, 12vw, 5rem); }

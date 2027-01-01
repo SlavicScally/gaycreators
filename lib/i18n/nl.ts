@@ -39,6 +39,15 @@ const nl: Dict = {
   language: "Taal",
   exit: { label: "Site snel verlaten", full: "Snel weg", short: "Weg" },
   nav: {
+    sos: "SOS: hulp",
+    start: "Home",
+    back: "Terug",
+    path: "Je bent hier",
+    all: "Alle situaties",
+    full: "Volledige gids met brieven en links",
+    here: "Ook op deze pagina",
+    helpGroup: "Hulp",
+    community: "Community",
     home: "Gay Creator Network, naar de startpagina",
     main: "Hoofdmenu",
     more: "Meer op deze site",
@@ -78,6 +87,7 @@ const nl: Dict = {
     title: "Rechten van adult creators zijn mensenrechten",
     lead: "Gay Creator Network is een besloten, niet-commerciële community van homo- en andere LHBTQIA+ adult creators en hun bondgenoten. We publiceren op OnlyFans, Fansly, JustFor.Fans en Telegram. We beschermen het werk en het portret van onze leden, controleren zakenpartners en komen op voor creators bij platforms en wetgevers.",
     how: "Zo doe je mee",
+    sos: "SOS: ik heb hulp nodig",
     why: {
       title: "Waarom een creator eigen mensen nodig heeft",
       lead: "Een LHBTQIA+ creator krijgt met twee vooroordelen tegelijk te maken: over wie je bent en over hoe je je geld verdient. Wetten verschillen per land, maar de problemen lijken op elkaar.",
@@ -188,7 +198,6 @@ const nl: Dict = {
 
   protection: {
     lead: "Zes situaties, de stappen voor elke situatie en organisaties die gratis helpen. Je hoeft geen lid te worden van de community.",
-    choose: "Kies een situatie",
     who: "Wie kan helpen",
     prepare: {
       title: "Bescherm content voordat je publiceert",

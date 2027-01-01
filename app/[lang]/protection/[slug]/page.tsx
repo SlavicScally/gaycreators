@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
+import Trail from "@/components/Trail";
 import { CASES, casePath, CRIME_LAWS, LAWS } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta, SITE } from "@/lib/seo";
@@ -42,6 +43,7 @@ export default async function Case({ params }: Props) {
           step: t.guide.cases[i].steps.map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
         },
       ]} />
+      <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} />
       <section className="chapter chapter--page" data-shape="copyright">
         <div className="chapter__text">
           <h1>{title}</h1>
@@ -54,7 +56,7 @@ export default async function Case({ params }: Props) {
       </section>
 
       <section className="solid" id="guide">
-        <Guide lang={lang} t={t.guide} evidence={t.evidence} active={i} />
+        <Guide lang={lang} t={t.guide} evidence={t.evidence} all={t.nav.all} active={i} />
       </section>
 
       {crime && (

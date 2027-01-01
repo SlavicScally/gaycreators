@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 // Появление блоков при прокрутке. Прячем только то, что ниже экрана, и только если скрипт работает.
 const TARGETS =
-  "main h2:not(.quiz h2, .guide h2), .facts > div, .formula li, .limits li, .rules li, .demands article, .answer, .footer__name";
+  "main h2:not(.quiz h2, .guide h2), .facts > div, .formula li, .limits li, .rules li, .demands:not(.todos) article, .answer, .footer__name";
 
 export default function Motion() {
   const pathname = usePathname();

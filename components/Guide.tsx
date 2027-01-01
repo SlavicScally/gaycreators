@@ -84,7 +84,7 @@ export function Links({ to }: { to: [string, string][] }) {
 }
 
 /** Шаги одной ситуации и список остальных */
-export default function Guide({ lang, t, evidence, active }: { lang: Locale; t: Text; evidence: Dict["evidence"]; active: number }) {
+export default function Guide({ lang, t, evidence, all, active }: { lang: Locale; t: Text; evidence: Dict["evidence"]; all: string; active: number }) {
   const current = t.cases[active];
   const href = (id: LinkId) =>
     id === "ngo" ? `/${lang}/protection/#ngo`
@@ -104,6 +104,7 @@ export default function Guide({ lang, t, evidence, active }: { lang: Locale; t: 
             {c.title}
           </Link>
         ))}
+        <Link href={`/${lang}/protection/`}>{all}</Link>
       </nav>
       <div className="guide__steps">
         <h2>{t.steps}</h2>
@@ -111,7 +112,7 @@ export default function Guide({ lang, t, evidence, active }: { lang: Locale; t: 
           {current.steps.map(([title, how], i) => {
             const { links, letter, evidence: certify } = PLAN[active][i];
             return (
-              <li key={title}>
+              <li key={title} id={`step-${i + 1}`}>
                 <div>
                   <h3>{title}</h3>
                   <p>{how}</p>
