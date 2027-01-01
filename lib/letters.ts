@@ -73,8 +73,8 @@ export const crypto = (to: string, kind: Kind) => text(
   `I report a crime. This wallet receives money from ${WHAT[kind]}. I am the victim.`,
   `Wallet: [address, network, coin]
 Where the address was given: [link, attach a screenshot]
-Transfers to your service: [transaction hashes, one per line]
-Police report number: [number, country]`,
+Transfers, if known: [dates and amounts, or attach a screenshot]
+Police report: [number and country, or “not filed yet”]`,
   NO_CONSENT[kind],
   `${DUTY.exchange} From this letter you know where the money comes from. Handling it further ${LAUNDERING(kind)}.`,
   "I demand that you:\n1. Freeze the funds.\n2. Review and block the linked accounts.\n3. Keep all records for the police.\n4. Confirm by reply.",
@@ -198,8 +198,8 @@ const STORY: Record<Kind, string> = {
 
 Where: [links, one per line]
 When I found out: [date]
-Price and sales: [price, number of subscribers or buyers]
-Original recordings: [link, date of first publication]`,
+Price: [amount]
+Original recordings: [link]`,
   deepfake: `An unknown person made a sexual deepfake with my face and published it without my consent. It looks real.
 
 Where: [links, one per line]
@@ -207,20 +207,18 @@ When I found out: [date]
 Price, if sold: [amount]`,
   threat: `An unknown person threatens to publish my intimate recordings unless I pay.
 
-First threat: [date, where]
-Demand: [amount, currency, deadline]
-Exact words of the threat: [quote]
-What I paid: [amounts and dates, or “nothing”]`,
+Where and when: [link or username, date]
+Demand: [amount]
+Threat: [quote or screenshot]`,
   doxxing: `An unknown person published my personal data to harm me.
 
 Where: [links, one per line]
-What was published: [name, address, phone, workplace, intimate recordings]
-Threats or demands: [quote, amount]`,
+What was published: [name, address, phone, intimate recordings]
+Threats or demands: [quote or screenshot]`,
 };
-const SUSPECT = `Suspect: [usernames, Telegram IDs, links, email, phone, name if known]
-Money: [card, bank, PayPal, wallet address, transaction hashes, amounts]
-Harm to me: [threats, financial loss, other]
-Evidence I keep: screenshots, screen recordings, messages.`;
+const SUSPECT = `Suspect: [usernames, Telegram IDs, links, anything you know]
+Money: [card, bank or wallet]
+Evidence: [screenshots, links, messages]`;
 
 /** ФБР, IC3 */
 export const fbi = (kind: Kind) => text(
@@ -233,7 +231,7 @@ export const fbi = (kind: Kind) => text(
     threat: "18 U.S.C. § 875(d), extortion by threat to reputation; 47 U.S.C. § 223(h), threat to publish intimate images; 18 U.S.C. § 1956, laundering of the proceeds",
     doxxing: "47 U.S.C. § 223(h), publication of intimate images without consent, if they were published; 18 U.S.C. § 875(d), extortion, if money is demanded",
   })[kind]}.`,
-  "US connection: [US platform, host, registrar, payment service or exchange used by the suspect].",
+  "US links, if you know any: [US buyers or victims, platform, host, registrar, card network, payment service or exchange].",
   "I ask you to open an investigation, identify the suspect, preserve the records held by US companies and seize the proceeds. I am ready to testify and hand over the evidence.",
   `${OATH} I know that false statements to a federal agency are punishable under 18 U.S.C. § 1001.`,
   "Date: [day, month, year]\nSignature: [your full legal name]",
@@ -266,10 +264,63 @@ export const police = (kind: Kind) => text(
   POLICE_STORY[kind],
   SUSPECT,
   "This is a crime under [law and article of your country, see the list below].",
-  "I ask you to:\n1. Register this report and give me its number.\n2. Open a criminal case and identify the offender.\n3. Request data from the platforms, banks and exchanges named here, and freeze the money.\n4. Recognise me as the victim and inform me of your decision in writing.",
+  "I ask you to:\n1. Register this report and give me its number.\n2. Open a criminal case and identify the offender.\n3. Request data from the platforms, banks and exchanges named here, and freeze the money.\n4. If the offenders are abroad or act as a group, involve INTERPOL and, in the EU, Europol.\n5. Recognise me as the victim and inform me of your decision in writing.",
   "Attached: screenshots, list of links, messages.",
   "I have been warned of criminal liability for a knowingly false report. The facts stated here are true.",
   "Date: [day, month, year]\nSignature: [your full legal name]",
+);
+
+/** Ситуации, за которыми обычно стоят организованные группы */
+export type Gang = Exclude<Kind, "doxxing">;
+const GANG: Record<Gang, { did: string; fr: string; law: string; loi: string }> = {
+  leak: {
+    did: "publish intimate recordings of me without my consent and sell access",
+    fr: "diffusent des enregistrements intimes de moi sans mon accord et vendent l’accès",
+    law: "47 U.S.C. § 223(h); 18 U.S.C. § 371",
+    loi: "diffusion de contenus à caractère sexuel sans accord (art. 226-2-1 du Code pénal)",
+  },
+  deepfake: {
+    did: "make and publish sexual deepfakes of me without my consent",
+    fr: "créent et diffusent des hypertrucages sexuels de moi sans mon accord",
+    law: "47 U.S.C. § 223(h); 18 U.S.C. § 371",
+    loi: "diffusion d’hypertrucages à caractère sexuel sans accord (art. 226-8-1 du Code pénal)",
+  },
+  threat: {
+    did: "demand money from me and threaten to publish my private information",
+    fr: "me réclament de l’argent et menacent de publier des informations sur ma vie privée",
+    law: "18 U.S.C. §§ 371, 875(d)",
+    loi: "chantage (art. 312-10 du Code pénal)",
+  },
+};
+
+/** HSI, расследования транснациональной преступности. В форме помещается 1000 знаков, поэтому без длинной присяги */
+export const hsi = (kind: Gang) => text(
+  `I report a suspected transnational criminal group. As I understand it, several people ${GANG[kind].did}.`,
+  "Signs of a group: [several people, many channels, same payment details, other victims]\nCountries: [list]\nLinks and usernames: [list]\nMoney: [cards, accounts, wallets]\nUS links, if you know any: [US buyers or victims, platform, host, bank or exchange]",
+  `Possible crimes: ${GANG[kind].law}.`,
+  "Please investigate the group and preserve the records. I know that false statements are punishable (18 U.S.C. § 1001).",
+);
+
+/** FinCEN, финансовая разведка США. Связь с США указывать не обязательно: решать, что проверять, будет сама служба */
+export const fincen = (kind: Gang) => text(
+  "Whistleblower tip: criminal proceeds and suspected money laundering",
+  `As I understand it, an organized group earns and moves criminal proceeds. Its members ${GANG[kind].did}.`,
+  "How they take money: [banks, cards, payment services, exchanges]\nUS links, if you know any: [US buyers or victims, bank, card network, exchange, platform or service]",
+  "Links and usernames: [list]\nAccounts or wallets: [what you know]\nWhat happened: [tell it in your own words, the more the better]",
+  "This may involve money laundering (18 U.S.C. § 1956) and violations of the Bank Secrecy Act, including the duty to run an effective anti-money-laundering program and report suspicious activity (31 U.S.C. § 5318(g), (h)).",
+  "Please trace the money, check the companies that handle it and share this tip with the Department of Justice.",
+  "Evidence I have: [screenshots, messages]",
+  OATH,
+  SIGN,
+);
+
+/** PHAROS, полиция Франции. Сообщения о контенте из-за границы передаёт в Интерпол: service-public.gouv.fr, F31979 */
+export const pharos = (kind: Gang) => text(
+  `Je signale un groupe criminel organisé présumé. À ma connaissance, plusieurs personnes ${GANG[kind].fr}.`,
+  "Liens : [un par ligne]\nDate et heure de constatation : [date, heure]\nPseudos et identifiants : [liste]\nPaiement : [carte, compte, portefeuille crypto]\nPays concernés : [liste]\nIndices d’un groupe : [plusieurs personnes, nombreux canaux, mêmes comptes, autres victimes]",
+  `Infractions possibles : ${GANG[kind].loi}, blanchiment (art. 324-1), association de malfaiteurs (art. 450-1).`,
+  "Je demande le retrait des contenus, la conservation des données et la transmission du signalement à INTERPOL et aux autorités des pays concernés.",
+  "Je fais ce signalement de bonne foi et je sais qu’une dénonciation mensongère est punie par la loi.",
 );
 
 /** Google: удалить из поиска */

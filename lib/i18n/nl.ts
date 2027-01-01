@@ -1,10 +1,10 @@
 import type { Dict } from "./ru";
 
 const record =
-  "Neem ook je scherm op: laat het adres en de datum zien en scrol helemaal naar beneden. Heb je geld, laat de screenshots dan waarmerken zodat je ze bij de rechter kunt onderbouwen. Sommige diensten zijn gratis.";
+  "Laat de screenshots liefst waarmerken, sommige diensten doen dat gratis.";
 const save = [
   "Bewaar het bewijs",
-  "Maak screenshots waarop het adres van de pagina, de datum en de accountnaam te zien zijn. Kopieer de links naar een apart bestand. Doe dit vóór je klacht: daarna kan de pagina verdwenen zijn." + " " + record,
+  "Verzamel wat je kunt: links, namen en ID’s van accounts, screenshots met adres en datum. Doe dit vóór je klacht: daarna kan de pagina verdwenen zijn." + " " + record,
 ];
 const police = [
   "Doe aangifte bij de politie",
@@ -15,17 +15,21 @@ const fbi = (law: string) => [
   `Het IC3 neemt online aangiftes aan van burgers van elk land. ${law} Vermeld het wetsartikel, links, gebruikersnamen, betaalgegevens en bedragen. Je echte naam en adres zijn nodig. Bewaar meteen een kopie.`,
 ];
 const fbiLeak = fbi("In de VS is allebei strafbaar: 47 U.S.C. § 223(h) verbiedt het publiceren van intieme privéopnames zonder toestemming, 17 U.S.C. § 506 de verkoop van gestolen opnames. Op grootschalige verkoop staat tot vijf jaar cel.");
+const gangs = [
+  "Meld het bij wie internationale bendes opspoort",
+  "Achter lekken en chantage zitten vaak hele groepen uit verschillende landen. Signalen: veel kanalen, dezelfde betaalgegevens, andere slachtoffers. De diensten hieronder jagen op zulke groepen en nemen online meldingen aan. PHAROS stuurt ze door naar Interpol. Ook de politie schakelt Interpol en Europol in: in de kant-en-klare aangifte staat dat verzoek al.",
+];
 const money = [
   "Schrijf iedereen via wie het geld loopt",
   "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. De piraat hoef je niet te schrijven: dit is een lek en illegale pornografie. Meld het meteen bij iedereen die het geld ontvangt en schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’. De adressen, formulieren en teksten staan hieronder. Schrijf iedereen van wie de naam of het logo op de betaalpagina staat. Visa en Mastercard zoeken de bank van de piraat op en eisen een onderzoek.",
 ];
 const trace = [
   "Volg waar de crypto naartoe gaat",
-  "Kopieer het walletadres van het betaalscherm of uit het bericht, maar maak niets over. Zoek adressen die met T beginnen in Tronscan en adressen met 0x in Etherscan. MetaSleuth tekent de route van het geld en benoemt wallets van bekende beurzen. Noteer adressen, bedragen, datums en transactiehashes.",
+  "Kopieer het walletadres van het betaalscherm of uit het bericht, maar maak niets over. Zoek adressen die met T beginnen in Tronscan en adressen met 0x in Etherscan. MetaSleuth tekent de route van het geld en benoemt wallets van bekende beurzen. Maak screenshots van het adres, de bedragen en de datums.",
 ];
 const exchanges = [
   "Schrijf beurzen en wisseldiensten",
-  "Meld het meteen en overal: bij elke beurs en wisseldienst waar het geld langs ging. Schrijf dat de wallet verdient aan porno zonder toestemming of aan afpersing en voeg de hashes toe. Zet het adres in alle openbare databases: Chainabuse, Scam Alert, ScamSearch. Markeer adressen met 0x ook in Etherscan.",
+  "Meld het meteen en overal: bij elke beurs en wisseldienst waar het geld langs ging. Schrijf dat de wallet verdient aan porno zonder toestemming of aan afpersing en voeg screenshots toe. Zet het adres in alle openbare databases: Chainabuse, Scam Alert, ScamSearch. Markeer adressen met 0x ook in Etherscan.",
 ];
 const services = [
   "Schrijf de andere diensten van de piraat",
@@ -457,9 +461,17 @@ const nl: Dict = {
   guide: {
     title: "Wat is er gebeurd?",
     steps: "Wat te doen",
+    /** Блоки шагов по нарастающей. Сколько шагов в каждом, задаёт PLAN в components/Guide.tsx */
+    blocks: [
+      { title: "Eerst", why: "Begin hier. Links, ID’s en screenshots zijn genoeg. Je hoeft geen onderzoek te doen, maar hoe meer je vermeldt, hoe beter." },
+      { title: "Stop de verspreiding", why: "Platforms, hosts en registrars zijn verantwoordelijk voor wat er op hun servers staat. De wet staat aan jouw kant: ze moeten de opname verwijderen en kunnen het hele kanaal, de bot of de site sluiten. Dit is de snelste klap: minder kopieën betekent minder kopers." },
+      { title: "Draai de geldkraan dicht", why: "Een verwijderd kanaal is zo weer geopend, een nieuwe rekening of kaart krijg je minder makkelijk. Banken, betaalsystemen en cryptobeurzen moeten nagaan waar geld vandaan komt en kunnen de ontvanger blokkeren. Zonder betalingen heeft lekken geen zin meer. De betaalgegevens en screenshots die je hier verzamelt, helpen bij je aangifte." },
+      { title: "Doe aangifte", why: "Jij bent het slachtoffer en de wet beschermt je. De politie en de FBI achterhalen namen, eisen gegevens op bij platforms en banken, leggen beslag op geld en houden daders aan. De FBI neemt aangiftes aan van mensen uit elk land en werkt samen met de politie van andere staten. Voeg toe wat je hebt: links, ID’s, screenshots, betaalgegevens. Het onderzoek is hun werk, maar hoe meer je vermeldt, hoe beter." },
+    ],
     group: "Situaties",
     sample: "Kant-en-klare tekst in het Engels",
-    fill: "Vervang het geel door je eigen gegevens en verwijder wat niet past",
+    sampleFr: "Kant-en-klare tekst in het Frans",
+    fill: "Vul in het geel in wat je weet. Verwijder de rest",
     copy: "Tekst kopiëren",
     copied: "Tekst gekopieerd",
     manual: "Selecteer de tekst en kopieer die zelf",
@@ -469,10 +481,14 @@ const nl: Dict = {
       visa: "Kies Consumer en daarna Merchant Practices. Plak de tekst in Comments. Vul bij Issuer Name in: Not a cardholder.",
       unionpay: "Kies op de contactpagina de regio waar de piraat actief is en stuur de tekst naar het e-mailadres van dat kantoor. Voeg een screenshot van de betaling met het UnionPay-logo toe.",
       bank: "Zoek het e-mailadres op de site van de bank onder Complaints, Fraud of Report abuse.",
-      exchange: "Vermeld het nummer van je aangifte. Daarmee bevriest de beurs het geld op verzoek van de recherche.",
+      exchange: "Heb je al aangifte gedaan, vermeld dan het nummer: op verzoek van de recherche bevriest de beurs het geld.",
       host: "ICANN Lookup toont het adres voor klachten: Registrar Abuse Contact Email.",
       ftc: "Dien dit in als het platform de opname niet binnen 48 uur heeft verwijderd of geen verzoek toelaat.",
       ic3: "Plak de tekst in Description of Incident.",
+      pharos: "Franse politie. Is de content in een ander land gemaakt, dan stuurt ze de melding door naar Interpol. Kies Escroquerie en daarna Autre.",
+      pharosThreat: "Franse politie. Is de content in een ander land gemaakt, dan stuurt ze de melding door naar Interpol. Kies Escroquerie en daarna Chantage en ligne.",
+      hsi: "Amerikaanse rechercheurs voor internationale misdaad. Kies Cyber Crimes en plak de tekst, hooguit 1000 tekens. Je naam hoeft niet.",
+      fincen: "Amerikaanse financiële inlichtingendienst. Die spoort crimineel geld op en deelt gegevens met het ministerie van Justitie. Schrijf in elk geval en beschrijf alles uitvoerig, zij zoeken de rest uit. Kies Whistleblower Program Inquiry en vul je naam en telefoonnummer in.",
     },
     links: {
       ic3: "FBI, IC3-centrum",
@@ -507,18 +523,19 @@ const nl: Dict = {
       {
         title: "Mijn privékanaal op Telegram is gelekt",
         steps: [
-          ["Leg het lek vast", "Bewaar de t.me-links naar het kanaal, de bot en losse berichten en maak screenshots met de datum en het aantal abonnees. Noteer welke opnames precies zijn gekopieerd." + " " + record],
+          ["Leg het lek vast", "Verzamel wat je kunt: t.me-links, gebruikersnamen en ID’s van het kanaal en de bot, screenshots." + " " + record],
           ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Telegram neemt klachten aan over openbare kanalen, bots en stickers. De brief is klaar: vul de lege plekken in."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
           scam,
-          ["Schakel een meldpunt in", "Stuur dezelfde links naar Point de Contact en de Hongaarse NMHH. Zij schrijven zelf naar platforms en hosts en eisen verwijdering. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
-          police,
-          fbiLeak,
           ["Is het kanaal besloten, zoek dan de ingang", "Mensen komen ergens binnen: via een betaalbot, een openbaar bericht, een site of een account op X. Meld elke ingang apart. Zonder nieuwe kopers heeft doorverkopen geen zin."],
+          services,
+          ["Schakel een meldpunt in", "Stuur dezelfde links naar Point de Contact en de Hongaarse NMHH. Zij schrijven zelf naar platforms en hosts en eisen verwijdering. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
           money,
           trace,
           exchanges,
-          services,
+          police,
+          fbiLeak,
+          gangs,
         ],
         warn: "",
       },
@@ -529,14 +546,15 @@ const nl: Dict = {
           ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst. Ben je lid of contractpartner van GCN, dan kan de Vereniging de klacht namens jou versturen als je DMCA-agent."],
           ["Herhaal na 48 uur", "De meeste sites antwoorden binnen een paar dagen. Blijft het stil, stuur dan een tweede brief en na nog eens 48 uur een derde. Zet bij de vierde de betaalpartners van de site in de cc: betalingen verliezen kost een piraat meer dan een bestand verwijderen."],
           scam,
-          money,
-          trace,
-          exchanges,
           services,
           ["Haal de kopie uit de zoekresultaten", "Google neemt klachten over auteursrecht en over intieme beelden zonder toestemming apart aan. De pagina blijft misschien staan, maar is moeilijker te vinden."],
           ["Schakel een meldpunt in", "Sta je zelf in beeld en antwoordt de site niet, stuur de link dan naar Point de Contact of de NMHH met de vermelding ‘intieme content zonder toestemming’."],
+          money,
+          trace,
+          exchanges,
           police,
           fbiLeak,
+          gangs,
           ["Schrijf de advocaten", "Het project van K&L Gates behandelt gratis zaken over intiem materiaal dat zonder toestemming is gepubliceerd. Je hoeft daarvoor niet in de VS te wonen."],
         ],
         warn: "Een kopie van de klacht met je naam kan bij de overtreder terechtkomen of worden gepubliceerd. Wil je je naam geheimhouden, gebruik dan je artiestennaam of laat een vertegenwoordiger het doen.",
@@ -548,15 +566,16 @@ const nl: Dict = {
           ["Meld intieme content zonder toestemming", "Grote platforms hebben hier een apart formulier voor, en deepfakes vallen eronder. Beroep je op je portretrecht: het auteursrecht op andermans opname is niet van jou."],
           ["Wijs op de 48 uur", "Volgens de Amerikaanse Take It Down Act moeten platforms zo’n beeld binnen 48 uur na een correct verzoek verwijderen. Vermeld dit als het platform in de VS actief is."],
           scam,
-          police,
-          fbi("In de VS is het strafbaar om een intieme deepfake zonder toestemming te publiceren, met tot twee jaar cel: 47 U.S.C. § 223(h)."),
           ["Stop nieuwe uploads", "Download de vervalsing en maak een zaak aan bij StopNCII. De digitale vingerafdruk wordt op je apparaat gemaakt en het bestand gaat nergens heen. Partnerplatforms zoeken met die vingerafdruk naar kopieën."],
+          services,
           ["Haal de vervalsing uit de zoekresultaten", "Google verwijdert intieme beelden zonder toestemming uit de resultaten, ook vervalste."],
+          ["Schakel een meldpunt en advocaten in", "Zwijgt het platform, stuur de link dan naar Point de Contact of de NMHH. Weet je wie de video maakte, schrijf dan K&L Gates."],
           money,
           trace,
           exchanges,
-          services,
-          ["Schakel een meldpunt en advocaten in", "Zwijgt het platform, stuur de link dan naar Point de Contact of de NMHH. Weet je wie de video maakte, schrijf dan K&L Gates."],
+          police,
+          fbi("In de VS is het strafbaar om een intieme deepfake zonder toestemming te publiceren, met tot twee jaar cel: 47 U.S.C. § 223(h)."),
+          gangs,
         ],
         warn: "",
       },
@@ -566,16 +585,17 @@ const nl: Dict = {
           ["Betaal niet", "Betalen laat zien dat je bang bent, en na de eerste eis komt een tweede."],
           ["Bewaar het gesprek en stop ermee", "Maak screenshots van de berichten, het profiel en de betaalgegevens. Reageer daarna niet meer, maar verwijder de chat niet." + " " + record],
           ["Sluit de toegang af", "Verberg je vrienden- en volglijsten, wijzig je wachtwoorden, zet tweestapsverificatie aan en beëindig sessies die niet van jou zijn."],
+          ["Vertel het aan één iemand", "Kies iemand die je vertrouwt. Chantage werkt doordat je er alleen voor staat."],
+          ngo,
           ["Wees de publicatie voor", "Maak een zaak aan bij StopNCII voordat er iets is geplaatst. OnlyFans, Pornhub, xHamster en andere partners vergelijken nieuwe uploads met jouw vingerafdruk."],
           ["Meld het account", "Alle grote sociale netwerken verbieden chantage met intiem materiaal. Kies als reden ‘chantage’ of ‘intieme content’."],
           scam,
           ["Schrijf de bank waar het geld heen moet", "Kijk op welke kaart, rekening of wallet ze het geld willen. Meld de afpersing bij de bank of dienst en eis dat de ontvanger wordt geblokkeerd. Maak niets over."],
           trace,
           exchanges,
-          ["Doe aangifte bij de FBI", "Het IC3 neemt online aangiftes aan van burgers van elk land. Vermeld data, bedragen, betaalgegevens, gebruikersnamen en links. Je echte naam en adres zijn nodig. Voeg geen bestanden toe en bewaar meteen een kopie."],
           police,
-          ["Vertel het aan één iemand", "Kies iemand die je vertrouwt. Chantage werkt doordat je er alleen voor staat."],
-          ngo,
+          ["Doe aangifte bij de FBI", "Het IC3 neemt online aangiftes aan van burgers van elk land. Vermeld data, bedragen, betaalgegevens, gebruikersnamen en links. Je echte naam en adres zijn nodig. Voeg geen bestanden toe en bewaar meteen een kopie."],
+          gangs,
         ],
         warn: "",
       },
@@ -584,12 +604,12 @@ const nl: Dict = {
         steps: [
           ["Schat het gevaar in", "Is je adres gepubliceerd of word je bedreigd, zoek dan eerst een plek om te slapen. Je accounts komen later."],
           save,
+          ngo,
           ["Meld de onthulde persoonsgegevens", "Die reden staat in de formulieren van de meeste sociale netwerken. Voeg links naar elk bericht toe."],
           scam,
           ["Schakel een meldpunt in", "Weigert het platform, schrijf dan de NMHH. Die neemt klachten aan over persoonsgegevens die zonder toestemming zijn gepubliceerd. Voeg de link, een screenshot en het antwoord van het platform toe."],
-          fbi("Doe dit als er samen met je gegevens intiem materiaal is gepubliceerd of als iemand geld eist. In de VS is allebei strafbaar: 47 U.S.C. § 223(h) en 18 U.S.C. § 875(d)."),
-          ngo,
           ["Verbreek de band tussen accounts", "Wijzig namen, foto’s en je telefoonnummer overal waar ze naar de echte jij leiden. Controleer oude accounts met dezelfde gebruikersnaam."],
+          fbi("Beschrijf uitvoerig wat er is gepubliceerd, wie het deed en wat die persoon eist. In de VS is het strafbaar om intiem materiaal zonder toestemming te publiceren en om geld af te persen: 47 U.S.C. § 223(h) en 18 U.S.C. § 875(d)."),
         ],
         warn: "",
       },

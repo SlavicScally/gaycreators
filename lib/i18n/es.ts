@@ -1,10 +1,10 @@
 import type { Dict } from "./ru";
 
 const record =
-  "Graba también la pantalla: muestra la dirección y la fecha y recorre todo hasta el final. Si tienes dinero, certifica las capturas para respaldarlas ante un juez. Algunos servicios son gratuitos.";
+  "Conviene certificar las capturas; algunos servicios lo hacen gratis.";
 const save = [
   "Guarda las pruebas",
-  "Haz capturas en las que se vean la dirección de la página, la fecha y el nombre de la cuenta. Copia los enlaces en un archivo aparte. Hazlo antes de denunciar: después pueden borrar la página." + " " + record,
+  "Reúne lo que puedas: enlaces, nombres e ID de las cuentas, capturas con la dirección y la fecha. Hazlo antes de denunciar: después pueden borrar la página." + " " + record,
 ];
 const police = [
   "Denuncia ante la policía",
@@ -15,17 +15,21 @@ const fbi = (law: string) => [
   `El centro IC3 recibe denuncias en línea de personas de cualquier país. ${law} Indica la ley, enlaces, usuarios, datos de pago e importes. Hacen falta tu nombre real y tu dirección. Guarda la copia en el momento.`,
 ];
 const fbiLeak = fbi("En EE. UU. ambas cosas son delito: 47 U.S.C. § 223(h) prohíbe publicar grabaciones íntimas privadas sin consentimiento y 17 U.S.C. § 506, vender grabaciones robadas. La venta a gran escala se castiga con hasta cinco años de cárcel.");
+const gangs = [
+  "Avisa a quienes persiguen a las bandas internacionales",
+  "Detrás de las filtraciones y el chantaje suele haber grupos enteros de varios países. Señales: muchos canales, los mismos datos de pago, otras víctimas. Los organismos de abajo persiguen a esos grupos y reciben avisos en línea. PHAROS los transmite a Interpol. La policía también implica a Interpol y Europol: la denuncia lista ya incluye esa petición.",
+];
 const money = [
   "Escribe a todos los que mueven el dinero",
   "Si cobran por el acceso, mira en la página de pago y en los datos de cobro quién recibe el dinero: un banco, una fintech, PayPal, un bot de pagos. No hace falta escribir al pirata: es una filtración y pornografía ilegal. Denuncia directamente ante todos los que cobran y dilo claro: «porno publicado sin consentimiento». Abajo tienes los correos, formularios y textos. Escribe a todos los que aparezcan con su nombre o logotipo en la página de pago. Visa y Mastercard localizarán el banco del pirata y le exigirán una investigación.",
 ];
 const trace = [
   "Sigue el rastro de las criptomonedas",
-  "Copia la dirección del monedero de la pantalla de pago o del mensaje, pero no envíes nada. Busca las direcciones que empiezan por T en Tronscan y las que empiezan por 0x en Etherscan. MetaSleuth dibuja el recorrido del dinero y señala los monederos de plataformas conocidas. Anota direcciones, importes, fechas y hashes de las transferencias.",
+  "Copia la dirección del monedero de la pantalla de pago o del mensaje, pero no envíes nada. Busca las direcciones que empiezan por T en Tronscan y las que empiezan por 0x en Etherscan. MetaSleuth dibuja el recorrido del dinero y señala los monederos de plataformas conocidas. Haz capturas de la dirección, los importes y las fechas.",
 ];
 const exchanges = [
   "Escribe a las plataformas y casas de cambio",
-  "Denuncia enseguida y en todas partes: ante cada plataforma de intercambio y casa de cambio por donde pasó el dinero. Di que el monedero gana dinero con porno publicado sin consentimiento o con chantaje, y adjunta los hashes. Añade la dirección a todas las bases públicas: Chainabuse, Scam Alert, ScamSearch. Marca también en Etherscan las direcciones que empiezan por 0x.",
+  "Denuncia enseguida y en todas partes: ante cada plataforma de intercambio y casa de cambio por donde pasó el dinero. Di que el monedero gana dinero con porno publicado sin consentimiento o con chantaje, y adjunta capturas. Añade la dirección a todas las bases públicas: Chainabuse, Scam Alert, ScamSearch. Marca también en Etherscan las direcciones que empiezan por 0x.",
 ];
 const services = [
   "Escribe a los demás servicios del pirata",
@@ -457,9 +461,17 @@ const es: Dict = {
   guide: {
     title: "¿Qué ha pasado?",
     steps: "Qué hacer",
+    /** Блоки шагов по нарастающей. Сколько шагов в каждом, задаёт PLAN в components/Guide.tsx */
+    blocks: [
+      { title: "Primero", why: "Empieza por aquí. Bastan enlaces, ID y capturas. No tienes que investigar, pero cuanto más indiques, mejor." },
+      { title: "Frena la difusión", why: "Las plataformas, los alojamientos y los registradores responden de lo que hay en sus servidores. La ley está de tu lado: deben retirar la grabación y pueden cerrar por completo el canal, el bot o el sitio. Es el golpe más rápido: cuantas menos copias, menos compradores." },
+      { title: "Corta el dinero", why: "Un canal borrado se vuelve a abrir fácilmente; conseguir otra cuenta o tarjeta cuesta más. Los bancos, los sistemas de pago y las plataformas de criptomonedas deben comprobar de dónde sale el dinero y pueden bloquear a quien lo recibe. Sin pagos, la filtración pierde sentido. Los datos de pago y las capturas que reúnas aquí te servirán para la denuncia." },
+      { title: "Denuncia el delito", why: "La víctima eres tú, y la ley te protege. La policía y el FBI averiguan nombres, piden datos a plataformas y bancos, embargan el dinero y detienen a los delincuentes. El FBI recibe denuncias de personas de cualquier país y trabaja con la policía de otros Estados. Adjunta lo que tengas: enlaces, ID, capturas, datos de pago. Investigar es su trabajo, pero cuanto más indiques, mejor." },
+    ],
     group: "Situaciones",
     sample: "Texto listo en inglés",
-    fill: "Sustituye lo amarillo por tus datos y borra lo que sobre",
+    sampleFr: "Texto listo en francés",
+    fill: "Escribe en lo amarillo lo que sepas. Borra el resto",
     copy: "Copiar el texto",
     copied: "Texto copiado",
     manual: "Selecciona el texto y cópialo a mano",
@@ -469,10 +481,14 @@ const es: Dict = {
       visa: "Elige Consumer y luego Merchant Practices. Pega el texto en Comments. En Issuer Name escribe Not a cardholder.",
       unionpay: "En la página de contacto elige la región donde opera el pirata y envía el texto al correo de esa oficina. Adjunta una captura del pago con el logotipo de UnionPay.",
       bank: "Busca el correo en la web del banco, en Complaints, Fraud o Report abuse.",
-      exchange: "Indica el número de tu denuncia policial. Con él, la plataforma congela el dinero a petición de los investigadores.",
+      exchange: "Si ya has denunciado ante la policía, indica el número: la plataforma congela el dinero a petición de los investigadores.",
       host: "La búsqueda de ICANN muestra el correo para denuncias: Registrar Abuse Contact Email.",
       ftc: "Preséntala si la plataforma no retiró la grabación en 48 horas o no permite enviar la solicitud.",
       ic3: "Pega el texto en Description of Incident.",
+      pharos: "Policía de Francia. Si el contenido se creó en otro país, transmite el aviso a Interpol. Elige Escroquerie y luego Autre.",
+      pharosThreat: "Policía de Francia. Si el contenido se creó en otro país, transmite el aviso a Interpol. Elige Escroquerie y luego Chantage en ligne.",
+      hsi: "Investigadores de EE. UU. contra el crimen internacional. Elige Cyber Crimes y pega el texto, hasta 1000 caracteres. No hace falta dar tu nombre.",
+      fincen: "Inteligencia financiera de EE. UU. Rastrea el dinero criminal y comparte datos con el Departamento de Justicia. Escribe en cualquier caso y cuéntalo todo con detalle, ellos se encargan del resto. Elige Whistleblower Program Inquiry e indica nombre y teléfono.",
     },
     links: {
       ic3: "FBI, centro IC3",
@@ -507,18 +523,19 @@ const es: Dict = {
       {
         title: "Han filtrado mi canal privado de Telegram",
         steps: [
-          ["Documenta la filtración", "Guarda los enlaces t.me del canal, del bot y de cada mensaje, y haz capturas con la fecha y el número de suscriptores. Anota qué grabaciones han copiado." + " " + record],
+          ["Documenta la filtración", "Reúne lo que puedas: enlaces t.me, usuarios e ID del canal y del bot, capturas." + " " + record],
           ["Envía una reclamación de derechos de autor", "Escribe a dmca@telegram.org. Telegram acepta reclamaciones sobre canales públicos, bots y stickers. La carta está lista: completa los huecos."],
           ["Si apareces en la grabación, presenta otra reclamación", "Permitiste que la vieran tus suscriptores, no que se publicara para todos. Por tanto, también es contenido íntimo sin consentimiento. Telegram tiene un formulario aparte para residentes en la UE. Describe qué se ve, por qué es ilegal y adjunta los enlaces."],
           scam,
-          ["Acude a una línea de ayuda", "Envía los mismos enlaces a Point de Contact y a la NMHH húngara. Ellos escriben a plataformas y alojamientos y exigen la retirada. Indica como motivo «contenido íntimo sin consentimiento»: la NMHH no se ocupa de derechos de autor."],
-          police,
-          fbiLeak,
           ["Si el canal es privado, busca la entrada", "A un canal privado se llega de alguna forma: un bot de pago, una publicación, un sitio web o una cuenta de X. Denuncia cada entrada por separado: sin compradores nuevos, la reventa pierde sentido."],
+          services,
+          ["Acude a una línea de ayuda", "Envía los mismos enlaces a Point de Contact y a la NMHH húngara. Ellos escriben a plataformas y alojamientos y exigen la retirada. Indica como motivo «contenido íntimo sin consentimiento»: la NMHH no se ocupa de derechos de autor."],
           money,
           trace,
           exchanges,
-          services,
+          police,
+          fbiLeak,
+          gangs,
         ],
         warn: "",
       },
@@ -529,14 +546,15 @@ const es: Dict = {
           ["Prepara una reclamación DMCA", "Digital Media Copyright Alliance la prepara gratis a partir de un formulario, con cartas para el sitio y su alojamiento. Puedes usar tu nombre artístico y una dirección de trabajo. Si prefieres escribirla tú, usa el texto ya preparado. Si eres miembro o socio por contrato de GCN, la Asociación puede enviar la reclamación en tu nombre como tu agente DMCA."],
           ["Repite a las 48 horas", "La mayoría de los sitios responde en unos días. Si callan, envía una segunda carta y, 48 horas después, una tercera. En la cuarta pon en copia a los socios de pago del sitio: a un pirata le cuesta más quedarse sin cobros que borrar un archivo."],
           scam,
-          money,
-          trace,
-          exchanges,
           services,
           ["Quita la copia del buscador", "Google tramita por separado las reclamaciones de derechos de autor y las de imágenes íntimas sin consentimiento. La página puede seguir ahí, pero será más difícil encontrarla."],
           ["Acude a una línea de ayuda", "Si apareces en la grabación y el sitio no responde, envía el enlace a Point de Contact o a la NMHH con la nota «contenido íntimo sin consentimiento»."],
+          money,
+          trace,
+          exchanges,
           police,
           fbiLeak,
+          gangs,
           ["Escribe a los abogados", "El proyecto de K&L Gates lleva gratis casos de material íntimo publicado sin consentimiento. No hace falta estar en EE. UU."],
         ],
         warn: "Pueden pasar al infractor o publicar una copia de la reclamación con tu nombre. Si no quieres revelarlo, usa tu nombre artístico o actúa mediante un representante.",
@@ -548,15 +566,16 @@ const es: Dict = {
           ["Denuncia contenido íntimo sin consentimiento", "Las grandes plataformas tienen un formulario específico que incluye los deepfakes. Cita tu derecho a la propia imagen: los derechos de autor de una grabación ajena no son tuyos."],
           ["Cita el plazo de 48 horas", "Según la ley estadounidense Take It Down Act, las plataformas deben retirar esa imagen en 48 horas tras una petición correcta. Menciónalo si la plataforma opera en EE. UU."],
           scam,
-          police,
-          fbi("En EE. UU., publicar un deepfake íntimo sin consentimiento es delito, con hasta dos años de cárcel: 47 U.S.C. § 223(h)."),
           ["Frena nuevas subidas", "Descarga el montaje y crea un caso en StopNCII. El servicio genera la huella digital en tu dispositivo y el archivo no sale de él. Las plataformas asociadas buscarán copias con esa huella."],
+          services,
           ["Quita el montaje del buscador", "Google retira de sus resultados las imágenes íntimas sin consentimiento, también las falsas."],
+          ["Acude a una línea de ayuda y a abogados", "Si la plataforma calla, envía el enlace a Point de Contact o a la NMHH. Si sabes quién hizo el vídeo, escribe a K&L Gates."],
           money,
           trace,
           exchanges,
-          services,
-          ["Acude a una línea de ayuda y a abogados", "Si la plataforma calla, envía el enlace a Point de Contact o a la NMHH. Si sabes quién hizo el vídeo, escribe a K&L Gates."],
+          police,
+          fbi("En EE. UU., publicar un deepfake íntimo sin consentimiento es delito, con hasta dos años de cárcel: 47 U.S.C. § 223(h)."),
+          gangs,
         ],
         warn: "",
       },
@@ -566,16 +585,17 @@ const es: Dict = {
           ["No pagues", "Pagar demuestra que tienes miedo, y tras la primera exigencia llega la segunda."],
           ["Guarda la conversación y córtala", "Haz capturas de los mensajes, del perfil y de los datos de pago. Después deja de responder, pero no borres el chat." + " " + record],
           ["Cierra el acceso", "Oculta tus listas de amigos y seguidos, cambia las contraseñas, activa la verificación en dos pasos y cierra las sesiones ajenas."],
+          ["Cuéntaselo a una persona", "Elige a alguien de confianza. El chantaje se sostiene en que lo afrontes a solas."],
+          ngo,
           ["Adelántate a la publicación", "Crea un caso en StopNCII antes de que publiquen nada. OnlyFans, Pornhub, xHamster y otros socios compararán las nuevas subidas con tu huella."],
           ["Denuncia la cuenta", "Todas las grandes redes prohíben el chantaje con material íntimo. Elige el motivo «chantaje» o «contenido íntimo»."],
           scam,
           ["Escribe al banco donde piden el dinero", "Mira a qué tarjeta, cuenta o monedero piden el pago. Informa de la extorsión al banco o servicio y exige que bloquee al destinatario. No envíes nada."],
           trace,
           exchanges,
-          ["Denuncia ante el FBI", "El centro IC3 recibe denuncias en línea de personas de cualquier país. Indica fechas, importes, datos de pago, usuarios y enlaces. Hacen falta tu nombre real y tu dirección. No adjuntes archivos y guarda la copia en el momento."],
           police,
-          ["Cuéntaselo a una persona", "Elige a alguien de confianza. El chantaje se sostiene en que lo afrontes a solas."],
-          ngo,
+          ["Denuncia ante el FBI", "El centro IC3 recibe denuncias en línea de personas de cualquier país. Indica fechas, importes, datos de pago, usuarios y enlaces. Hacen falta tu nombre real y tu dirección. No adjuntes archivos y guarda la copia en el momento."],
+          gangs,
         ],
         warn: "",
       },
@@ -584,12 +604,12 @@ const es: Dict = {
         steps: [
           ["Valora el peligro", "Si han publicado tu dirección o hay amenazas, busca primero dónde pasar la noche. Las cuentas pueden esperar."],
           save,
+          ngo,
           ["Denuncia la difusión de datos personales", "La mayoría de las redes incluye este motivo en sus formularios. Adjunta el enlace de cada publicación."],
           scam,
           ["Acude a una línea de ayuda", "Si la plataforma se niega, escribe a la NMHH. Acepta denuncias por datos personales publicados sin consentimiento. Adjunta el enlace, una captura y la respuesta de la plataforma."],
-          fbi("Hazlo si junto con tus datos publicaron material íntimo o te exigen dinero. En EE. UU. ambas cosas son delito: 47 U.S.C. § 223(h) y 18 U.S.C. § 875(d)."),
-          ngo,
           ["Rompe el vínculo entre cuentas", "Cambia nombres, fotos y número de teléfono allí donde conduzcan a tu identidad real. Revisa las cuentas antiguas con el mismo usuario."],
+          fbi("Cuenta con detalle qué publicaron, quién lo hizo y qué exige. En EE. UU. son delito tanto publicar material íntimo sin consentimiento como extorsionar: 47 U.S.C. § 223(h) y 18 U.S.C. § 875(d)."),
         ],
         warn: "",
       },

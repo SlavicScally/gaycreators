@@ -1,10 +1,10 @@
 import type { Dict } from "./ru";
 
 const record =
-  "Record your screen as well: show the address and date and scroll through to the end. If you have money, get the screenshots certified so you can back them up in court. Some services are free.";
+  "It’s best to certify the screenshots, some services do it for free.";
 const save = [
   "Save the evidence",
-  "Take screenshots that show the page address, the date and the account name. Copy the links into a separate file. Do it before you report: the page may be gone afterwards." + " " + record,
+  "Collect what you can: links, account names and IDs, screenshots with the address and date. Do it before you report: the page may be gone afterwards." + " " + record,
 ];
 const police = [
   "Report it to the police",
@@ -15,17 +15,21 @@ const fbi = (law: string) => [
   `The IC3 centre takes online reports from citizens of any country. ${law} Give the law, links, usernames, payment details and amounts. You need to use your real name and address. Save a copy of the report right away.`,
 ];
 const fbiLeak = fbi("Both are crimes in the US: 47 U.S.C. § 223(h) bans publishing private intimate recordings without consent, and 17 U.S.C. § 506 bans selling stolen ones. Large-scale sales carry up to five years in prison.");
+const gangs = [
+  "Report it to those who go after international gangs",
+  "Leaks and blackmail are often the work of whole groups spread across countries. The signs: many channels, the same payment details, other victims. The agencies below go after such groups and take reports online. PHAROS passes them to Interpol. The police can bring in Interpol and Europol too: the ready-made report already asks for it.",
+];
 const money = [
   "Report to everyone who handles the money",
   "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. There is no need to write to the pirate: this is a leak and illegal pornography. Report it straight away to everyone who takes the money and say it plainly: “porn published without consent”. The addresses, forms and texts are below. Write to everyone whose name or logo is on the payment page. Visa and Mastercard will find the pirate’s bank and make it investigate.",
 ];
 const trace = [
   "Trace where the crypto goes",
-  "Take the wallet address from the payment screen or the message, but don’t send anything. Look up addresses starting with T in Tronscan and with 0x in Etherscan. MetaSleuth draws the path of the money and labels the wallets of known exchanges. Write down addresses, amounts, dates and transaction hashes.",
+  "Take the wallet address from the payment screen or the message, but don’t send anything. Look up addresses starting with T in Tronscan and with 0x in Etherscan. MetaSleuth draws the path of the money and labels the wallets of known exchanges. Take screenshots of the address, amounts and dates.",
 ];
 const exchanges = [
   "Write to exchanges and swap services",
-  "Report straight away and everywhere: to every exchange and swap service the money passed through. Say that the wallet earns from porn published without consent or from blackmail, and attach the hashes. Add the address to every public database: Chainabuse, Scam Alert, ScamSearch. Flag addresses starting with 0x in Etherscan too.",
+  "Report straight away and everywhere: to every exchange and swap service the money passed through. Say that the wallet earns from porn published without consent or from blackmail, and attach screenshots. Add the address to every public database: Chainabuse, Scam Alert, ScamSearch. Flag addresses starting with 0x in Etherscan too.",
 ];
 const services = [
   "Write to the pirate’s other services",
@@ -457,9 +461,17 @@ const en: Dict = {
   guide: {
     title: "What happened?",
     steps: "What to do",
+    /** Блоки шагов по нарастающей. Сколько шагов в каждом, задаёт PLAN в components/Guide.tsx */
+    blocks: [
+      { title: "First", why: "Start here. Links, IDs and screenshots are enough. You don’t have to investigate, but the more you give, the better." },
+      { title: "Stop the spread", why: "Platforms, hosts and registrars answer for what is on their servers. The law is on your side: they must remove the recording, and they can shut down the whole channel, bot or site. This is the fastest blow: fewer copies mean fewer buyers." },
+      { title: "Cut off the money", why: "A deleted channel is easy to reopen, a new account or card is harder to get. Banks, payment systems and exchanges must check where money comes from and can block the recipient. Without payments, leaking loses its point. The payment details and screenshots you collect here will help in your crime report." },
+      { title: "Report the crime", why: "You are the victim, and the law protects you. The police and the FBI establish names, demand data from platforms and banks, seize money and arrest criminals. The FBI takes reports from people in any country and works with police forces abroad. Attach what you have: links, IDs, screenshots, payment details. The investigation is their job, but the more you give, the better." },
+    ],
     group: "Situations",
     sample: "Ready-made text",
-    fill: "Replace the yellow parts with your details and delete what doesn’t apply",
+    sampleFr: "Ready-made text in French",
+    fill: "Fill in the yellow parts with what you know. Delete the rest",
     copy: "Copy the text",
     copied: "Text copied",
     manual: "Select the text and copy it manually",
@@ -469,10 +481,14 @@ const en: Dict = {
       visa: "Choose Consumer, then Merchant Practices. Paste the text into Comments. In Issuer Name, write Not a cardholder.",
       unionpay: "On the contact page, choose the region where the pirate operates and send the text to that office’s email. Attach a screenshot of the payment page with the UnionPay logo.",
       bank: "Look for the email on the bank’s website under Complaints, Fraud or Report abuse.",
-      exchange: "Give your police report number. With it, the exchange freezes money at the investigators’ request.",
+      exchange: "If you have already filed a police report, give its number: the exchange freezes money at the investigators’ request.",
       host: "ICANN Lookup shows the address for complaints: Registrar Abuse Contact Email.",
       ftc: "File it if the platform hasn’t removed the recording within 48 hours or has no way to send a request.",
       ic3: "Paste the text into Description of Incident.",
+      pharos: "French police. If the content was made in another country, they pass the report to Interpol. Choose Escroquerie, then Autre.",
+      pharosThreat: "French police. If the content was made in another country, they pass the report to Interpol. Choose Escroquerie, then Chantage en ligne.",
+      hsi: "US investigators of international crime. Choose Cyber Crimes and paste the text, up to 1,000 characters. You don’t have to give your name.",
+      fincen: "US financial intelligence. It tracks criminal money and shares data with the US Department of Justice. Write in any case and describe everything in detail, they will take it from there. Choose Whistleblower Program Inquiry and give your name and phone number.",
     },
     links: {
       ic3: "FBI, IC3 centre",
@@ -507,18 +523,19 @@ const en: Dict = {
       {
         title: "My private Telegram channel was leaked",
         steps: [
-          ["Record the leak", "Save the t.me links to the channel, the bot and individual messages, and take screenshots showing the date and number of subscribers. Note exactly which recordings were copied." + " " + record],
+          ["Record the leak", "Collect what you can: t.me links, usernames and IDs of the channel and bot, screenshots." + " " + record],
           ["Send a copyright complaint", "Write to dmca@telegram.org. Telegram accepts complaints about public channels, bots and stickers. The letter is ready: fill in the gaps."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
           scam,
-          ["Bring in a hotline", "Send the same links to Point de Contact and Hungary’s NMHH. They write to platforms and hosts themselves and demand removal. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
-          police,
-          fbiLeak,
           ["If the channel is private, look for the way in", "People reach a private channel somehow: through a payment bot, a public post, a website or an X account. Report each entrance separately. Without new buyers, reselling makes no sense."],
+          services,
+          ["Bring in a hotline", "Send the same links to Point de Contact and Hungary’s NMHH. They write to platforms and hosts themselves and demand removal. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
           money,
           trace,
           exchanges,
-          services,
+          police,
+          fbiLeak,
+          gangs,
         ],
         warn: "",
       },
@@ -529,14 +546,15 @@ const en: Dict = {
           ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text. If you are a GCN member or contractual partner, the Association can send the notice on your behalf as your DMCA agent."],
           ["Repeat after 48 hours", "Most sites reply within a few days. If they stay silent, send a second letter, and a third after another 48 hours. Copy the site’s payment partners on the fourth: losing payments costs a pirate more than deleting a file."],
           scam,
-          money,
-          trace,
-          exchanges,
           services,
           ["Remove the copy from search", "Google takes separate complaints about copyright and about non-consensual intimate images. The page may stay up, but it will be harder to find."],
           ["Bring in a hotline", "If you are in the recording and the site doesn’t reply, send the link to Point de Contact or NMHH marked “non-consensual intimate content”."],
+          money,
+          trace,
+          exchanges,
           police,
           fbiLeak,
+          gangs,
           ["Write to lawyers", "The K&L Gates project handles cases of intimate material published without consent for free. You can apply from outside the US too."],
         ],
         warn: "A copy of the complaint, including your name, may be passed to the infringer or published. If you keep your name private, use a stage name or file through a representative.",
@@ -548,15 +566,16 @@ const en: Dict = {
           ["Report non-consensual intimate content", "Large platforms have a separate form for this, and it covers deepfakes. Cite your right to your own image: the copyright in someone else’s recording isn’t yours."],
           ["Cite the 48-hour rule", "Under the US Take It Down Act, platforms must remove such an image within 48 hours of a valid request. Mention this in your complaint if the platform operates in the US."],
           scam,
-          police,
-          fbi("In the US, publishing an intimate deepfake without consent is a crime with up to two years in prison: 47 U.S.C. § 223(h)."),
           ["Stop repeat uploads", "Download the fake and create a case with StopNCII. The service makes a digital fingerprint on your device, and the file never leaves it. Partner platforms will search for copies by the fingerprint."],
+          services,
           ["Remove the fake from search", "Google removes non-consensual intimate images from its results, including fakes."],
+          ["Bring in a hotline and lawyers", "If the platform stays silent, send the link to Point de Contact or NMHH. If you know who made the video, write to K&L Gates."],
           money,
           trace,
           exchanges,
-          services,
-          ["Bring in a hotline and lawyers", "If the platform stays silent, send the link to Point de Contact or NMHH. If you know who made the video, write to K&L Gates."],
+          police,
+          fbi("In the US, publishing an intimate deepfake without consent is a crime with up to two years in prison: 47 U.S.C. § 223(h)."),
+          gangs,
         ],
         warn: "",
       },
@@ -566,16 +585,17 @@ const en: Dict = {
           ["Don’t pay", "Paying shows that you are afraid, and the first demand is followed by a second."],
           ["Save the chat and end it", "Take screenshots of the messages, the profile and the payment details. Then stop replying, but don’t delete the chat." + " " + record],
           ["Close off access", "Hide your friends and following lists, change your passwords, turn on two-factor authentication and end any sessions that aren’t yours."],
+          ["Tell one person", "Choose someone you trust. Blackmail works because you face it alone."],
+          ngo,
           ["Get ahead of publication", "Create a StopNCII case before anything is posted. OnlyFans, Pornhub, xHamster and other partners will check new uploads against your fingerprint."],
           ["Report the account", "Every major social network forbids blackmail with intimate material. Choose “blackmail” or “intimate content” as the reason."],
           scam,
           ["Write to the bank they want the money sent to", "Check which card, account or wallet they want paid. Report the extortion to the bank or service and demand that it block the recipient. Don’t send anything."],
           trace,
           exchanges,
-          ["File a report with the FBI", "The IC3 centre takes online reports from citizens of any country. Give dates, amounts, payment details, usernames and links. You need to use your real name and address. Don’t attach files, and save a copy of the report right away."],
           police,
-          ["Tell one person", "Choose someone you trust. Blackmail works because you face it alone."],
-          ngo,
+          ["File a report with the FBI", "The IC3 centre takes online reports from citizens of any country. Give dates, amounts, payment details, usernames and links. You need to use your real name and address. Don’t attach files, and save a copy of the report right away."],
+          gangs,
         ],
         warn: "",
       },
@@ -584,12 +604,12 @@ const en: Dict = {
         steps: [
           ["Assess the danger", "If your address was published or you are being threatened, first find somewhere safe to sleep. Your accounts can wait."],
           save,
+          ngo,
           ["Report exposed personal data", "Most social networks list this reason in their forms. Add links to every post."],
           scam,
           ["Bring in a hotline", "If the platform refuses, write to NMHH. The hotline takes complaints about personal data published without consent. Attach the link, a screenshot and the platform’s reply."],
-          fbi("Do this if intimate material was posted along with your data or someone is demanding money. Both are crimes in the US: 47 U.S.C. § 223(h) and 18 U.S.C. § 875(d)."),
-          ngo,
           ["Break the link between accounts", "Change names, photos and the phone number wherever they lead to the real you. Check old accounts with the same username."],
+          fbi("Describe in detail what was published, who did it and what they demand. In the US, publishing intimate material without consent and extorting money are both crimes: 47 U.S.C. § 223(h) and 18 U.S.C. § 875(d)."),
         ],
         warn: "",
       },

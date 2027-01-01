@@ -29,37 +29,55 @@ const HREF: Partial<Record<LinkId, string>> = {
   icann: URLS.icann,
 };
 
-// Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases
+// Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases. Блоки идут по нарастающей: контент, деньги, преступление
 // desks: кому писать и какой текст отправить. russia: адресаты в России, только в русской версии
 type Extra = { links?: LinkId[]; desks?: D.Desk[]; evidence?: true; russia?: Parameters<typeof russia>[0] };
 const PROOF: Extra = { evidence: true };
 const police = (kind: Kind): Extra => ({ links: ["crimes"], desks: D.police(kind) });
 const fbi = (kind: Kind): Extra => ({ desks: D.fbi(kind) });
+const gangs = (kind: Kind & Parameters<typeof D.gangs>[0]): Extra => ({ desks: D.gangs(kind) });
 // Жалоба на скам в Telegram и наша форма скам-алерта
 const SCAM: Extra = { links: ["noToScam", "report"], desks: D.telegramScam };
-const crypto = (kind: Kind): Extra[] => [
+type Gang = Parameters<typeof D.gangs>[0];
+// Блок «Деньги»: кто принимает оплату, путь криптовалюты, биржи и финансовая разведка
+const money = (kind: Gang): Extra[] => [
+  { desks: kind === "threat" ? D.transfers(kind) : D.cards(kind), russia: kind },
   { links: ["tronscan", "etherscan", "metasleuth"] },
-  { links: ["chainabuse", "scamAlert", "scamSearch", "etherscanFlag"], desks: D.exchanges(kind) },
+  { links: ["chainabuse", "scamAlert", "scamSearch", "etherscanFlag"], desks: [...D.exchanges(kind), D.fincen(kind)] },
 ];
-const money = (kind: "leak" | "deepfake"): Extra[] => [
-  { desks: D.cards(kind), russia: kind },
-  ...crypto(kind),
-  { links: ["icann"], desks: D.services(kind) },
-];
+// Блок «Преступление»: полиция, ФБР и службы, которые ловят международные группы
+const crime = (kind: Gang): Extra[] => [police(kind), fbi(kind), gangs(kind)];
+const services = (kind: Kind): Extra => ({ links: ["icann"], desks: D.services(kind) });
 const NGO: Extra = { links: ["ngo"], desks: D.ngo };
-const PLAN: Extra[][] = [
+// Ситуация → блок (сначала, распространение, деньги, преступление) → шаг
+const PLAN: Extra[][][] = [
   // Слили телеграм-канал
-  [PROOF, { links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, { desks: D.hotlines("leak") }, police("leak"), fbi("leak"), { desks: D.x("leak") }, ...money("leak")],
+  [
+    [PROOF],
+    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, { desks: D.x("leak") }, services("leak"), { desks: D.hotlines("leak") }],
+    money("leak"),
+    crime("leak"),
+  ],
   // Выложили на другом сайте
-  [PROOF, { links: ["dmca"], desks: D.site }, { desks: [...D.again, ...D.ftc] }, SCAM, ...money("leak"), { desks: [D.googleCopyright, D.googleIntimate] }, { desks: D.hotlines("leak") }, police("leak"), fbi("leak"), { desks: [D.klgates("leak")] }],
+  [
+    [PROOF],
+    [{ links: ["dmca"], desks: D.site }, { desks: [...D.again, ...D.ftc] }, SCAM, services("leak"), { desks: [D.googleCopyright, D.googleIntimate] }, { desks: D.hotlines("leak") }],
+    money("leak"),
+    [...crime("leak"), { desks: [D.klgates("leak")] }],
+  ],
   // Дипфейк
-  [PROOF, { desks: D.x("deepfake") }, { desks: D.ftc }, SCAM, police("deepfake"), fbi("deepfake"), { links: ["ncii"] }, { desks: [D.googleIntimate] }, ...money("deepfake"), { desks: [...D.hotlines("deepfake"), D.klgates("deepfake")] }],
+  [
+    [PROOF],
+    [{ desks: D.x("deepfake") }, { desks: D.ftc }, SCAM, { links: ["ncii"] }, services("deepfake"), { desks: [D.googleIntimate] }, { desks: [...D.hotlines("deepfake"), D.klgates("deepfake")] }],
+    money("deepfake"),
+    crime("deepfake"),
+  ],
   // Шантаж
-  [{}, PROOF, {}, { links: ["ncii"] }, { desks: D.blackmail }, SCAM, { desks: D.transfers("threat"), russia: "threat" }, ...crypto("threat"), fbi("threat"), police("threat"), {}, NGO],
+  [[{}, PROOF, {}, {}, NGO], [{ links: ["ncii"] }, { desks: D.blackmail }, SCAM], money("threat"), crime("threat")],
   // Раскрыли личность
-  [{}, PROOF, { desks: D.doxxing }, SCAM, { desks: [D.nmhh("doxxing")] }, fbi("doxxing"), NGO, {}],
-  // Заблокировали аккаунт
-  [{}, PROOF, {}, {}, { desks: D.appeal }, { desks: D.payout }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
+  [[{}, PROOF, NGO], [{ desks: D.doxxing }, SCAM, { desks: [D.nmhh("doxxing")] }, {}], [], [fbi("doxxing")]],
+  // Заблокировали аккаунт. Блок один, поэтому без заголовка
+  [[{}, PROOF, {}, {}, { desks: D.appeal }, { desks: D.payout }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}]],
 ];
 
 export function Links({ to }: { to: [string, string][] }) {
@@ -81,6 +99,8 @@ const Mail = ({ to }: { to: string }) => <a href={`mailto:${to}`}>{to}</a>;
 /** Шаги одной ситуации и список остальных */
 export default function Guide({ lang, t, evidence, all, active }: { lang: Locale; t: Text; evidence: Dict["evidence"]; all: string; active: number }) {
   const current = t.cases[active];
+  // from — сколько шагов было до этого блока: нумерация сквозная
+  const blocks = PLAN[active].map((steps, b, all) => ({ steps, from: all.slice(0, b).flat().length }));
   const href = (id: LinkId) =>
     id === "ngo" ? `/${lang}/protection/#ngo`
     : id === "report" ? `/${lang}${SCAM_PATH}`
@@ -105,9 +125,13 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
       </nav>
       <div className="guide__steps">
         <h2 id="guide">{t.steps}</h2>
-        <ol>
-          {current.steps.map(([title, how], i) => {
-            const { links, desks, evidence: certify, russia: kind } = PLAN[active][i];
+        {blocks.map(({ steps, from }, b) => steps.length > 0 && (
+        <section key={t.blocks[b].title} className="guide__block">
+        {blocks.length > 1 && <><h3>{t.blocks[b].title}</h3><p className="guide__why">{t.blocks[b].why}</p></>}
+        <ol start={from + 1} style={{ counterReset: `s ${from}` }}>
+          {steps.map(({ links, desks, evidence: certify, russia: kind }, n) => {
+            const i = from + n;
+            const [title, how] = current.steps[i];
             return (
               <li key={title} id={`step-${i + 1}`}>
                 <div>
@@ -129,7 +153,7 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
                               </div>
                             )}
                             {d.note && <p>{t.notes[d.note]}</p>}
-                            <Letter text={d.letter} t={letter} />
+                            <Letter text={d.letter} lang={d.lang} t={d.lang ? { ...letter, sample: t.sampleFr } : letter} />
                           </div>
                         );
                       })}
@@ -156,6 +180,8 @@ export default function Guide({ lang, t, evidence, all, active }: { lang: Locale
             );
           })}
         </ol>
+        </section>
+        ))}
         {current.warn && <p className="guide__warn">{current.warn}</p>}
       </div>
     </div>

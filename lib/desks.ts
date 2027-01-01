@@ -12,6 +12,8 @@ export type Desk = {
   form?: string;
   note?: keyof Dict["guide"]["notes"];
   letter: string;
+  /** Язык текста, если не английский */
+  lang?: "fr";
 };
 
 const pay = (name: string, duty: L.Duty, kind: Kind, where: Pick<Desk, "to" | "form" | "note">): Desk => ({ name, ...where, letter: L.payments(name, duty, kind) });
@@ -62,6 +64,13 @@ export const site: Desk[] = [{ label: "platform", letter: L.takedown("[name of t
 export const again: Desk[] = [{ label: "platform", letter: L.takedown("[name of the website and its host]", true) }];
 export const fbi = (kind: Kind): Desk[] => [{ label: "ic3", form: "https://complaint.ic3.gov/", note: "ic3", letter: L.fbi(kind) }];
 export const police = (kind: Kind): Desk[] => [{ label: "police", letter: L.police(kind) }];
+/** Финансовая разведка США */
+export const fincen = (kind: L.Gang): Desk => ({ name: "FinCEN", form: "https://www.fincen.gov/contact", note: "fincen", letter: L.fincen(kind) });
+// Службы, которые ведут дела транснациональных групп и принимают сообщения от людей. Интерпол и Европол их не принимают. Сверено 01.01.2027.
+export const gangs = (kind: L.Gang): Desk[] => [
+  { name: "PHAROS", form: "https://internet-signalement.gouv.fr/", note: kind === "threat" ? "pharosThreat" : "pharos", letter: L.pharos(kind), lang: "fr" },
+  { name: "Homeland Security Investigations (HSI, ICE)", form: "https://www.ice.gov/webform/ice-tip-form", note: "hsi", letter: L.hsi(kind) },
+];
 export const nmhh = (kind: Kind): Desk => ({ name: "NMHH", form: URLS.nmhh, letter: L.hotline("Internet Hotline, NMHH", kind) });
 export const hotlines = (kind: Kind): Desk[] => [{ name: "Point de Contact", form: URLS.pdc, letter: L.hotline("Point de Contact", kind) }, nmhh(kind)];
 export const klgates = (kind: Kind): Desk => ({ name: "K&L Gates", form: URLS.klgates, letter: L.lawyers(kind) });

@@ -1,10 +1,10 @@
 import type { Dict } from "./ru";
 
 const record =
-  "Nimm auch den Bildschirm auf: Zeig Adresse und Datum und scroll bis zum Ende. Hast du Geld, lass die Screenshots beglaubigen, um sie vor Gericht zu belegen. Einige Dienste sind kostenlos.";
+  "Lass die Screenshots am besten beglaubigen, einige Dienste machen das kostenlos.";
 const save = [
   "Sichere die Beweise",
-  "Mach Screenshots, auf denen die Adresse der Seite, das Datum und der Kontoname zu sehen sind. Kopiere die Links in eine eigene Datei. Tu das vor der Beschwerde: Danach kann die Seite gelöscht sein." + " " + record,
+  "Sammle, was du kannst: Links, Namen und IDs der Konten, Screenshots mit Adresse und Datum. Tu das vor der Beschwerde: Danach kann die Seite gelöscht sein." + " " + record,
 ];
 const police = [
   "Erstatte Anzeige bei der Polizei",
@@ -15,17 +15,21 @@ const fbi = (law: string) => [
   `Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. ${law} Nenn den Paragrafen, Links, Benutzernamen, Zahlungsdaten und Beträge. Du brauchst deinen echten Namen und deine Adresse. Speichere sofort eine Kopie.`,
 ];
 const fbiLeak = fbi("In den USA ist beides strafbar: 47 U.S.C. § 223(h) verbietet, private intime Aufnahmen ohne Einwilligung zu veröffentlichen, 17 U.S.C. § 506 den Verkauf gestohlener Aufnahmen. Auf Verkauf in großem Stil stehen bis zu fünf Jahre Haft.");
+const gangs = [
+  "Melde es denen, die internationale Banden verfolgen",
+  "Hinter Leaks und Erpressung stecken oft ganze Gruppen aus mehreren Ländern. Anzeichen: viele Kanäle, dieselben Zahlungsdaten, weitere Opfer. Die Stellen unten verfolgen solche Gruppen und nehmen Meldungen online an. PHAROS gibt sie an Interpol weiter. Auch die Polizei schaltet Interpol und Europol ein: Im fertigen Text steht diese Bitte schon.",
+];
 const money = [
   "Schreib allen, über die das Geld läuft",
   "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Dem Piraten musst du nicht schreiben: Das ist ein Leak und illegale Pornografie. Melde es sofort allen, die das Geld annehmen, und schreib es klar: „Porno, ohne Einwilligung veröffentlicht“. Adressen, Formulare und Texte stehen unten. Schreib allen, deren Name oder Logo auf der Bezahlseite steht. Visa und Mastercard finden die Bank des Piraten und verlangen eine Prüfung.",
 ];
 const trace = [
   "Verfolge, wohin die Kryptowährung fließt",
-  "Kopier die Wallet-Adresse von der Bezahlseite oder aus der Nachricht, aber überweise nichts. Adressen mit T am Anfang suchst du in Tronscan, mit 0x in Etherscan. MetaSleuth zeichnet den Weg des Geldes und benennt Wallets bekannter Börsen. Notier Adressen, Beträge, Daten und Transaktions-Hashes.",
+  "Kopier die Wallet-Adresse von der Bezahlseite oder aus der Nachricht, aber überweise nichts. Adressen mit T am Anfang suchst du in Tronscan, mit 0x in Etherscan. MetaSleuth zeichnet den Weg des Geldes und benennt Wallets bekannter Börsen. Mach Screenshots von Adresse, Beträgen und Daten.",
 ];
 const exchanges = [
   "Schreib an Börsen und Wechseldienste",
-  "Melde es sofort und überall: jeder Börse und jedem Wechseldienst, über die das Geld lief. Schreib, dass die Wallet an Porno ohne Einwilligung oder an Erpressung verdient, und füg die Hashes an. Trag die Adresse in alle offenen Datenbanken ein: Chainabuse, Scam Alert, ScamSearch. Adressen mit 0x markierst du auch in Etherscan.",
+  "Melde es sofort und überall: jeder Börse und jedem Wechseldienst, über die das Geld lief. Schreib, dass die Wallet an Porno ohne Einwilligung oder an Erpressung verdient, und füg Screenshots an. Trag die Adresse in alle offenen Datenbanken ein: Chainabuse, Scam Alert, ScamSearch. Adressen mit 0x markierst du auch in Etherscan.",
 ];
 const services = [
   "Schreib an die übrigen Dienste des Piraten",
@@ -457,9 +461,17 @@ const de: Dict = {
   guide: {
     title: "Was ist passiert?",
     steps: "Was tun",
+    /** Блоки шагов по нарастающей. Сколько шагов в каждом, задаёт PLAN в components/Guide.tsx */
+    blocks: [
+      { title: "Zuerst", why: "Fang hier an. Links, IDs und Screenshots reichen. Ermitteln musst du nicht, aber je mehr du angibst, desto besser." },
+      { title: "Stopp die Verbreitung", why: "Plattformen, Hoster und Registrare sind für das verantwortlich, was auf ihren Servern liegt. Das Gesetz ist auf deiner Seite: Sie müssen die Aufnahme löschen und können den ganzen Kanal, Bot oder die Website schließen. Das ist der schnellste Schlag: Je weniger Kopien, desto weniger Käufer." },
+      { title: "Dreh den Geldhahn zu", why: "Ein gelöschter Kanal ist schnell neu eröffnet, ein neues Konto oder eine neue Karte ist schwerer zu bekommen. Banken, Zahlungssysteme und Kryptobörsen müssen prüfen, woher das Geld kommt, und können den Empfänger sperren. Ohne Bezahlung lohnt sich der Leak nicht mehr. Die Zahlungsdaten und Screenshots, die du hier sammelst, helfen dir bei der Anzeige." },
+      { title: "Zeig die Straftat an", why: "Du bist das Opfer, und das Gesetz schützt dich. Polizei und FBI ermitteln Namen, fordern Daten von Plattformen und Banken an, beschlagnahmen Geld und nehmen Täter fest. Das FBI nimmt Anzeigen von Menschen aus jedem Land an und arbeitet mit der Polizei anderer Staaten zusammen. Füg an, was du hast: Links, IDs, Screenshots, Zahlungsdaten. Ermitteln ist ihre Aufgabe, aber je mehr du angibst, desto besser." },
+    ],
     group: "Situationen",
     sample: "Fertiger Text auf Englisch",
-    fill: "Ersetz das Gelbe durch deine Angaben und lösch, was nicht passt",
+    sampleFr: "Fertiger Text auf Französisch",
+    fill: "Trag ins Gelbe ein, was du weißt. Den Rest lösch",
     copy: "Text kopieren",
     copied: "Text kopiert",
     manual: "Markier den Text und kopier ihn von Hand",
@@ -469,10 +481,14 @@ const de: Dict = {
       visa: "Wähl Consumer, dann Merchant Practices. Füg den Text in das Feld Comments ein. Schreib bei Issuer Name: Not a cardholder.",
       unionpay: "Wähl auf der Kontaktseite die Region, in der der Pirat arbeitet, und schick den Text an die E-Mail-Adresse dieses Büros. Häng einen Screenshot der Bezahlseite mit dem UnionPay-Logo an.",
       bank: "Such die E-Mail-Adresse auf der Website der Bank unter Complaints, Fraud oder Report abuse.",
-      exchange: "Gib das Aktenzeichen deiner Anzeige an. Damit friert die Börse das Geld auf Anfrage der Ermittler ein.",
+      exchange: "Hast du schon Anzeige erstattet, gib das Aktenzeichen an: Auf Anfrage der Ermittler friert die Börse das Geld ein.",
       host: "Die Adresse für Beschwerden zeigt die ICANN-Suche: Registrar Abuse Contact Email.",
       ftc: "Reich sie ein, wenn die Plattform die Aufnahme nicht in 48 Stunden gelöscht hat oder keine Anfrage zulässt.",
       ic3: "Füg den Text in den Abschnitt Description of Incident ein.",
+      pharos: "Französische Polizei. Stammt der Inhalt aus einem anderen Land, gibt sie die Meldung an Interpol weiter. Wähl Escroquerie, dann Autre.",
+      pharosThreat: "Französische Polizei. Stammt der Inhalt aus einem anderen Land, gibt sie die Meldung an Interpol weiter. Wähl Escroquerie, dann Chantage en ligne.",
+      hsi: "US-Ermittler für internationale Kriminalität. Wähl Cyber Crimes und füg den Text ein, höchstens 1000 Zeichen. Deinen Namen musst du nicht nennen.",
+      fincen: "US-Finanzaufklärung. Sie verfolgt kriminelles Geld und gibt Daten an das US-Justizministerium weiter. Schreib auf jeden Fall und beschreib alles genau, den Rest klären die Ermittler. Wähl Whistleblower Program Inquiry und gib Name und Telefonnummer an.",
     },
     links: {
       ic3: "FBI, IC3-Zentrum",
@@ -507,18 +523,19 @@ const de: Dict = {
       {
         title: "Mein privater Telegram-Kanal wurde geleakt",
         steps: [
-          ["Halte den Leak fest", "Speichere die t.me-Links zum Kanal, zum Bot und zu einzelnen Nachrichten und mach Screenshots mit Datum und Abonnentenzahl. Notier, welche Aufnahmen genau kopiert wurden." + " " + record],
+          ["Halte den Leak fest", "Sammle, was du kannst: t.me-Links, Benutzernamen und IDs von Kanal und Bot, Screenshots." + " " + record],
           ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Telegram nimmt Beschwerden zu öffentlichen Kanälen, Bots und Stickern an. Der Brief ist fertig, füll die Lücken aus."],
           ["Bist du zu sehen, reich eine zweite Beschwerde ein", "Du hast deinen Abonnenten das Ansehen erlaubt, nicht die Veröffentlichung für alle. Also ist es auch intimer Inhalt ohne Zustimmung. Für Menschen in der EU hat Telegram ein eigenes Formular. Beschreib, was zu sehen ist und warum es illegal ist, und füg die Links hinzu."],
           scam,
-          ["Schalte eine Hotline ein", "Schick dieselben Links an Point de Contact und die ungarische NMHH. Sie schreiben selbst an Plattformen und Hoster und verlangen die Löschung. Gib als Grund „intimer Inhalt ohne Zustimmung“ an: Um Urheberrecht kümmert sich die NMHH nicht."],
-          police,
-          fbiLeak,
           ["Ist der Kanal privat, such den Eingang", "Irgendwie kommen die Leute in den privaten Kanal: über einen Bezahl-Bot, einen öffentlichen Beitrag, eine Website oder ein Konto auf X. Melde jeden Eingang einzeln. Ohne neue Käufer lohnt sich der Weiterverkauf nicht."],
+          services,
+          ["Schalte eine Hotline ein", "Schick dieselben Links an Point de Contact und die ungarische NMHH. Sie schreiben selbst an Plattformen und Hoster und verlangen die Löschung. Gib als Grund „intimer Inhalt ohne Zustimmung“ an: Um Urheberrecht kümmert sich die NMHH nicht."],
           money,
           trace,
           exchanges,
-          services,
+          police,
+          fbiLeak,
+          gangs,
         ],
         warn: "",
       },
@@ -529,14 +546,15 @@ const de: Dict = {
           ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text. Bist du Mitglied oder Vertragspartner von GCN, kann die Vereinigung die Beschwerde als dein DMCA-Agent in deinem Namen senden."],
           ["Hak nach 48 Stunden nach", "Die meisten Websites antworten innerhalb weniger Tage. Bleibt es still, schick einen zweiten Brief und nach weiteren 48 Stunden einen dritten. Beim vierten setz die Zahlungspartner der Website in Kopie: Zahlungen zu verlieren kostet einen Piraten mehr, als eine Datei zu löschen."],
           scam,
-          money,
-          trace,
-          exchanges,
           services,
           ["Entfern die Kopie aus der Suche", "Google nimmt Beschwerden zu Urheberrecht und zu intimen Bildern ohne Zustimmung getrennt an. Die Seite bleibt vielleicht online, ist aber schwerer zu finden."],
           ["Schalte eine Hotline ein", "Bist du zu sehen und die Website antwortet nicht, schick den Link mit dem Hinweis „intimer Inhalt ohne Zustimmung“ an Point de Contact oder die NMHH."],
+          money,
+          trace,
+          exchanges,
           police,
           fbiLeak,
+          gangs,
           ["Schreib den Anwälten", "Das Projekt von K&L Gates bearbeitet kostenlos Fälle von intimem Material, das ohne Zustimmung veröffentlicht wurde. Du musst dafür nicht in den USA leben."],
         ],
         warn: "Eine Kopie der Beschwerde mit deinem Namen kann an den Verletzer gehen oder veröffentlicht werden. Willst du deinen Namen geheim halten, nimm den Künstlernamen oder lass dich vertreten.",
@@ -548,15 +566,16 @@ const de: Dict = {
           ["Melde intime Inhalte ohne Zustimmung", "Große Plattformen haben dafür ein eigenes Formular, das auch Deepfakes abdeckt. Beruf dich auf das Recht am eigenen Bild: Das Urheberrecht an einer fremden Aufnahme gehört nicht dir."],
           ["Verweis auf die 48 Stunden", "Nach dem US-Gesetz Take It Down Act müssen Plattformen ein solches Bild innerhalb von 48 Stunden nach einer korrekten Anfrage löschen. Erwähn das, wenn die Plattform in den USA tätig ist."],
           scam,
-          police,
-          fbi("In den USA ist es strafbar, einen intimen Deepfake ohne Einwilligung zu veröffentlichen, mit bis zu zwei Jahren Haft: 47 U.S.C. § 223(h)."),
           ["Stopp erneute Uploads", "Lade die Fälschung herunter und leg einen Fall bei StopNCII an. Der Fingerabdruck entsteht auf deinem Gerät, die Datei verlässt es nicht. Partnerplattformen suchen damit nach Kopien."],
+          services,
           ["Entfern die Fälschung aus der Suche", "Google löscht intime Bilder ohne Zustimmung aus den Ergebnissen, auch gefälschte."],
+          ["Schalte Hotline und Anwälte ein", "Schweigt die Plattform, schick den Link an Point de Contact oder die NMHH. Weißt du, wer das Video gemacht hat, schreib an K&L Gates."],
           money,
           trace,
           exchanges,
-          services,
-          ["Schalte Hotline und Anwälte ein", "Schweigt die Plattform, schick den Link an Point de Contact oder die NMHH. Weißt du, wer das Video gemacht hat, schreib an K&L Gates."],
+          police,
+          fbi("In den USA ist es strafbar, einen intimen Deepfake ohne Einwilligung zu veröffentlichen, mit bis zu zwei Jahren Haft: 47 U.S.C. § 223(h)."),
+          gangs,
         ],
         warn: "",
       },
@@ -566,16 +585,17 @@ const de: Dict = {
           ["Zahl nicht", "Wer zahlt, zeigt Angst, und auf die erste Forderung folgt die zweite."],
           ["Sichere den Chat und beende ihn", "Mach Screenshots von Nachrichten, Profil und Zahlungsdaten. Antworte dann nicht mehr, aber lösch den Chat nicht." + " " + record],
           ["Schließ den Zugang", "Verbirg Freundes- und Abolisten, änder deine Passwörter, aktiviere die Zwei-Faktor-Anmeldung und beende fremde Sitzungen."],
+          ["Erzähl es einem Menschen", "Wähl jemanden, dem du vertraust. Erpressung funktioniert, weil du damit allein bist."],
+          ngo,
           ["Komm der Veröffentlichung zuvor", "Leg einen Fall bei StopNCII an, bevor etwas veröffentlicht wird. OnlyFans, Pornhub, xHamster und andere Partner gleichen neue Uploads mit deinem Fingerabdruck ab."],
           ["Melde das Konto", "Erpressung mit intimem Material verbieten alle großen Netzwerke. Wähl als Grund „Erpressung“ oder „intime Inhalte“."],
           scam,
           ["Schreib der Bank, an die du zahlen sollst", "Sieh nach, auf welche Karte, welches Konto oder welche Wallet das Geld gehen soll. Melde der Bank oder dem Dienst die Erpressung und verlange, den Empfänger zu sperren. Überweise nichts."],
           trace,
           exchanges,
-          ["Erstatte Anzeige beim FBI", "Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. Nenn Daten, Beträge, Zahlungsdaten, Benutzernamen und Links. Du brauchst deinen echten Namen und deine Adresse. Häng keine Dateien an und speichere sofort eine Kopie."],
           police,
-          ["Erzähl es einem Menschen", "Wähl jemanden, dem du vertraust. Erpressung funktioniert, weil du damit allein bist."],
-          ngo,
+          ["Erstatte Anzeige beim FBI", "Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. Nenn Daten, Beträge, Zahlungsdaten, Benutzernamen und Links. Du brauchst deinen echten Namen und deine Adresse. Häng keine Dateien an und speichere sofort eine Kopie."],
+          gangs,
         ],
         warn: "",
       },
@@ -584,12 +604,12 @@ const de: Dict = {
         steps: [
           ["Schätz die Gefahr ein", "Wurde deine Adresse veröffentlicht oder wirst du bedroht, such dir zuerst einen sicheren Schlafplatz. Die Konten können warten."],
           save,
+          ngo,
           ["Melde die Veröffentlichung persönlicher Daten", "Diesen Grund gibt es in den Formularen der meisten Netzwerke. Füg Links zu jedem Beitrag hinzu."],
           scam,
           ["Schalte eine Hotline ein", "Lehnt die Plattform ab, schreib an die NMHH. Sie nimmt Beschwerden über persönliche Daten an, die ohne Zustimmung veröffentlicht wurden. Häng Link, Screenshot und die Antwort der Plattform an."],
-          fbi("Tu das, wenn mit deinen Daten auch intimes Material veröffentlicht wurde oder jemand Geld verlangt. Beides ist in den USA strafbar: 47 U.S.C. § 223(h) und 18 U.S.C. § 875(d)."),
-          ngo,
           ["Trenn die Verbindung zwischen Konten", "Änder Namen, Fotos und Telefonnummer überall, wo sie zu deiner echten Person führen. Prüf alte Konten mit demselben Benutzernamen."],
+          fbi("Beschreib genau, was veröffentlicht wurde, wer es war und was verlangt wird. In den USA ist beides strafbar, intimes Material ohne Einwilligung zu veröffentlichen und Geld zu erpressen: 47 U.S.C. § 223(h) und 18 U.S.C. § 875(d)."),
         ],
         warn: "",
       },
