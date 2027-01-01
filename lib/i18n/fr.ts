@@ -876,14 +876,13 @@ const fr: Dict = {
       ["Département d’État des États-Unis, Bureau de la démocratie, des droits de l’homme et du travail", "Renforce les institutions démocratiques et la société civile dans le monde. La loi le charge de soutenir les ONG et de protéger la liberté d’association."],
       ["FBI, Centre de plaintes contre la criminalité sur Internet (IC3)", "Lutte contre le crime organisé en ligne : les groupes qui font fuiter et vendent des contenus volés, blanchissent de l’argent et diffusent illégalement de la pornographie. Reçoit les plaintes des citoyens de tous les pays."],
     ],
-    // Доклады в УВКПЧ ООН. Контакты лежат в UN_OFFICE (lib/law)
+    // Доклады в УВКПЧ ООН
     un: {
       title: "Rapports à l’ONU",
       name: "Haut-Commissariat des Nations Unies aux droits de l’homme (HCDH)",
       text: "Gay Creator Network transmet régulièrement des données, des bilans et des rapports au Haut-Commissariat des Nations Unies aux droits de l’homme.",
       topics: "Nous signalons les atteintes aux droits des créateurs, les fuites d’enregistrements intimes, le piratage, l’escroquerie et le crime organisé.",
       role: "Par l’intermédiaire du Haut-Commissariat, les comités de l’ONU reçoivent les plaintes pour violation des droits de l’homme dans les États parties.",
-      labels: { address: "Adresse", phone: "Téléphone", email: "E-mail", complaint: "Déposer une plainte" },
     },
     mail: {
       title: "Contacts officiels",

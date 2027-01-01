@@ -450,7 +450,8 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal__row + .legal__row { padding-top: 5rem; border-top: 1px solid var(--hair); }
 .legal__side { position: sticky; top: calc(var(--top) + 2rem); }
 .legal__side p { margin-top: 1.1rem; max-width: 30rem; line-height: 1.55; text-wrap: pretty; }
-.legal h2 { margin-top: 2rem; font-size: clamp(2.8rem, 4.8vw, 5.4rem); }
+.seal + h2 { margin-top: 2rem; }
+.legal h2 { font-size: clamp(2.8rem, 4.8vw, 5.4rem); }
 .legal__side h3 { font-size: clamp(2.2rem, 3.3vw, 3.6rem); text-wrap: balance; }
 .legal__side .legal__flags { display: flex; gap: 0.7rem; margin-top: 1.8rem; }
 .legal__flags .flag { width: 4.2rem; }
@@ -462,14 +463,15 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal dt { margin-bottom: 0.35rem; color: var(--mist); font-size: 0.9em; }
 .legal dd { overflow-wrap: break-word; text-wrap: pretty; }
 .legal dd a[lang] { display: block; width: fit-content; margin-top: 0.2rem; }
-/* Почты: пояснения разной длины, адреса стоят в одну линию по нижнему краю */
-.mail { margin-top: 2.5rem; }
-.legal .mail h3 { margin-bottom: 1.5rem; font-size: clamp(2.2rem, 3.3vw, 3.6rem); }
-.mail ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr)); gap: 0 clamp(1.5rem, 3vw, 3rem); }
-.mail li { display: flex; flex-direction: column; align-items: flex-start; padding: 1.3rem 0 1.6rem; border-top: 1px solid var(--hair); line-height: 1.5; }
-.mail h4 { font-size: 1.7rem; }
-.mail p { margin: 0.5rem 0 0.9rem; color: var(--mist); }
-.mail a { margin-top: auto; font-weight: 700; }
+/* Почты: слева отдел, справа адрес тем же шрифтом. Общий для всех домен приглушён */
+.mail { border-bottom: 1px solid var(--hair); }
+.mail li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 1fr); gap: 0.9rem clamp(1.5rem, 3vw, 3rem); align-items: baseline; padding: 1.7rem 0 1.9rem; border-top: 1px solid var(--hair); }
+.mail h3, .mail a { font: 800 clamp(1.8rem, 2.2vw, 2.4rem) / 1.05 var(--display), sans-serif; }
+.mail p { margin-top: 0.55rem; max-width: 27rem; color: var(--mist); line-height: 1.5; }
+.mail a { justify-self: start; text-decoration: none; letter-spacing: 0.005em; }
+.mail a span { color: var(--mist); }
+.mail a:hover { text-decoration: underline; }
+.mail a:hover span { color: inherit; }
 .legal__body { margin-top: 2.5rem; border-top: 1px solid var(--hair); }
 .legal details + details { border-top: 1px solid var(--hair); }
 .legal details p, .legal summary { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); }
@@ -486,7 +488,7 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal__list b { font-weight: 700; }
 .legal__list span:last-child { color: var(--mist); }
 .legal details p:last-child { margin-bottom: 1.8rem; }
-/* Органы и доклады в ООН стоят на общих строках: линия докладов вровень с линией Минюста, линия контактов вровень с линией ФБР */
+/* Органы и доклады в ООН стоят на общих строках: линия докладов вровень с линией Минюста */
 .legal__row--offices { grid-template-rows: repeat(4, auto); row-gap: 0; align-items: stretch; }
 .legal__row--offices > .legal__side { position: static; padding-bottom: 2rem; }
 .legal__offices { display: grid; grid-area: 1 / 2 / span 4; grid-template-rows: subgrid; }
@@ -495,11 +497,6 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .un img { display: block; flex: 1 0 5rem; width: 100%; height: 0; max-height: 9rem; margin-bottom: 1.2rem; object-fit: contain; object-position: 0 50%; }
 .un p { margin-top: 0.7rem; color: var(--mist); line-height: 1.5; text-wrap: pretty; }
 .un h4 { margin-top: 1.3rem; font: 800 1.35rem / 1.1 var(--display), sans-serif; text-wrap: balance; }
-.un__contacts { grid-area: 4 / 1; align-content: space-between; }
-.legal .un__contacts > div { padding: 0.8rem 0; }
-.un__contacts > div:first-child { grid-column: 1 / -1; }
-.legal .un__contacts > div:first-child { padding-top: 2rem; }
-.legal .un__contacts > div:nth-last-child(-n+2) { padding-bottom: 0; }
 .legal__offices article { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem clamp(1.5rem, 2.6vw, 2.6rem); padding: 2rem 0; border-top: 1px solid var(--hair); line-height: 1.5; }
 .legal__offices article:last-child { padding-bottom: 0; }
 .legal__offices img { display: block; width: 5rem; }
@@ -509,6 +506,7 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal__offices .refs { margin-top: 0.7rem; }
 .legal__offices article > div > a { display: inline-block; margin-top: 0.5rem; }
 @media (max-width: 1100px) {
+  .mail li { grid-template-columns: minmax(0, 1fr); }
   .legal__offices article { grid-template-columns: 5rem minmax(0, 1fr); }
   .legal__offices article > div + div { grid-column: 2; }
 }
@@ -589,10 +587,8 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .legal__row + .legal__row { padding-top: 3.5rem; }
   .legal__side { position: static; }
   .legal__row--offices { grid-template-rows: none; }
-  .legal__offices, .un, .un__contacts { grid-area: auto; }
   /* Органы сразу под своим заголовком, доклады в ООН после них */
   .un { order: 1; margin-top: 2rem; }
-  .un__contacts { order: 2; }
   .un img { flex: none; height: 7rem; }
   .seal { width: 10rem; }
   .legal__offices article { grid-template-columns: 4rem minmax(0, 1fr); padding: 1.8rem 0; }

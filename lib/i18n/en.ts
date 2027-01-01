@@ -876,14 +876,13 @@ const en: Dict = {
       ["U.S. Department of State, Bureau of Democracy, Human Rights, and Labor", "Strengthens democratic institutions and civil society worldwide. The law tasks it with supporting nongovernmental organizations and protecting freedom of association."],
       ["FBI, Internet Crime Complaint Center (IC3)", "Fights organized crime online: groups that leak and sell stolen content, launder money and distribute pornography illegally. Takes reports from citizens of any country."],
     ],
-    // Доклады в УВКПЧ ООН. Контакты лежат в UN_OFFICE (lib/law)
+    // Доклады в УВКПЧ ООН
     un: {
       title: "Reports to the UN",
       name: "Office of the United Nations High Commissioner for Human Rights (OHCHR)",
       text: "Gay Creator Network regularly sends data, updates and reports to the UN Human Rights Office.",
       topics: "We report on violations of creators’ rights, leaks of intimate recordings, piracy, fraud and organized crime.",
       role: "Through the Office, UN committees receive complaints about human rights violations in States parties.",
-      labels: { address: "Address", phone: "Phone", email: "Email", complaint: "File a complaint" },
     },
     mail: {
       title: "Official contacts",

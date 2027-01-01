@@ -876,14 +876,13 @@ const es: Dict = {
       ["Departamento de Estado de EE. UU., Oficina de Democracia, Derechos Humanos y Trabajo", "Refuerza las instituciones democráticas y la sociedad civil en el mundo. La ley le encarga apoyar a las ONG y proteger la libertad de asociación."],
       ["FBI, Centro de Denuncias de Delitos en Internet (IC3)", "Combate el crimen organizado en la red: grupos que filtran y venden contenido ajeno, blanquean dinero y distribuyen pornografía de forma ilegal. Recibe denuncias de ciudadanos de cualquier país."],
     ],
-    // Доклады в УВКПЧ ООН. Контакты лежат в UN_OFFICE (lib/law)
+    // Доклады в УВКПЧ ООН
     un: {
       title: "Informes a la ONU",
       name: "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
       text: "Gay Creator Network envía periódicamente datos, balances e informes a la Oficina de Derechos Humanos de la ONU.",
       topics: "Informamos sobre vulneraciones de los derechos de los creadores, filtraciones de grabaciones íntimas, piratería, fraude y crimen organizado.",
       role: "A través de la Oficina, los comités de la ONU reciben denuncias de violaciones de derechos humanos en los Estados partes.",
-      labels: { address: "Dirección", phone: "Teléfono", email: "Correo", complaint: "Presentar una denuncia" },
     },
     mail: {
       title: "Contactos oficiales",

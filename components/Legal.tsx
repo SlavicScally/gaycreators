@@ -1,7 +1,7 @@
 import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
-import { AUTHORITIES, FORMS, LAW, UN_OFFICE } from "@/lib/law";
+import { AUTHORITIES, FORMS, LAW } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
 
@@ -29,15 +29,34 @@ const Seal = () => (
   </svg>
 );
 
-/** Правовой статус объединения. Слева — кто мы и о чём раздел, справа — реквизиты, статьи и органы */
+/** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
   const { t: { org, guide } } = await getText();
   const { un } = org;
   return (
-    <section className="legal" aria-labelledby="legal">
-      <div className="legal__row">
+    <div className="legal">
+      <section className="legal__row" aria-labelledby="contacts">
         <div className="legal__side">
           <Seal />
+          <h2 id="contacts">{org.mail.title}</h2>
+        </div>
+        <ul className="mail">
+          {org.mail.items.map(([name, text], i) => {
+            const [box, host] = MAIL[i].split("@");
+            return (
+              <li key={name}>
+                <div>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                </div>
+                <a href={`mailto:${MAIL[i]}`}>{box}<wbr /><span>@{host}</span></a>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+      <section className="legal__row" aria-labelledby="legal">
+        <div className="legal__side">
           <h2 id="legal">{org.title}</h2>
           <p>{org.form[1]}</p>
           <p className="legal__flags"><Usa /><Texas /><Pride /></p>
@@ -57,18 +76,6 @@ export default async function Legal() {
             <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
             <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
           </dl>
-          <section className="mail" aria-labelledby="contacts">
-            <h3 id="contacts">{org.mail.title}</h3>
-            <ul>
-              {org.mail.items.map(([name, text], i) => (
-                <li key={name}>
-                  <h4>{name}</h4>
-                  <p>{text}</p>
-                  <a href={`mailto:${MAIL[i]}`}>{MAIL[i]}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
           <div className="legal__body">
             {org.sections.map(({ title, items }, i) => (
               <details key={title} open={i === 0}>
@@ -90,7 +97,7 @@ export default async function Legal() {
             ))}
           </div>
         </div>
-      </div>
+      </section>
       <div className="legal__row legal__row--offices">
         <div className="legal__side">
           <h3>{org.authorities}</h3>
@@ -104,13 +111,6 @@ export default async function Legal() {
           <h4>{un.name}</h4>
           <p>{un.role}</p>
         </section>
-        <dl className="un__contacts">
-          <div><dt>{un.labels.address}</dt><dd lang="en">{UN_OFFICE.address}</dd></div>
-          <div><dt>{un.labels.phone}</dt><dd><a href={`tel:${UN_OFFICE.phone.replaceAll(" ", "")}`}>{UN_OFFICE.phone}</a></dd></div>
-          <div><dt>{un.labels.email}</dt><dd><a href={`mailto:${UN_OFFICE.email}`}>{UN_OFFICE.email}</a></dd></div>
-          <div><dt>{org.site}</dt><dd><a href={UN_OFFICE.url} target="_blank" rel="noreferrer noopener">ohchr.org</a></dd></div>
-          <div><dt>{un.labels.complaint}</dt><dd><a href={UN_OFFICE.complaints} target="_blank" rel="noreferrer noopener">complaints.ohchr.org</a></dd></div>
-        </dl>
         {/* Иконки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
         <div className="legal__offices">
           {org.offices.map(([name, text], i) => {
@@ -136,6 +136,6 @@ export default async function Legal() {
         <p>© {site.name}. {org.rights}.</p>
         <p className="legal__place"><Usa /><Texas />{org.state[1]}, {org.country[1]}</p>
       </div>
-    </section>
+    </div>
   );
 }

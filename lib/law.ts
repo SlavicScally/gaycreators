@@ -106,14 +106,5 @@ export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: stri
   ["Federal Bureau of Investigation, Internet Crime Complaint Center", "https://www.ic3.gov/", ["usRico", "usLaundering", "usPiracy", "usNcii"], "cyber"],
 ];
 
-/** Управление Верховного комиссара ООН по правам человека. Контакты со страницы ohchr.org/en/contact-us */
-export const UN_OFFICE = {
-  address: "Palais des Nations, 8–14 Avenue de la Paix, CH-1201 Geneva, Switzerland",
-  phone: "+41 22 917 92 20",
-  email: "ohchr-infodesk@un.org",
-  url: "https://www.ohchr.org",
-  complaints: "https://complaints.ohchr.org",
-};
-
 export type LawKey = keyof typeof SOURCES;
 export const LAW: Record<LawKey, Source> = SOURCES;
