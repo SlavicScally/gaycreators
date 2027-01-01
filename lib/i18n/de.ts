@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Nimm auch den Bildschirm auf: Zeig Adresse und Datum und scroll bis zum Ende. Hast du Geld, lass die Screenshots beglaubigen, um sie vor Gericht zu belegen. Einige Dienste sind kostenlos.";
 const save = [
   "Sichere die Beweise",
-  "Mach Screenshots, auf denen die Adresse der Seite, das Datum und der Kontoname zu sehen sind. Kopiere die Links in eine eigene Datei. Tu das vor der Beschwerde: Danach kann die Seite gelöscht sein.",
+  "Mach Screenshots, auf denen die Adresse der Seite, das Datum und der Kontoname zu sehen sind. Kopiere die Links in eine eigene Datei. Tu das vor der Beschwerde: Danach kann die Seite gelöscht sein." + " " + record,
 ];
 const police = [
   "Erstatte Anzeige bei der Polizei",
@@ -308,6 +310,59 @@ const de: Dict = {
     },
   },
 
+  evidence: {
+    title: "Screenshots sichern lassen",
+    lead: "Einen einfachen Screenshot kann man vor Gericht anzweifeln, weil er leicht zu fälschen ist. Die meisten dieser Dienste speichern die Seite selbst und halten die Uhrzeit fest.",
+    open: "Dienst öffnen",
+    prices: "Preise und Bedingungen",
+    items: [
+      {
+        where: "Russland",
+        how: "Speichert Websites, Chats, Fotos und Videos und stellt ein Protokoll aus. Russische Gerichte haben solche Protokolle schon als Beweis zugelassen.",
+        price: "Ab 990 Rubel. Läuft auf Computer und Handy.",
+      },
+      {
+        where: "Deutschland",
+        how: "Füg einen Link ein und du bekommst per E-Mail ein PDF mit Screenshot, Uhrzeit und digitaler Signatur.",
+        price: "Für Betroffene kostenlos, nur öffentliche Seiten. Für private Seiten brauchst du die kostenpflichtige Erweiterung.",
+      },
+      {
+        where: "Italien, öffentliche Seiten",
+        how: "Füg einen Link ein und du bekommst per E-Mail eine Kopie der Seite und einen technischen Bericht nach ISO/IEC 27037. Den Bericht gibt es auch auf Deutsch.",
+        price: "Kostenlos, jeweils eine Seite.",
+      },
+      {
+        where: "Italien, Fotos und Videos",
+        how: "Beglaubigt Seiten, Fotos, Videos und E-Mails mit Zeitstempel und elektronischem Siegel.",
+        price: "Die ersten zwei sind kostenlos, danach bis zu 2 € pro Stück.",
+      },
+      {
+        where: "Frankreich",
+        how: "Ein Gerichtsvollzieher öffnet die Seite selbst und erstellt ein amtliches Protokoll.",
+        price: "180 € in 48 Stunden, 250 € in einem Tag, 320 € in drei Stunden.",
+      },
+      {
+        where: "Spanien",
+        how: "Speichert die Seite und schickt dir ein beglaubigtes PDF.",
+        price: "Kostenlos für bis zu zwei öffentliche Seiten am Tag. Seiten mit Passwort ab 14,90 €.",
+      },
+      {
+        where: "Brasilien",
+        how: "Zeichnet Websites, soziale Netzwerke, WhatsApp und Telegram auf und stellt einen Bericht fürs Gericht aus.",
+        price: "Ab 97 Real pro Bericht, ohne Abo.",
+      },
+      {
+        where: "USA",
+        how: "Das Team sichert Website, Profil oder Video für dich. Du kannst eine eidesstattliche Erklärung fürs Gericht bestellen.",
+        price: "Websites ab 199 $, Videos ab 299 $, Profile ab 349 $.",
+      },
+      {
+        where: "Jedes Land",
+        how: "Lade einen Screenshot oder ein Video hoch und du bekommst den Nachweis, dass die Datei an diesem Tag existierte. Die Datei selbst bleibt bei dir.",
+        price: "Kostenlos. Bestätigt nur das Datum, nicht den Inhalt der Seite.",
+      },
+    ],
+  },
   ngo: {
     title: "LGBTQIA+ und Menschenrechte",
     items: [
@@ -402,7 +457,7 @@ const de: Dict = {
       {
         title: "Mein privater Telegram-Kanal wurde geleakt",
         steps: [
-          ["Halte den Leak fest", "Speichere die t.me-Links zum Kanal, zum Bot und zu einzelnen Nachrichten und mach Screenshots mit Datum und Abonnentenzahl. Notier, welche Aufnahmen genau kopiert wurden."],
+          ["Halte den Leak fest", "Speichere die t.me-Links zum Kanal, zum Bot und zu einzelnen Nachrichten und mach Screenshots mit Datum und Abonnentenzahl. Notier, welche Aufnahmen genau kopiert wurden." + " " + record],
           ["Prüf, ob der Kanal öffentlich ist", "Telegram nimmt Urheberrechtsbeschwerden zu öffentlichen Kanälen, Bots und Stickern an. Anfragen zu privaten Gruppen und Chats bearbeitet es nicht."],
           ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Ohne Namen, Kontaktdaten, genaue Links und zwei Erklärungen zu deinen Rechten kann die Beschwerde abgelehnt werden. Im Brief unten steht das alles schon, füll nur die Lücken aus."],
           ["Bist du zu sehen, reich eine zweite Beschwerde ein", "Du hast deinen Abonnenten das Ansehen erlaubt, nicht die Veröffentlichung für alle. Also ist es auch intimer Inhalt ohne Zustimmung. Für Menschen in der EU hat Telegram ein eigenes Formular. Beschreib, was zu sehen ist und warum es illegal ist, und füg die Links hinzu."],
@@ -454,7 +509,7 @@ const de: Dict = {
         title: "Ich werde erpresst",
         steps: [
           ["Zahl nicht", "Wer zahlt, zeigt Angst, und auf die erste Forderung folgt die zweite."],
-          ["Sichere den Chat und beende ihn", "Mach Screenshots von Nachrichten, Profil und Zahlungsdaten. Antworte dann nicht mehr, aber lösch den Chat nicht."],
+          ["Sichere den Chat und beende ihn", "Mach Screenshots von Nachrichten, Profil und Zahlungsdaten. Antworte dann nicht mehr, aber lösch den Chat nicht." + " " + record],
           ["Schließ den Zugang", "Verbirg Freundes- und Abolisten, änder deine Passwörter, aktiviere die Zwei-Faktor-Anmeldung und beende fremde Sitzungen."],
           ["Komm der Veröffentlichung zuvor", "Leg einen Fall bei StopNCII an, bevor etwas veröffentlicht wird. OnlyFans, Pornhub, xHamster und andere Partner gleichen neue Uploads mit deinem Fingerabdruck ab."],
           ["Melde das Konto", "Erpressung mit intimem Material verbieten alle großen Netzwerke. Wähl als Grund „Erpressung“ oder „intime Inhalte“."],
@@ -483,7 +538,7 @@ const de: Dict = {
         title: "Mein Konto wurde gesperrt",
         steps: [
           ["Prüf, ob die Nachricht echt ist", "Öffne keine Links aus der E-Mail. Geh selbst auf die Plattform, über die App oder dein eigenes Lesezeichen. Funktioniert dein Konto, wollen Betrüger mit der E-Mail an dein Passwort."],
-          ["Sichere die Nachricht über die Sperre", "Mach Screenshots von der Nachricht und vom Login-Bildschirm. Notier Datum, Fallnummer, genannten Grund und deine letzten Beiträge."],
+          ["Sichere die Nachricht über die Sperre", "Mach Screenshots von der Nachricht und vom Login-Bildschirm. Notier Datum, Fallnummer, genannten Grund und deine letzten Beiträge." + " " + record],
           ["Lade deine Auszahlungshistorie herunter", "Kommst du noch ins Konto, sichere Guthaben, Auszahlungsliste und Steuerunterlagen. Wenn nicht, sammle Kontoauszüge und E-Mails zu Überweisungen."],
           ["Bereite Unterlagen passend zum Grund vor", "Altersprüfung nicht bestanden: ein gültiger Ausweis. Frage zu einem Drehpartner: seine Einwilligung und sein Altersnachweis. Urheberrechtsbeschwerde: Originaldateien mit Drehdatum. Lade Unterlagen nur über das Formular der Plattform selbst hoch."],
           ["Leg Widerspruch ein", "Frag, welche Regel durch welchen Beitrag verletzt wurde. Schreib kurz und ohne Vorwürfe und häng deine Unterlagen an. Antworte im selben Verlauf, damit die Fallnummer erhalten bleibt."],

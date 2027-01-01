@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Grave também a tela: mostre o endereço e a data e role até o fim. Se você tem dinheiro, certifique as capturas para sustentá-las na justiça. Alguns serviços são gratuitos.";
 const save = [
   "Guarde as provas",
-  "Faça capturas de tela que mostrem o endereço da página, a data e o nome da conta. Copie os links para um arquivo separado. Faça isso antes de denunciar: depois a página pode sumir.",
+  "Faça capturas de tela que mostrem o endereço da página, a data e o nome da conta. Copie os links para um arquivo separado. Faça isso antes de denunciar: depois a página pode sumir." + " " + record,
 ];
 const police = [
   "Registre a denúncia na polícia",
@@ -308,6 +310,59 @@ const pt: Dict = {
     },
   },
 
+  evidence: {
+    title: "Onde certificar as capturas",
+    lead: "Uma captura comum pode ser contestada na justiça, porque é fácil de falsificar. A maioria destes serviços salva a página por conta própria e registra a hora.",
+    open: "Abrir o serviço",
+    prices: "Preços e condições",
+    items: [
+      {
+        where: "Rússia",
+        how: "Salva sites, conversas, fotos e vídeos e emite um relatório. Tribunais russos já aceitaram esses relatórios como prova.",
+        price: "A partir de 990 rublos. Funciona no computador e no celular.",
+      },
+      {
+        where: "Alemanha",
+        how: "Cole um link e receba por e-mail um PDF com a captura, a hora e uma assinatura digital.",
+        price: "Grátis para vítimas, só páginas públicas. Para as privadas é preciso a extensão paga.",
+      },
+      {
+        where: "Itália, páginas públicas",
+        how: "Cole um link e receba por e-mail uma cópia da página e um laudo técnico segundo a norma ISO/IEC 27037. O laudo pode sair em português.",
+        price: "Grátis, uma página por vez.",
+      },
+      {
+        where: "Itália, fotos e vídeos",
+        how: "Certifica páginas, fotos, vídeos e e-mails com carimbo de tempo e selo eletrônico.",
+        price: "As duas primeiras certificações são grátis, depois até € 2 cada.",
+      },
+      {
+        where: "França",
+        how: "Um oficial de justiça abre a página pessoalmente e lavra uma ata oficial.",
+        price: "€ 180 em 48 horas, € 250 em um dia, € 320 em três horas.",
+      },
+      {
+        where: "Espanha",
+        how: "Salva a página e envia um PDF certificado.",
+        price: "Grátis até duas páginas públicas por dia. Páginas com senha a partir de € 14,90.",
+      },
+      {
+        where: "Brasil",
+        how: "Registra sites, redes sociais, WhatsApp e Telegram e emite um relatório para a justiça.",
+        price: "A partir de R$ 97 por relatório, sem assinatura.",
+      },
+      {
+        where: "Estados Unidos",
+        how: "A equipe captura o site, o perfil ou o vídeo para você. Dá para pedir uma declaração juramentada para a justiça.",
+        price: "Sites a partir de US$ 199, vídeos a partir de US$ 299, perfis a partir de US$ 349.",
+      },
+      {
+        where: "Qualquer país",
+        how: "Envie uma captura ou um vídeo e receba a prova de que o arquivo existia naquele dia. O arquivo fica com você.",
+        price: "Grátis. Confirma só a data, não o que havia na página.",
+      },
+    ],
+  },
   ngo: {
     title: "Organizações LGBTQIA+ e de direitos humanos",
     items: [
@@ -402,7 +457,7 @@ const pt: Dict = {
       {
         title: "Vazaram meu canal privado no Telegram",
         steps: [
-          ["Registre o vazamento", "Salve os links t.me do canal, do bot e de cada mensagem e faça capturas com a data e o número de inscritos. Anote exatamente quais gravações foram copiadas."],
+          ["Registre o vazamento", "Salve os links t.me do canal, do bot e de cada mensagem e faça capturas com a data e o número de inscritos. Anote exatamente quais gravações foram copiadas." + " " + record],
           ["Veja se o canal é público", "O Telegram aceita denúncias de direitos autorais sobre canais públicos, bots e stickers. Ele não analisa pedidos sobre grupos e conversas privadas."],
           ["Envie uma denúncia de direitos autorais", "Escreva para dmca@telegram.org. Sem nome, contato, links exatos e duas declarações sobre seus direitos, a denúncia pode ser recusada. A carta abaixo já tem tudo isso: preencha as lacunas."],
           ["Se você aparece na gravação, faça uma segunda denúncia", "Você permitiu que assinantes assistissem, não que publicassem para todos. Então também é conteúdo íntimo sem consentimento. Para quem mora na UE, o Telegram tem um formulário próprio. Descreva o que aparece, por que é ilegal e anexe os links."],
@@ -454,7 +509,7 @@ const pt: Dict = {
         title: "Estou sofrendo chantagem",
         steps: [
           ["Não pague", "Pagar mostra que você tem medo, e depois da primeira exigência vem a segunda."],
-          ["Guarde a conversa e encerre", "Faça capturas das mensagens, do perfil e dos dados de pagamento. Depois pare de responder, mas não apague a conversa."],
+          ["Guarde a conversa e encerre", "Faça capturas das mensagens, do perfil e dos dados de pagamento. Depois pare de responder, mas não apague a conversa." + " " + record],
           ["Feche o acesso", "Esconda as listas de amigos e de quem você segue, troque as senhas, ative a verificação em duas etapas e encerre sessões que não são suas."],
           ["Antecipe-se à publicação", "Crie um caso no StopNCII antes que publiquem algo. OnlyFans, Pornhub, xHamster e outros parceiros vão comparar novos envios com a sua impressão digital."],
           ["Denuncie a conta", "Todas as grandes redes proíbem chantagem com material íntimo. Escolha o motivo “chantagem” ou “conteúdo íntimo”."],
@@ -483,7 +538,7 @@ const pt: Dict = {
         title: "Bloquearam minha conta",
         steps: [
           ["Confira se o aviso é verdadeiro", "Não abra os links do e-mail. Entre na plataforma por conta própria, pelo aplicativo ou pelo seu favorito. Se a conta funciona, o e-mail é um golpe para roubar sua senha."],
-          ["Guarde o aviso de bloqueio", "Tire prints do aviso e da tela de login. Anote a data, o número do atendimento, o motivo informado e as últimas publicações."],
+          ["Guarde o aviso de bloqueio", "Tire prints do aviso e da tela de login. Anote a data, o número do atendimento, o motivo informado e as últimas publicações." + " " + record],
           ["Baixe o histórico de pagamentos", "Se ainda consegue entrar, salve o saldo, a lista de pagamentos e os documentos fiscais. Se não consegue mais, junte extratos bancários e e-mails sobre as transferências."],
           ["Prepare os documentos de acordo com o motivo", "Falha na verificação de idade: um documento de identidade válido. Dúvida sobre quem gravou com você: o consentimento e a prova de idade da pessoa. Reclamação de direitos autorais: os arquivos originais com a data da gravação. Envie documentos só pelo formulário da própria plataforma."],
           ["Entre com um recurso", "Pergunte qual regra foi violada e por qual publicação. Escreva pouco, sem acusações, e anexe os documentos. Responda na mesma conversa para não perder o número do atendimento."],

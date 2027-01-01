@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Neem ook je scherm op: laat het adres en de datum zien en scrol helemaal naar beneden. Heb je geld, laat de screenshots dan waarmerken zodat je ze bij de rechter kunt onderbouwen. Sommige diensten zijn gratis.";
 const save = [
   "Bewaar het bewijs",
-  "Maak screenshots waarop het adres van de pagina, de datum en de accountnaam te zien zijn. Kopieer de links naar een apart bestand. Doe dit vóór je klacht: daarna kan de pagina verdwenen zijn.",
+  "Maak screenshots waarop het adres van de pagina, de datum en de accountnaam te zien zijn. Kopieer de links naar een apart bestand. Doe dit vóór je klacht: daarna kan de pagina verdwenen zijn." + " " + record,
 ];
 const police = [
   "Doe aangifte bij de politie",
@@ -308,6 +310,59 @@ const nl: Dict = {
     },
   },
 
+  evidence: {
+    title: "Screenshots laten waarmerken",
+    lead: "Een gewone screenshot kan bij de rechter worden betwist, omdat hij makkelijk te vervalsen is. De meeste van deze diensten slaan de pagina zelf op en leggen de tijd vast.",
+    open: "Dienst openen",
+    prices: "Prijzen en voorwaarden",
+    items: [
+      {
+        where: "Rusland",
+        how: "Bewaart sites, chats, foto’s en video’s en geeft een verslag af. Russische rechters hebben zulke verslagen al als bewijs aanvaard.",
+        price: "Vanaf 990 roebel. Werkt op computer en telefoon.",
+      },
+      {
+        where: "Duitsland",
+        how: "Plak een link en krijg per e-mail een pdf met screenshot, tijd en digitale handtekening.",
+        price: "Gratis voor slachtoffers, alleen openbare pagina’s. Voor besloten pagina’s heb je de betaalde extensie nodig.",
+      },
+      {
+        where: "Italië, openbare pagina’s",
+        how: "Plak een link en krijg per e-mail een kopie van de pagina en een technisch rapport volgens ISO/IEC 27037. Het rapport is er ook in het Engels.",
+        price: "Gratis, één pagina per keer.",
+      },
+      {
+        where: "Italië, foto’s en video’s",
+        how: "Waarmerkt pagina’s, foto’s, video’s en e-mails met een tijdstempel en een elektronisch zegel.",
+        price: "De eerste twee zijn gratis, daarna maximaal € 2 per stuk.",
+      },
+      {
+        where: "Frankrijk",
+        how: "Een gerechtsdeurwaarder opent de pagina zelf en maakt een officieel verslag.",
+        price: "€ 180 binnen 48 uur, € 250 binnen een dag, € 320 binnen drie uur.",
+      },
+      {
+        where: "Spanje",
+        how: "Slaat de pagina op en stuurt je een gewaarmerkte pdf.",
+        price: "Gratis tot twee openbare pagina’s per dag. Pagina’s met wachtwoord vanaf € 14,90.",
+      },
+      {
+        where: "Brazilië",
+        how: "Legt sites, sociale media, WhatsApp en Telegram vast en geeft een rapport voor de rechter af.",
+        price: "Vanaf 97 real per rapport, zonder abonnement.",
+      },
+      {
+        where: "Verenigde Staten",
+        how: "Hun team legt de site, het profiel of de video voor je vast. Je kunt een beëdigde verklaring voor de rechter bestellen.",
+        price: "Sites vanaf $ 199, video’s vanaf $ 299, profielen vanaf $ 349.",
+      },
+      {
+        where: "Elk land",
+        how: "Upload een screenshot of video en krijg bewijs dat het bestand op die dag bestond. Het bestand zelf blijft bij jou.",
+        price: "Gratis. Bevestigt alleen de datum, niet wat er op de pagina stond.",
+      },
+    ],
+  },
   ngo: {
     title: "Lhbtiqa+ en mensenrechten",
     items: [
@@ -402,7 +457,7 @@ const nl: Dict = {
       {
         title: "Mijn privékanaal op Telegram is gelekt",
         steps: [
-          ["Leg het lek vast", "Bewaar de t.me-links naar het kanaal, de bot en losse berichten en maak screenshots met de datum en het aantal abonnees. Noteer welke opnames precies zijn gekopieerd."],
+          ["Leg het lek vast", "Bewaar de t.me-links naar het kanaal, de bot en losse berichten en maak screenshots met de datum en het aantal abonnees. Noteer welke opnames precies zijn gekopieerd." + " " + record],
           ["Kijk of het kanaal openbaar is", "Telegram neemt auteursrechtklachten aan over openbare kanalen, bots en stickers. Verzoeken over besloten groepen en chats behandelt het niet."],
           ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Zonder naam, contactgegevens, exacte links en twee verklaringen over je rechten kan de klacht worden afgewezen. In de brief hieronder staat dit allemaal al: vul de lege plekken in."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
@@ -454,7 +509,7 @@ const nl: Dict = {
         title: "Ik word gechanteerd",
         steps: [
           ["Betaal niet", "Betalen laat zien dat je bang bent, en na de eerste eis komt een tweede."],
-          ["Bewaar het gesprek en stop ermee", "Maak screenshots van de berichten, het profiel en de betaalgegevens. Reageer daarna niet meer, maar verwijder de chat niet."],
+          ["Bewaar het gesprek en stop ermee", "Maak screenshots van de berichten, het profiel en de betaalgegevens. Reageer daarna niet meer, maar verwijder de chat niet." + " " + record],
           ["Sluit de toegang af", "Verberg je vrienden- en volglijsten, wijzig je wachtwoorden, zet tweestapsverificatie aan en beëindig sessies die niet van jou zijn."],
           ["Wees de publicatie voor", "Maak een zaak aan bij StopNCII voordat er iets is geplaatst. OnlyFans, Pornhub, xHamster en andere partners vergelijken nieuwe uploads met jouw vingerafdruk."],
           ["Meld het account", "Alle grote sociale netwerken verbieden chantage met intiem materiaal. Kies als reden ‘chantage’ of ‘intieme content’."],
@@ -483,7 +538,7 @@ const nl: Dict = {
         title: "Mijn account is geblokkeerd",
         steps: [
           ["Controleer of het bericht echt is", "Open geen links uit de e-mail. Ga zelf naar het platform, via de app of je eigen bladwijzer. Werkt je account gewoon, dan proberen oplichters met de e-mail je wachtwoord te krijgen."],
-          ["Bewaar het bericht over de blokkade", "Maak screenshots van het bericht en het inlogscherm. Noteer de datum, het zaaknummer, de genoemde reden en je laatste berichten."],
+          ["Bewaar het bericht over de blokkade", "Maak screenshots van het bericht en het inlogscherm. Noteer de datum, het zaaknummer, de genoemde reden en je laatste berichten." + " " + record],
           ["Download je uitbetalingsgeschiedenis", "Kun je nog inloggen, bewaar dan je saldo, de lijst met uitbetalingen en je belastingdocumenten. Lukt dat niet meer, verzamel dan bankafschriften en e-mails over overboekingen."],
           ["Verzamel documenten die bij de reden passen", "Leeftijdscontrole mislukt: een geldig identiteitsbewijs. Vraag over iemand met wie je filmde: diens toestemming en leeftijdsbewijs. Auteursrechtklacht: de originele bestanden met opnamedatum. Upload documenten alleen via het formulier van het platform zelf."],
           ["Maak bezwaar", "Vraag welke regel is overtreden en met welk bericht. Schrijf kort, zonder verwijten, en voeg je documenten toe. Antwoord in hetzelfde gesprek, zodat het zaaknummer behouden blijft."],

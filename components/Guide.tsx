@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { casePath } from "@/lib/cases";
-import { URLS } from "@/lib/help";
+import { EVIDENCE, URLS } from "@/lib/help";
 import type { Locale } from "@/lib/i18n/locales";
 import type { Dict } from "@/lib/i18n/ru";
 import Letter, { type LetterId } from "./Letter";
@@ -40,7 +40,8 @@ const HREF: Record<Exclude<LinkId, "crimes" | "ngo">, string> = {
 };
 
 // Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases
-type Extra = { links?: LinkId[]; letter?: LetterId };
+type Extra = { links?: LinkId[]; letter?: LetterId; evidence?: true };
+const PROOF: Extra = { evidence: true };
 const HOTLINES: LinkId[] = ["pdc", "nmhh"];
 const POLICE: Extra = { links: ["crimes"] };
 const CRYPTO: Extra[] = [
@@ -55,17 +56,17 @@ const MONEY: Extra[] = [
 const NGO: Extra = { links: ["rainbow", "accessNow", "ngo"], letter: "ngo" };
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY],
+  [PROOF, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY],
   // Выложили на другом сайте
-  [{}, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, { links: ["klgates"] }],
+  [PROOF, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, { links: ["klgates"] }],
   // Дипфейк
-  [{}, {}, {}, POLICE, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
+  [PROOF, {}, {}, POLICE, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
   // Шантаж
-  [{}, {}, {}, { links: ["ncii"] }, {}, ...CRYPTO, { links: ["ic3"] }, POLICE, {}, NGO],
+  [{}, PROOF, {}, { links: ["ncii"] }, {}, ...CRYPTO, { links: ["ic3"] }, POLICE, {}, NGO],
   // Раскрыли личность
-  [{}, {}, {}, { links: ["nmhh"] }, NGO, {}],
+  [{}, PROOF, {}, { links: ["nmhh"] }, NGO, {}],
   // Заблокировали аккаунт
-  [{}, {}, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
+  [{}, PROOF, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
 ];
 
 export function Links({ to }: { to: [string, string][] }) {
@@ -83,12 +84,16 @@ export function Links({ to }: { to: [string, string][] }) {
 }
 
 /** Шаги одной ситуации и список остальных */
-export default function Guide({ lang, t, active }: { lang: Locale; t: Text; active: number }) {
+export default function Guide({ lang, t, evidence, active }: { lang: Locale; t: Text; evidence: Dict["evidence"]; active: number }) {
   const current = t.cases[active];
   const href = (id: LinkId) =>
     id === "ngo" ? `/${lang}/protection/#ngo`
     : id === "crimes" ? `/${lang}${casePath(active)}#crimes`
     : HREF[id];
+  const proof: [string, string][] = [
+    ...EVIDENCE.map(({ name, url }, i): [string, string] => [`${evidence.items[i].where.split(",")[0]}: ${name}`, url]),
+    [evidence.prices, `/${lang}/protection/#evidence`],
+  ];
   const { sample, copy, copied, manual } = t;
   return (
     <div className="guide">
@@ -104,12 +109,13 @@ export default function Guide({ lang, t, active }: { lang: Locale; t: Text; acti
         <h2>{t.steps}</h2>
         <ol>
           {current.steps.map(([title, how], i) => {
-            const { links, letter } = PLAN[active][i];
+            const { links, letter, evidence: certify } = PLAN[active][i];
             return (
               <li key={title}>
                 <div>
                   <h3>{title}</h3>
                   <p>{how}</p>
+                  {certify && <Links to={proof} />}
                   {links && <Links to={links.map((id) => [t.links[id], href(id)])} />}
                   {letter && <Letter id={letter} t={{ sample, copy, copied, manual }} />}
                 </div>

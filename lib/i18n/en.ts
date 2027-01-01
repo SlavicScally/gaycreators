@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Record your screen as well: show the address and date and scroll through to the end. If you have money, get the screenshots certified so you can back them up in court. Some services are free.";
 const save = [
   "Save the evidence",
-  "Take screenshots that show the page address, the date and the account name. Copy the links into a separate file. Do it before you report: the page may be gone afterwards.",
+  "Take screenshots that show the page address, the date and the account name. Copy the links into a separate file. Do it before you report: the page may be gone afterwards." + " " + record,
 ];
 const police = [
   "Report it to the police",
@@ -308,6 +310,59 @@ const en: Dict = {
     },
   },
 
+  evidence: {
+    title: "Where to certify screenshots",
+    lead: "An ordinary screenshot can be challenged in court because it is easy to fake. Most of these services save the page themselves and record the time.",
+    open: "Open the service",
+    prices: "Prices and terms",
+    items: [
+      {
+        where: "Russia",
+        how: "Saves websites, chats, photos and videos and issues a report. Russian courts have already accepted these reports as evidence.",
+        price: "From 990 roubles. Works on a computer and a phone.",
+      },
+      {
+        where: "Germany",
+        how: "Paste a link and get a PDF by email with a screenshot, the time and a digital signature.",
+        price: "Free for victims, public pages only. Private pages need the paid extension.",
+      },
+      {
+        where: "Italy, public pages",
+        how: "Paste a link and get a copy of the page by email with a technical report to the ISO/IEC 27037 standard. The report is available in English, German, French, Spanish and Portuguese.",
+        price: "Free, one page at a time.",
+      },
+      {
+        where: "Italy, photos and videos",
+        how: "Certifies pages, photos, videos and emails with a timestamp and an electronic seal.",
+        price: "The first two certifications are free, then up to €2 each.",
+      },
+      {
+        where: "France",
+        how: "A bailiff opens the page in person and draws up an official record.",
+        price: "€180 within 48 hours, €250 within a day, €320 within three hours.",
+      },
+      {
+        where: "Spain",
+        how: "Saves the page and sends you a certified PDF.",
+        price: "Free for up to two public pages a day. Password-protected pages from €14.90.",
+      },
+      {
+        where: "Brazil",
+        how: "Records websites, social networks, WhatsApp and Telegram and issues a report for court.",
+        price: "From R$97 per report, no subscription.",
+      },
+      {
+        where: "USA",
+        how: "Their staff capture the website, profile or video for you. You can order an affidavit for court.",
+        price: "Websites from $199, videos from $299, profiles from $349.",
+      },
+      {
+        where: "Any country",
+        how: "Upload a screenshot or video and get proof that the file existed on that day. The file itself stays with you.",
+        price: "Free. It confirms only the date, not what was on the page.",
+      },
+    ],
+  },
   ngo: {
     title: "LGBTQ+ and human rights organisations",
     items: [
@@ -402,7 +457,7 @@ const en: Dict = {
       {
         title: "My private Telegram channel was leaked",
         steps: [
-          ["Record the leak", "Save the t.me links to the channel, the bot and individual messages, and take screenshots showing the date and number of subscribers. Note exactly which recordings were copied."],
+          ["Record the leak", "Save the t.me links to the channel, the bot and individual messages, and take screenshots showing the date and number of subscribers. Note exactly which recordings were copied." + " " + record],
           ["Check whether the channel is public", "Telegram accepts copyright complaints about public channels, bots and stickers. It doesn’t review requests about private groups and chats."],
           ["Send a copyright complaint", "Write to dmca@telegram.org. Without a name, contact details, exact links and two statements about your rights, the complaint may be rejected. The letter below has all of this: just fill in the gaps."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
@@ -454,7 +509,7 @@ const en: Dict = {
         title: "I’m being blackmailed",
         steps: [
           ["Don’t pay", "Paying shows that you are afraid, and the first demand is followed by a second."],
-          ["Save the chat and end it", "Take screenshots of the messages, the profile and the payment details. Then stop replying, but don’t delete the chat."],
+          ["Save the chat and end it", "Take screenshots of the messages, the profile and the payment details. Then stop replying, but don’t delete the chat." + " " + record],
           ["Close off access", "Hide your friends and following lists, change your passwords, turn on two-factor authentication and end any sessions that aren’t yours."],
           ["Get ahead of publication", "Create a StopNCII case before anything is posted. OnlyFans, Pornhub, xHamster and other partners will check new uploads against your fingerprint."],
           ["Report the account", "Every major social network forbids blackmail with intimate material. Choose “blackmail” or “intimate content” as the reason."],
@@ -483,7 +538,7 @@ const en: Dict = {
         title: "My account was banned",
         steps: [
           ["Check that the notice is real", "Don’t open links in the email. Go to the platform yourself, through the app or your own bookmark. If your account works, the email is a scam to get your password."],
-          ["Save the ban notice", "Take screenshots of the notice and the login screen. Write down the date, the case number, the reason given and your latest posts."],
+          ["Save the ban notice", "Take screenshots of the notice and the login screen. Write down the date, the case number, the reason given and your latest posts." + " " + record],
           ["Download your payout history", "If you can still log in, save your balance, payout list and tax documents. If you can’t, collect bank statements and emails about transfers."],
           ["Prepare documents that match the reason", "Failed age check: a valid ID. Question about a co-performer: their consent and proof of age. Copyright complaint: original files with the filming date. Upload documents only through the platform’s own form."],
           ["File an appeal", "Ask which rule was broken and by which post. Keep it short, without accusations, and attach your documents. Reply in the same thread so the case number isn’t lost."],

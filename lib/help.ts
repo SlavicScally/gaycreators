@@ -44,3 +44,17 @@ export const HELP_URLS: string[][] = [
 
 // Правозащитные организации. Тексты лежат в словарях, в разделе ngo.items, в том же порядке
 export const NGO_URLS = [URLS.rainbow, URLS.accessNow, URLS.frontLine, URLS.equal, URLS.galop, URLS.ilga];
+
+// Сервисы, которые заверяют скриншоты. Тексты лежат в словарях, в разделе evidence.items, в том же порядке.
+// Цены и условия сверены с сайтами 01.01.2027.
+export const EVIDENCE = [
+  { name: "ShotApp", url: "https://www.shotapp.ru/" },
+  { name: "NetzBeweis", url: "https://www.netzbeweis.com/web/" },
+  { name: "Web Forensics Instant", url: "https://app.instant.webforensics.kopjra.com/" },
+  { name: "TrueScreen", url: "https://truescreen.io/" },
+  { name: "EasyPreuve", url: "https://www.easypreuve.fr/" },
+  { name: "eGarante", url: "https://www.egarante.com/productos/eg-web/" },
+  { name: "Verifact", url: "https://www.verifact.com.br/" },
+  { name: "Page Vault", url: "https://www.page-vault.com/ondemand/" },
+  { name: "OpenTimestamps", url: "https://opentimestamps.org/" },
+];

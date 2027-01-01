@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Filme aussi ton écran : montre l’adresse et la date, puis fais défiler jusqu’au bout. Si tu en as les moyens, fais certifier les captures pour les appuyer au tribunal. Certains services sont gratuits.";
 const save = [
   "Conserve les preuves",
-  "Fais des captures où l’on voit l’adresse de la page, la date et le nom du compte. Copie les liens dans un fichier à part. Fais-le avant de signaler : la page peut disparaître ensuite.",
+  "Fais des captures où l’on voit l’adresse de la page, la date et le nom du compte. Copie les liens dans un fichier à part. Fais-le avant de signaler : la page peut disparaître ensuite." + " " + record,
 ];
 const police = [
   "Porte plainte",
@@ -308,6 +310,59 @@ const fr: Dict = {
     },
   },
 
+  evidence: {
+    title: "Où faire certifier ses captures",
+    lead: "Une simple capture peut être contestée au tribunal, car elle est facile à falsifier. La plupart de ces services enregistrent eux-mêmes la page et notent l’heure.",
+    open: "Ouvrir le service",
+    prices: "Prix et conditions",
+    items: [
+      {
+        where: "Russie",
+        how: "Enregistre sites, discussions, photos et vidéos et délivre un procès-verbal. Des tribunaux russes ont déjà admis ces procès-verbaux comme preuve.",
+        price: "À partir de 990 roubles. Fonctionne sur ordinateur et téléphone.",
+      },
+      {
+        where: "Allemagne",
+        how: "Colle un lien et reçois par e-mail un PDF avec la capture, l’heure et une signature numérique.",
+        price: "Gratuit pour les victimes, pages publiques seulement. Pour les pages privées, il faut l’extension payante.",
+      },
+      {
+        where: "Italie, pages publiques",
+        how: "Colle un lien et reçois par e-mail une copie de la page et un rapport technique selon la norme ISO/IEC 27037. Le rapport existe en français.",
+        price: "Gratuit, une page à la fois.",
+      },
+      {
+        where: "Italie, photos et vidéos",
+        how: "Certifie pages, photos, vidéos et e-mails avec un horodatage et un cachet électronique.",
+        price: "Les deux premières certifications sont gratuites, puis jusqu’à 2 € chacune.",
+      },
+      {
+        where: "France",
+        how: "Un commissaire de justice ouvre lui-même la page et dresse un constat.",
+        price: "180 € sous 48 heures, 250 € sous 24 heures, 320 € sous trois heures.",
+      },
+      {
+        where: "Espagne",
+        how: "Enregistre la page et t’envoie un PDF certifié.",
+        price: "Gratuit jusqu’à deux pages publiques par jour. Pages avec mot de passe à partir de 14,90 €.",
+      },
+      {
+        where: "Brésil",
+        how: "Enregistre sites, réseaux sociaux, WhatsApp et Telegram et délivre un rapport pour le tribunal.",
+        price: "À partir de 97 réaux par rapport, sans abonnement.",
+      },
+      {
+        where: "États-Unis",
+        how: "L’équipe capture pour toi le site, le profil ou la vidéo. Tu peux commander une déclaration sous serment pour le tribunal.",
+        price: "Sites à partir de 199 $, vidéos à partir de 299 $, profils à partir de 349 $.",
+      },
+      {
+        where: "Tous les pays",
+        how: "Dépose une capture ou une vidéo et obtiens la preuve que le fichier existait ce jour-là. Le fichier reste chez toi.",
+        price: "Gratuit. Confirme seulement la date, pas ce qu’il y avait sur la page.",
+      },
+    ],
+  },
   ngo: {
     title: "Organisations LGBTQIA+ et de défense des droits",
     items: [
@@ -402,7 +457,7 @@ const fr: Dict = {
       {
         title: "Mon canal Telegram privé a fuité",
         steps: [
-          ["Documente la fuite", "Enregistre les liens t.me du canal, du bot et des messages concernés, et fais des captures avec la date et le nombre d’abonnés. Note précisément quels enregistrements ont été copiés."],
+          ["Documente la fuite", "Enregistre les liens t.me du canal, du bot et des messages concernés, et fais des captures avec la date et le nombre d’abonnés. Note précisément quels enregistrements ont été copiés." + " " + record],
           ["Vérifie si le canal est public", "Telegram accepte les plaintes pour droit d’auteur visant les canaux publics, les bots et les stickers. Il n’examine pas celles sur les groupes et discussions privés."],
           ["Envoie une plainte pour droit d’auteur", "Écris à dmca@telegram.org. Sans nom, coordonnées, liens exacts et deux déclarations sur tes droits, la plainte peut être rejetée. La lettre ci-dessous contient déjà tout : complète les blancs."],
           ["Si tu apparais à l’image, dépose une seconde plainte", "Tu as autorisé tes abonnés à regarder, pas à publier pour tout le monde. C’est donc aussi du contenu intime non consenti. Telegram propose un formulaire à part aux résidents de l’UE. Décris ce qu’on voit, explique pourquoi c’est illégal et joins les liens."],
@@ -454,7 +509,7 @@ const fr: Dict = {
         title: "On me fait chanter",
         steps: [
           ["Ne paie pas", "Payer montre que tu as peur, et une deuxième exigence suit la première."],
-          ["Conserve la conversation et arrête-la", "Fais des captures des messages, du profil et des coordonnées de paiement. Ensuite, ne réponds plus, mais n’efface pas la discussion."],
+          ["Conserve la conversation et arrête-la", "Fais des captures des messages, du profil et des coordonnées de paiement. Ensuite, ne réponds plus, mais n’efface pas la discussion." + " " + record],
           ["Ferme l’accès", "Masque tes listes d’amis et d’abonnements, change tes mots de passe, active la double authentification et ferme les sessions qui ne sont pas les tiennes."],
           ["Devance la publication", "Crée un dossier StopNCII avant que quoi que ce soit soit publié. OnlyFans, Pornhub, xHamster et d’autres partenaires compareront les nouveaux fichiers à ton empreinte."],
           ["Signale le compte", "Tous les grands réseaux interdisent le chantage avec des contenus intimes. Choisis le motif « chantage » ou « contenu intime »."],
@@ -483,7 +538,7 @@ const fr: Dict = {
         title: "Mon compte a été bloqué",
         steps: [
           ["Vérifie que l’avis est authentique", "N’ouvre pas les liens de l’e-mail. Va toi-même sur la plateforme, par l’application ou ton propre favori. Si ton compte fonctionne, l’e-mail est une arnaque pour voler ton mot de passe."],
-          ["Conserve l’avis de blocage", "Fais des captures de l’avis et de l’écran de connexion. Note la date, le numéro de dossier, le motif indiqué et tes dernières publications."],
+          ["Conserve l’avis de blocage", "Fais des captures de l’avis et de l’écran de connexion. Note la date, le numéro de dossier, le motif indiqué et tes dernières publications." + " " + record],
           ["Télécharge l’historique de tes versements", "Si tu peux encore te connecter, enregistre ton solde, la liste des versements et tes documents fiscaux. Sinon, rassemble tes relevés bancaires et les e-mails sur les virements."],
           ["Prépare les documents selon le motif", "Vérification d’âge échouée : une pièce d’identité valide. Question sur un partenaire de tournage : son consentement et la preuve de son âge. Plainte pour droit d’auteur : les fichiers originaux avec la date de tournage. N’envoie ces documents que par le formulaire de la plateforme."],
           ["Fais appel", "Demande quelle règle a été enfreinte et par quelle publication. Écris court, sans accuser, et joins tes documents. Réponds dans le même fil pour ne pas perdre le numéro de dossier."],

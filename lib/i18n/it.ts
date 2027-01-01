@@ -1,8 +1,10 @@
 import type { Dict } from "./ru";
 
+const record =
+  "Registra anche lo schermo: mostra l’indirizzo e la data e scorri fino in fondo. Se hai soldi, fai certificare gli screenshot per sostenerli in tribunale. Alcuni servizi sono gratuiti.";
 const save = [
   "Salva le prove",
-  "Fai screenshot in cui si vedano l’indirizzo della pagina, la data e il nome dell’account. Copia i link in un file a parte. Fallo prima di segnalare: dopo, la pagina potrebbe sparire.",
+  "Fai screenshot in cui si vedano l’indirizzo della pagina, la data e il nome dell’account. Copia i link in un file a parte. Fallo prima di segnalare: dopo, la pagina potrebbe sparire." + " " + record,
 ];
 const police = [
   "Sporgi denuncia alla polizia",
@@ -308,6 +310,59 @@ const it: Dict = {
     },
   },
 
+  evidence: {
+    title: "Dove certificare gli screenshot",
+    lead: "Un normale screenshot si può contestare in tribunale, perché è facile da falsificare. La maggior parte di questi servizi salva da sé la pagina e registra l’ora.",
+    open: "Apri il servizio",
+    prices: "Prezzi e condizioni",
+    items: [
+      {
+        where: "Russia",
+        how: "Salva siti, chat, foto e video e rilascia un verbale. I tribunali russi hanno già ammesso questi verbali come prova.",
+        price: "Da 990 rubli. Funziona su computer e telefono.",
+      },
+      {
+        where: "Germania",
+        how: "Incolla un link e ricevi via email un PDF con screenshot, ora e firma digitale.",
+        price: "Gratis per le vittime, solo pagine pubbliche. Per quelle private serve l’estensione a pagamento.",
+      },
+      {
+        where: "Italia, pagine pubbliche",
+        how: "Incolla un link e ricevi via email una copia della pagina e una relazione tecnica secondo lo standard ISO/IEC 27037.",
+        price: "Gratis, una pagina alla volta.",
+      },
+      {
+        where: "Italia, foto e video",
+        how: "Certifica pagine, foto, video ed email con marca temporale e sigillo elettronico.",
+        price: "Le prime due certificazioni sono gratuite, poi fino a 2 € ciascuna.",
+      },
+      {
+        where: "Francia",
+        how: "Un ufficiale giudiziario apre di persona la pagina e redige un verbale ufficiale.",
+        price: "180 € in 48 ore, 250 € in un giorno, 320 € in tre ore.",
+      },
+      {
+        where: "Spagna",
+        how: "Salva la pagina e ti invia un PDF certificato.",
+        price: "Gratis fino a due pagine pubbliche al giorno. Pagine con password da 14,90 €.",
+      },
+      {
+        where: "Brasile",
+        how: "Registra siti, social, WhatsApp e Telegram e rilascia un rapporto per il tribunale.",
+        price: "Da 97 real a rapporto, senza abbonamento.",
+      },
+      {
+        where: "Stati Uniti",
+        how: "Il loro team acquisisce per te il sito, il profilo o il video. Puoi richiedere una dichiarazione giurata per il tribunale.",
+        price: "Siti da 199 $, video da 299 $, profili da 349 $.",
+      },
+      {
+        where: "Qualsiasi paese",
+        how: "Carica uno screenshot o un video e ottieni la prova che il file esisteva quel giorno. Il file resta a te.",
+        price: "Gratis. Conferma solo la data, non ciò che c’era sulla pagina.",
+      },
+    ],
+  },
   ngo: {
     title: "Organizzazioni LGBTQIA+ e per i diritti umani",
     items: [
@@ -402,7 +457,7 @@ const it: Dict = {
       {
         title: "Hanno diffuso il mio canale Telegram privato",
         steps: [
-          ["Documenta il leak", "Salva i link t.me al canale, al bot e ai singoli messaggi e fai screenshot con data e numero di iscritti. Annota quali registrazioni sono state copiate."],
+          ["Documenta il leak", "Salva i link t.me al canale, al bot e ai singoli messaggi e fai screenshot con data e numero di iscritti. Annota quali registrazioni sono state copiate." + " " + record],
           ["Controlla se il canale è pubblico", "Telegram accetta reclami sul diritto d’autore per canali pubblici, bot e sticker. Non esamina quelli su gruppi e chat private."],
           ["Invia un reclamo per diritto d’autore", "Scrivi a dmca@telegram.org. Senza nome, contatti, link esatti e due dichiarazioni sui tuoi diritti il reclamo può essere respinto. La lettera qui sotto contiene già tutto: completa gli spazi vuoti."],
           ["Se nel video ci sei tu, invia un secondo reclamo", "Hai permesso agli abbonati di guardare, non a chiunque di pubblicare. Quindi è anche contenuto intimo senza consenso. Per chi vive nell’UE Telegram ha un modulo a parte. Descrivi cosa si vede, perché è illegale e allega i link."],
@@ -454,7 +509,7 @@ const it: Dict = {
         title: "Mi stanno ricattando",
         steps: [
           ["Non pagare", "Pagare dimostra che hai paura, e dopo la prima richiesta arriva la seconda."],
-          ["Salva la chat e interrompila", "Fai screenshot dei messaggi, del profilo e dei dati di pagamento. Poi smetti di rispondere, ma non cancellare la chat."],
+          ["Salva la chat e interrompila", "Fai screenshot dei messaggi, del profilo e dei dati di pagamento. Poi smetti di rispondere, ma non cancellare la chat." + " " + record],
           ["Chiudi l’accesso", "Nascondi gli elenchi di amici e profili seguiti, cambia le password, attiva l’autenticazione a due fattori e chiudi le sessioni che non sono tue."],
           ["Anticipa la pubblicazione", "Apri un caso su StopNCII prima che venga pubblicato qualcosa. OnlyFans, Pornhub, xHamster e altri partner confronteranno i nuovi caricamenti con la tua impronta."],
           ["Segnala l’account", "Tutti i grandi social vietano il ricatto con materiale intimo. Scegli il motivo «ricatto» o «contenuti intimi»."],
@@ -483,7 +538,7 @@ const it: Dict = {
         title: "Hanno bloccato il mio account",
         steps: [
           ["Controlla che l’avviso sia autentico", "Non aprire i link nell’email. Vai tu sulla piattaforma, dall’app o dal tuo segnalibro. Se l’account funziona, l’email è una truffa per rubarti la password."],
-          ["Conserva l’avviso di blocco", "Fai screenshot dell’avviso e della schermata di accesso. Annota data, numero della pratica, motivo indicato e ultime pubblicazioni."],
+          ["Conserva l’avviso di blocco", "Fai screenshot dell’avviso e della schermata di accesso. Annota data, numero della pratica, motivo indicato e ultime pubblicazioni." + " " + record],
           ["Scarica lo storico dei pagamenti", "Se riesci ancora a entrare, salva saldo, elenco dei pagamenti e documenti fiscali. Se non riesci più, raccogli estratti conto ed email sui bonifici."],
           ["Prepara i documenti in base al motivo", "Verifica dell’età non superata: un documento d’identità valido. Dubbi su chi ha girato con te: il suo consenso e la prova della sua età. Reclamo per copyright: i file originali con la data delle riprese. Carica i documenti solo dal modulo della piattaforma."],
           ["Presenta ricorso", "Chiedi quale regola è stata violata e con quale pubblicazione. Scrivi in breve, senza accuse, e allega i documenti. Rispondi nella stessa conversazione per non perdere il numero della pratica."],

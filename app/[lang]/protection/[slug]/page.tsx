@@ -54,7 +54,7 @@ export default async function Case({ params }: Props) {
       </section>
 
       <section className="solid" id="guide">
-        <Guide lang={lang} t={t.guide} active={i} />
+        <Guide lang={lang} t={t.guide} evidence={t.evidence} active={i} />
       </section>
 
       {crime && (

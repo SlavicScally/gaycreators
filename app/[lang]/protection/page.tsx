@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import Letter from "@/components/Letter";
 import Ref from "@/components/Ref";
 import { casePath, LAWS } from "@/lib/cases";
-import { HELP_URLS, NGO_URLS, URLS } from "@/lib/help";
+import { EVIDENCE, HELP_URLS, NGO_URLS, URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
 
@@ -55,6 +55,26 @@ export default async function Protection() {
             ))}
           </ul>
           <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn">{p.prepare.button}</a>
+        </div>
+      </section>
+
+      <section className="solid" id="evidence">
+        <h2 className="wide">{t.evidence.title}</h2>
+        <p className="lead">{t.evidence.lead}</p>
+        <div className="demands help">
+          {t.evidence.items.map((e, i) => (
+            <article key={e.where}>
+              <div>
+                <h3>{e.where}</h3>
+                <p className="help__name">{EVIDENCE[i].name}</p>
+              </div>
+              <div>
+                <p>{e.how}</p>
+                <p className="help__limit">{e.price}</p>
+                <Links to={[[t.evidence.open, EVIDENCE[i].url]]} />
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
