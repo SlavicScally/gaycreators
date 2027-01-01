@@ -104,16 +104,12 @@ const es: Dict = {
     },
     gives: {
       title: "Qué te aporta",
-      lead: "Te ayudamos con todo el trabajo de un creador: desde la primera grabación hasta el cobro. Tú preguntas y responde gente que ya ha pasado por ello.",
+      lead: "Tú preguntas y responden creadores que ya han pasado por ello.",
       items: [
-        ["Grabación", "Cómo preparar la luz, la cámara y el sonido, grabar solo o en pareja, editar y qué dejar listo antes de grabar."],
-        ["Precios y monetización", "Cuánto cobrar por una suscripción, un vídeo suelto o un encargo personal. Cuándo hacer un descuento y cómo ganar dinero más allá de las suscripciones."],
-        ["Crear y llevar las cuentas", "Qué plataforma elegir, cómo pasar la verificación y preparar tu página, qué publicar y con qué frecuencia, y por qué bloquean cuentas."],
-        ["Promoción", "De dónde traer suscriptores, cómo llevar X, Instagram y Telegram, cómo acordar promoción mutua y conservar a quienes ya pagan."],
-        ["Cobros e impuestos", "Qué formas de cobro funcionan en tu país, dónde hay menos comisión, qué hacer si se retrasa un pago y cómo pagar impuestos."],
-        ["Contactos", "Conoces a creadores de otros países y plataformas y encuentras con quién grabar y promocionarte."],
-        ["Defensa colectiva", "Reunimos pruebas y redactamos denuncias juntos. Es más difícil ignorar a un grupo que a una sola persona."],
-        ["Lo más importante: no estás solo", "Aquí entienden tu trabajo sin explicaciones y te apoyan ante el chantaje, la exposición de tu identidad y el agotamiento. Con los tuyos detrás es más fácil luchar por tus intereses, por la justicia y por un futuro mejor."],
+        ["Grabación y promoción", "Luz, sonido y edición, elección de plataforma, verificación y bloqueos, cómo atraer y conservar suscriptores."],
+        ["Dinero", "Precios y descuentos, ingresos más allá de las suscripciones, cobros con menos comisión e impuestos."],
+        ["Contactos", "Creadores de distintos países y plataformas, gente con quien grabar y promocionarse."],
+        ["No estás solo", "Juntos reunimos pruebas y redactamos denuncias, y nos apoyamos ante el chantaje, la exposición de la identidad y el agotamiento."],
       ],
     },
     leak: {

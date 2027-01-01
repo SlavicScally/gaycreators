@@ -104,16 +104,12 @@ const nl: Dict = {
     },
     gives: {
       title: "Wat het je oplevert",
-      lead: "We helpen je met al het werk van een creator, van de eerste opname tot de uitbetaling. Jij vraagt, en mensen die het al hebben meegemaakt geven antwoord.",
+      lead: "Jij vraagt, en creators die het al hebben meegemaakt geven antwoord.",
       items: [
-        ["Filmen", "Hoe je licht, camera en geluid instelt, alleen of met een partner filmt, monteert en wat je vóór de opname voorbereidt."],
-        ["Prijzen en inkomsten", "Wat je vraagt voor een abonnement, een losse video of een persoonlijk verzoek. Wanneer je korting geeft en waarmee je naast abonnementen verdient."],
-        ["Accounts aanmaken en beheren", "Welk platform je kiest, hoe je door de verificatie komt en je pagina inricht, wat je plaatst en hoe vaak, en waarvoor je geblokkeerd wordt."],
-        ["Promotie", "Waar je abonnees vandaan haalt, hoe je X, Instagram en Telegram bijhoudt, afspraken maakt over wederzijdse promotie en betalende abonnees houdt."],
-        ["Uitbetaling en belasting", "Welke uitbetaalmethoden in jouw land werken, waar de kosten lager zijn, wat je doet als een uitbetaling vertraagd is en hoe je belasting betaalt."],
-        ["Netwerken", "Je leert creators uit andere landen en van andere platforms kennen en vindt partners voor opnames en promotie."],
-        ["Samen je rechten verdedigen", "We verzamelen samen bewijs en stellen klachten op. Een groep is moeilijker te negeren dan één persoon."],
-        ["Het belangrijkste: je staat er niet alleen voor", "Hier begrijpen mensen je werk zonder uitleg en steunen ze je bij chantage, het onthullen van je identiteit en burn-out. Met je eigen mensen achter je vecht je makkelijker voor je belangen, voor rechtvaardigheid en voor een betere toekomst."],
+        ["Filmen en promotie", "Licht, geluid en montage, platformkeuze, verificatie en blokkades, abonnees werven en houden."],
+        ["Geld", "Prijzen en kortingen, inkomsten naast abonnementen, uitbetaling met lagere kosten en belasting."],
+        ["Netwerken", "Creators uit verschillende landen en van verschillende platforms, partners voor opnames en wederzijdse promotie."],
+        ["Je staat er niet alleen voor", "Samen verzamelen we bewijs, schrijven we klachten en steunen we elkaar bij chantage, het onthullen van je identiteit en burn-out."],
       ],
     },
     leak: {

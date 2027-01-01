@@ -104,16 +104,12 @@ const pt: Dict = {
     },
     gives: {
       title: "O que você ganha",
-      lead: "Ajudamos você em todo o trabalho de criador, da primeira gravação ao saque do dinheiro. Você pergunta, e quem já passou por isso responde.",
+      lead: "Você pergunta, e criadores que já passaram por isso respondem.",
       items: [
-        ["Gravação", "Como ajustar luz, câmera e som, gravar sozinho ou com parceiro, editar e o que preparar antes de gravar."],
-        ["Preços e monetização", "Quanto cobrar por uma assinatura, um vídeo avulso ou um pedido personalizado. Quando dar desconto e como ganhar dinheiro além das assinaturas."],
-        ["Criar e manter contas", "Qual plataforma escolher, como passar pela verificação e montar sua página, o que publicar e com que frequência, e o que causa bloqueio."],
-        ["Divulgação", "De onde trazer assinantes, como cuidar do X, do Instagram e do Telegram, combinar divulgação mútua e manter quem já paga."],
-        ["Saques e impostos", "Quais formas de saque funcionam no seu país, onde as taxas são menores, o que fazer se um pagamento atrasar e como pagar impostos."],
-        ["Contatos", "Você conhece criadores de outros países e plataformas e encontra parceiros para gravações e divulgação."],
-        ["Defesa coletiva de direitos", "Juntos reunimos provas e redigimos denúncias. É mais difícil ignorar um grupo do que uma pessoa."],
-        ["O principal: você não está só", "Aqui entendem seu trabalho sem explicações e apoiam você em casos de chantagem, exposição da identidade e esgotamento. Com os seus ao lado, fica mais fácil lutar pelos seus interesses, por justiça e por um futuro melhor."],
+        ["Gravação e divulgação", "Luz, som e edição, escolha da plataforma, verificação e bloqueios, como atrair e manter assinantes."],
+        ["Dinheiro", "Preços e descontos, renda além das assinaturas, saques com taxas menores e impostos."],
+        ["Contatos", "Criadores de diferentes países e plataformas, parceiros para gravações e divulgação mútua."],
+        ["Você não está só", "Juntos reunimos provas, redigimos denúncias e nos apoiamos em casos de chantagem, exposição da identidade e esgotamento."],
       ],
     },
     leak: {

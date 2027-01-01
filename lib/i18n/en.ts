@@ -104,16 +104,12 @@ const en: Dict = {
     },
     gives: {
       title: "What you get",
-      lead: "We help you with every part of a creator’s work, from the first shoot to getting paid. You ask, and people who have already been through it answer.",
+      lead: "You ask, and creators who have already been through it answer.",
       items: [
-        ["Filming", "How to set up light, camera and sound, film alone or with a partner, edit, and what to prepare before a shoot."],
-        ["Pricing and monetisation", "What to charge for a subscription, a single video or a custom order. When to offer a discount and how to earn beyond subscriptions."],
-        ["Setting up and running accounts", "Which platform to choose, how to pass verification and set up your page, what to post and how often, and what gets accounts banned."],
-        ["Promotion", "Where to find subscribers, how to run X, Instagram and Telegram, how to arrange shout-outs with other creators and keep the people who already pay."],
-        ["Payouts and taxes", "Which payout methods work in your country, where fees are lower, what to do if a payout is delayed, and how to pay taxes."],
-        ["Networking", "Meet creators from other countries and platforms, and find partners for shoots and promotion."],
-        ["Collective defence", "We gather evidence and write complaints together. A group of creators is harder to ignore than one."],
-        ["Most of all: you are not alone", "People here understand your work without explanations and will support you through blackmail, outing and burnout. With your own people behind you, it is easier to fight for your interests, for justice and for a better future."],
+        ["Filming and promotion", "Light, sound and editing, choosing a platform, verification and bans, finding and keeping subscribers."],
+        ["Money", "Prices and discounts, earning beyond subscriptions, payouts with lower fees, and taxes."],
+        ["Networking", "Creators from different countries and platforms, partners for shoots and shout-outs."],
+        ["You are not alone", "We gather evidence and write complaints together, and support each other through blackmail, outing and burnout."],
       ],
     },
     leak: {

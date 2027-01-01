@@ -104,16 +104,12 @@ const fr: Dict = {
     },
     gives: {
       title: "Ce que tu y gagnes",
-      lead: "Nous t’aidons dans tout le travail de créateur, du premier tournage au versement de ton argent. Tu poses tes questions, et ceux qui sont déjà passés par là te répondent.",
+      lead: "Tu poses tes questions, et des créateurs déjà passés par là te répondent.",
       items: [
-        ["Tournage", "Comment régler la lumière, la caméra et le son, tourner seul ou à deux, faire le montage, et quoi préparer avant de tourner."],
-        ["Prix et revenus", "Combien demander pour un abonnement, une vidéo à l’unité ou une commande personnelle. Quand faire une remise et comment gagner de l’argent en dehors des abonnements."],
-        ["Créer et gérer ses comptes", "Quelle plateforme choisir, comment passer la vérification et présenter ta page, quoi publier et à quel rythme, et ce qui entraîne un blocage."],
-        ["Promotion", "Où trouver des abonnés, comment gérer X, Instagram et Telegram, convenir d’une promotion croisée et garder ceux qui paient déjà."],
-        ["Versements et impôts", "Quels modes de versement fonctionnent dans ton pays, où les frais sont plus bas, que faire si un versement est retardé et comment payer tes impôts."],
-        ["Un réseau", "Tu rencontres des créateurs d’autres pays et d’autres plateformes, et tu trouves des partenaires de tournage et de promotion."],
-        ["Une défense collective", "Nous réunissons les preuves et rédigeons les plaintes ensemble. Un groupe est plus difficile à ignorer qu’une personne seule."],
-        ["Surtout, tu n’es pas seul", "Ici, on comprend ton travail sans explications et on te soutient face au chantage, à la révélation de ton identité et à l’épuisement. Avec les tiens derrière toi, il est plus facile de défendre tes intérêts, la justice et un avenir meilleur."],
+        ["Tournage et promotion", "Lumière, son et montage, choix de la plateforme, vérification et blocages, comment attirer et garder des abonnés."],
+        ["Argent", "Prix et remises, revenus en dehors des abonnements, versements avec moins de frais et impôts."],
+        ["Un réseau", "Des créateurs de différents pays et plateformes, des partenaires de tournage et de promotion croisée."],
+        ["Tu n’es pas seul", "Ensemble, nous réunissons les preuves, rédigeons les plaintes et nous soutenons face au chantage, à la révélation de l’identité et à l’épuisement."],
       ],
     },
     leak: {

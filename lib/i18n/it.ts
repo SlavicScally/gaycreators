@@ -104,16 +104,12 @@ const it: Dict = {
     },
     gives: {
       title: "Cosa ti offre",
-      lead: "Ti aiutiamo in tutto il lavoro di un creator, dalla prima ripresa all’incasso. Tu chiedi, e risponde chi ci è già passato.",
+      lead: "Tu chiedi, e rispondono creator che ci sono già passati.",
       items: [
-        ["Riprese", "Come sistemare luci, videocamera e audio, girare da solo o in coppia, montare e cosa preparare prima delle riprese."],
-        ["Prezzi e guadagni", "Quanto chiedere per un abbonamento, un singolo video o una richiesta personalizzata. Quando fare uno sconto e come guadagnare oltre agli abbonamenti."],
-        ["Aprire e gestire gli account", "Quale piattaforma scegliere, come superare la verifica e curare la pagina, cosa pubblicare e quanto spesso, e per cosa si viene bloccati."],
-        ["Promozione", "Dove trovare abbonati, come gestire X, Instagram e Telegram, accordarsi per la promozione reciproca e tenere chi già paga."],
-        ["Pagamenti e tasse", "Quali metodi di pagamento funzionano nel tuo paese, dove le commissioni sono più basse, cosa fare se un pagamento è in ritardo e come pagare le tasse."],
-        ["Contatti", "Conosci creator di altri paesi e altre piattaforme e trovi partner per riprese e promozione."],
-        ["Difesa collettiva dei diritti", "Raccogliamo le prove e scriviamo i reclami insieme. Un gruppo è più difficile da ignorare di una persona sola."],
-        ["Soprattutto: non sei solo", "Qui il tuo lavoro si capisce senza spiegazioni e trovi sostegno in caso di ricatto, identità svelata e burnout. Con i tuoi alle spalle è più facile lottare per i tuoi interessi, per la giustizia e per un futuro migliore."],
+        ["Riprese e promozione", "Luci, audio e montaggio, scelta della piattaforma, verifica e blocchi, come trovare e tenere gli abbonati."],
+        ["Soldi", "Prezzi e sconti, guadagni oltre agli abbonamenti, incassi con commissioni più basse e tasse."],
+        ["Contatti", "Creator di paesi e piattaforme diverse, partner per riprese e promozione reciproca."],
+        ["Non sei solo", "Insieme raccogliamo prove, scriviamo reclami e ci sosteniamo in caso di ricatto, identità svelata e burnout."],
       ],
     },
     leak: {

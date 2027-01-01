@@ -104,16 +104,12 @@ const de: Dict = {
     },
     gives: {
       title: "Was du davon hast",
-      lead: "Wir helfen dir bei allem, was zur Arbeit als Creator gehört: vom ersten Dreh bis zur Auszahlung. Du fragst, und es antworten Leute, die das schon hinter sich haben.",
+      lead: "Du fragst, und es antworten Creators, die das schon hinter sich haben.",
       items: [
-        ["Dreh", "Wie du Licht, Kamera und Ton einrichtest, allein oder zu zweit drehst, schneidest und was du vor dem Dreh vorbereitest."],
-        ["Preise und Einnahmen", "Was du für ein Abo, ein einzelnes Video oder einen persönlichen Auftrag verlangst. Wann sich ein Rabatt lohnt und womit du außer Abos verdienst."],
-        ["Accounts anlegen und führen", "Welche Plattform zu dir passt, wie du die Verifizierung schaffst und dein Profil gestaltest, was du wie oft postest und wofür gesperrt wird."],
-        ["Werbung", "Woher Abonnenten kommen, wie du X, Instagram und Telegram führst, gegenseitige Werbung vereinbarst und zahlende Abonnenten hältst."],
-        ["Auszahlung und Steuern", "Welche Auszahlungswege in deinem Land funktionieren, wo die Gebühren niedriger sind, was du bei einer verspäteten Auszahlung tust und wie du Steuern zahlst."],
-        ["Netzwerk", "Du lernst Creators aus anderen Ländern und von anderen Plattformen kennen und findest Partner für Drehs und Werbung."],
-        ["Gemeinsam Rechte schützen", "Wir sammeln zusammen Beweise und schreiben Beschwerden. Eine Gruppe lässt sich schwerer ignorieren als eine einzelne Person."],
-        ["Das Wichtigste: Du bist nicht allein", "Hier versteht man deine Arbeit ohne Erklärungen und unterstützt dich bei Erpressung, Outing und Burnout. Mit den eigenen Leuten im Rücken kämpft es sich leichter für deine Interessen, für Gerechtigkeit und eine bessere Zukunft."],
+        ["Dreh und Werbung", "Licht, Ton und Schnitt, Wahl der Plattform, Verifizierung und Sperren, Abonnenten gewinnen und halten."],
+        ["Geld", "Preise und Rabatte, Einnahmen neben Abos, Auszahlung mit niedrigeren Gebühren und Steuern."],
+        ["Netzwerk", "Creators aus verschiedenen Ländern und von verschiedenen Plattformen, Partner für Drehs und gegenseitige Werbung."],
+        ["Du bist nicht allein", "Wir sammeln zusammen Beweise, schreiben Beschwerden und stehen uns bei Erpressung, Outing und Burnout bei."],
       ],
     },
     leak: {
