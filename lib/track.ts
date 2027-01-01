@@ -6,6 +6,7 @@ type Win = { dataLayer?: unknown[] };
 
 let on = false;
 let page = "";
+let common: Params = {};
 
 function gtag(..._args: unknown[]) {
   // gtag.js читает именно объект arguments
@@ -21,10 +22,11 @@ export function start() {
   gtag("consent", "default", {
     analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
   });
+  // Тег Google запускает себя сам и параметры из config не читает, поэтому set должен стоять до js.
+  // Иначе первый просмотр уйдёт дважды
+  gtag("set", { send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false });
   gtag("js", new Date());
-  gtag("config", site.gaId, {
-    send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-  });
+  gtag("config", site.gaId, { send_page_view: false });
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${site.gaId}`;
@@ -33,7 +35,7 @@ export function start() {
 
 /** Событие без личных данных: ответы, ссылки и текст заявки сюда не передавать */
 export function track(name: string, params: Params = {}) {
-  if (on) gtag("event", name, params);
+  if (on) gtag("event", name, { ...common, ...params });
 }
 
 /** Просмотр страницы. Название берём из адреса: заголовок вкладки components/Discreet меняет на «GCN» */
@@ -46,9 +48,8 @@ export function view(path: string) {
     page_location: now,
     page_referrer: page || source(),
     page_title: [section ?? "home", slug].filter(Boolean).join("/"),
-    content_group: slug ? "guide" : section ?? "home",
-    site_language: lang,
   });
+  common = { content_group: slug ? "guide" : section ?? "home", site_language: lang };
   page = now;
   track("page_view");
 }

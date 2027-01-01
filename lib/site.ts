@@ -9,5 +9,5 @@ export const site = {
   /** ID Google Analytics вида G-XXXXXXX. Пока пусто, аналитика не загружается совсем. */
   gaId: "G-CZS5M3C1BE",
   /** Коды подтверждения сайта из Google Search Console, Яндекс Вебмастера и Bing Webmaster Tools */
-  verify: { google: "", yandex: "", bing: "" },
+  verify: { google: "hmpylq47WyAUzevmiT5zAXToiodk7FD6EtsSjkBz4IM", yandex: "", bing: "" },
 };

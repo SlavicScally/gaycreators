@@ -9,7 +9,7 @@ import Ribbon from "@/components/Ribbon";
 import { getText } from "@/lib/i18n";
 import { locales } from "@/lib/i18n/locales";
 import { site } from "@/lib/site";
-import { Csp, fonts } from "../shell";
+import { Csp, fonts, verification } from "../shell";
 
 export { viewport } from "../shell";
 
@@ -21,11 +21,7 @@ export const metadata: Metadata = {
   title: { default: site.name, template: "%s | GCN" },
   referrer: "no-referrer",
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  verification: {
-    google: site.verify.google || undefined,
-    yandex: site.verify.yandex || undefined,
-    other: site.verify.bing ? { "msvalidate.01": site.verify.bing } : undefined,
-  },
+  verification,
 };
 
 export default async function Layout({ children }: { children: React.ReactNode }) {

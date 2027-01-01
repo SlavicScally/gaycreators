@@ -1,4 +1,4 @@
-import type { Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
@@ -11,6 +11,13 @@ const display = Sofia_Sans_Extra_Condensed({ subsets: ["cyrillic", "latin"], var
 export const fonts = `${text.variable} ${display.variable}`;
 
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
+
+// Поисковики проверяют код и на стартовой странице, и на страницах с языком
+export const verification: Metadata["verification"] = {
+  google: site.verify.google || undefined,
+  yandex: site.verify.yandex || undefined,
+  other: site.verify.bing ? { "msvalidate.01": site.verify.bing } : undefined,
+};
 
 // Google пускаем, только если в настройках указан ID аналитики
 const ga = site.gaId ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
