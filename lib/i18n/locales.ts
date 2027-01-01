@@ -16,3 +16,5 @@ export const isLocale = (s: string): s is Locale => Object.hasOwn(LOCALES, s);
 
 /** Ключ в localStorage: язык, который человек выбрал сам */
 export const LANG_KEY = "lang";
+/** Откуда пришёл человек, попавший на стартовую страницу. Живёт до закрытия вкладки */
+export const FROM_KEY = "from";

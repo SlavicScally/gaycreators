@@ -1,40 +1,45 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 import { site } from "@/lib/site";
+import { start, track, view } from "@/lib/track";
 
 const KEY = "analytics";
 
 // Google Analytics включается только после согласия и никогда не видит текст заявки
-function load() {
-  const w = window as unknown as { dataLayer: unknown[] };
-  w.dataLayer = w.dataLayer || [];
-  function gtag(..._args: unknown[]) {
-    // gtag.js читает именно объект arguments
-    // eslint-disable-next-line prefer-rest-params
-    w.dataLayer.push(arguments);
-  }
-  gtag("js", new Date());
-  gtag("config", site.gaId, { allow_google_signals: false, allow_ad_personalization_signals: false });
-  const s = document.createElement("script");
-  s.async = true;
-  s.src = `https://www.googletagmanager.com/gtag/js?id=${site.gaId}`;
-  document.head.append(s);
-}
-
 export default function Analytics({ t }: { t: Dict["consent"] }) {
   const [ask, setAsk] = useState(false);
+  const path = usePathname();
+
   useEffect(() => {
     if (!site.gaId) return;
     const saved = localStorage.getItem(KEY);
-    if (saved === "yes") load();
+    if (saved === "yes") start();
     else if (!saved) setAsk(true);
   }, []);
+  useEffect(() => view(path), [path]);
+
+  // Переходы в Telegram: отправка заявки считается отдельно от остальных ссылок
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = e.target instanceof Element && e.target.closest("a");
+      if (!link || !link.href.startsWith(site.channel)) return;
+      if (link.matches(".btn--send")) return track("generate_lead");
+      track("telegram_open", {
+        place: link.closest("header") ? "header" : link.closest("footer") ? "footer" : "page",
+        target: link.href === site.direct ? "direct" : "channel",
+      });
+    };
+    addEventListener("click", onClick);
+    return () => removeEventListener("click", onClick);
+  }, []);
+
   if (!ask) return null;
   const answer = (yes: boolean) => {
     localStorage.setItem(KEY, yes ? "yes" : "no");
-    if (yes) load();
+    if (yes) { start(); view(path); }
     setAsk(false);
   };
   return (

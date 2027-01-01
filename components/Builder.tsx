@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 import type { Locale } from "@/lib/i18n/locales";
 import { site } from "@/lib/site";
+import { track } from "@/lib/track";
 import Heart from "./Heart";
 
 type StepId = "age" | "role" | "closed" | "invite" | "proof" | "links" | "letter";
@@ -78,6 +79,7 @@ export default function Builder({ lang, t, protection }: { lang: Locale; t: Text
     setStop(null);
     setSent("");
     if (to === "letter") setPledge(false);
+    if (!backwards) track("apply_step", { step: to });
     setAt(to);
   };
   const next = () => { tap(); go(steps[index + 1]); };
@@ -87,7 +89,13 @@ export default function Builder({ lang, t, protection }: { lang: Locale; t: Text
     setPicked({ ...picked, [at]: o.id });
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
-      if (o.stop) { setBack(false); setStop(o.stop); return; }
+      if (o.stop) {
+        setBack(false);
+        setStop(o.stop);
+        // Возраст в статистику не отправляем
+        if (o.stop !== "young") track("apply_stop", { step: at });
+        return;
+      }
       tap();
       go(at === "invite" ? (o.id === "yes" ? "links" : "proof") : steps[index + 1]);
     }, 260);
@@ -166,7 +174,7 @@ export default function Builder({ lang, t, protection }: { lang: Locale; t: Text
             {chips(allProofs, proofs, setProofs)}
             <div className="quiz__nav">
               <button type="button" className="btn" disabled={!proofs.length} onClick={next}>{t.next}</button>
-              <button type="button" className="back" onClick={() => { setProofs([]); setBack(false); setStop("noProof"); }}>{t.noAccount}</button>
+              <button type="button" className="back" onClick={() => { setProofs([]); setBack(false); setStop("noProof"); track("apply_stop", { step: at }); }}>{t.noAccount}</button>
             </div>
           </>}
 

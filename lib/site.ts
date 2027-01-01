@@ -7,7 +7,7 @@ export const site = {
   /** Личные сообщения канала: сюда уходят заявки */
   direct: "https://t.me/GayCreators?direct",
   /** ID Google Analytics вида G-XXXXXXX. Пока пусто, аналитика не загружается совсем. */
-  gaId: "",
+  gaId: "G-CZS5M3C1BE",
   /** Коды подтверждения сайта из Google Search Console, Яндекс Вебмастера и Bing Webmaster Tools */
   verify: { google: "", yandex: "", bing: "" },
 };

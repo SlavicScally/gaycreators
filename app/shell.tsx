@@ -13,7 +13,7 @@ export const fonts = `${text.variable} ${display.variable}`;
 export const viewport: Viewport = { themeColor: "#000000", colorScheme: "dark" };
 
 // Google пускаем, только если в настройках указан ID аналитики
-const ga = site.gaId ? " https://*.googletagmanager.com https://*.google-analytics.com" : "";
+const ga = site.gaId ? " https://*.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com" : "";
 const CSP = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${ga}`,

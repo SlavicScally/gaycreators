@@ -1,4 +1,4 @@
-import { LANG_KEY, locales, type Locale } from "./locales";
+import { FROM_KEY, LANG_KEY, locales, type Locale } from "./locales";
 
 // Сервера у сайта нет, поэтому язык выбирает сам браузер. IP-адрес никуда не отправляем:
 // страну подсказывает часовой пояс устройства.
@@ -30,6 +30,7 @@ function pick(){
 /** Стартовая страница: сразу уводит на нужный язык, сохраняя метки и якорь */
 export const REDIRECT = `(function(){${PICK}
 document.documentElement.style.visibility="hidden";
+try{if(document.referrer)sessionStorage.setItem(${JSON.stringify(FROM_KEY)},new URL(document.referrer).origin+"/")}catch(e){}
 location.replace("/"+pick()+"/"+location.search+location.hash);
 })()`;
 
