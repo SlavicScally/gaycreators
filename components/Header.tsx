@@ -22,12 +22,16 @@ export default async function Header() {
         sos={{ href: `/${lang}/protection/`, label: t.nav.sos }}
         scam={{ href: `/${lang}${SCAM_PATH}`, label: t.scam.button }}
         items={[
+          { href: `/${lang}/protection/`, label: t.nav.protection },
           { href: `/${lang}/#about`, label: t.nav.about },
           { href: `/${lang}/#join`, label: t.nav.join },
           { href: `/${lang}/manifest/`, label: t.nav.position },
         ]}
-        program={{ href: URLS.protect, label: t.builder.program }}
-        channel={{ href: site.channel, label: t.nav.channel }}
+        links={[
+          { href: URLS.protect, label: t.builder.program },
+          { href: site.channel, label: t.nav.telegram },
+          { href: site.direct, label: t.nav.write },
+        ]}
       />
     </header>
   );

@@ -29,74 +29,80 @@ const Seal = () => (
   </svg>
 );
 
-/** Правовой статус объединения. Шапка со столбцом «§» — так оформляют судебные документы в Техасе */
+/** Правовой статус объединения. Слева — кто мы и о чём раздел, справа — реквизиты, статьи и органы */
 export default async function Legal() {
   const { t: { org } } = await getText();
   return (
     <section className="legal" aria-labelledby="legal">
-      <div className="legal__caption">
-        <div className="legal__party">
+      <div className="legal__row">
+        <div className="legal__side">
+          <Seal />
           <h2 id="legal">{org.title}</h2>
           <p>{org.form[1]}</p>
           <p className="legal__flags"><Usa /><Texas /><Pride /></p>
         </div>
-        <div className="legal__marks" aria-hidden="true">{"§ ".repeat(24)}</div>
-        <dl>
-          <div><dt>{org.country[0]}</dt><dd className="legal__place"><Usa />{org.country[1]}</dd></div>
-          <div><dt>{org.state[0]}</dt><dd className="legal__place"><Texas />{org.state[1]}</dd></div>
-          <div>
-            <dt>{org.law[0]}</dt>
-            <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
-          </div>
-          <div>
-            <dt>{org.dmca[0]}</dt>
-            <dd>{org.dmca[1]}<a href={LAW.dmca.url} target="_blank" rel="noreferrer noopener" lang="en">17 U.S.C. § 512</a></dd>
-          </div>
-          <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
-          <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
-        </dl>
-      </div>
-      <div className="legal__body">
-        <Seal />
         <div>
-          {org.sections.map(({ title, items }, i) => (
-            <details key={title} open={i === 0}>
-              <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
-              {items.map((text, n) => (
-                <Fragment key={text}>
-                  <p><span>{i + 1}.{n + 1}</span>{text}</p>
-                  {i === 6 && n === 1 && (
-                    <ul className="legal__list">
-                      {FORMS.map(([lang, form, norm], k) => (
-                        <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
-                      ))}
-                    </ul>
-                  )}
-                  {i === 6 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
-                </Fragment>
-              ))}
-            </details>
-          ))}
+          <dl>
+            <div><dt>{org.country[0]}</dt><dd className="legal__place"><Usa />{org.country[1]}</dd></div>
+            <div><dt>{org.state[0]}</dt><dd className="legal__place"><Texas />{org.state[1]}</dd></div>
+            <div>
+              <dt>{org.law[0]}</dt>
+              <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
+            </div>
+            <div>
+              <dt>{org.dmca[0]}</dt>
+              <dd>{org.dmca[1]}<a href={LAW.dmca.url} target="_blank" rel="noreferrer noopener" lang="en">17 U.S.C. § 512</a></dd>
+            </div>
+            <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
+            <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
+          </dl>
+          <div className="legal__body">
+            {org.sections.map(({ title, items }, i) => (
+              <details key={title} open={i === 0}>
+                <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
+                {items.map((text, n) => (
+                  <Fragment key={text}>
+                    <p><span>{i + 1}.{n + 1}</span>{text}</p>
+                    {i === 6 && n === 1 && (
+                      <ul className="legal__list">
+                        {FORMS.map(([lang, form, norm], k) => (
+                          <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
+                        ))}
+                      </ul>
+                    )}
+                    {i === 6 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                  </Fragment>
+                ))}
+              </details>
+            ))}
+          </div>
         </div>
       </div>
-      {/* Знаки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
-      <div className="legal__offices">
-        <div className="legal__freedom">
+      <div className="legal__row">
+        <div className="legal__side">
           <h3>{org.authorities}</h3>
           <p>{org.association}<Ref to={["firstAmendment", "naacp"]} /></p>
         </div>
-        {org.offices.map(([name, text], i) => {
-          const [official, url, laws, emblem] = AUTHORITIES[i];
-          return (
-            <article key={name}>
-              <img src={`/emblem-${emblem}.svg`} alt="" loading="lazy" />
-              <h4>{name}</h4>
-              {name !== official && <p lang="en">{official}</p>}
-              <p>{text}<Ref to={laws} /></p>
-              <a href={url} target="_blank" rel="noreferrer noopener">{url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
-            </article>
-          );
-        })}
+        {/* Иконки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
+        <div className="legal__offices">
+          {org.offices.map(([name, text], i) => {
+            const [official, url, laws, icon] = AUTHORITIES[i];
+            return (
+              <article key={name}>
+                <img src={`/icon-${icon}.svg`} alt="" loading="lazy" />
+                <div>
+                  <h4>{name}</h4>
+                  {name !== official && <p lang="en">{official}</p>}
+                </div>
+                <div>
+                  <p>{text}</p>
+                  <Ref to={laws} />
+                  <a href={url} target="_blank" rel="noreferrer noopener">{url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </div>
       <div className="legal__rights">
         <p>© {site.name}. {org.rights}.</p>

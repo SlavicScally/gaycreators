@@ -108,8 +108,8 @@ export const FORMS = [
   ["nl", "Informele vereniging", "Burgerlijk Wetboek, art. 2:26, 2:30"],
 ];
 
-/** Органы США и Техаса, которые защищают НКО, объединения и гражданское общество: официальное имя, сайт, нормы, знак public/emblem-*.svg. Названия на языке читателя лежат в словарях, org.offices */
-export const AUTHORITIES: [name: string, url: string, laws: LawKey[], emblem: string][] = [
+/** Органы США и Техаса, которые защищают НКО, объединения и гражданское общество: официальное имя, сайт, нормы, иконка public/icon-*.svg. Названия на языке читателя лежат в словарях, org.offices */
+export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: string][] = [
   ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov", ["texasCharity"], "texas"],
   ["U.S. Department of Justice, Civil Rights Division", "https://www.justice.gov/crt", ["usRights"], "justice"],
   [
