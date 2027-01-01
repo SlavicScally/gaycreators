@@ -11,7 +11,7 @@ const OG: Record<Locale, string> = {
 
 export const translations = (path: string) => ({
   ...Object.fromEntries(locales.map((l) => [l, `${SITE}/${l}${path}`])),
-  "x-default": path === "/" ? `${SITE}/` : `${SITE}/en${path}`,
+  "x-default": `${SITE}/en${path}`,
 });
 
 /** Обложка ссылки в мессенджерах и соцсетях. Исходник: design/cover.html. При замене картинки меняй имя файла, иначе мессенджеры покажут старую из кэша */

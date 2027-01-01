@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { REDIRECT } from "@/lib/i18n/detect";
 import en from "@/lib/i18n/en";
-import { pageMeta, SITE, translations } from "@/lib/seo";
+import { pageMeta, SITE } from "@/lib/seo";
 import { Csp, fonts, verification } from "../shell";
 
 export { viewport } from "../shell";
@@ -15,7 +15,8 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   referrer: "no-referrer",
   verification,
-  alternates: { canonical: `${SITE}/`, languages: translations("/") },
+  // Заголовок и описание те же, что у /en/. Без этого Google считает копией /en/ и не берёт её в поиск
+  alternates: { canonical: `${SITE}/en/` },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
