@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Подписи для почты Gay Creator Network</title>
+<style>
+  body { margin: 0 auto; max-width: 780px; padding: 40px 20px 80px; background: #ecebf1; color: #17131f; font: 16px/1.5 system-ui, sans-serif; }
+  h1 { font-size: 30px; line-height: 1.15; margin: 0 0 28px; }
+  section { margin-bottom: 36px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+  h2 { font-size: 16px; margin: 0; flex: 1 1 240px; }
+  button { font: inherit; font-size: 14px; padding: 8px 14px; border: 1px solid #17131f; border-radius: 6px; background: none; color: inherit; cursor: pointer; }
+  button:first-of-type { background: #17131f; color: #fff; }
+  button:focus-visible { outline: 3px solid #8a12ff; outline-offset: 2px; }
+  .mail { background: #fff; padding: 28px; border-radius: 8px; overflow-x: auto; }
+</style>
+<h1>Подписи для почты</h1>
+<main></main>
+<script>
+const ORG = "Gay Creator Network";
+const FORM = "Independent International Nonprofit Association";
+const LAW = "Governed by Chapter 252, Texas Business Organizations Code";
+const PLACE = "Texas, United States of America";
+const SITE = "gaycreators.org";
+
+const list = [
+  {
+    box: "chair", name: "Office of the Chair", role: "Chair of the Governing Council",
+    note: ["Confidentiality notice", "This message and its attachments are confidential and intended only for the addressee. They may contain information on the governance and internal decisions of the Association. Do not forward, quote or publish them without the written consent of the Chair. If you received this message in error, notify us by reply and delete all copies. Nothing in this message waives any right of the Association or its members."],
+  },
+  {
+    box: "compliance", name: "Compliance Office", role: "Compliance Officer",
+    extra: "Authorized DMCA agent for members and contractual partners<br>under 17 U.S.C. § 512(c)(3)",
+    note: ["Confidentiality notice", "This message and its attachments are confidential and intended only for the addressee. They may contain personal data, evidence or details of an ongoing review. If you received this message in error, notify us by reply and delete all copies. Unauthorized use, copying or disclosure is prohibited. All rights of the Association and its members are reserved."],
+  },
+  {
+    box: "contact", name: "General Inquiries", role: "Communications Coordinator", telegram: true,
+    note: ["Confidentiality notice", "This message and its attachments are intended only for the addressee and may contain confidential information. If you received this message in error, notify us by reply and delete all copies. Please do not share or publish it without our written consent."],
+  },
+  {
+    box: "dmca", name: "DMCA Takedown Notices", role: "DMCA Agent",
+    extra: "Authorized agent for members and contractual partners<br>under 17 U.S.C. § 512(c)(3)",
+    note: ["Confidentiality and reservation of rights", "This message and its attachments are intended only for the addressee and its designated copyright agent. They may be used and shared only as needed to process the notice. Personal data of rights holders is confidential and may not be published. If you received this message in error, notify us by reply and delete all copies. Nothing in this message waives any right, claim or remedy of the rights holder or the Association, all of which are expressly reserved."],
+  },
+  {
+    box: "founder", name: "Slavic", role: "Founder", telegram: true,
+    note: ["Confidentiality notice", "This is private correspondence intended only for the addressee. Please do not forward, quote or publish it without my written consent. If you received this message in error, notify me by reply and delete all copies."],
+  },
+  {
+    box: "legal", name: "Government & Law Enforcement Requests", role: "Legal Affairs Officer",
+    extra: "Acts in its own name and on behalf of its members under § 252.007",
+    note: ["Confidentiality and reservation of rights", "This message and its attachments are confidential and intended only for the addressee in an official capacity. If you received this message in error, notify us by reply and delete all copies. Nothing in this message waives any right, privilege, immunity or defense of the Association or its members, consents to jurisdiction, or constitutes acceptance of service of process. Membership information is confidential and protected by the freedom of association under the First Amendment to the U.S. Constitution (NAACP v. Alabama, 357 U.S. 449 (1958))."],
+  },
+  {
+    box: "members", name: "Members Office", role: "Membership Coordinator", telegram: true,
+    note: ["Member confidentiality", "This message may contain personal data and membership information. It is intended only for the addressee. Do not forward it, take screenshots or disclose anyone’s identity or membership. If you received this message in error, notify us by reply and delete all copies. We never ask for your passwords or bank card details."],
+  },
+  {
+    box: "partnerships", name: "Partnerships", role: "Partnerships Manager",
+    note: ["Confidentiality notice", "This message and its attachments are intended only for the addressee and may contain confidential business information, including proposals and terms. Do not disclose them to third parties without our written consent. If you received this message in error, notify us by reply and delete all copies. This message is not a binding offer. Obligations arise only from a written agreement confirmed by both parties."],
+  },
+  {
+    box: "press", name: "Press Office", role: "Press Officer", telegram: true,
+    note: ["Media notice", `Statements marked “For publication” may be quoted with attribution to ${ORG}. All other content, including background information and contact details, is confidential and may not be published without our written consent. We do not disclose the identities of members or sources. If you received this message in error, notify us by reply and delete all copies.`],
+  },
+];
+
+const esc = (s) => s.replace(/&/g, "&amp;");
+const F = "font-family:Arial,Helvetica,sans-serif;";
+const A = "color:#7a1fe0;text-decoration:none;";
+
+const flag = (file, alt) => `<img src="https://${SITE}/mail/${file}.png" width="22" height="15" alt="${alt}" style="display:inline-block;width:22px;height:15px;border:0;vertical-align:-2px;">`;
+
+// Таблицы и стили внутри тегов: почтовые программы вырезают всё остальное
+function html(s) {
+  const mail = `${s.box}@${SITE}`;
+  const dot = `<span style="color:#a79fb8;">&nbsp;&nbsp;|&nbsp;&nbsp;</span>`;
+  const links = [
+    `<a href="mailto:${mail}" style="${A}">${mail}</a>`,
+    `<a href="https://${SITE}" style="${A}">${SITE}</a>`,
+    s.telegram && `<a href="https://t.me/GayCreators" style="${A}">Telegram</a>`,
+  ].filter(Boolean).join(dot);
+  return `<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;max-width:600px;${F}">
+<tr>
+<td width="88" valign="top" style="width:88px;padding:0 18px 0 0;"><a href="https://${SITE}" style="${A}"><img src="https://${SITE}/logo.png" width="88" height="88" alt="${ORG}" style="display:block;width:88px;height:88px;border:0;border-radius:10px;font-size:13px;line-height:17px;font-weight:bold;color:#7a1fe0;"></a></td>
+<td valign="top" style="border-left:3px solid #d93ae6;padding:0 0 0 18px;${F}">
+<div style="font-size:18px;line-height:23px;font-weight:bold;color:#17131f;">${esc(s.name)}</div>
+<div style="font-size:14px;line-height:20px;color:#5d566b;">${s.role}</div>
+<div style="font-size:14px;line-height:20px;padding-top:8px;color:#17131f;"><b>${ORG}</b></div>
+<div style="font-size:13px;line-height:19px;color:#5d566b;">${FORM}</div>
+<div style="font-size:13px;line-height:19px;color:#5d566b;">${LAW}</div>${s.extra ? `
+<div style="font-size:13px;line-height:19px;color:#5d566b;">${s.extra}</div>` : ""}
+<div style="font-size:13px;line-height:20px;padding-top:8px;color:#17131f;">${flag("usa", "USA")}&nbsp;${flag("texas", "Texas")}&nbsp;&nbsp;${PLACE}</div>
+<div style="font-size:13px;line-height:20px;padding-top:4px;">${links}</div>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding:16px 0 0;font-size:11px;line-height:16px;color:#6f687c;${F}"><b>${s.note[0]}.</b> ${s.note[1]}</td>
+</tr>
+</table>`;
+}
+
+const text = (s) => [
+  "-- ", s.name, s.role, "", ORG, FORM, LAW, s.extra?.replace("<br>", " "), PLACE, "",
+  `Email: ${s.box}@${SITE}`, `Website: https://${SITE}`, s.telegram && "Telegram: https://t.me/GayCreators", "",
+  `${s.note[0].toUpperCase()}. ${s.note[1]}`,
+].filter((l) => l !== undefined && l !== false).join("\n");
+
+function copy(button, plain, rich) {
+  const put = (e) => {
+    e.preventDefault();
+    e.clipboardData.setData("text/plain", plain);
+    if (rich) e.clipboardData.setData("text/html", rich);
+  };
+  document.addEventListener("copy", put, { once: true });
+  const ok = document.execCommand("copy");
+  document.removeEventListener("copy", put);
+  const label = button.dataset.label ??= button.textContent;
+  button.textContent = ok ? "Скопировано" : "Не удалось скопировать";
+  setTimeout(() => (button.textContent = label), 1600);
+}
+
+// На этой странице картинки берутся из папки public, в скопированной подписи — с сайта
+for (const s of list) {
+  const el = document.createElement("section");
+  el.innerHTML = `<header><h2>${s.box}@${SITE}</h2><button>Копировать подпись</button><button>HTML-код</button><button>Простой текст</button></header><div class="mail">${html(s).replaceAll(`src="https://${SITE}/`, 'src="../../public/')}</div>`;
+  const [a, b, c] = el.querySelectorAll("button");
+  a.onclick = () => copy(a, text(s), html(s));
+  b.onclick = () => copy(b, html(s));
+  c.onclick = () => copy(c, text(s));
+  document.querySelector("main").append(el);
+}
+</script>
+</html>
