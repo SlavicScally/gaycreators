@@ -707,11 +707,53 @@ const pt: Dict = {
   org: {
     title: "Status jurídico",
     sections: [
-      ["A associação", "A Gay Creator Network é uma associação internacional independente sem fins lucrativos (Independent International Unincorporated Nonprofit Association): uma união voluntária de pessoas físicas, não constituída como sociedade, criada por consentimento mútuo dos membros para um objetivo comum não lucrativo, ligado à proteção dos direitos e interesses legítimos dos membros, à defesa coletiva de causas e ao combate à discriminação e às restrições ilícitas da atividade profissional e pública."],
-      ["Base jurídica", "O modelo jurídico e organizacional da associação baseia-se no Capítulo 252 do Código de Organizações do Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations). Em particular, o § 252.007 prevê o direito da associação de participar em nome próprio de processos judiciais, administrativos e outros procedimentos públicos, incluindo a apresentação de pretensões no interesse dos membros."],
-      ["Princípios", "A associação atua exclusivamente para fins não lucrativos, não distribui lucros entre os membros, não cobra contribuições obrigatórias e não exige que os membros lhe transfiram seus direitos patrimoniais exclusivos sobre os resultados de sua atividade intelectual. A adesão é voluntária e baseia-se nos princípios de igualdade, autonomia organizacional, autogestão interna, devido processo em questões disciplinares e direito de recorrer das decisões tomadas."],
-      ["Áreas de atuação", "As principais atividades são a defesa coletiva dos interesses legítimos dos membros, a elaboração de petições e declarações, a interlocução com autoridades públicas, organizações internacionais, associações profissionais e entidades privadas, a documentação de supostas violações de direitos e a coordenação de iniciativas de defesa dos direitos humanos."],
-      ["Direito aplicável", "O regime jurídico da associação é determinado pelas disposições aplicáveis da legislação do estado do Texas, nos limites de sua aplicabilidade jurídica; quando a associação atua no território de outros Estados, são consideradas as respectivas normas nacionais e as obrigações internacionais desses Estados."],
+      {
+        title: "Status",
+        items: [
+          "A Gay Creator Network (doravante, “Associação”) é uma associação internacional independente sem fins lucrativos (Independent International Unincorporated Nonprofit Association, UNA).",
+          "A Associação é uma união voluntária de pessoas físicas, não constituída como sociedade, criada por consentimento mútuo dos membros.",
+          "A Associação tem por finalidade a proteção dos direitos e interesses legítimos de seus membros, a defesa coletiva de causas e o combate à discriminação e às restrições ilícitas da atividade profissional e pública.",
+        ],
+      },
+      {
+        title: "Base jurídica",
+        items: [
+          "O modelo jurídico e organizacional da Associação baseia-se no Capítulo 252 do Código de Organizações do Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
+          "Nos termos do § 252.007(a), a Associação pode, em nome próprio, instaurar processos judiciais, administrativos e outros procedimentos públicos, neles intervir, participar e exercer sua defesa.",
+          "A Associação pode apresentar pretensões em nome próprio no interesse de seus membros, observadas as condições previstas no § 252.007(b).",
+        ],
+      },
+      {
+        title: "Caráter não lucrativo",
+        items: [
+          "A Associação atua exclusivamente para fins não lucrativos. Não há distribuição de lucros entre os membros.",
+          "Não são cobradas contribuições obrigatórias.",
+          "A condição de membro não implica a transferência à Associação dos direitos patrimoniais exclusivos dos membros sobre os resultados de sua atividade intelectual.",
+        ],
+      },
+      {
+        title: "Adesão",
+        items: [
+          "A adesão à Associação é voluntária.",
+          "A adesão fundamenta-se nos princípios de igualdade, autonomia organizacional e autogestão interna.",
+          "As questões disciplinares são apreciadas com observância do devido processo. Cabe recurso das decisões tomadas.",
+        ],
+      },
+      {
+        title: "Objeto da atividade",
+        items: [
+          "Defesa coletiva dos interesses legítimos dos membros e elaboração de petições e declarações.",
+          "Interlocução com autoridades públicas, organizações internacionais, associações profissionais e entidades privadas.",
+          "Documentação de supostas violações de direitos e coordenação de iniciativas de defesa dos direitos humanos.",
+        ],
+      },
+      {
+        title: "Direito aplicável",
+        items: [
+          "O regime jurídico da Associação é regido pela legislação do estado do Texas, nos limites de sua aplicabilidade jurídica.",
+          "Quando a Associação atua no território de outros Estados, são consideradas as normas nacionais e as obrigações internacionais desses Estados.",
+        ],
+      },
     ],
     form: ["Forma", "Associação internacional independente sem fins lucrativos (UNA)"],
     place: ["Jurisdição", "Estado do Texas, EUA"],

@@ -707,11 +707,53 @@ const en: Dict = {
   org: {
     title: "Legal status",
     sections: [
-      ["The association", "Gay Creator Network is an Independent International Unincorporated Nonprofit Association: a voluntary unincorporated association of individuals, established by the mutual consent of its members for a common nonprofit purpose, namely protecting the rights and legitimate interests of its members, collective advocacy, and countering discrimination and unlawful restrictions on professional and public activity."],
-      ["Legal basis", "The association’s legal and organizational model is based on Chapter 252 of the Texas Business Organizations Code (Unincorporated Nonprofit Associations). In particular, § 252.007 provides for the right of an association to participate in its own name in judicial, administrative and other governmental proceedings, including asserting claims on behalf of its members."],
-      ["Principles", "The association operates exclusively for nonprofit purposes, does not distribute profits among its members, does not charge mandatory membership dues and does not require members to transfer to it their exclusive economic rights in the results of their intellectual work. Membership is voluntary and based on the principles of equality, organizational autonomy, internal self-governance, due process in disciplinary matters and the right to appeal decisions."],
-      ["Areas of activity", "The association’s main activities are the collective protection of members’ legitimate interests, the preparation of petitions and statements, engagement with public authorities, international organizations, professional associations and private entities, the documentation of alleged rights violations and the coordination of human rights initiatives."],
-      ["Applicable law", "The legal regime of the association is determined by the applicable provisions of Texas law to the extent of their legal applicability; when the association operates in the territory of other states, the relevant national rules and international obligations of those states are taken into account."],
+      {
+        title: "Status",
+        items: [
+          "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA).",
+          "The Association is a voluntary unincorporated association of individuals, established by the mutual consent of its members.",
+          "The purpose of the Association is to protect the rights and legitimate interests of its members, to conduct collective advocacy, and to counter discrimination and unlawful restrictions on professional and public activity.",
+        ],
+      },
+      {
+        title: "Legal basis",
+        items: [
+          "The legal and organizational model of the Association is based on Chapter 252 of the Texas Business Organizations Code (Unincorporated Nonprofit Associations).",
+          "Pursuant to § 252.007(a), the Association may, in its own name, institute, defend, intervene in and participate in judicial, administrative and other governmental proceedings.",
+          "The Association may assert claims in its own name on behalf of its members, subject to the conditions set out in § 252.007(b).",
+        ],
+      },
+      {
+        title: "Nonprofit character",
+        items: [
+          "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members.",
+          "No mandatory membership dues are imposed.",
+          "Membership does not entail the transfer to the Association of members’ exclusive economic rights in the results of their intellectual activity.",
+        ],
+      },
+      {
+        title: "Membership",
+        items: [
+          "Membership in the Association is voluntary.",
+          "Membership is founded on the principles of equality, organizational autonomy and internal self-governance.",
+          "Disciplinary matters are subject to due process. Decisions may be appealed.",
+        ],
+      },
+      {
+        title: "Scope of activity",
+        items: [
+          "Collective protection of members’ legitimate interests and preparation of petitions and statements.",
+          "Engagement with public authorities, international organizations, professional associations and private entities.",
+          "Documentation of alleged rights violations and coordination of human rights initiatives.",
+        ],
+      },
+      {
+        title: "Governing law",
+        items: [
+          "The legal regime of the Association is governed by the laws of the State of Texas to the extent of their legal applicability.",
+          "Where the Association operates in the territory of other states, the national rules and international obligations of those states are taken into account.",
+        ],
+      },
     ],
     form: ["Form", "Independent international unincorporated nonprofit association (UNA)"],
     place: ["Jurisdiction", "State of Texas, USA"],

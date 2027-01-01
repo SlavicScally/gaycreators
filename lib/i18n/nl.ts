@@ -707,11 +707,53 @@ const nl: Dict = {
   org: {
     title: "Juridische status",
     sections: [
-      ["De vereniging", "Gay Creator Network is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association): een vrijwillig samenwerkingsverband van natuurlijke personen zonder oprichting als vennootschap, tot stand gekomen met wederzijdse instemming van de leden voor een gemeenschappelijk niet-commercieel doel: bescherming van de rechten en gerechtvaardigde belangen van de leden, collectieve belangenbehartiging en het tegengaan van discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten."],
-      ["Rechtsgrondslag", "Het juridische en organisatorische model van de vereniging is gebaseerd op hoofdstuk 252 van het Texaanse wetboek voor organisaties (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations). In het bijzonder voorziet § 252.007 in het recht van de vereniging om op eigen naam deel te nemen aan gerechtelijke, bestuurlijke en andere overheidsprocedures, waaronder het instellen van vorderingen in het belang van de leden."],
-      ["Beginselen", "De vereniging werkt uitsluitend voor niet-commerciële doeleinden, verdeelt geen winst onder de leden, heft geen verplichte contributie en verlangt niet dat leden hun exclusieve exploitatierechten op de resultaten van hun intellectuele werk aan haar overdragen. Het lidmaatschap is vrijwillig en berust op de beginselen van gelijkheid, organisatorische autonomie, intern zelfbestuur, een behoorlijke procedure in tuchtzaken en het recht om tegen genomen besluiten in beroep te gaan."],
-      ["Werkterreinen", "De belangrijkste activiteiten zijn de collectieve bescherming van de gerechtvaardigde belangen van de leden, het opstellen van verzoeken en verklaringen, contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen, het documenteren van vermeende rechtenschendingen en het coördineren van mensenrechteninitiatieven."],
-      ["Toepasselijk recht", "Het juridische regime van de vereniging wordt bepaald door de toepasselijke bepalingen van het recht van de staat Texas, binnen de grenzen van hun juridische toepasselijkheid; bij activiteiten op het grondgebied van andere staten wordt rekening gehouden met de desbetreffende nationale regels en de internationale verplichtingen van die staten."],
+      {
+        title: "Status",
+        items: [
+          "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA).",
+          "De Vereniging is een vrijwillig samenwerkingsverband van natuurlijke personen zonder oprichting als vennootschap, tot stand gekomen met wederzijdse instemming van de leden.",
+          "De Vereniging heeft tot doel de rechten en gerechtvaardigde belangen van haar leden te beschermen, collectieve belangen te behartigen en discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten tegen te gaan.",
+        ],
+      },
+      {
+        title: "Rechtsgrondslag",
+        items: [
+          "Het juridische en organisatorische model van de Vereniging is gebaseerd op hoofdstuk 252 van het Texaanse wetboek voor organisaties (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
+          "Op grond van § 252.007(a) kan de Vereniging op eigen naam gerechtelijke, bestuurlijke en andere overheidsprocedures instellen, daarin tussenkomen, daaraan deelnemen en daarin verweer voeren.",
+          "De Vereniging kan op eigen naam vorderingen instellen in het belang van haar leden, met inachtneming van de voorwaarden van § 252.007(b).",
+        ],
+      },
+      {
+        title: "Niet-commercieel karakter",
+        items: [
+          "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld.",
+          "Er wordt geen verplichte contributie geheven.",
+          "Het lidmaatschap houdt geen overdracht aan de Vereniging in van de exclusieve exploitatierechten van leden op de resultaten van hun intellectuele werk.",
+        ],
+      },
+      {
+        title: "Lidmaatschap",
+        items: [
+          "Het lidmaatschap van de Vereniging is vrijwillig.",
+          "Het lidmaatschap berust op de beginselen van gelijkheid, organisatorische autonomie en intern zelfbestuur.",
+          "Tuchtzaken worden volgens een behoorlijke procedure behandeld. Tegen genomen besluiten staat beroep open.",
+        ],
+      },
+      {
+        title: "Werkzaamheden",
+        items: [
+          "Collectieve bescherming van de gerechtvaardigde belangen van de leden en het opstellen van verzoeken en verklaringen.",
+          "Contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen.",
+          "Documentatie van vermeende rechtenschendingen en coördinatie van mensenrechteninitiatieven.",
+        ],
+      },
+      {
+        title: "Toepasselijk recht",
+        items: [
+          "Het juridische regime van de Vereniging wordt beheerst door het recht van de staat Texas, binnen de grenzen van de juridische toepasselijkheid daarvan.",
+          "Bij activiteiten op het grondgebied van andere staten wordt rekening gehouden met de nationale regels en de internationale verplichtingen van die staten.",
+        ],
+      },
     ],
     form: ["Rechtsvorm", "Onafhankelijke internationale vereniging zonder winstoogmerk (UNA)"],
     place: ["Jurisdictie", "Staat Texas, VS"],

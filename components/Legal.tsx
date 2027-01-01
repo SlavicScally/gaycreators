@@ -2,7 +2,6 @@ import { LAW } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
-const ICONS = ["🤝", "⚖️", "🕊️", "🛡️", "🌍"];
 const STAR = "M0-1 .225-.309H.951L.363.118.588.809 0 .382-.588.809-.363.118-.951-.309H-.225Z";
 
 // Флаги нарисованы: в Windows вместо эмодзи-флагов видны буквы «US», а у Техаса эмодзи нет
@@ -34,36 +33,34 @@ const Pride = () => (
   </svg>
 );
 
-/** Правовой статус объединения: слева текст, справа реквизиты */
+/** Правовой статус объединения: реквизиты строкой, под ними пронумерованные статьи */
 export default async function Legal() {
   const { t: { org } } = await getText();
   return (
     <section className="legal" aria-labelledby="legal">
-      <div className="legal__text">
+      <header>
         <h2 id="legal">{org.title}</h2>
-        {org.sections.map(([title, text], i) => (
+        <p className="legal__flags"><Usa /><Texas /><Pride /></p>
+      </header>
+      <dl>
+        <div><dt>{org.form[0]}</dt><dd>{org.form[1]}</dd></div>
+        <div><dt>{org.place[0]}</dt><dd>{org.place[1]}</dd></div>
+        <div>
+          <dt>{org.law[0]}</dt>
+          <dd>{org.law[1]}<a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
+        </div>
+        <div><dt>{org.coords}</dt><dd>31.0°&nbsp;N, 100.0°&nbsp;W</dd></div>
+        <div><dt>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
+      </dl>
+      <div className="legal__text">
+        {org.sections.map(({ title, items }, i) => (
           <article key={title}>
-            <span className="legal__icon" aria-hidden="true">{ICONS[i]}</span>
-            <h3>{title}</h3>
-            <p>{text}</p>
+            <h3><span>{i + 1}.</span> {title}</h3>
+            {items.map((text, n) => <p key={text}><span>{i + 1}.{n + 1}.</span> {text}</p>)}
           </article>
         ))}
       </div>
-      <div className="legal__card">
-        <p className="legal__flags"><Usa /><Texas /><Pride /></p>
-        <p className="legal__org">{site.name}</p>
-        <dl>
-          <div><dt><span aria-hidden="true">🏛️</span>{org.form[0]}</dt><dd>{org.form[1]}</dd></div>
-          <div><dt><span aria-hidden="true">⭐</span>{org.place[0]}</dt><dd>{org.place[1]}</dd></div>
-          <div>
-            <dt><span aria-hidden="true">📜</span>{org.law[0]}</dt>
-            <dd>{org.law[1]}<br /><a href={LAW.una.url} target="_blank" rel="noreferrer noopener" lang="en">{LAW.una.name}</a></dd>
-          </div>
-          <div><dt><span aria-hidden="true">📍</span>{org.coords}</dt><dd>31.0° N, 100.0° W</dd></div>
-          <div><dt><span aria-hidden="true">🌐</span>{org.site}</dt><dd><a href={site.url}>{new URL(site.url).host}</a></dd></div>
-        </dl>
-        <p className="legal__rights">© {site.name}. {org.rights}.</p>
-      </div>
+      <p className="legal__rights">© {site.name}. {org.rights}.</p>
     </section>
   );
 }
