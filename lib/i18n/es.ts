@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Escribe a las plataformas y a los emisores",
-  "Envía una queja a cada plataforma de intercambio, casa de cambio y emisor de la moneda por donde pasó el dinero. Explica que el monedero recibe ingresos de contenido íntimo publicado sin consentimiento y añade los hashes. Normalmente es la policía quien pide congelar el dinero, así que indica el número de denuncia. Añade también el monedero a la base pública Chainabuse.",
+  "Denuncia enseguida y en todas partes: ante cada plataforma de intercambio, casa de cambio y emisor de la moneda por donde pasó el dinero. Di que el monedero gana dinero con porno publicado sin consentimiento o con chantaje, y adjunta los hashes. Añade la dirección a todas las bases públicas: Chainabuse, Scam Alert, ScamSearch. Marca también en Etherscan las direcciones que empiezan por 0x.",
 ];
 const services = [
   "Escribe a los demás servicios del pirata",
@@ -369,7 +369,6 @@ const es: Dict = {
     links: {
       telegram: "Normas de Telegram",
       telegramDsa: "Formulario de Telegram para la UE",
-      watermark: "Cómo poner la marca",
       dmca: "Formulario de Digital Media Copyright Alliance",
       google: "Derechos de autor",
       googleIntimate: "Imágenes íntimas",
@@ -388,7 +387,10 @@ const es: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Instrucciones de Binance",
       tether: "Soporte de Tether",
-      chainabuse: "Base de datos Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Marcar en Etherscan",
       icann: "Búsqueda de ICANN",
       cloudflare: "Denunciar en Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const es: Dict = {
           trace,
           exchanges,
           services,
-          ["Encuentra el origen", "Compara la fecha de la filtración con la lista de quienes entraron poco antes. A partir de ahora, pon una marca invisible en tus grabaciones: demuestra que la autoría es tuya."],
-          ["Cierra el acceso", "Anula los enlaces de invitación antiguos, activa la entrada con aprobación y restringe la copia en los ajustes del canal. Eso impide reenviar y guardar, pero no grabar la pantalla con otro dispositivo."],
         ],
         warn: "Escribe tú directamente a las plataformas y servicios de esta guía. Antes de acudir a un organismo público, sobre todo en países como Rusia, consulta a un abogado: tendrás que identificarte como autor.",
       },

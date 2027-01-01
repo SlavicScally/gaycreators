@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Scrivi agli exchange e agli emittenti",
-  "Invia una segnalazione a ogni exchange, servizio di cambio ed emittente della moneta da cui sono passati i soldi. Spiega che il wallet riceve i proventi di contenuti intimi pubblicati senza consenso e allega gli hash. Di solito è la polizia a chiedere il blocco dei fondi, quindi indica il numero della denuncia. Aggiungi l’indirizzo anche al database pubblico Chainabuse.",
+  "Segnala subito e ovunque: a ogni exchange, servizio di cambio ed emittente della moneta da cui sono passati i soldi. Scrivi che il wallet guadagna con porno pubblicato senza consenso o con il ricatto e allega gli hash. Inserisci l’indirizzo in tutti i database pubblici: Chainabuse, Scam Alert, ScamSearch. Contrassegna anche su Etherscan gli indirizzi che iniziano con 0x.",
 ];
 const services = [
   "Scrivi agli altri servizi del pirata",
@@ -369,7 +369,6 @@ const it: Dict = {
     links: {
       telegram: "Regole di Telegram",
       telegramDsa: "Modulo Telegram per l’UE",
-      watermark: "Come aggiungere il marchio",
       dmca: "Modulo di Digital Media Copyright Alliance",
       google: "Diritto d’autore",
       googleIntimate: "Immagini intime",
@@ -388,7 +387,10 @@ const it: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Istruzioni di Binance",
       tether: "Assistenza Tether",
-      chainabuse: "Database Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Contrassegna su Etherscan",
       icann: "Ricerca ICANN",
       cloudflare: "Segnala a Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const it: Dict = {
           trace,
           exchanges,
           services,
-          ["Trova la fonte", "Confronta la data del leak con l’elenco di chi è entrato poco prima. In futuro inserisci un marchio invisibile nei video: dimostra che sono tuoi."],
-          ["Chiudi l’accesso", "Revoca i vecchi link di invito, attiva l’ingresso su approvazione e il divieto di copia nelle impostazioni del canale. Il divieto blocca inoltro e salvataggio, ma non le riprese dello schermo con un altro dispositivo."],
         ],
         warn: "Scrivi tu alle piattaforme e ai servizi di questa guida. Prima di rivolgerti a un ente pubblico, soprattutto in paesi come la Russia, parla con un avvocato: dovrai dichiararti autore.",
       },

@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Écris aux plateformes d’échange et aux émetteurs",
-  "Envoie un signalement à chaque plateforme, service d’échange et émetteur de la monnaie par où l’argent est passé. Explique que le portefeuille reçoit les revenus d’un contenu intime publié sans consentement et joins les hachages. C’est en général la police qui demande le gel des fonds : indique donc le numéro de ta plainte. Ajoute aussi l’adresse à la base publique Chainabuse.",
+  "Signale tout de suite et partout : à chaque plateforme, service d’échange et émetteur de la monnaie par où l’argent est passé. Écris que le portefeuille tire ses revenus de porno publié sans consentement ou de chantage, et joins les hachages. Ajoute l’adresse à toutes les bases publiques : Chainabuse, Scam Alert, ScamSearch. Marque aussi dans Etherscan les adresses en 0x.",
 ];
 const services = [
   "Écris aux autres services du pirate",
@@ -369,7 +369,6 @@ const fr: Dict = {
     links: {
       telegram: "Règles de Telegram",
       telegramDsa: "Formulaire Telegram pour l’UE",
-      watermark: "Comment ajouter la marque",
       dmca: "Formulaire de Digital Media Copyright Alliance",
       google: "Droit d’auteur",
       googleIntimate: "Images intimes",
@@ -388,7 +387,10 @@ const fr: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Mode d’emploi de Binance",
       tether: "Assistance Tether",
-      chainabuse: "Base Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Marquer dans Etherscan",
       icann: "Recherche ICANN",
       cloudflare: "Signaler à Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const fr: Dict = {
           trace,
           exchanges,
           services,
-          ["Trouve la source", "Compare la date de la fuite avec la liste des personnes arrivées peu avant. À l’avenir, ajoute une marque invisible à tes enregistrements : elle prouve que l’auteur, c’est toi."],
-          ["Ferme l’accès", "Révoque les anciens liens d’invitation, active l’entrée sur demande et interdis la copie dans les paramètres du canal. Cela bloque le transfert et l’enregistrement, mais pas le fait de filmer l’écran avec un autre appareil."],
         ],
         warn: "Écris toi-même aux plateformes et services de ce guide. Avant de saisir une autorité publique, surtout dans des pays comme la Russie, consulte un avocat : tu devras te déclarer comme auteur.",
       },

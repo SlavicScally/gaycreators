@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Schrijf beurzen en uitgevers",
-  "Stuur een melding naar elke beurs, wisseldienst en uitgever van de munt waar het geld langs ging. Leg uit dat de wallet inkomsten ontvangt uit intieme beelden zonder toestemming en voeg de hashes toe. Meestal vraagt de politie om bevriezing, dus vermeld je aangiftenummer. Zet het adres ook in de openbare database Chainabuse.",
+  "Meld het meteen en overal: bij elke beurs, wisseldienst en uitgever van de munt waar het geld langs ging. Schrijf dat de wallet verdient aan porno zonder toestemming of aan afpersing en voeg de hashes toe. Zet het adres in alle openbare databases: Chainabuse, Scam Alert, ScamSearch. Markeer adressen met 0x ook in Etherscan.",
 ];
 const services = [
   "Schrijf de andere diensten van de piraat",
@@ -369,7 +369,6 @@ const nl: Dict = {
     links: {
       telegram: "Regels van Telegram",
       telegramDsa: "Telegram-formulier voor de EU",
-      watermark: "Zo voeg je het merk toe",
       dmca: "Formulier van Digital Media Copyright Alliance",
       google: "Auteursrecht",
       googleIntimate: "Intieme beelden",
@@ -388,7 +387,10 @@ const nl: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Uitleg van Binance",
       tether: "Support van Tether",
-      chainabuse: "Database Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Markeren in Etherscan",
       icann: "Zoeken bij ICANN",
       cloudflare: "Melden bij Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const nl: Dict = {
           trace,
           exchanges,
           services,
-          ["Vind de bron", "Vergelijk de datum van het lek met de lijst van mensen die er kort daarvoor bij kwamen. Zet voortaan een onzichtbaar merk in je opnames: dat bewijst dat jij de maker bent."],
-          ["Sluit de toegang af", "Trek oude uitnodigingslinks in, zet toetreding op aanvraag aan en verbied kopiëren in de kanaalinstellingen. Dat blokkeert doorsturen en opslaan, maar niet het filmen van het scherm met een ander apparaat."],
         ],
         warn: "Bij de platforms en diensten uit deze gids klaag je zelf. Praat met een advocaat voordat je naar een overheidsinstantie stapt, vooral in landen als Rusland: je moet jezelf dan als maker bekendmaken.",
       },

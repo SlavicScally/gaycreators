@@ -8,7 +8,7 @@ import Letter, { type LetterId } from "./Letter";
 type Text = Dict["guide"];
 type LinkId = keyof Text["links"];
 
-const HREF: Record<Exclude<LinkId, "watermark" | "crimes" | "ngo">, string> = {
+const HREF: Record<Exclude<LinkId, "crimes" | "ngo">, string> = {
   telegram: URLS.telegram,
   telegramDsa: URLS.telegramDsa,
   dmca: URLS.dmca,
@@ -30,6 +30,9 @@ const HREF: Record<Exclude<LinkId, "watermark" | "crimes" | "ngo">, string> = {
   binance: URLS.binance,
   tether: URLS.tether,
   chainabuse: URLS.chainabuse,
+  scamAlert: URLS.scamAlert,
+  scamSearch: URLS.scamSearch,
+  etherscanFlag: URLS.etherscanFlag,
   icann: URLS.icann,
   cloudflare: URLS.cloudflare,
   rainbow: URLS.rainbow,
@@ -42,7 +45,7 @@ const HOTLINES: LinkId[] = ["pdc", "nmhh"];
 const POLICE: Extra = { links: ["crimes"] };
 const CRYPTO: Extra[] = [
   { links: ["tronscan", "etherscan", "metasleuth"] },
-  { links: ["binance", "tether", "chainabuse"], letter: "crypto" },
+  { links: ["binance", "tether", "chainabuse", "scamAlert", "scamSearch", "etherscanFlag"], letter: "crypto" },
 ];
 const MONEY: Extra[] = [
   { links: ["paypal", "visa", "mastercard"], letter: "payments" },
@@ -52,7 +55,7 @@ const MONEY: Extra[] = [
 const NGO: Extra = { links: ["rainbow", "accessNow", "ngo"], letter: "ngo" };
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY, { links: ["watermark"] }, {}],
+  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY],
   // Выложили на другом сайте
   [{}, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, { links: ["klgates"] }],
   // Дипфейк
@@ -83,8 +86,7 @@ export function Links({ to }: { to: [string, string][] }) {
 export default function Guide({ lang, t, active }: { lang: Locale; t: Text; active: number }) {
   const current = t.cases[active];
   const href = (id: LinkId) =>
-    id === "watermark" ? `/${lang}/protection/#prepare`
-    : id === "ngo" ? `/${lang}/protection/#ngo`
+    id === "ngo" ? `/${lang}/protection/#ngo`
     : id === "crimes" ? `/${lang}${casePath(active)}#crimes`
     : HREF[id];
   const { sample, copy, copied, manual } = t;

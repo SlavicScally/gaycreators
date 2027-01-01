@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Schreib an Börsen und Herausgeber",
-  "Schick eine Meldung an jede Börse, jeden Wechseldienst und jeden Herausgeber der Coins, über die das Geld lief. Erklär, dass die Wallet Einnahmen aus intimen Inhalten ohne Einwilligung erhält, und füg die Hashes an. Das Einfrieren beantragt meist die Polizei, gib also dein Aktenzeichen an. Trag die Adresse auch in die offene Datenbank Chainabuse ein.",
+  "Melde es sofort und überall: jeder Börse, jedem Wechseldienst und jedem Herausgeber der Coins, über die das Geld lief. Schreib, dass die Wallet an Porno ohne Einwilligung oder an Erpressung verdient, und füg die Hashes an. Trag die Adresse in alle offenen Datenbanken ein: Chainabuse, Scam Alert, ScamSearch. Adressen mit 0x markierst du auch in Etherscan.",
 ];
 const services = [
   "Schreib an die übrigen Dienste des Piraten",
@@ -369,7 +369,6 @@ const de: Dict = {
     links: {
       telegram: "Regeln von Telegram",
       telegramDsa: "Telegram-Formular für die EU",
-      watermark: "So setzt du die Markierung",
       dmca: "Formular der Digital Media Copyright Alliance",
       google: "Urheberrecht",
       googleIntimate: "Intime Bilder",
@@ -388,7 +387,10 @@ const de: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Anleitung von Binance",
       tether: "Support von Tether",
-      chainabuse: "Datenbank Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "In Etherscan markieren",
       icann: "ICANN-Suche",
       cloudflare: "Meldung an Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const de: Dict = {
           trace,
           exchanges,
           services,
-          ["Finde die Quelle", "Vergleich das Datum des Leaks mit der Liste derer, die kurz davor beigetreten sind. Setz künftig eine unsichtbare Markierung in deine Aufnahmen: Sie beweist, dass sie von dir stammen."],
-          ["Schließ den Zugang", "Widerruf alte Einladungslinks, aktiviere Beitrittsanfragen und den Kopierschutz in den Kanaleinstellungen. Das verhindert Weiterleiten und Speichern, aber nicht das Abfilmen des Bildschirms."],
         ],
         warn: "Bei den Plattformen und Diensten aus dieser Anleitung beschwerst du dich selbst. Bevor du damit zu einer Behörde gehst, vor allem in Ländern wie Russland, sprich mit einem Anwalt: Du musst dich dort als Urheber zu erkennen geben.",
       },

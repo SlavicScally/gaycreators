@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Write to exchanges and coin issuers",
-  "Send a report to every exchange, swap service and coin issuer the money passed through. Say that the wallet receives proceeds from intimate content published without consent, and add the hashes. It is usually the police who ask for a freeze, so include your report number. Add the wallet address to the public Chainabuse database too.",
+  "Report straight away and everywhere: to every exchange, swap service and coin issuer the money passed through. Say that the wallet earns from porn published without consent or from blackmail, and attach the hashes. Add the address to every public database: Chainabuse, Scam Alert, ScamSearch. Flag addresses starting with 0x in Etherscan too.",
 ];
 const services = [
   "Write to the pirate’s other services",
@@ -369,7 +369,6 @@ const en: Dict = {
     links: {
       telegram: "Telegram rules",
       telegramDsa: "Telegram form for the EU",
-      watermark: "How to add a mark",
       dmca: "Digital Media Copyright Alliance form",
       google: "Copyright",
       googleIntimate: "Intimate images",
@@ -388,7 +387,10 @@ const en: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Binance instructions",
       tether: "Tether support",
-      chainabuse: "Chainabuse database",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Flag in Etherscan",
       icann: "ICANN Lookup",
       cloudflare: "Report to Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const en: Dict = {
           trace,
           exchanges,
           services,
-          ["Find the source", "Compare the date of the leak with the list of people who joined shortly before it. From now on, put an invisible mark in your recordings: it proves you are the author."],
-          ["Close off access", "Revoke old invite links, turn on join requests and restrict saving content in the channel settings. This blocks forwarding and saving, but not filming the screen with another device."],
         ],
         warn: "Contact the platforms and services in this guide yourself. Before you take this to a government body, especially in countries like Russia, talk to a lawyer: you will have to name yourself as the creator.",
       },

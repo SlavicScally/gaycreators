@@ -18,7 +18,7 @@ const trace = [
 ];
 const exchanges = [
   "Escreva para corretoras e emissores",
-  "Envie uma denúncia a cada corretora, serviço de troca e emissor da moeda por onde o dinheiro passou. Explique que a carteira recebe dinheiro de conteúdo íntimo publicado sem consentimento e inclua os hashes. Em geral é a polícia que pede o bloqueio, então informe o número do registro. Adicione o endereço também à base pública Chainabuse.",
+  "Denuncie logo e em todo lugar: a cada corretora, serviço de troca e emissor da moeda por onde o dinheiro passou. Diga que a carteira ganha com pornô publicado sem consentimento ou com chantagem e anexe os hashes. Coloque o endereço em todas as bases públicas: Chainabuse, Scam Alert, ScamSearch. Marque também no Etherscan os endereços que começam com 0x.",
 ];
 const services = [
   "Escreva para os outros serviços do pirata",
@@ -369,7 +369,6 @@ const pt: Dict = {
     links: {
       telegram: "Regras do Telegram",
       telegramDsa: "Formulário do Telegram para a UE",
-      watermark: "Como colocar a marca",
       dmca: "Formulário da Digital Media Copyright Alliance",
       google: "Direitos autorais",
       googleIntimate: "Imagens íntimas",
@@ -388,7 +387,10 @@ const pt: Dict = {
       metasleuth: "MetaSleuth",
       binance: "Instruções da Binance",
       tether: "Suporte da Tether",
-      chainabuse: "Base Chainabuse",
+      chainabuse: "Chainabuse",
+      scamAlert: "Scam Alert",
+      scamSearch: "ScamSearch",
+      etherscanFlag: "Marcar no Etherscan",
       icann: "Busca da ICANN",
       cloudflare: "Denunciar à Cloudflare",
       rainbow: "Rainbow Railroad",
@@ -411,8 +413,6 @@ const pt: Dict = {
           trace,
           exchanges,
           services,
-          ["Encontre a origem", "Compare a data do vazamento com a lista de quem entrou pouco antes. Daqui para a frente, coloque uma marca invisível nas gravações: ela prova que a autoria é sua."],
-          ["Feche o acesso", "Revogue os links de convite antigos, ative a entrada por aprovação e a proteção contra cópia nas configurações do canal. Isso impede encaminhar e salvar, mas não filmar a tela com outro aparelho."],
         ],
         warn: "Escreva você mesmo às plataformas e aos serviços deste guia. Antes de procurar um órgão público, principalmente em países como a Rússia, fale com um advogado: será preciso se identificar como autor.",
       },
