@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import Guide from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
-import { CASES, casePath, LAWS } from "@/lib/cases";
+import { CASES, casePath, CRIME_LAWS, LAWS } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta, SITE } from "@/lib/seo";
 
@@ -31,6 +31,7 @@ export default async function Case({ params }: Props) {
   const { lang, t } = await getText();
   const { title, text } = t.seo.cases[i];
   const p = t.protection;
+  const { crime } = CASES[i];
   const url = `${SITE}/${lang}${casePath(i)}`;
   return (
     <>
@@ -55,6 +56,21 @@ export default async function Case({ params }: Props) {
       <section className="solid" id="guide">
         <Guide lang={lang} t={t.guide} active={i} />
       </section>
+
+      {crime && (
+        <section className="flood flood--magenta" id="crimes">
+          <div className="limits">
+            <h2>{t.crimes[crime].title}</h2>
+            <p className="lead">{t.crimes.lead}</p>
+            <ul>
+              {t.crimes[crime].items.map(([country, text], n) => (
+                <li key={country}><b>{country}</b>{text}<Ref to={CRIME_LAWS[crime][n]} /></li>
+              ))}
+            </ul>
+            <p>{t.crimes[crime].note}</p>
+          </div>
+        </section>
+      )}
 
       {CASES[i].law.length > 0 && (
         <section className="flood flood--ultra">

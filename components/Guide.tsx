@@ -8,7 +8,7 @@ import Letter, { type LetterId } from "./Letter";
 type Text = Dict["guide"];
 type LinkId = keyof Text["links"];
 
-const HREF: Record<Exclude<LinkId, "watermark">, string> = {
+const HREF: Record<Exclude<LinkId, "watermark" | "crimes" | "ngo">, string> = {
   telegram: URLS.telegram,
   telegramDsa: URLS.telegramDsa,
   dmca: URLS.dmca,
@@ -21,22 +21,46 @@ const HREF: Record<Exclude<LinkId, "watermark">, string> = {
   nmhh: URLS.nmhh,
   dsa: URLS.dsa,
   dsaBodies: URLS.dsaBodies,
+  paypal: URLS.paypal,
+  visa: URLS.visa,
+  mastercard: URLS.mastercard,
+  tronscan: URLS.tronscan,
+  etherscan: URLS.etherscan,
+  metasleuth: URLS.metasleuth,
+  binance: URLS.binance,
+  tether: URLS.tether,
+  chainabuse: URLS.chainabuse,
+  icann: URLS.icann,
+  cloudflare: URLS.cloudflare,
+  rainbow: URLS.rainbow,
+  accessNow: URLS.accessNow,
 };
 
 // Что приложить к шагам. Порядок ситуаций и шагов тот же, что в словарях, в разделе guide.cases
 type Extra = { links?: LinkId[]; letter?: LetterId };
 const HOTLINES: LinkId[] = ["pdc", "nmhh"];
+const POLICE: Extra = { links: ["crimes"] };
+const CRYPTO: Extra[] = [
+  { links: ["tronscan", "etherscan", "metasleuth"] },
+  { links: ["binance", "tether", "chainabuse"], letter: "crypto" },
+];
+const MONEY: Extra[] = [
+  { links: ["paypal", "visa", "mastercard"], letter: "payments" },
+  ...CRYPTO,
+  { links: ["icann", "cloudflare"], letter: "infrastructure" },
+];
+const NGO: Extra = { links: ["rainbow", "accessNow", "ngo"], letter: "ngo" };
 const PLAN: Extra[][] = [
   // Слили телеграм-канал
-  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, {}, { links: ["watermark"] }, {}],
+  [{}, {}, { links: ["telegram"], letter: "takedown" }, { links: ["telegramDsa"] }, { links: HOTLINES }, POLICE, {}, ...MONEY, { links: ["watermark"] }, {}],
   // Выложили на другом сайте
-  [{}, { links: ["dmca"], letter: "takedown" }, {}, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, { links: ["klgates"] }],
+  [{}, { links: ["dmca"], letter: "takedown" }, {}, ...MONEY, { links: ["google", "googleIntimate"] }, { links: HOTLINES }, POLICE, { links: ["klgates"] }],
   // Дипфейк
-  [{}, {}, {}, { links: ["ncii"] }, { links: ["googleIntimate"] }, { links: [...HOTLINES, "klgates"] }],
+  [{}, {}, {}, POLICE, { links: ["ncii"] }, { links: ["googleIntimate"] }, ...MONEY, { links: [...HOTLINES, "klgates"] }],
   // Шантаж
-  [{}, {}, {}, { links: ["ncii"] }, {}, { links: ["ic3"] }, {}],
+  [{}, {}, {}, { links: ["ncii"] }, {}, ...CRYPTO, { links: ["ic3"] }, POLICE, {}, NGO],
   // Раскрыли личность
-  [{}, {}, {}, { links: ["nmhh"] }, {}],
+  [{}, {}, {}, { links: ["nmhh"] }, NGO, {}],
   // Заблокировали аккаунт
   [{}, {}, {}, {}, { letter: "appeal" }, { letter: "payout" }, { links: ["dsa"] }, { links: ["dsaBodies"] }, {}],
 ];
@@ -46,9 +70,9 @@ export function Links({ to }: { to: [string, string][] }) {
     <div className="outs">
       {to.map(([label, url]) =>
         url.startsWith("/") ? (
-          <Link key={url} href={url}>{label}</Link>
+          <Link key={label} href={url}>{label}</Link>
         ) : (
-          <a key={url} href={url} target="_blank" rel="noreferrer noopener">{label}</a>
+          <a key={label} href={url} target="_blank" rel="noreferrer noopener">{label}</a>
         ),
       )}
     </div>
@@ -58,6 +82,11 @@ export function Links({ to }: { to: [string, string][] }) {
 /** Шаги одной ситуации и список остальных */
 export default function Guide({ lang, t, active }: { lang: Locale; t: Text; active: number }) {
   const current = t.cases[active];
+  const href = (id: LinkId) =>
+    id === "watermark" ? `/${lang}/protection/#prepare`
+    : id === "ngo" ? `/${lang}/protection/#ngo`
+    : id === "crimes" ? `/${lang}${casePath(active)}#crimes`
+    : HREF[id];
   const { sample, copy, copied, manual } = t;
   return (
     <div className="guide">
@@ -79,7 +108,7 @@ export default function Guide({ lang, t, active }: { lang: Locale; t: Text; acti
                 <div>
                   <h3>{title}</h3>
                   <p>{how}</p>
-                  {links && <Links to={links.map((id) => [t.links[id], id === "watermark" ? `/${lang}/protection/#prepare` : HREF[id]])} />}
+                  {links && <Links to={links.map((id) => [t.links[id], href(id)])} />}
                   {letter && <Letter id={letter} t={{ sample, copy, copied, manual }} />}
                 </div>
               </li>

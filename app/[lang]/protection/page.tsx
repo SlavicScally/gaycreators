@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Links } from "@/components/Guide";
 import JsonLd from "@/components/JsonLd";
+import Letter from "@/components/Letter";
 import Ref from "@/components/Ref";
 import { casePath, LAWS } from "@/lib/cases";
-import { HELP_URLS, URLS } from "@/lib/help";
+import { HELP_URLS, NGO_URLS, URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
 
@@ -15,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Protection() {
   const { lang, t } = await getText();
   const p = t.protection;
+  const { sample, copy, copied, manual } = t.guide;
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
@@ -72,6 +74,33 @@ export default async function Protection() {
               </div>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="solid" id="ngo">
+        <h2 className="wide">{t.ngo.title}</h2>
+        <div className="demands help">
+          {t.ngo.items.map((n, i) => (
+            <article key={n.name}>
+              <div>
+                <h3>{n.what}</h3>
+                <p className="help__name">{n.name}</p>
+              </div>
+              <div>
+                <p>{n.how}</p>
+                <p className="help__limit">{n.limit}</p>
+                <Links to={[[n.link, NGO_URLS[i]]]} />
+              </div>
+            </article>
+          ))}
+          <article>
+            <h3>{t.ngo.write[0]}</h3>
+            <div>
+              <p>{t.ngo.write[1]}</p>
+              <Letter id="ngo" t={{ sample, copy, copied, manual }} />
+              <p className="guide__warn">{t.ngo.warn}</p>
+            </div>
+          </article>
         </div>
       </section>
 

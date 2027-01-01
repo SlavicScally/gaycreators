@@ -206,6 +206,7 @@ main, .footer { position: relative; z-index: 1; }
 .help p + p { margin-top: 0.8rem; }
 .help .help__name { color: var(--mist); margin-top: 0.7rem; }
 .help .help__limit { color: var(--mist); font-size: 1em; }
+.help .guide__warn { margin-top: 1.5rem; font-size: 1em; }
 .guide__warn { background: var(--cyan); color: var(--black); padding: 1.5rem 4rem 1.6rem 1.5rem; font-weight: 600; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), calc(100% - 3rem) 100%, 0 100%); }
 
 .field label { display: block; font: 800 1.7rem / 1 var(--display), sans-serif; margin-bottom: 0.6rem; }

@@ -4,6 +4,30 @@ const save = [
   "Sichere die Beweise",
   "Mach Screenshots, auf denen die Adresse der Seite, das Datum und der Kontoname zu sehen sind. Kopiere die Links in eine eigene Datei. Tu das vor der Beschwerde: Danach kann die Seite gelöscht sein.",
 ];
+const police = [
+  "Erstatte Anzeige bei der Polizei",
+  "Sieh dir die Länderliste unten an. Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Nimm Links, Screenshots, Nachrichten und die Nummer des Paragrafen mit. Lass dir das Aktenzeichen geben: Banken und Kryptobörsen fragen danach.",
+];
+const money = [
+  "Schreib allen, über die das Geld läuft",
+  "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Schreib jedem einzelnen. Visa verlangt die Briefe, die du dem Piraten schon geschickt hast, und einen Screenshot der Bezahlseite, Mastercard mindestens drei solche Briefe. Schreib „intime Inhalte, ohne Einwilligung veröffentlicht“ und nicht nur „Porno“: Sonst trifft es Creators, die ihre eigenen Aufnahmen verkaufen.",
+];
+const trace = [
+  "Verfolge, wohin die Kryptowährung fließt",
+  "Kopier die Wallet-Adresse von der Bezahlseite oder aus der Nachricht, aber überweise nichts. Adressen mit T am Anfang suchst du in Tronscan, mit 0x in Etherscan. MetaSleuth zeichnet den Weg des Geldes und benennt Wallets bekannter Börsen. Notier Adressen, Beträge, Daten und Transaktions-Hashes.",
+];
+const exchanges = [
+  "Schreib an Börsen und Herausgeber",
+  "Schick eine Meldung an jede Börse, jeden Wechseldienst und jeden Herausgeber der Coins, über die das Geld lief. Erklär, dass die Wallet Einnahmen aus intimen Inhalten ohne Einwilligung erhält, und füg die Hashes an. Das Einfrieren beantragt meist die Polizei, gib also dein Aktenzeichen an. Trag die Adresse auch in die offene Datenbank Chainabuse ein.",
+];
+const services = [
+  "Schreib an die übrigen Dienste des Piraten",
+  "Die ICANN-Suche zeigt den Registrar der Domain und seine Adresse für Beschwerden. Schreib ihm, dem Hoster, dem Bot-Baukasten, dem Mailingdienst und dem App-Store. Der Bot-Baukasten steht oft in der Beschreibung des Bots. Den Bot selbst meldest du an abuse@telegram.org. Cloudflare leitet Meldungen an den Hoster und den Betreiber der Seite weiter. In den Kategorien General und Violent Threats and Harassment kannst du deinen Namen vor ihnen verbergen.",
+];
+const ngo = [
+  "Hol dir Hilfe bei einer NGO",
+  "Wirst du bedroht oder ist es zu Hause wegen deiner Orientierung gefährlich, wende dich an eine LGBTQIA+ Organisation. Rainbow Railroad hilft bei der Ausreise, Access Now schützt die Konten von Aktivisten und Bloggern. Für die erste Nachricht reicht ein Pseudonym.",
+];
 const openPage = "Eröffne einen privaten Telegram-Kanal oder eine Seite auf einer Adult-Plattform: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Komm zurück und stell deinen Antrag.";
 
@@ -242,6 +266,98 @@ const de: Dict = {
     },
   ],
 
+  crimes: {
+    lead: "Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Deine Staatsangehörigkeit spielt keine Rolle. Warte nicht: In Deutschland hast du für den Strafantrag meist drei Monate, in Italien sechs. Bestraft dein Land gleichgeschlechtliche Beziehungen oder Pornodrehs, sprich zuerst mit einem Anwalt.",
+    leak: {
+      title: "Wo ein Leak strafbar ist",
+      items: [
+        ["USA", "Bis zu zwei Jahre Haft. Für Aufnahmen, die du selbst zum Verkauf veröffentlicht hast, gilt das Gesetz nicht: Zeig sie als Piraterie an."],
+        ["Vereinigtes Königreich", "In England und Wales bis zu sechs Monate, bis zu zwei Jahre, wenn man dich demütigen oder einschüchtern wollte. Ausgenommen sind Aufnahmen, die schon mit deiner Einwilligung öffentlich zu sehen waren."],
+        ["Irland", "Bis zu ein Jahr Haft, bis zu sieben, wenn man dir schaden wollte."],
+        ["Kanada", "Haftstrafe. Die Polizei prüft, ob du erwarten konntest, dass die Aufnahme privat bleibt."],
+        ["Australien", "Bis zu sechs Jahre Haft. Das Gesetz gilt für echte Aufnahmen und für Deepfakes."],
+        ["Deutschland", "Bis zu zwei Jahre Haft für die Veröffentlichung ohne Erlaubnis. Bis zu fünf für den gewerbsmäßigen Handel mit fremden Aufnahmen."],
+        ["Frankreich", "Bis zu zwei Jahre Haft und 60.000 Euro Geldstrafe, auch wenn du der Aufnahme zugestimmt hast."],
+        ["Spanien", "Bis zu ein Jahr Haft oder Geldstrafe. Für Piraterie aus Gewinnstreben bis zu vier Jahre."],
+        ["Italien", "Ein bis sechs Jahre Haft und Geldstrafe. Das Gesetz meint Aufnahmen, die privat bleiben sollten."],
+        ["Niederlande", "Bis zu zwei Jahre Haft, wenn die Person wusste, dass dir die Veröffentlichung schaden kann."],
+        ["Portugal", "Bis zu fünf Jahre Haft für die Veröffentlichung im Internet ohne Einwilligung."],
+        ["Brasilien", "Vier bis zehn Jahre Haft für Veröffentlichung oder Verkauf ohne Einwilligung."],
+      ],
+      note: "Wurden Aufnahmen geleakt, die du im Abo verkauft hast, sieht die Polizei sie vielleicht nicht als privat an. Zeig dann auch den Diebstahl von Inhalten aus Gewinnstreben an. Bis zum 14. Juni 2027 müssen fast alle EU-Länder die Veröffentlichung intimer Aufnahmen ohne Einwilligung unter Strafe stellen.",
+    },
+    deepfake: {
+      title: "Wo ein Deepfake strafbar ist",
+      items: [
+        ["USA", "Bis zu zwei Jahre Haft für die Veröffentlichung einer Fälschung, die von einer echten Aufnahme nicht zu unterscheiden ist."],
+        ["Vereinigtes Königreich", "In England und Wales gilt das Gesetz auch für Bilder, die nur so aussehen, als wärst du zu sehen. Bis zu sechs Monate, bis zu zwei Jahre, wenn man dich demütigen oder einschüchtern wollte."],
+        ["Australien", "Bis zu sechs Jahre Haft. Egal, ob die Aufnahme echt ist oder von einem Programm stammt."],
+        ["Frankreich", "Bis zu drei Jahre Haft und 75.000 Euro Geldstrafe, wenn die Fälschung ins Internet gestellt wurde."],
+        ["Italien", "Ein bis fünf Jahre Haft, wenn die Fälschung echt wirkt und dir geschadet hat."],
+      ],
+      note: "Bis zum 14. Juni 2027 müssen fast alle EU-Länder intime Deepfakes unter Strafe stellen.",
+    },
+    threat: {
+      title: "Wo schon die Drohung strafbar ist",
+      items: [
+        ["USA", "Bis zu zwei Jahre Haft, sowohl für die Drohung, eine intime Aufnahme zu veröffentlichen, als auch für Geldforderungen unter der Drohung, deinen Ruf zu ruinieren."],
+        ["Vereinigtes Königreich", "In England und Wales bis zu zwei Jahre Haft für die Drohung, eine intime Aufnahme zu verbreiten."],
+        ["Irland", "Bis zu sieben Jahre Haft für die Drohung, eine intime Aufnahme zu veröffentlichen, um dir zu schaden."],
+      ],
+      note: "Erpressung ist fast überall verboten. Fehlt dein Land in der Liste, frag trotzdem einen Anwalt, wie du Anzeige erstattest.",
+    },
+  },
+
+  ngo: {
+    title: "LGBTQIA+ und Menschenrechte",
+    items: [
+      {
+        name: "Rainbow Railroad",
+        what: "Hilft, vor Verfolgung zu fliehen",
+        how: "Füll das Formular aus und beschreib, was dir droht. Nach der Prüfung bekommst du einen Plan: Reise, Geld, Umzug im eigenen Land oder Kontakte vor Ort.",
+        limit: "Für LGBTQIA+ Personen über 18. Was du erzählst, bleibt vertraulich. Nicht jedem können sie helfen.",
+        link: "Um Hilfe bitten",
+      },
+      {
+        name: "Access Now Digital Security Helpline",
+        what: "Schützt deine Konten und Geräte",
+        how: "Schreib ihnen bei Hackerangriffen, Überwachung oder Hetze. Sie antworten innerhalb von zwei Stunden, rund um die Uhr, in zehn Sprachen, auch auf Deutsch.",
+        limit: "Kostenlos. Sie helfen Aktivisten, Journalisten, Bloggern und Menschenrechtlern, erklär also, was du öffentlich machst.",
+        link: "Kontakt aufnehmen",
+      },
+      {
+        name: "Front Line Defenders",
+        what: "Unterstützt Menschen, die wegen ihres Engagements verfolgt werden",
+        how: "Schildere die Bedrohung im verschlüsselten Formular. Die Antwort kommt per E-Mail, empfohlen wird ein Konto bei Proton Mail.",
+        limit: "Für alle, die sich für die Rechte anderer einsetzen: mit Kampagnen, Hilfe für die Community oder öffentlichen Auftritten.",
+        link: "Sicheres Formular",
+      },
+      {
+        name: "EQUAL PostOst",
+        what: "Hilft Menschen aus Osteuropa und Zentralasien",
+        how: "Schreib dem Chatbot, es antworten echte Menschen. Sie schätzen das Risiko ein, erklären humanitäre Visa, besprechen eine schnelle Ausreise und finden psychologische Hilfe.",
+        limit: "Kostenlos, auf Englisch oder Russisch. Sie übernehmen dringende Fälle, keine lange Begleitung.",
+        link: "Um Hilfe bitten",
+      },
+      {
+        name: "Galop, Vereinigtes Königreich",
+        what: "Hört zu und hilft nach Gewalt oder Drohungen",
+        how: "Ruf 0800 999 5428 an oder schreib an help@galop.org.uk. Fachleute klären mit dir die nächsten Schritte.",
+        limit: "Für LGBT+ Personen im Vereinigten Königreich, an Werktagen.",
+        link: "Kontakte der Hotline",
+      },
+      {
+        name: "ILGA World",
+        what: "Zeigt, wer in deinem Land arbeitet",
+        how: "Das ist ein Verband von 2.300 LGBTI-Organisationen aus 170 Ländern. Wähl deine Region, such eine Gruppe in deiner Nähe und schreib ihr.",
+        limit: "Hilfe leisten die Mitgliedsgruppen, nicht der Verband selbst.",
+        link: "Region wählen",
+      },
+    ],
+    write: ["So schreibst du die erste Nachricht", "Kurz: was passiert ist, wer dich bedroht, wo du bist und welche Hilfe du brauchst. Schick Dokumente erst, wenn du eine Antwort hast und darum gebeten wirst. Leg dafür ein eigenes E-Mail-Konto an."],
+    warn: "Falls du in Russland bist: ILGA World gilt dort als „unerwünschte Organisation“, und die Website von Rainbow Railroad ist gesperrt. Wer bei solchen Organisationen mitmacht oder ihnen Geld schickt, macht sich strafbar. Prüf vor dem Schreiben die Liste des Justizministeriums, sie ändert sich, und sprich mit einem Anwalt.",
+  },
+
   guide: {
     title: "Was ist passiert?",
     steps: "Was tun",
@@ -264,6 +380,21 @@ const de: Dict = {
       nmhh: "NMHH",
       dsa: "Text des Gesetzes über digitale Dienste",
       dsaBodies: "Liste der EU-Streitbeilegungsstellen",
+      paypal: "Meldung an PayPal",
+      visa: "Meldung an Visa",
+      mastercard: "Meldung an Mastercard",
+      tronscan: "Tronscan",
+      etherscan: "Etherscan",
+      metasleuth: "MetaSleuth",
+      binance: "Anleitung von Binance",
+      tether: "Support von Tether",
+      chainabuse: "Datenbank Chainabuse",
+      icann: "ICANN-Suche",
+      cloudflare: "Meldung an Cloudflare",
+      rainbow: "Rainbow Railroad",
+      accessNow: "Access Now",
+      ngo: "Alle Organisationen",
+      crimes: "Länder und Gesetze",
     },
     cases: [
       {
@@ -274,7 +405,12 @@ const de: Dict = {
           ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Ohne Namen, Kontaktdaten, genaue Links und zwei Erklärungen zu deinen Rechten kann die Beschwerde abgelehnt werden. Im Brief unten steht das alles schon, füll nur die Lücken aus."],
           ["Bist du zu sehen, reich eine zweite Beschwerde ein", "Du hast deinen Abonnenten das Ansehen erlaubt, nicht die Veröffentlichung für alle. Also ist es auch intimer Inhalt ohne Zustimmung. Für Menschen in der EU hat Telegram ein eigenes Formular. Beschreib, was zu sehen ist und warum es illegal ist, und füg die Links hinzu."],
           ["Schalte eine Hotline ein", "Schick dieselben Links an Point de Contact und die ungarische NMHH. Sie schreiben selbst an Plattformen und Hoster und verlangen die Löschung. Gib als Grund „intimer Inhalt ohne Zustimmung“ an: Um Urheberrecht kümmert sich die NMHH nicht."],
+          police,
           ["Ist der Kanal privat, such den Eingang", "Irgendwie kommen die Leute in den privaten Kanal: über einen Bezahl-Bot, einen öffentlichen Beitrag, eine Website oder ein Konto auf X. Melde jeden Eingang einzeln. Ohne neue Käufer lohnt sich der Weiterverkauf nicht."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Finde die Quelle", "Vergleich das Datum des Leaks mit der Liste derer, die kurz davor beigetreten sind. Setz künftig eine unsichtbare Markierung in deine Aufnahmen: Sie beweist, dass sie von dir stammen."],
           ["Schließ den Zugang", "Widerruf alte Einladungslinks, aktiviere Beitrittsanfragen und den Kopierschutz in den Kanaleinstellungen. Das verhindert Weiterleiten und Speichern, aber nicht das Abfilmen des Bildschirms."],
         ],
@@ -286,8 +422,13 @@ const de: Dict = {
           save,
           ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text."],
           ["Hak nach 48 Stunden nach", "Die meisten Websites antworten innerhalb weniger Tage. Bleibt es still, schick einen zweiten Brief und nach weiteren 48 Stunden einen dritten. Beim vierten setz die Zahlungspartner der Website in Kopie: Zahlungen zu verlieren kostet einen Piraten mehr, als eine Datei zu löschen."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Entfern die Kopie aus der Suche", "Google nimmt Beschwerden zu Urheberrecht und zu intimen Bildern ohne Zustimmung getrennt an. Die Seite bleibt vielleicht online, ist aber schwerer zu finden."],
           ["Schalte eine Hotline ein", "Bist du zu sehen und die Website antwortet nicht, schick den Link mit dem Hinweis „intimer Inhalt ohne Zustimmung“ an Point de Contact oder die NMHH."],
+          police,
           ["Schreib den Anwälten", "Das Projekt von K&L Gates bearbeitet kostenlos Fälle von intimem Material, das ohne Zustimmung veröffentlicht wurde. Du musst dafür nicht in den USA leben."],
         ],
         warn: "Eine Kopie der Beschwerde mit deinem Namen kann an den Verletzer gehen oder veröffentlicht werden. Willst du deinen Namen geheim halten, nimm den Künstlernamen oder lass dich vertreten.",
@@ -298,8 +439,13 @@ const de: Dict = {
           save,
           ["Melde intime Inhalte ohne Zustimmung", "Große Plattformen haben dafür ein eigenes Formular, das auch Deepfakes abdeckt. Beruf dich auf das Recht am eigenen Bild: Das Urheberrecht an einer fremden Aufnahme gehört nicht dir."],
           ["Verweis auf die 48 Stunden", "Nach dem US-Gesetz Take It Down Act müssen Plattformen ein solches Bild innerhalb von 48 Stunden nach einer korrekten Anfrage löschen. Erwähn das, wenn die Plattform in den USA tätig ist."],
+          police,
           ["Stopp erneute Uploads", "Lade die Fälschung herunter und leg einen Fall bei StopNCII an. Der Fingerabdruck entsteht auf deinem Gerät, die Datei verlässt es nicht. Partnerplattformen suchen damit nach Kopien."],
           ["Entfern die Fälschung aus der Suche", "Google löscht intime Bilder ohne Zustimmung aus den Ergebnissen, auch gefälschte."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Schalte Hotline und Anwälte ein", "Schweigt die Plattform, schick den Link an Point de Contact oder die NMHH. Weißt du, wer das Video gemacht hat, schreib an K&L Gates."],
         ],
         warn: "",
@@ -312,8 +458,12 @@ const de: Dict = {
           ["Schließ den Zugang", "Verbirg Freundes- und Abolisten, änder deine Passwörter, aktiviere die Zwei-Faktor-Anmeldung und beende fremde Sitzungen."],
           ["Komm der Veröffentlichung zuvor", "Leg einen Fall bei StopNCII an, bevor etwas veröffentlicht wird. OnlyFans, Pornhub, xHamster und andere Partner gleichen neue Uploads mit deinem Fingerabdruck ab."],
           ["Melde das Konto", "Erpressung mit intimem Material verbieten alle großen Netzwerke. Wähl als Grund „Erpressung“ oder „intime Inhalte“."],
+          trace,
+          exchanges,
           ["Erstatte Anzeige beim FBI", "Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. Nenn Daten, Beträge, Zahlungsdaten, Benutzernamen und Links. Du brauchst deinen echten Namen und deine Adresse. Häng keine Dateien an und speichere sofort eine Kopie."],
+          police,
           ["Erzähl es einem Menschen", "Wähl jemanden, dem du vertraust. Erpressung funktioniert, weil du damit allein bist."],
+          ngo,
         ],
         warn: "Sprich mit einem Anwalt, bevor du in deinem Land zur Polizei gehst: Er sagt dir, wie du nicht mehr preisgibst als nötig.",
       },
@@ -324,6 +474,7 @@ const de: Dict = {
           save,
           ["Melde die Veröffentlichung persönlicher Daten", "Diesen Grund gibt es in den Formularen der meisten Netzwerke. Füg Links zu jedem Beitrag hinzu."],
           ["Schalte eine Hotline ein", "Lehnt die Plattform ab, schreib an die NMHH. Sie nimmt Beschwerden über persönliche Daten an, die ohne Zustimmung veröffentlicht wurden. Häng Link, Screenshot und die Antwort der Plattform an."],
+          ngo,
           ["Trenn die Verbindung zwischen Konten", "Änder Namen, Fotos und Telefonnummer überall, wo sie zu deiner echten Person führen. Prüf alte Konten mit demselben Benutzernamen."],
         ],
         warn: "",

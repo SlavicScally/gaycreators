@@ -4,6 +4,30 @@ const save = [
   "Bewaar het bewijs",
   "Maak screenshots waarop het adres van de pagina, de datum en de accountnaam te zien zijn. Kopieer de links naar een apart bestand. Doe dit vóór je klacht: daarna kan de pagina verdwenen zijn.",
 ];
+const police = [
+  "Doe aangifte bij de politie",
+  "Bekijk de lijst met landen hieronder. Ben je in een van die landen, ga dan naar de politie en doe aangifte. Neem links, screenshots, berichten en het nummer van het wetsartikel mee. Vraag om het aangiftenummer: banken en cryptobeurzen willen het weten.",
+];
+const money = [
+  "Schrijf iedereen via wie het geld loopt",
+  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. Schrijf ze allemaal. Visa vraagt om de brieven die je al naar de piraat stuurde en een screenshot van de betaalpagina, Mastercard om minstens drie van die brieven. Schrijf ‘intieme beelden, zonder toestemming gepubliceerd’ en niet alleen ‘porno’: anders worden makers geraakt die hun eigen werk verkopen.",
+];
+const trace = [
+  "Volg waar de crypto naartoe gaat",
+  "Kopieer het walletadres van het betaalscherm of uit het bericht, maar maak niets over. Zoek adressen die met T beginnen in Tronscan en adressen met 0x in Etherscan. MetaSleuth tekent de route van het geld en benoemt wallets van bekende beurzen. Noteer adressen, bedragen, datums en transactiehashes.",
+];
+const exchanges = [
+  "Schrijf beurzen en uitgevers",
+  "Stuur een melding naar elke beurs, wisseldienst en uitgever van de munt waar het geld langs ging. Leg uit dat de wallet inkomsten ontvangt uit intieme beelden zonder toestemming en voeg de hashes toe. Meestal vraagt de politie om bevriezing, dus vermeld je aangiftenummer. Zet het adres ook in de openbare database Chainabuse.",
+];
+const services = [
+  "Schrijf de andere diensten van de piraat",
+  "Via ICANN vind je de registrar van het domein en het mailadres voor klachten. Schrijf de registrar, de host, de botbouwer, de mailingdienst en de appwinkel. De botbouwer staat vaak in de beschrijving van de bot. Meld de bot zelf bij abuse@telegram.org. Cloudflare stuurt meldingen door naar de host en de eigenaar van de site. In de categorieën General en Violent Threats and Harassment kun je je naam voor hen verbergen.",
+];
+const ngo = [
+  "Schrijf een mensenrechtenorganisatie",
+  "Word je bedreigd of is het thuis onveilig vanwege je geaardheid, neem dan contact op met een lhbtiqa+-organisatie. Rainbow Railroad helpt mensen weg te komen, Access Now beschermt accounts van activisten en bloggers. Voor het eerste bericht is een pseudoniem genoeg.",
+];
 const openPage = "Open een privékanaal op Telegram of een pagina op een adult platform: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Kom terug en meld je aan.";
 
@@ -242,6 +266,98 @@ const nl: Dict = {
     },
   ],
 
+  crimes: {
+    lead: "Ben je in een van deze landen, ga dan naar de politie en doe aangifte. Je nationaliteit maakt niet uit. Wacht niet: in Duitsland heb je meestal drie maanden, in Italië zes. Straft jouw land homoseksuele relaties of het maken van porno, praat dan eerst met een advocaat.",
+    leak: {
+      title: "Waar lekken strafbaar is",
+      items: [
+        ["Verenigde Staten", "Tot twee jaar cel. De wet geldt niet voor opnames die je zelf hebt gepubliceerd om te verkopen: meld die als piraterij."],
+        ["Verenigd Koninkrijk", "In Engeland en Wales tot zes maanden, of tot twee jaar als ze je wilden vernederen of bang maken. Er is een uitzondering voor opnames die al met jouw toestemming openbaar te zien waren."],
+        ["Ierland", "Tot een jaar cel, of tot zeven jaar als ze je wilden schaden."],
+        ["Canada", "Celstraf. De politie kijkt of je mocht verwachten dat de opname privé zou blijven."],
+        ["Australië", "Tot zes jaar cel. De wet geldt voor echte opnames én deepfakes."],
+        ["Duitsland", "Tot twee jaar cel voor publiceren zonder toestemming. Tot vijf jaar voor handel in andermans opnames."],
+        ["Frankrijk", "Tot twee jaar cel en 60.000 euro boete, ook als je met het filmen instemde."],
+        ["Spanje", "Tot een jaar cel of een boete. Tot vier jaar voor piraterij uit winstbejag."],
+        ["Italië", "Een tot zes jaar cel en een boete. De wet gaat over opnames die privé moesten blijven."],
+        ["Nederland", "Tot twee jaar cel als iemand wist dat publiceren jou kon schaden."],
+        ["Portugal", "Tot vijf jaar cel voor online publiceren zonder toestemming."],
+        ["Brazilië", "Vier tot tien jaar cel voor publiceren of verkopen zonder toestemming."],
+      ],
+      note: "Zijn er opnames gelekt die je via een abonnement verkocht, dan ziet de politie ze misschien niet als privé. Doe dan ook aangifte van diefstal van content uit winstbejag. Uiterlijk 14 juni 2027 moeten bijna alle EU-landen het publiceren van intieme beelden zonder toestemming strafbaar stellen.",
+    },
+    deepfake: {
+      title: "Waar een deepfake strafbaar is",
+      items: [
+        ["Verenigde Staten", "Tot twee jaar cel voor het publiceren van een vervalsing die niet van echt te onderscheiden is."],
+        ["Verenigd Koninkrijk", "In Engeland en Wales geldt de wet ook voor beelden waarop jij het alleen lijkt te zijn. Tot zes maanden, of tot twee jaar als ze je wilden vernederen of bang maken."],
+        ["Australië", "Tot zes jaar cel. Het maakt niet uit of de opname echt is of door software is gemaakt."],
+        ["Frankrijk", "Tot drie jaar cel en 75.000 euro boete als de vervalsing online is gezet."],
+        ["Italië", "Een tot vijf jaar cel als de vervalsing echt lijkt en jou heeft geschaad."],
+      ],
+      note: "Uiterlijk 14 juni 2027 moeten bijna alle EU-landen intieme deepfakes strafbaar stellen.",
+    },
+    threat: {
+      title: "Waar de dreiging zelf strafbaar is",
+      items: [
+        ["Verenigde Staten", "Tot twee jaar cel, zowel voor dreigen een intieme opname te plaatsen als voor geld eisen onder dreiging je reputatie te ruïneren."],
+        ["Verenigd Koninkrijk", "In Engeland en Wales tot twee jaar cel voor dreigen een intieme opname te verspreiden."],
+        ["Ierland", "Tot zeven jaar cel voor dreigen een intieme opname te publiceren om je te schaden."],
+      ],
+      note: "Afpersing is bijna overal verboden. Staat jouw land er niet bij, vraag dan toch een advocaat hoe je aangifte doet.",
+    },
+  },
+
+  ngo: {
+    title: "Lhbtiqa+ en mensenrechten",
+    items: [
+      {
+        name: "Rainbow Railroad",
+        what: "Helpt je vluchten voor vervolging",
+        how: "Vul het formulier in en beschrijf wat je bedreigt. Na controle krijg je een plan: reis, geld, verhuizing binnen je land of contacten ter plaatse.",
+        limit: "Voor lhbtiqa+-personen boven de 18. Wat je vertelt, blijft vertrouwelijk. Ze kunnen niet iedereen helpen.",
+        link: "Hulp vragen",
+      },
+      {
+        name: "Access Now Digital Security Helpline",
+        what: "Beschermt je accounts en apparaten",
+        how: "Schrijf ze bij een hack, surveillance of online haat. Ze antwoorden binnen twee uur, dag en nacht, in tien talen, waaronder Engels.",
+        limit: "Gratis. Ze helpen activisten, journalisten, bloggers en mensenrechtenverdedigers: leg dus uit wat je publiekelijk doet.",
+        link: "Contact opnemen",
+      },
+      {
+        name: "Front Line Defenders",
+        what: "Steunt mensen die om hun activisme worden vervolgd",
+        how: "Beschrijf de dreiging in een versleuteld formulier. Ze antwoorden per mail en raden een Proton Mail-account aan.",
+        limit: "Voor wie opkomt voor de rechten van anderen: met campagnes, hulp aan de gemeenschap of publieke optredens.",
+        link: "Veilig formulier",
+      },
+      {
+        name: "EQUAL PostOst",
+        what: "Helpt mensen uit Oost-Europa en Centraal-Azië",
+        how: "Schrijf de chatbot: er antwoorden echte mensen. Ze schatten het risico in, leggen humanitaire visa uit, bespreken een spoedvertrek en zoeken een psycholoog.",
+        limit: "Gratis, in het Engels of Russisch. Ze doen dringende zaken, geen langdurige begeleiding.",
+        link: "Hulp vragen",
+      },
+      {
+        name: "Galop, Verenigd Koninkrijk",
+        what: "Luistert en helpt na geweld of bedreiging",
+        how: "Bel 0800 999 5428 of mail help@galop.org.uk. Specialisten helpen je bepalen wat je kunt doen.",
+        limit: "Voor lhbt+-personen in het Verenigd Koninkrijk, op werkdagen.",
+        link: "Contact met de hulplijn",
+      },
+      {
+        name: "ILGA World",
+        what: "Laat zien wie er in jouw land werkt",
+        how: "Dit is een federatie van 2300 lhbti-organisaties uit 170 landen. Kies je regio, zoek een groep in de buurt en schrijf die.",
+        limit: "De hulp komt van de aangesloten groepen, niet van de federatie zelf.",
+        link: "Regio kiezen",
+      },
+    ],
+    write: ["Zo schrijf je het eerste bericht", "Kort: wat er is gebeurd, wie je bedreigt, waar je bent en welke hulp je nodig hebt. Stuur documenten pas als ze antwoorden en erom vragen. Maak hiervoor een apart mailadres aan."],
+    warn: "Ben je in Rusland: ILGA World is daar een ‘ongewenste organisatie’ en de site van Rainbow Railroad is geblokkeerd. Meewerken aan zulke organisaties of ze geld sturen is strafbaar. Controleer voor je schrijft de lijst van het ministerie van Justitie, die verandert, en praat met een advocaat.",
+  },
+
   guide: {
     title: "Wat is er gebeurd?",
     steps: "Wat te doen",
@@ -264,6 +380,21 @@ const nl: Dict = {
       nmhh: "NMHH",
       dsa: "Tekst van de digitaledienstenverordening",
       dsaBodies: "Lijst van EU-geschilleninstanties",
+      paypal: "Melden bij PayPal",
+      visa: "Melden bij Visa",
+      mastercard: "Melden bij Mastercard",
+      tronscan: "Tronscan",
+      etherscan: "Etherscan",
+      metasleuth: "MetaSleuth",
+      binance: "Uitleg van Binance",
+      tether: "Support van Tether",
+      chainabuse: "Database Chainabuse",
+      icann: "Zoeken bij ICANN",
+      cloudflare: "Melden bij Cloudflare",
+      rainbow: "Rainbow Railroad",
+      accessNow: "Access Now",
+      ngo: "Alle organisaties",
+      crimes: "Landen en wetten",
     },
     cases: [
       {
@@ -274,7 +405,12 @@ const nl: Dict = {
           ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Zonder naam, contactgegevens, exacte links en twee verklaringen over je rechten kan de klacht worden afgewezen. In de brief hieronder staat dit allemaal al: vul de lege plekken in."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
           ["Schakel een meldpunt in", "Stuur dezelfde links naar Point de Contact en de Hongaarse NMHH. Zij schrijven zelf naar platforms en hosts en eisen verwijdering. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
+          police,
           ["Is het kanaal besloten, zoek dan de ingang", "Mensen komen ergens binnen: via een betaalbot, een openbaar bericht, een site of een account op X. Meld elke ingang apart. Zonder nieuwe kopers heeft doorverkopen geen zin."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Vind de bron", "Vergelijk de datum van het lek met de lijst van mensen die er kort daarvoor bij kwamen. Zet voortaan een onzichtbaar merk in je opnames: dat bewijst dat jij de maker bent."],
           ["Sluit de toegang af", "Trek oude uitnodigingslinks in, zet toetreding op aanvraag aan en verbied kopiëren in de kanaalinstellingen. Dat blokkeert doorsturen en opslaan, maar niet het filmen van het scherm met een ander apparaat."],
         ],
@@ -286,8 +422,13 @@ const nl: Dict = {
           save,
           ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst."],
           ["Herhaal na 48 uur", "De meeste sites antwoorden binnen een paar dagen. Blijft het stil, stuur dan een tweede brief en na nog eens 48 uur een derde. Zet bij de vierde de betaalpartners van de site in de cc: betalingen verliezen kost een piraat meer dan een bestand verwijderen."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Haal de kopie uit de zoekresultaten", "Google neemt klachten over auteursrecht en over intieme beelden zonder toestemming apart aan. De pagina blijft misschien staan, maar is moeilijker te vinden."],
           ["Schakel een meldpunt in", "Sta je zelf in beeld en antwoordt de site niet, stuur de link dan naar Point de Contact of de NMHH met de vermelding ‘intieme content zonder toestemming’."],
+          police,
           ["Schrijf de advocaten", "Het project van K&L Gates behandelt gratis zaken over intiem materiaal dat zonder toestemming is gepubliceerd. Je hoeft daarvoor niet in de VS te wonen."],
         ],
         warn: "Een kopie van de klacht met je naam kan bij de overtreder terechtkomen of worden gepubliceerd. Wil je je naam geheimhouden, gebruik dan je artiestennaam of laat een vertegenwoordiger het doen.",
@@ -298,8 +439,13 @@ const nl: Dict = {
           save,
           ["Meld intieme content zonder toestemming", "Grote platforms hebben hier een apart formulier voor, en deepfakes vallen eronder. Beroep je op je portretrecht: het auteursrecht op andermans opname is niet van jou."],
           ["Wijs op de 48 uur", "Volgens de Amerikaanse Take It Down Act moeten platforms zo’n beeld binnen 48 uur na een correct verzoek verwijderen. Vermeld dit als het platform in de VS actief is."],
+          police,
           ["Stop nieuwe uploads", "Download de vervalsing en maak een zaak aan bij StopNCII. De digitale vingerafdruk wordt op je apparaat gemaakt en het bestand gaat nergens heen. Partnerplatforms zoeken met die vingerafdruk naar kopieën."],
           ["Haal de vervalsing uit de zoekresultaten", "Google verwijdert intieme beelden zonder toestemming uit de resultaten, ook vervalste."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Schakel een meldpunt en advocaten in", "Zwijgt het platform, stuur de link dan naar Point de Contact of de NMHH. Weet je wie de video maakte, schrijf dan K&L Gates."],
         ],
         warn: "",
@@ -312,8 +458,12 @@ const nl: Dict = {
           ["Sluit de toegang af", "Verberg je vrienden- en volglijsten, wijzig je wachtwoorden, zet tweestapsverificatie aan en beëindig sessies die niet van jou zijn."],
           ["Wees de publicatie voor", "Maak een zaak aan bij StopNCII voordat er iets is geplaatst. OnlyFans, Pornhub, xHamster en andere partners vergelijken nieuwe uploads met jouw vingerafdruk."],
           ["Meld het account", "Alle grote sociale netwerken verbieden chantage met intiem materiaal. Kies als reden ‘chantage’ of ‘intieme content’."],
+          trace,
+          exchanges,
           ["Doe aangifte bij de FBI", "Het IC3 neemt online aangiftes aan van burgers van elk land. Vermeld data, bedragen, betaalgegevens, gebruikersnamen en links. Je echte naam en adres zijn nodig. Voeg geen bestanden toe en bewaar meteen een kopie."],
+          police,
           ["Vertel het aan één iemand", "Kies iemand die je vertrouwt. Chantage werkt doordat je er alleen voor staat."],
+          ngo,
         ],
         warn: "Praat met een advocaat voordat je in je eigen land naar de politie gaat: die vertelt je hoe je niet meer prijsgeeft dan nodig.",
       },
@@ -324,6 +474,7 @@ const nl: Dict = {
           save,
           ["Meld de onthulde persoonsgegevens", "Die reden staat in de formulieren van de meeste sociale netwerken. Voeg links naar elk bericht toe."],
           ["Schakel een meldpunt in", "Weigert het platform, schrijf dan de NMHH. Die neemt klachten aan over persoonsgegevens die zonder toestemming zijn gepubliceerd. Voeg de link, een screenshot en het antwoord van het platform toe."],
+          ngo,
           ["Verbreek de band tussen accounts", "Wijzig namen, foto’s en je telefoonnummer overal waar ze naar de echte jij leiden. Controleer oude accounts met dezelfde gebruikersnaam."],
         ],
         warn: "",

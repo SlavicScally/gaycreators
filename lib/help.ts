@@ -14,6 +14,23 @@ export const URLS = {
   klgates: "https://www.cyberrightsproject.com/ContactUs.aspx",
   ccri: "https://cybercivilrights.org/professionals-helping-victims/",
   someturva: "https://www.someturva.fi/en-fi/",
+  paypal: "https://www.paypal.com/us/legalhub/paypal/infringementrpt-full",
+  visa: "https://www.visa.com/en-us/legal/report-brand-abuse",
+  mastercard: "https://www.mastercard.com/us/en/anti-piracy-policy.html",
+  tronscan: "https://tronscan.org/",
+  etherscan: "https://etherscan.io/",
+  metasleuth: "https://metasleuth.io/",
+  binance: "https://www.binance.com/en/support/faq/how-to-report-stolen-funds-transferred-to-binance-360000006051",
+  tether: "https://cs.tether.to/",
+  chainabuse: "https://chainabuse.com/report",
+  icann: "https://lookup.icann.org/",
+  cloudflare: "https://www.cloudflare.com/trust-hub/reporting-abuse/",
+  rainbow: "https://www.rainbowrailroad.org/request-help",
+  accessNow: "https://www.accessnow.org/help/",
+  frontLine: "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders",
+  ilga: "https://ilga.org/members-and-regions/",
+  equal: "https://equal-postost.org/get-help",
+  galop: "https://www.galop.org.uk/get-help",
   protect: "https://protect.slavicscally.com/",
 } as const;
 
@@ -21,3 +38,6 @@ export const URLS = {
 export const HELP_URLS: string[][] = [
   [URLS.dmca], [URLS.ncii], [URLS.pdc], [URLS.nmhh], [URLS.ic3], [URLS.klgates, URLS.ccri], [URLS.someturva],
 ];
+
+// Правозащитные организации. Тексты лежат в словарях, в разделе ngo.items, в том же порядке
+export const NGO_URLS = [URLS.rainbow, URLS.accessNow, URLS.frontLine, URLS.equal, URLS.galop, URLS.ilga];

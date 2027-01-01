@@ -4,6 +4,30 @@ const save = [
   "Save the evidence",
   "Take screenshots that show the page address, the date and the account name. Copy the links into a separate file. Do it before you report: the page may be gone afterwards.",
 ];
+const police = [
+  "Report it to the police",
+  "Check the list of countries below. If you are in one of them, go to the police and report a crime. Bring links, screenshots, messages and the number of the law. Ask for a report number: banks and exchanges will want it.",
+];
+const money = [
+  "Report to everyone who handles the money",
+  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. Write to each of them. Visa asks for the letters you have already sent to the pirate and a screenshot of the checkout; Mastercard wants at least three such letters. Write “intimate content published without consent”, not just “porn”, or creators who sell their own work will suffer.",
+];
+const trace = [
+  "Trace where the crypto goes",
+  "Take the wallet address from the payment screen or the message, but don’t send anything. Look up addresses starting with T in Tronscan and with 0x in Etherscan. MetaSleuth draws the path of the money and labels the wallets of known exchanges. Write down addresses, amounts, dates and transaction hashes.",
+];
+const exchanges = [
+  "Write to exchanges and coin issuers",
+  "Send a report to every exchange, swap service and coin issuer the money passed through. Say that the wallet receives proceeds from intimate content published without consent, and add the hashes. It is usually the police who ask for a freeze, so include your report number. Add the wallet address to the public Chainabuse database too.",
+];
+const services = [
+  "Write to the pirate’s other services",
+  "ICANN Lookup shows the domain registrar and its abuse email. Write to the registrar, the host, the bot builder, the mailing service and the app store. The bot builder is often named in the bot’s description. Report the bot itself to abuse@telegram.org. Cloudflare passes reports on to the host and the site owner. You can hide your name from them in the General and Violent Threats and Harassment categories.",
+];
+const ngo = [
+  "Write to a human rights group",
+  "If you are being threatened, or home isn’t safe because of your orientation, contact an LGBTQ+ organisation. Rainbow Railroad helps people leave, and Access Now protects the accounts of activists and bloggers. A pseudonym is enough for the first message.",
+];
 const openPage = "Open a private Telegram channel or a page on an adult platform: OnlyFans, Fansly, JustFor.Fans.";
 const comeBack = "Come back and apply.";
 
@@ -242,6 +266,98 @@ const en: Dict = {
     },
   ],
 
+  crimes: {
+    lead: "If you are in one of these countries, go to the police and report it. Your citizenship doesn’t matter. Don’t wait: Germany usually gives you three months to file a complaint, Italy six. If your country punishes same-sex relations or making porn, talk to a lawyer first.",
+    leak: {
+      title: "Where a leak is a crime",
+      items: [
+        ["United States", "Up to two years in prison. The law doesn’t cover recordings you published for sale yourself: report those as piracy."],
+        ["United Kingdom", "In England and Wales, up to six months, or up to two years if the aim was to humiliate or frighten you. There is an exception for recordings already shared with the public with your consent."],
+        ["Ireland", "Up to one year in prison, or up to seven if they meant to harm you."],
+        ["Canada", "A prison sentence. Police will check whether you could expect the recording to stay private."],
+        ["Australia", "Up to six years in prison. The law covers both real recordings and deepfakes."],
+        ["Germany", "Up to two years in prison for publishing without permission. Up to five for trading in other people’s recordings."],
+        ["France", "Up to two years in prison and a €60,000 fine, even if you agreed to be filmed."],
+        ["Spain", "Up to one year in prison or a fine. Up to four years for piracy for profit."],
+        ["Italy", "One to six years in prison and a fine. The law covers recordings that were meant to stay private."],
+        ["Netherlands", "Up to two years in prison if the person knew that publishing could harm you."],
+        ["Portugal", "Up to five years in prison for publishing online without consent."],
+        ["Brazil", "Four to ten years in prison for publishing or selling without consent."],
+      ],
+      note: "If the leaked recordings were ones you sold by subscription, the police may not treat them as private. In that case, also report content theft for profit. By 14 June 2027, almost every EU country must make it a crime to publish intimate material without consent.",
+    },
+    deepfake: {
+      title: "Where a deepfake is a crime",
+      items: [
+        ["United States", "Up to two years in prison for publishing a fake that can’t be told apart from a real recording."],
+        ["United Kingdom", "In England and Wales, the law also covers images that only appear to show you. Up to six months, or up to two years if the aim was to humiliate or frighten you."],
+        ["Australia", "Up to six years in prison. It doesn’t matter whether the recording is real or made by software."],
+        ["France", "Up to three years in prison and a €75,000 fine if the fake was posted online."],
+        ["Italy", "One to five years in prison if the fake looks genuine and caused you harm."],
+      ],
+      note: "By 14 June 2027, almost every EU country must make intimate deepfakes a crime.",
+    },
+    threat: {
+      title: "Where the threat itself is a crime",
+      items: [
+        ["United States", "Up to two years in prison, both for threatening to post an intimate recording and for demanding money under threat of ruining your reputation."],
+        ["United Kingdom", "In England and Wales, up to two years in prison for threatening to share an intimate recording."],
+        ["Ireland", "Up to seven years in prison for threatening to publish an intimate recording with intent to harm."],
+      ],
+      note: "Extortion is illegal almost everywhere. If your country isn’t listed, still ask a lawyer how to report it.",
+    },
+  },
+
+  ngo: {
+    title: "LGBTQ+ and human rights organisations",
+    items: [
+      {
+        name: "Rainbow Railroad",
+        what: "Helps you get away from persecution",
+        how: "Fill in the form and describe what threatens you. Once your case is verified, they offer a plan: travel, money, a move within your country or contacts who can help locally.",
+        limit: "For LGBTQI+ people over 18. What you tell them stays confidential. They can’t help everyone.",
+        link: "Request help",
+      },
+      {
+        name: "Access Now Digital Security Helpline",
+        what: "Protects your accounts and devices",
+        how: "Write to them about hacking, surveillance or harassment. They reply within two hours, around the clock, in ten languages.",
+        limit: "Free. They help activists, journalists, bloggers and human rights defenders, so explain what you do publicly.",
+        link: "Get in touch",
+      },
+      {
+        name: "Front Line Defenders",
+        what: "Supports people targeted for activism",
+        how: "Describe the threat through an encrypted form. They reply by email and suggest opening a Proton Mail account.",
+        limit: "For people who defend the rights of others: run campaigns, help the community, speak out publicly.",
+        link: "Secure form",
+      },
+      {
+        name: "EQUAL PostOst",
+        what: "Helps people from Eastern Europe and Central Asia",
+        how: "Write to the chatbot; real people answer. They assess the risk, explain humanitarian visas, discuss emergency departure and find a psychologist.",
+        limit: "Free, in English or Russian. They take urgent cases and don’t offer long-term support.",
+        link: "Get help",
+      },
+      {
+        name: "Galop, UK",
+        what: "Listens and helps after abuse or threats",
+        how: "Call 0800 999 5428 or write to help@galop.org.uk. Their specialists will help you work out what to do next.",
+        limit: "For LGBT+ people in the UK, on weekdays.",
+        link: "Helpline contacts",
+      },
+      {
+        name: "ILGA World",
+        what: "Shows who works in your country",
+        how: "This is a federation of 2,300 LGBTI organisations from 170 countries. Choose your region, find a group near you and write to it.",
+        limit: "Help comes from member groups, not from the federation itself.",
+        link: "Choose a region",
+      },
+    ],
+    write: ["How to write the first message", "Keep it short: what happened, who is threatening you, where you are and what help you need. Send documents once they reply and ask for them. Open a separate email account for this."],
+    warn: "If you are in Russia: ILGA World is designated an “undesirable organisation” there, and the Rainbow Railroad website is blocked. Taking part in the work of such organisations or sending them money is punishable. Before you write, check the Ministry of Justice list, which keeps changing, and talk to a lawyer.",
+  },
+
   guide: {
     title: "What happened?",
     steps: "What to do",
@@ -264,6 +380,21 @@ const en: Dict = {
       nmhh: "NMHH",
       dsa: "Text of the Digital Services Act",
       dsaBodies: "List of EU dispute bodies",
+      paypal: "Report to PayPal",
+      visa: "Report to Visa",
+      mastercard: "Report to Mastercard",
+      tronscan: "Tronscan",
+      etherscan: "Etherscan",
+      metasleuth: "MetaSleuth",
+      binance: "Binance instructions",
+      tether: "Tether support",
+      chainabuse: "Chainabuse database",
+      icann: "ICANN Lookup",
+      cloudflare: "Report to Cloudflare",
+      rainbow: "Rainbow Railroad",
+      accessNow: "Access Now",
+      ngo: "All organisations",
+      crimes: "Countries and laws",
     },
     cases: [
       {
@@ -274,7 +405,12 @@ const en: Dict = {
           ["Send a copyright complaint", "Write to dmca@telegram.org. Without a name, contact details, exact links and two statements about your rights, the complaint may be rejected. The letter below has all of this: just fill in the gaps."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
           ["Bring in a hotline", "Send the same links to Point de Contact and Hungary’s NMHH. They write to platforms and hosts themselves and demand removal. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
+          police,
           ["If the channel is private, look for the way in", "People reach a private channel somehow: through a payment bot, a public post, a website or an X account. Report each entrance separately. Without new buyers, reselling makes no sense."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Find the source", "Compare the date of the leak with the list of people who joined shortly before it. From now on, put an invisible mark in your recordings: it proves you are the author."],
           ["Close off access", "Revoke old invite links, turn on join requests and restrict saving content in the channel settings. This blocks forwarding and saving, but not filming the screen with another device."],
         ],
@@ -286,8 +422,13 @@ const en: Dict = {
           save,
           ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text."],
           ["Repeat after 48 hours", "Most sites reply within a few days. If they stay silent, send a second letter, and a third after another 48 hours. Copy the site’s payment partners on the fourth: losing payments costs a pirate more than deleting a file."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Remove the copy from search", "Google takes separate complaints about copyright and about non-consensual intimate images. The page may stay up, but it will be harder to find."],
           ["Bring in a hotline", "If you are in the recording and the site doesn’t reply, send the link to Point de Contact or NMHH marked “non-consensual intimate content”."],
+          police,
           ["Write to lawyers", "The K&L Gates project handles cases of intimate material published without consent for free. You can apply from outside the US too."],
         ],
         warn: "A copy of the complaint, including your name, may be passed to the infringer or published. If you keep your name private, use a stage name or file through a representative.",
@@ -298,8 +439,13 @@ const en: Dict = {
           save,
           ["Report non-consensual intimate content", "Large platforms have a separate form for this, and it covers deepfakes. Cite your right to your own image: the copyright in someone else’s recording isn’t yours."],
           ["Cite the 48-hour rule", "Under the US Take It Down Act, platforms must remove such an image within 48 hours of a valid request. Mention this in your complaint if the platform operates in the US."],
+          police,
           ["Stop repeat uploads", "Download the fake and create a case with StopNCII. The service makes a digital fingerprint on your device, and the file never leaves it. Partner platforms will search for copies by the fingerprint."],
           ["Remove the fake from search", "Google removes non-consensual intimate images from its results, including fakes."],
+          money,
+          trace,
+          exchanges,
+          services,
           ["Bring in a hotline and lawyers", "If the platform stays silent, send the link to Point de Contact or NMHH. If you know who made the video, write to K&L Gates."],
         ],
         warn: "",
@@ -312,8 +458,12 @@ const en: Dict = {
           ["Close off access", "Hide your friends and following lists, change your passwords, turn on two-factor authentication and end any sessions that aren’t yours."],
           ["Get ahead of publication", "Create a StopNCII case before anything is posted. OnlyFans, Pornhub, xHamster and other partners will check new uploads against your fingerprint."],
           ["Report the account", "Every major social network forbids blackmail with intimate material. Choose “blackmail” or “intimate content” as the reason."],
+          trace,
+          exchanges,
           ["File a report with the FBI", "The IC3 centre takes online reports from citizens of any country. Give dates, amounts, payment details, usernames and links. You need to use your real name and address. Don’t attach files, and save a copy of the report right away."],
+          police,
           ["Tell one person", "Choose someone you trust. Blackmail works because you face it alone."],
+          ngo,
         ],
         warn: "Before going to the police in your country, talk to a lawyer. They will tell you how to avoid revealing more than you need to.",
       },
@@ -324,6 +474,7 @@ const en: Dict = {
           save,
           ["Report exposed personal data", "Most social networks list this reason in their forms. Add links to every post."],
           ["Bring in a hotline", "If the platform refuses, write to NMHH. The hotline takes complaints about personal data published without consent. Attach the link, a screenshot and the platform’s reply."],
+          ngo,
           ["Break the link between accounts", "Change names, photos and the phone number wherever they lead to the real you. Check old accounts with the same username."],
         ],
         warn: "",
