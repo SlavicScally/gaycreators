@@ -55,7 +55,7 @@ const de: Dict = {
     full: "Ganze Anleitung mit Briefen und Links",
     here: "Auch auf dieser Seite",
     helpGroup: "Hilfe",
-    community: "Community",
+    community: "Vereinigung",
     home: "Gay Creator Network, zur Startseite",
     menu: "Menü",
     sections: "Abschnitte",
@@ -80,7 +80,7 @@ const de: Dict = {
   notFound: { title: "Diese Seite gibt es nicht", text: "Vielleicht steckt ein Tippfehler in der Adresse, oder die Seite wurde entfernt.", home: "Zur Startseite" },
 
   seo: {
-    home: { title: "Community für schwule Adult-Creators", text: "Geschlossene Community für schwule und LGBTQIA+ Creators von verschiedenen Adult-Plattformen und Websites. Wir helfen uns bei Content-Schutz, Werbung und Rechten." },
+    home: { title: "Internationale Vereinigung schwuler Adult-Creators", text: "Gay Creator Network ist eine unabhängige nichtkommerzielle Vereinigung von LGBTQIA+ Adult-Creators. Texas, USA. Wir schützen Inhalte und Rechte weltweit." },
     position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Arbeit, Urheberrecht, Privatsphäre und Anonymität: welche internationalen Regeln Adult-Creators schützen und welche Änderungen wir fordern." },
     protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Anleitungen für Creators auf allen Adult-Plattformen und Websites: Leaks, geklaute Videos, Deepfakes, Sextortion, Doxing, Sperren. Und wer kostenlos hilft." },
     scam: { title: "Telegram-Scam: Betrüger oder Fake-Account melden", text: "Ein Fake verkauft fremde intime Videos, oder du hast für einen privaten Kanal bezahlt und keinen Zugang bekommen? Melde ihn, wir warnen in unseren Kanälen." },
@@ -96,7 +96,7 @@ const de: Dict = {
 
   home: {
     title: "Rechte von Adult-Creators sind Menschenrechte",
-    lead: "Gay Creator Network ist eine geschlossene, nicht kommerzielle Community von schwulen und anderen LGBTQIA+ Adult-Creators und ihren Verbündeten. Wir veröffentlichen auf verschiedenen Adult-Plattformen, Websites und in sozialen Netzwerken. Wir schützen Urheberschaft und Bild unserer Mitglieder, prüfen Geschäftspartner und vertreten Creators gegenüber Plattformen und Gesetzgebern.",
+    lead: "Gay Creator Network ist eine unabhängige internationale nichtkommerzielle Vereinigung von schwulen und anderen LGBTQIA+ Adult-Creators und ihren Verbündeten nach dem Recht des Bundesstaates Texas, USA. Wir schützen Urheberschaft und Bild unserer Mitglieder, prüfen Geschäftspartner und vertreten Creators gegenüber Plattformen, Behörden und Gesetzgebern.",
     how: "So trittst du bei",
     sos: "SOS: Ich brauche Hilfe",
     why: {
@@ -110,8 +110,8 @@ const de: Dict = {
         ["Diebstahl", "Inhalte werden kopiert und weiterverkauft, und Creators müssen ihre Rechte allein beweisen."],
         ["Niemand bringt es dir bei", "Drehen, Preise festlegen, sich vermarkten, ein Geschäft führen: Das alles lernen Creators aus eigenen Fehlern."],
       ],
-      answer: "Die Community ist unsere Antwort",
-      answerText: "Den Kern der Community bilden Männer, die für Männer drehen. Willkommen sind Creators jeder Orientierung, jedes Geschlechts und Genres, aus jedem Land. Wir teilen Erfahrungen, schützen einander und setzen uns für gerechte Gesetze ein. Das ist eine soziale Revolution: Aus einem Beruf, für den man sich schämen soll, machen wir einen geachteten und geschützten.",
+      answer: "Die Vereinigung ist unsere Antwort",
+      answerText: "Den Kern der Vereinigung bilden Männer, die für Männer drehen. Willkommen sind Creators jeder Orientierung, jedes Geschlechts und Genres, aus jedem Land. Wir teilen Erfahrungen, schützen einander und setzen uns für gerechte Gesetze ein. Das ist eine soziale Revolution: Aus einem Beruf, für den man sich schämen soll, machen wir einen geachteten und geschützten.",
     },
     gives: {
       title: "Was du davon hast",
@@ -177,7 +177,7 @@ const de: Dict = {
   },
 
   position: {
-    lead: "Wir verlangen keine Sonderrechte. Die nötigen Regeln stehen bereits in internationalen Verträgen und Gerichtsurteilen. Wir wollen, dass sie auch für Creators von Inhalten für Erwachsene gelten.",
+    lead: "Gay Creator Network vertritt die Rechte von Creators auf der Grundlage des Völkerrechts. Die nötigen Regeln stehen bereits in internationalen Verträgen und Gerichtsurteilen. Wir wollen, dass sie auch für Creators von Inhalten für Erwachsene gelten.",
     basisTitle: "Worauf wir uns stützen",
     basis: [
       ["Arbeit", "Artikel 23 der Erklärung gibt jedem das Recht, die eigene Arbeit frei zu wählen und sich mit Kollegen zusammenzuschließen, um Interessen zu schützen."],
@@ -200,7 +200,7 @@ const de: Dict = {
   },
 
   protection: {
-    lead: "Sechs Situationen, die passenden Schritte und Organisationen, die kostenlos helfen. Dafür musst du der Community nicht beitreten.",
+    lead: "Sechs Situationen, die passenden Schritte und Organisationen, die kostenlos helfen. Dafür musst du der Vereinigung nicht beitreten.",
     who: "Wer dir hilft",
     prepare: {
       title: "Schütze Inhalte, bevor du sie veröffentlichst",
@@ -632,7 +632,7 @@ const de: Dict = {
     stops: {
       young: { title: "Zutritt erst ab 18", text: "Das Gesetz verbietet unter 18, in Adult Content mitzuwirken, ihn zu veröffentlichen und solche Websites zu besuchen. Komm wieder, wenn du volljährig bist.", todo: [] },
       fan: {
-        title: "Diese Community ist für Creators",
+        title: "Die Vereinigung ist für Creators",
         text: "Unsere Mitglieder sprechen offen über Einnahmen, Sperren und Erpressung, und für viele ist es gefährlich, erkannt zu werden. Zu ihrer Sicherheit nehmen wir nur auf, wer selbst Adult Content erstellt. Danke für dein Interesse!",
         todo: [],
       },

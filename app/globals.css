@@ -175,6 +175,9 @@ li[id] { scroll-margin-top: 1.5rem; }
 .onpage p { color: var(--mist); }
 .chapter__text { width: min(47%, 52rem); }
 .chapter__text > * + * { margin-top: 1.8rem; }
+/* Определение, заголовок и кнопки помещаются на первый экран ноутбука */
+.chapter--hero .chapter__text > * + * { margin-top: 1.3rem; }
+.chapter--hero .lead { font-size: 1em; }
 
 .facts > div, .demands article { position: relative; }
 .facts > div::before, .demands article::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--line); transform-origin: 0 0; }
@@ -421,8 +424,10 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal__party p { margin-top: 1.2rem; max-width: 24rem; }
 .legal .legal__flags { display: flex; gap: 0.6rem; margin-top: auto; padding-top: 2rem; }
 .flag { display: block; flex: none; width: 1.75rem; height: auto; }
+.status { flex-wrap: wrap; font-weight: 700; }
+.status .flag { width: 2.6rem; }
 .legal__flags .flag { width: clamp(5rem, 7.6vw, 7.6rem); }
-.legal__place { display: flex; align-items: center; gap: 0.7rem; }
+.legal__place, .status { display: flex; align-items: center; gap: 0.7rem; }
 /* Столбец не задаёт высоту шапки, а заполняет её */
 .legal__marks { width: 1em; height: 0; min-height: 100%; overflow: hidden; font-size: 1.15rem; line-height: 1.6; text-align: center; }
 .legal dl > div { display: grid; grid-template-columns: minmax(7rem, 2fr) 5fr; gap: 0 1.5rem; padding: 0.95rem 0; border-top: 1px solid var(--hair); }

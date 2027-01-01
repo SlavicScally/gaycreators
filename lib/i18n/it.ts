@@ -55,7 +55,7 @@ const it: Dict = {
     full: "Guida completa con lettere e link",
     here: "Anche in questa pagina",
     helpGroup: "Aiuto",
-    community: "Comunità",
+    community: "Associazione",
     home: "Gay Creator Network, vai alla home",
     menu: "Menu",
     sections: "Sezioni",
@@ -80,7 +80,7 @@ const it: Dict = {
   notFound: { title: "Questa pagina non esiste", text: "Forse c’è un errore nell’indirizzo o la pagina è stata rimossa.", home: "Vai alla home" },
 
   seo: {
-    home: { title: "Community di creator gay di contenuti per adulti", text: "Comunità privata di creator gay e LGBTQIA+ di diverse piattaforme e siti per adulti. Ci aiutiamo a proteggere i contenuti, crescere e difendere i diritti." },
+    home: { title: "Associazione internazionale di creator gay per adulti", text: "Gay Creator Network è un’associazione indipendente senza scopo di lucro di creator LGBTQIA+ per adulti. Texas, USA. Difendiamo contenuti e diritti nel mondo." },
     position: { title: "Diritti dei creator per adulti: la nostra posizione giuridica", text: "Lavoro, diritto d’autore, privacy e anonimato: quali norme internazionali tutelano i creator di contenuti per adulti e quali cambiamenti chiediamo." },
     protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Guide per creator di qualsiasi piattaforma o sito per adulti: leak, video rubati, deepfake, sextortion, doxing e blocchi. E chi può aiutare gratis." },
     scam: { title: "Truffa su Telegram: segnala un truffatore o un fake", text: "Un fake vende video intimi altrui o hai pagato un canale privato senza ricevere l’accesso? Segnalalo e avviseremo le persone nei nostri canali." },
@@ -96,7 +96,7 @@ const it: Dict = {
 
   home: {
     title: "I diritti dei creator per adulti sono\u00a0diritti umani",
-    lead: "Gay Creator Network è una comunità privata e senza scopo di lucro di creator per adulti gay e LGBTQIA+, e dei loro alleati. Pubblichiamo su diverse piattaforme per adulti, siti e social. Proteggiamo le opere e l’immagine dei membri, verifichiamo i partner e rappresentiamo i creator davanti a piattaforme e legislatori.",
+    lead: "Gay Creator Network è un’associazione internazionale indipendente senza scopo di lucro di creator per adulti gay e LGBTQIA+, e dei loro alleati, che opera secondo il diritto dello Stato del Texas, USA. Proteggiamo le opere e l’immagine dei membri, verifichiamo i partner e rappresentiamo i creator davanti a piattaforme, autorità pubbliche e legislatori.",
     how: "Come entrare",
     sos: "SOS: ho bisogno di aiuto",
     why: {
@@ -110,8 +110,8 @@ const it: Dict = {
         ["Furto", "I contenuti vengono copiati e rivenduti, e ogni creator deve dimostrare i propri diritti da solo."],
         ["Nessuno te lo insegna", "Come girare, fissare i prezzi, promuoversi e gestire un’attività: si impara tutto dai propri errori."],
       ],
-      answer: "La comunità è la nostra risposta",
-      answerText: "Il cuore della comunità sono uomini che girano per uomini. Accogliamo creator di ogni orientamento, genere e stile, da qualsiasi paese. Condividiamo esperienze, ci proteggiamo a vicenda e ci battiamo per leggi giuste. È una rivoluzione sociale: di un mestiere che si è abituati a coprire di vergogna, facciamo un mestiere rispettato e tutelato.",
+      answer: "L’Associazione è la nostra risposta",
+      answerText: "Il cuore dell’Associazione sono uomini che girano per uomini. Accogliamo creator di ogni orientamento, genere e stile, da qualsiasi paese. Condividiamo esperienze, ci proteggiamo a vicenda e ci battiamo per leggi giuste. È una rivoluzione sociale: di un mestiere che si è abituati a coprire di vergogna, facciamo un mestiere rispettato e tutelato.",
     },
     gives: {
       title: "Cosa ti offre",
@@ -177,7 +177,7 @@ const it: Dict = {
   },
 
   position: {
-    lead: "Non chiediamo diritti speciali. Le norme necessarie esistono già nei trattati internazionali e nelle sentenze. Vogliamo che valgano anche per chi crea contenuti per adulti.",
+    lead: "Gay Creator Network difende i diritti dei creator sulla base del diritto internazionale. Le norme necessarie esistono già nei trattati internazionali e nelle sentenze. Vogliamo che valgano anche per chi crea contenuti per adulti.",
     basisTitle: "Su cosa ci basiamo",
     basis: [
       ["Lavoro", "L’articolo 23 della Dichiarazione dà il diritto di scegliere liberamente il proprio lavoro e di unirsi ai colleghi per difendere i propri interessi."],
@@ -200,7 +200,7 @@ const it: Dict = {
   },
 
   protection: {
-    lead: "Sei situazioni, i passi per ciascuna e le organizzazioni che aiutano gratis. Non serve entrare nella comunità.",
+    lead: "Sei situazioni, i passi per ciascuna e le organizzazioni che aiutano gratis. Non serve aderire all’Associazione.",
     who: "Chi può aiutarti",
     prepare: {
       title: "Proteggi i contenuti prima di pubblicarli",
@@ -632,7 +632,7 @@ const it: Dict = {
     stops: {
       young: { title: "Si entra solo dai 18 anni", text: "La legge vieta ai minori di 18 anni di apparire in contenuti per adulti, di pubblicarli e di stare su siti come questo. Torna quando avrai la maggiore età.", todo: [] },
       fan: {
-        title: "Questa comunità è per i creator",
+        title: "L’Associazione è per i creator",
         text: "I membri parlano apertamente di guadagni, blocchi e ricatti, e per molti essere esposti è pericoloso. Per la loro sicurezza accettiamo solo chi crea in prima persona contenuti per adulti. Grazie dell’interesse!",
         todo: [],
       },

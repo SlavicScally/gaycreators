@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Builder from "@/components/Builder";
+import { Pride, Texas, Usa } from "@/components/Flags";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
 import { SCAM_PATH } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
-import { COVER, pageMeta, SITE } from "@/lib/seo";
+import { cover, pageMeta, SITE } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -27,9 +28,10 @@ export default async function Home() {
     <>
       <JsonLd graph={[
         {
-          "@type": "Organization", "@id": `${SITE}/#org`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
+          "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
           logo: `${SITE}/logo.png`, sameAs: [site.channel], description: t.seo.home.text,
-          image: COVER.url, slogan: h.title.replace("\u00a0", " "), knowsAbout: [t.seo.position, t.seo.protection, ...t.seo.cases].map((s) => s.title),
+          image: cover(lang).url, address: { "@type": "PostalAddress", addressRegion: "TX", addressCountry: "US" }, areaServed: "Worldwide",
+          slogan: h.title.replace("\u00a0", " "), knowsAbout: [t.seo.position, t.seo.protection, ...t.seo.cases].map((s) => s.title),
         },
         {
           "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
@@ -38,6 +40,7 @@ export default async function Home() {
       ]} />
       <section className="chapter chapter--hero" data-shape="heart">
         <div className="chapter__text">
+          <p className="status"><Usa /><Texas /><Pride /><span>{t.org.state[1]}, {t.org.country[1]}</span></p>
           <h1>{h.title}</h1>
           <p className="lead">{h.lead}</p>
           <div className="actions">

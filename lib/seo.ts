@@ -14,11 +14,10 @@ export const translations = (path: string) => ({
   "x-default": `${SITE}/en${path}`,
 });
 
-/** Обложка ссылки в мессенджерах и соцсетях. Исходник: design/cover.html. При замене картинки меняй имя файла, иначе мессенджеры покажут старую из кэша */
-export const COVER = {
-  url: `${SITE}/cover.jpg`, width: 1200, height: 630, type: "image/jpeg",
-  alt: "Gay Creator Network. Adult creators’ rights are human rights",
-};
+/** Обложка ссылки в мессенджерах и соцсетях, у каждого языка своя. Исходник: design/cover.html. При замене картинок меняй номер в имени, иначе мессенджеры покажут старые из кэша */
+export const cover = (lang: Locale) => ({
+  url: `${SITE}/cover-2-${lang}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: site.name,
+});
 
 export function pageMeta(lang: Locale, path: string, { title, text }: { title: string; text: string }): Metadata {
   return {
@@ -34,9 +33,9 @@ export function pageMeta(lang: Locale, path: string, { title, text }: { title: s
       locale: OG[lang],
       alternateLocale: locales.filter((l) => l !== lang).map((l) => OG[l]),
       url: `${SITE}/${lang}${path}`,
-      images: [COVER],
+      images: [cover(lang)],
     },
-    twitter: { card: "summary_large_image", title, description: text, images: [COVER] },
+    twitter: { card: "summary_large_image", title, description: text, images: [cover(lang)] },
   };
 }
 

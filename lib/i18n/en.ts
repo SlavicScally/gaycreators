@@ -55,7 +55,7 @@ const en: Dict = {
     full: "Full guide with letters and links",
     here: "Also on this page",
     helpGroup: "Help",
-    community: "Community",
+    community: "Association",
     home: "Gay Creator Network, home page",
     menu: "Menu",
     sections: "Sections",
@@ -80,7 +80,7 @@ const en: Dict = {
   notFound: { title: "This page doesn’t exist", text: "There may be a typo in the address, or the page was removed.", home: "Go to home page" },
 
   seo: {
-    home: { title: "Community for Gay Adult Content Creators", text: "A private community of gay and LGBTQIA+ creators from different adult platforms and sites. We help each other protect content, grow and defend our rights." },
+    home: { title: "International Association of Gay Adult Content Creators", text: "Gay Creator Network is an independent nonprofit association of LGBTQIA+ adult content creators. Texas, USA. We defend creators’ content and rights worldwide." },
     position: { title: "Adult content creators’ rights: our legal position", text: "Work, copyright, privacy and anonymity: the international law that protects adult content creators, and the changes we are pushing for." },
     protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Step-by-step guides for creators on any adult platform or site: leaks, stolen videos, deepfakes, sextortion, doxxing and bans. Plus who can help for free." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
@@ -96,7 +96,7 @@ const en: Dict = {
 
   home: {
     title: "Adult creators’ rights are\u00a0human rights",
-    lead: "Gay Creator Network is a private non-profit community of gay and other LGBTQIA+ adult content creators and their allies. We publish on different adult platforms, websites and social media. We protect our members’ authorship and image, vet partners, and speak up for creators before platforms and lawmakers.",
+    lead: "Gay Creator Network is an independent international nonprofit association of gay and other LGBTQIA+ adult content creators and their allies, operating under the laws of the State of Texas, USA. We protect our members’ authorship and image, vet partners, and represent creators before platforms, public authorities and lawmakers.",
     how: "How to join",
     sos: "SOS: I need help",
     why: {
@@ -110,8 +110,8 @@ const en: Dict = {
         ["Theft", "Content gets copied and resold, and creators are left to prove their rights alone."],
         ["Nobody teaches you", "How to shoot, set prices, promote yourself and run a business: creators learn it all from their own mistakes."],
       ],
-      answer: "Community is our answer",
-      answerText: "At our core are men who film for men. Creators of any orientation, gender and genre, from any country, are welcome. We share experience, protect each other and push for fair laws. This is a social revolution: we are turning a profession people are used to shaming into one that is respected and protected.",
+      answer: "The Association is our answer",
+      answerText: "At the core of the Association are men who film for men. Creators of any orientation, gender and genre, from any country, are welcome. We share experience, protect each other and push for fair laws. This is a social revolution: we are turning a profession people are used to shaming into one that is respected and protected.",
     },
     gives: {
       title: "What you get",
@@ -177,7 +177,7 @@ const en: Dict = {
   },
 
   position: {
-    lead: "We are not asking for special rights. The rules we need already exist in international treaties and court rulings. We want them applied to adult content creators too.",
+    lead: "Gay Creator Network defends creators’ rights on the basis of international law. The rules we need already exist in international treaties and court rulings. We want them applied to adult content creators too.",
     basisTitle: "What we rely on",
     basis: [
       ["Work", "Article 23 of the Declaration gives everyone the right to choose their work freely and to unite with colleagues to protect their interests."],
@@ -200,7 +200,7 @@ const en: Dict = {
   },
 
   protection: {
-    lead: "Six situations, steps for each one, and organisations that help for free. You don’t need to join the community.",
+    lead: "Six situations, steps for each one, and organisations that help for free. You don’t need to join the Association.",
     who: "Who can help",
     prepare: {
       title: "Protect content before you post it",
@@ -632,7 +632,7 @@ const en: Dict = {
     stops: {
       young: { title: "You must be 18 to enter", text: "The law forbids anyone under 18 to appear in adult content, publish it or be on sites like this one. Come back when you are an adult.", todo: [] },
       fan: {
-        title: "This community is for creators",
+        title: "The Association is for creators",
         text: "Members talk openly about income, bans and blackmail, and for many of them exposure is dangerous. To keep them safe, we only accept people who make adult content themselves. Thank you for your interest!",
         todo: [],
       },

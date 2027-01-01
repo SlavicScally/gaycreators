@@ -55,7 +55,7 @@ const nl: Dict = {
     full: "Volledige gids met brieven en links",
     here: "Ook op deze pagina",
     helpGroup: "Hulp",
-    community: "Community",
+    community: "Vereniging",
     home: "Gay Creator Network, naar de startpagina",
     menu: "Menu",
     sections: "Onderdelen",
@@ -80,7 +80,7 @@ const nl: Dict = {
   notFound: { title: "Deze pagina bestaat niet", text: "Misschien staat er een typefout in het adres of is de pagina verwijderd.", home: "Naar de startpagina" },
 
   seo: {
-    home: { title: "Community voor gay adult creators", text: "Besloten community van gay en LHBTQIA+ creators van verschillende adult platforms en sites. We helpen elkaar met contentbescherming, promotie en onze rechten." },
+    home: { title: "Internationale vereniging van gay adult creators", text: "Gay Creator Network is een onafhankelijke vereniging zonder winstoogmerk van LHBTQIA+ adult creators. Texas, VS. We beschermen content en rechten wereldwijd." },
     position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Werk, auteursrecht, privacy en anonimiteit: welke internationale regels adult creators beschermen en welke veranderingen we willen." },
     protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Stappenplannen voor creators op elk adult platform of elke site: lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades. En wie gratis helpt." },
     scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
@@ -96,7 +96,7 @@ const nl: Dict = {
 
   home: {
     title: "Rechten van adult creators zijn mensenrechten",
-    lead: "Gay Creator Network is een besloten, niet-commerciële community van homo- en andere LHBTQIA+ adult creators en hun bondgenoten. We publiceren op verschillende adult platforms, websites en sociale media. We beschermen het werk en het portret van onze leden, controleren zakenpartners en komen op voor creators bij platforms en wetgevers.",
+    lead: "Gay Creator Network is een onafhankelijke internationale vereniging zonder winstoogmerk van homo- en andere LHBTQIA+ adult creators en hun bondgenoten, naar het recht van de staat Texas, VS. We beschermen het werk en het portret van onze leden, controleren zakenpartners en vertegenwoordigen creators bij platforms, overheden en wetgevers.",
     how: "Zo doe je mee",
     sos: "SOS: ik heb hulp nodig",
     why: {
@@ -110,8 +110,8 @@ const nl: Dict = {
         ["Diefstal", "Content wordt gekopieerd en doorverkocht, en creators moeten hun rechten in hun eentje bewijzen."],
         ["Niemand leert het je", "Filmen, prijzen bepalen, jezelf promoten, een bedrijf runnen: creators leren het van hun eigen fouten."],
       ],
-      answer: "De community is ons antwoord",
-      answerText: "De kern van de community bestaat uit mannen die voor mannen filmen. Creators van elke oriëntatie, elk gender en elk genre zijn welkom, uit elk land. We delen ervaring, beschermen elkaar en strijden voor eerlijke wetten. Dit is een sociale revolutie: van een beroep waar mensen op neerkijken maken we een gerespecteerd en beschermd beroep.",
+      answer: "De Vereniging is ons antwoord",
+      answerText: "De kern van de Vereniging bestaat uit mannen die voor mannen filmen. Creators van elke oriëntatie, elk gender en elk genre zijn welkom, uit elk land. We delen ervaring, beschermen elkaar en strijden voor eerlijke wetten. Dit is een sociale revolutie: van een beroep waar mensen op neerkijken maken we een gerespecteerd en beschermd beroep.",
     },
     gives: {
       title: "Wat het je oplevert",
@@ -177,7 +177,7 @@ const nl: Dict = {
   },
 
   position: {
-    lead: "We vragen geen speciale rechten. De nodige regels staan al in internationale verdragen en rechterlijke uitspraken. We willen dat ze ook gelden voor makers van content voor volwassenen.",
+    lead: "Gay Creator Network verdedigt de rechten van creators op basis van het internationaal recht. De nodige regels staan al in internationale verdragen en rechterlijke uitspraken. We willen dat ze ook gelden voor makers van content voor volwassenen.",
     basisTitle: "Waar we op steunen",
     basis: [
       ["Werk", "Artikel 23 van de Verklaring geeft iedereen het recht om vrij werk te kiezen en zich met collega’s te verenigen om belangen te beschermen."],
@@ -200,7 +200,7 @@ const nl: Dict = {
   },
 
   protection: {
-    lead: "Zes situaties, de stappen voor elke situatie en organisaties die gratis helpen. Je hoeft geen lid te worden van de community.",
+    lead: "Zes situaties, de stappen voor elke situatie en organisaties die gratis helpen. Je hoeft geen lid te worden van de Vereniging.",
     who: "Wie kan helpen",
     prepare: {
       title: "Bescherm content voordat je publiceert",
@@ -632,7 +632,7 @@ const nl: Dict = {
     stops: {
       young: { title: "Je moet 18 zijn", text: "De wet verbiedt je om onder de 18 in adult content te verschijnen, die te publiceren en op sites als deze te komen. Kom terug als je volwassen bent.", todo: [] },
       fan: {
-        title: "Deze community is voor creators",
+        title: "De Vereniging is voor creators",
         text: "Leden praten openlijk over inkomsten, blokkades en chantage, en voor velen is het gevaarlijk om herkend te worden. Voor hun veiligheid nemen we alleen mensen aan die zelf adult content maken. Bedankt voor je interesse!",
         todo: [],
       },

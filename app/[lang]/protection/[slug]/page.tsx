@@ -8,7 +8,7 @@ import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
 import { CASES, casePath, CRIME_LAWS, LAWS, MORE_LEAK } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
-import { COVER, crumbs, pageMeta, SITE } from "@/lib/seo";
+import { cover, crumbs, pageMeta, SITE } from "@/lib/seo";
 import { site } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -49,8 +49,8 @@ export default async function Case({ params }: Props) {
       <JsonLd graph={[
         crumbs(lang, [[t.nav.protection, "/protection/"], [title, casePath(i)]]),
         {
-          "@type": "HowTo", name: title, description: text, url, inLanguage: lang, image: COVER.url,
-          publisher: { "@type": "Organization", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` },
+          "@type": "HowTo", name: title, description: text, url, inLanguage: lang, image: cover(lang).url,
+          publisher: { "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` },
           step: t.guide.cases[i].steps.map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
         },
       ]} />

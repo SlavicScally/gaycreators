@@ -1,38 +1,8 @@
 import { Fragment } from "react";
+import { Pride, Texas, Usa } from "@/components/Flags";
 import { FORMS, LAW } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
-
-const STAR = "M0-1 .225-.309H.951L.363.118.588.809 0 .382-.588.809-.363.118-.951-.309H-.225Z";
-
-// Флаги нарисованы: в Windows вместо эмодзи-флагов видны буквы «US», а у Техаса эмодзи нет
-const Usa = () => (
-  <svg className="flag" viewBox="0 0 57 39" aria-hidden="true">
-    <path fill="#fff" d="M0 0h57v39H0z" />
-    <path stroke="#b31942" strokeWidth="3" d="M0 1.5h57M0 7.5h57M0 13.5h57M0 19.5h57M0 25.5h57M0 31.5h57M0 37.5h57" />
-    <path fill="#0a3161" d="M0 0h26v21H0z" />
-    {Array.from({ length: 9 }, (_, row) =>
-      Array.from({ length: row % 2 ? 5 : 6 }, (_, i) => (
-        <path key={`${row}-${i}`} fill="#fff" d={STAR} transform={`translate(${(row % 2 ? 4.33 : 2.17) + i * 4.33} ${2.1 + row * 2.1}) scale(1.1)`} />
-      )),
-    )}
-  </svg>
-);
-const Texas = () => (
-  <svg className="flag" viewBox="0 0 57 39" aria-hidden="true">
-    <path fill="#fff" d="M0 0h57v39H0z" />
-    <path fill="#bf0d3e" d="M19 19.5h38V39H19z" />
-    <path fill="#00205b" d="M0 0h19v39H0z" />
-    <path fill="#fff" d={STAR} transform="translate(9.5 19.5) scale(7.2)" />
-  </svg>
-);
-const Pride = () => (
-  <svg className="flag" viewBox="0 0 57 39" aria-hidden="true">
-    {["#e40303", "#ff8c00", "#ffed00", "#008026", "#004dff", "#750787"].map((c, i) => (
-      <path key={c} fill={c} d={`M0 ${i * 6.5}h57v6.5H0z`} />
-    ))}
-  </svg>
-);
 
 // Печать: знак сети одним цветом и надпись по кругу. Чёрная обводка разделяет ленты там, где они перекрещиваются
 const LEFT = "M322 250 273 201A85 85 0 1 0 153 321L313 481";

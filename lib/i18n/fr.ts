@@ -55,7 +55,7 @@ const fr: Dict = {
     full: "Guide complet : lettres et liens",
     here: "Aussi sur cette page",
     helpGroup: "Aide",
-    community: "Communauté",
+    community: "Association",
     home: "Gay Creator Network, accueil",
     menu: "Menu",
     sections: "Sections",
@@ -80,7 +80,7 @@ const fr: Dict = {
   notFound: { title: "Cette page n’existe pas", text: "L’adresse contient peut-être une erreur, ou la page a été retirée.", home: "Retour à l’accueil" },
 
   seo: {
-    home: { title: "Communauté de créateurs gays de contenu adulte", text: "Communauté privée de créateurs gays et LGBTQIA+ de différentes plateformes et sites adultes. On s’entraide pour protéger nos contenus et défendre nos droits." },
+    home: { title: "Association internationale des créateurs gays de contenu adulte", text: "Gay Creator Network, association indépendante à but non lucratif de créateurs LGBTQIA+ de contenu adulte. Texas, États-Unis. Nous défendons leurs droits." },
     position: { title: "Droits des créateurs de contenu adulte : notre position", text: "Travail, droit d’auteur, vie privée et anonymat : les règles internationales qui protègent les créateurs de contenu adulte et les changements que nous demandons." },
     protection: { title: "Leak, chantage, compte bloqué : que faire quand on est créateur", text: "Guides pour les créateurs de toutes les plateformes adultes : leak, vol de vidéos, deepfake, sextorsion, doxing, blocage. Et qui peut aider gratuitement." },
     scam: { title: "Arnaque Telegram : signaler un arnaqueur ou un faux compte", text: "Un faux compte vend les vidéos intimes d’un autre, ou tu as payé un canal privé sans obtenir l’accès ? Signale-le : nous préviendrons les gens sur nos canaux." },
@@ -96,7 +96,7 @@ const fr: Dict = {
 
   home: {
     title: "Les droits des créateurs adultes sont des\u00a0droits humains",
-    lead: "Gay Creator Network est une communauté privée et non lucrative de créateurs de contenu adulte gays et LGBTQIA+, et de leurs alliés. Nous publions sur différentes plateformes adultes, des sites et les réseaux sociaux. Nous protégeons les œuvres et l’image de nos membres, vérifions les partenaires et défendons les créateurs auprès des plateformes et des législateurs.",
+    lead: "Gay Creator Network est une association internationale indépendante à but non lucratif de créateurs de contenu adulte gays et LGBTQIA+, et de leurs alliés, régie par le droit de l’État du Texas, États-Unis. Nous protégeons les œuvres et l’image de nos membres, vérifions les partenaires et représentons les créateurs auprès des plateformes, des autorités publiques et des législateurs.",
     how: "Comment adhérer",
     sos: "SOS : j’ai besoin d’aide",
     why: {
@@ -110,8 +110,8 @@ const fr: Dict = {
         ["Le vol", "Les contenus sont copiés et revendus, et chacun doit prouver ses droits seul."],
         ["Personne ne t’apprend", "Tourner, fixer ses prix, se faire connaître, gérer son activité : tout s’apprend en se trompant."],
       ],
-      answer: "La communauté est notre réponse",
-      answerText: "Au cœur de la communauté, il y a des hommes qui filment pour des hommes. Nous accueillons les créateurs de toute orientation, de tout genre et de tout style, de n’importe quel pays. Nous partageons notre expérience, nous nous protégeons et nous nous battons pour des lois justes. C’est une révolution sociale : d’un métier qu’on a l’habitude de couvrir de honte, nous faisons un métier respecté et protégé.",
+      answer: "L’Association est notre réponse",
+      answerText: "Au cœur de l’Association, il y a des hommes qui filment pour des hommes. Nous accueillons les créateurs de toute orientation, de tout genre et de tout style, de n’importe quel pays. Nous partageons notre expérience, nous nous protégeons et nous nous battons pour des lois justes. C’est une révolution sociale : d’un métier qu’on a l’habitude de couvrir de honte, nous faisons un métier respecté et protégé.",
     },
     gives: {
       title: "Ce que tu y gagnes",
@@ -177,7 +177,7 @@ const fr: Dict = {
   },
 
   position: {
-    lead: "Nous ne demandons pas de droits particuliers. Les règles nécessaires existent déjà dans les traités internationaux et les décisions de justice. Nous voulons qu’elles s’appliquent aussi aux créateurs de contenu pour adultes.",
+    lead: "Gay Creator Network défend les droits des créateurs sur le fondement du droit international. Les règles nécessaires existent déjà dans les traités internationaux et les décisions de justice. Nous voulons qu’elles s’appliquent aussi aux créateurs de contenu pour adultes.",
     basisTitle: "Sur quoi nous nous appuyons",
     basis: [
       ["Le travail", "L’article 23 de la Déclaration donne le droit de choisir librement son travail et de s’unir entre collègues pour défendre ses intérêts."],
@@ -200,7 +200,7 @@ const fr: Dict = {
   },
 
   protection: {
-    lead: "Six situations, les étapes pour chacune et des organisations qui aident gratuitement. Pas besoin de rejoindre la communauté.",
+    lead: "Six situations, les étapes pour chacune et des organisations qui aident gratuitement. Pas besoin d’adhérer à l’Association.",
     who: "Qui peut aider",
     prepare: {
       title: "Protège tes contenus avant de publier",
@@ -632,7 +632,7 @@ const fr: Dict = {
     stops: {
       young: { title: "Il faut avoir 18 ans", text: "La loi interdit aux moins de 18 ans d’apparaître dans du contenu adulte, d’en publier et d’aller sur des sites comme celui-ci. Reviens à ta majorité.", todo: [] },
       fan: {
-        title: "Cette communauté est faite pour les créateurs",
+        title: "L’Association est faite pour les créateurs",
         text: "Les membres parlent ouvertement de revenus, de blocages et de chantage, et pour beaucoup, être exposé est dangereux. Pour leur sécurité, nous n’acceptons que les personnes qui créent elles-mêmes du contenu adulte. Merci de ton intérêt !",
         todo: [],
       },
