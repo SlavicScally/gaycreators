@@ -810,8 +810,10 @@ const de: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen.",
+          "Eine solche Vereinigung entsteht durch das gegenseitige Einvernehmen von mindestens drei Mitgliedern zu einem gemeinsamen nichtkommerziellen Zweck. Eine Registrierung ist dafür nicht nötig.",
           "Zweck der Vereinigung sind der Schutz der Rechte und berechtigten Interessen ihrer Mitglieder, die kollektive Interessenvertretung sowie das Vorgehen gegen Diskriminierung und rechtswidrige Einschränkungen beruflicher und gesellschaftlicher Tätigkeit.",
           "Die Vereinigung ist ein eigenständiges Rechtssubjekt, getrennt von ihren Mitgliedern. Die Mitgliedschaft allein begründet keine Haftung für Verbindlichkeiten der Vereinigung.",
+          "US-Bundesgerichte erkennen eine nicht eingetragene Vereinigung als Verfahrenspartei an. Sie tritt im Prozess unter ihrem eigenen Namen auf.",
           "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke. Gewinne werden nicht an Mitglieder ausgeschüttet, Pflichtbeiträge gibt es nicht.",
         ],
       },
@@ -832,18 +834,23 @@ const de: Dict = {
       {
         title: "Mitgliedschaft",
         items: [
-          "Die Mitgliedschaft in der Vereinigung ist freiwillig.",
-          "Die Mitgliedschaft beruht auf den Grundsätzen der Gleichberechtigung, der organisatorischen Autonomie und der inneren Selbstverwaltung.",
+          "Die Mitgliedschaft ist freiwillig. Alle entscheiden frei, ob sie beitreten, bleiben oder austreten.",
+          "Die Vereinigung entscheidet selbst, wen sie zu welchen Bedingungen aufnimmt. Der Oberste Gerichtshof der USA hat festgestellt: Die Vereinigungsfreiheit umfasst auch das Recht, eine Aufnahme abzulehnen.",
+          "Alle Mitglieder sind gleichberechtigt. Orientierung, Geschlecht und Staatsangehörigkeit spielen für die Aufnahme keine Rolle.",
+          "Die Vereinigung verwaltet ihre Angelegenheiten selbst. Texanische Gerichte achten diese Autonomie und greifen nicht in die innere Verwaltung freiwilliger Vereinigungen ein.",
           "Disziplinarfragen werden in einem ordnungsgemäßen Verfahren behandelt. Getroffene Entscheidungen sind anfechtbar.",
+          "Die Vereinigungsfreiheit schützt auch die Angaben über Mitglieder. Der Oberste Gerichtshof der USA hat Mitgliederlisten von Vereinigungen zweimal vor erzwungener Offenlegung gegenüber Behörden geschützt.",
           "Mit der Mitgliedschaft ist keine Übertragung der ausschließlichen Verwertungsrechte der Mitglieder an den Ergebnissen ihrer geistigen Tätigkeit auf die Vereinigung verbunden.",
         ],
       },
       {
         title: "Gegenstand der Tätigkeit",
         items: [
-          "Kollektiver Schutz der berechtigten Interessen der Mitglieder sowie Ausarbeitung von Eingaben und Erklärungen.",
-          "Zusammenarbeit mit Behörden, internationalen Organisationen, Berufsverbänden und privaten Akteuren.",
-          "Dokumentation von Rechtsverletzungen und Koordination von Menschenrechtsinitiativen.",
+          "Schutz der Rechte und berechtigten Interessen der Mitglieder, auch vor Gericht. Der Oberste Gerichtshof der USA hat diese Arbeit von Vereinigungen als Form der Meinungsäußerung anerkannt, die der Erste Verfassungszusatz schützt.",
+          "Ausarbeitung von Beschwerden, Anzeigen und Eingaben. Zusammenarbeit mit Behörden, internationalen Organisationen, Berufsverbänden und Plattformen.",
+          "Dokumentation von Menschenrechtsverletzungen und Koordination von Menschenrechtsinitiativen. Dieses Recht ist in der UN-Erklärung über Menschenrechtsverteidiger verankert.",
+          "Schutz der Creators legaler Adult-Inhalte. Der Oberste Gerichtshof der USA hat bestätigt, dass der Erste Verfassungszusatz sexuelle Ausdrucksformen ebenso schützt wie die schwule Presse.",
+          "Schutz der Urheberrechte der Mitglieder. Das Bundesberufungsgericht für den Fünften Bezirk hat entschieden, dass das Urheberrecht auch Erwachsenenfilme schützt.",
           "Die Vereinigung ist bevollmächtigter DMCA-Agent aller ihrer Mitglieder sowie, auf Grundlage der mit ihnen geschlossenen Verträge, externer Partner.",
           "Gemäß 17 U.S.C. § 512(c)(3) ist die Vereinigung berechtigt, im Namen des Rechteinhabers Meldungen über Urheberrechtsverletzungen zu versenden und die Entfernung von Inhalten oder die Sperrung des Zugangs zu ihnen zu verlangen.",
           "Die Vereinigung vertritt ihre Mitglieder und Partner gegenüber Online-Plattformen, Hosting-Anbietern, Suchmaschinen und anderen Diensteanbietern.",
@@ -853,13 +860,14 @@ const de: Dict = {
         title: "Anwendbares Recht",
         items: [
           "Die Rechtsverhältnisse der Vereinigung richten sich nach dem Recht des Bundesstaates Texas, USA.",
+          "Verträge der USA mit Deutschland und den Niederlanden verpflichten diese Länder, den Rechtsstatus von Vereinigungen anzuerkennen, die nach US-Recht gegründet wurden, auch von nichtkommerziellen.",
           "Die Vereinigung verlangt von Gerichten und zuständigen Behörden anderer Staaten, auf sie die Vorschriften ihres nationalen Rechts über vergleichbare Vereinigungsformen anzuwenden, namentlich:",
           "Staaten sind verpflichtet, die völkerrechtlichen Verträge einzuhalten, deren Vertragsparteien sie sind, einschließlich der Vorschriften über Vereinigungsfreiheit, Meinungsfreiheit und das Diskriminierungsverbot. Die Vereinigung stützt ihre Tätigkeit auf folgende Dokumente:",
           "Es gelten die allgemein anerkannten Grundsätze des Völkerrechts: Achtung der Menschenrechte, Nichtdiskriminierung, Erfüllung von Verpflichtungen nach Treu und Glauben (pacta sunt servanda) und Völkercourtoisie. Ein Vertragsstaat kann sich nicht auf sein innerstaatliches Recht berufen, um die Nichterfüllung eines Vertrags zu rechtfertigen.",
         ],
       },
     ],
-    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.3 и 5.4. Порядок стран как в FORMS (lib/law)
     countries: ["Frankreich", "England und Wales", "Deutschland", "Spanien", "Niederlande"],
     acts: [
       "Allgemeine Erklärung der Menschenrechte, Art. 20",
@@ -980,6 +988,9 @@ const de: Dict = {
     udhrPrivacy: "Allgemeine Erklärung der Menschenrechte, Art. 12",
     trips: "TRIPS-Abkommen, Art. 61",
     iccpr: "Internationaler Pakt der UN, Art. 17",
+    udhrAssociation: "Allgemeine Erklärung der Menschenrechte, Art. 20",
+    iccprAssociation: "Internationaler Pakt der UN, Art. 22",
+    defenders: "UN-Erklärung über Menschenrechtsverteidiger",
     takeItDown: "Take It Down Act, 2025",
     berne: "Berner Übereinkunft, Art. 5 Abs. 2",
     beijing: "WIPO-Vertrag von Peking, 2012",

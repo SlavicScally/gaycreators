@@ -810,8 +810,10 @@ const nl: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties.",
+          "Zo’n vereniging ontstaat door wederzijdse instemming van drie of meer leden voor een gemeenschappelijk doel zonder winstoogmerk. Registratie is niet vereist.",
           "De Vereniging heeft tot doel de rechten en gerechtvaardigde belangen van haar leden te beschermen, collectieve belangen te behartigen en discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten tegen te gaan.",
           "De Vereniging is een zelfstandig rechtssubject, los van haar leden. Lidmaatschap alleen maakt een lid niet aansprakelijk voor verplichtingen van de Vereniging.",
+          "Amerikaanse federale rechtbanken erkennen een vereniging die niet als vennootschap is opgericht als procespartij. Zij treedt in het proces onder haar eigen naam op.",
           "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld en er is geen verplichte contributie.",
         ],
       },
@@ -832,18 +834,23 @@ const nl: Dict = {
       {
         title: "Lidmaatschap",
         items: [
-          "Het lidmaatschap van de Vereniging is vrijwillig.",
-          "Het lidmaatschap berust op de beginselen van gelijkheid, organisatorische autonomie en intern zelfbestuur.",
+          "Het lidmaatschap is vrijwillig. Iedereen beslist zelf over toetreden, blijven of vertrekken.",
+          "De Vereniging bepaalt zelf wie zij toelaat en onder welke voorwaarden. Het Amerikaanse Hooggerechtshof heeft gesteld dat de vrijheid van vereniging ook het recht omvat om een lid te weigeren.",
+          "Leden zijn gelijk. Oriëntatie, gender en nationaliteit hebben geen invloed op de toelating.",
+          "De Vereniging regelt haar eigen zaken. Texaanse rechters respecteren die autonomie en mengen zich niet in het interne bestuur van vrijwillige verenigingen.",
           "Tuchtzaken worden volgens een behoorlijke procedure behandeld. Tegen genomen besluiten staat beroep open.",
+          "De vrijheid van vereniging beschermt ook gegevens over leden. Het Amerikaanse Hooggerechtshof heeft ledenlijsten van verenigingen twee keer beschermd tegen gedwongen openbaarmaking aan de overheid.",
           "Het lidmaatschap houdt geen overdracht aan de Vereniging in van de exclusieve exploitatierechten van leden op de resultaten van hun intellectuele werk.",
         ],
       },
       {
         title: "Werkzaamheden",
         items: [
-          "Collectieve bescherming van de gerechtvaardigde belangen van de leden en het opstellen van verzoeken en verklaringen.",
-          "Contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen.",
-          "Documentatie van rechtenschendingen en coördinatie van mensenrechteninitiatieven.",
+          "Bescherming van de rechten en gerechtvaardigde belangen van leden, ook voor de rechter. Het Amerikaanse Hooggerechtshof heeft dit werk van verenigingen erkend als een vorm van meningsuiting die het Eerste Amendement beschermt.",
+          "Opstellen van klachten, aangiften en verzoeken. Contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en platforms.",
+          "Documentatie van mensenrechtenschendingen en coördinatie van mensenrechteninitiatieven. Dit recht is vastgelegd in de VN-Verklaring over mensenrechtenverdedigers.",
+          "Bescherming van makers van legale adult content. Het Amerikaanse Hooggerechtshof heeft bevestigd dat het Eerste Amendement zowel seksuele uitingen als de homopers beschermt.",
+          "Bescherming van het auteursrecht van leden. Het federale hof van beroep voor het Vijfde Circuit heeft geoordeeld dat het auteursrecht ook films voor volwassenen beschermt.",
           "De Vereniging is de gemachtigde DMCA-agent van al haar leden en, op grond van de met hen gesloten overeenkomsten, van externe partners.",
           "Op grond van 17 U.S.C. § 512(c)(3) is de Vereniging bevoegd om namens de rechthebbende kennisgevingen van auteursrechtinbreuk te versturen en te eisen dat materiaal wordt verwijderd of de toegang ertoe wordt geblokkeerd.",
           "De Vereniging vertegenwoordigt haar leden en partners bij onlineplatforms, hostingproviders, zoekmachines en andere dienstverleners.",
@@ -853,13 +860,14 @@ const nl: Dict = {
         title: "Toepasselijk recht",
         items: [
           "Het juridische regime van de Vereniging wordt beheerst door het recht van de staat Texas, VS.",
+          "Verdragen van de VS met Duitsland en Nederland verplichten deze landen de rechtspositie te erkennen van verenigingen die naar Amerikaans recht zijn opgericht, ook zonder winstoogmerk.",
           "De Vereniging eist van rechters en bevoegde autoriteiten van andere staten dat zij op haar de regels van hun nationale recht over vergelijkbare verenigingsvormen toepassen, te weten:",
           "Staten zijn verplicht de internationale verdragen na te leven waarbij zij partij zijn, met inbegrip van de regels over vrijheid van vereniging, vrijheid van meningsuiting en het discriminatieverbod. De Vereniging baseert haar werkzaamheden op de volgende instrumenten:",
           "De algemeen erkende beginselen van internationaal recht zijn van toepassing: eerbiediging van de mensenrechten, non-discriminatie, nakoming van verplichtingen te goeder trouw (pacta sunt servanda) en internationale hoffelijkheid. Een staat die partij is bij een verdrag mag zich niet op zijn nationale recht beroepen om niet-nakoming daarvan te rechtvaardigen.",
         ],
       },
     ],
-    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.3 и 5.4. Порядок стран как в FORMS (lib/law)
     countries: ["Frankrijk", "Engeland en Wales", "Duitsland", "Spanje", "Nederland"],
     acts: [
       "Universele Verklaring van de Rechten van de Mens, art. 20",
@@ -980,6 +988,9 @@ const nl: Dict = {
     udhrPrivacy: "Universele Verklaring van de Rechten van de Mens, art. 12",
     trips: "TRIPs-verdrag, art. 61",
     iccpr: "Internationaal VN-verdrag, art. 17",
+    udhrAssociation: "Universele Verklaring van de Rechten van de Mens, art. 20",
+    iccprAssociation: "Internationaal VN-verdrag, art. 22",
+    defenders: "VN-Verklaring over mensenrechtenverdedigers",
     takeItDown: "Take It Down Act, 2025",
     berne: "Berner Conventie, art. 5 lid 2",
     beijing: "WIPO-verdrag van Beijing, 2012",

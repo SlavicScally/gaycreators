@@ -810,8 +810,10 @@ const en: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code.",
+          "Such an association is formed by the mutual consent of three or more members for a common nonprofit purpose. No registration is required.",
           "The purpose of the Association is to protect the rights and legitimate interests of its members, to conduct collective advocacy, and to counter discrimination and unlawful restrictions on professional and public activity.",
           "The Association is a legal entity separate from its members. Membership alone does not make a member liable for the Association’s obligations.",
+          "U.S. federal courts recognize an unincorporated association as a party to a case. It takes part in proceedings under its own name.",
           "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members and no dues are mandatory.",
         ],
       },
@@ -832,18 +834,23 @@ const en: Dict = {
       {
         title: "Membership",
         items: [
-          "Membership in the Association is voluntary.",
-          "Membership is founded on the principles of equality, organizational autonomy and internal self-governance.",
+          "Membership is voluntary. Everyone is free to join, stay or leave.",
+          "The Association decides whom to admit and on what terms. The U.S. Supreme Court has stated that freedom of association includes the right to decline a member.",
+          "Members are equal. Orientation, gender and citizenship do not affect admission.",
+          "The Association governs its own affairs. Texas courts respect this autonomy and do not interfere with the internal management of voluntary associations.",
           "Disciplinary matters are subject to due process. Decisions may be appealed.",
+          "Freedom of association also protects information about members. The U.S. Supreme Court has twice protected associations’ membership lists from compelled disclosure to the authorities.",
           "Membership does not entail the transfer to the Association of members’ exclusive economic rights in the results of their intellectual activity.",
         ],
       },
       {
         title: "Scope of activity",
         items: [
-          "Collective protection of members’ legitimate interests and preparation of petitions and statements.",
-          "Engagement with public authorities, international organizations, professional associations and private entities.",
-          "Documentation of rights violations and coordination of human rights initiatives.",
+          "Protection of members’ rights and legitimate interests, including in court. The U.S. Supreme Court has recognized such work by associations as a form of expression protected by the First Amendment.",
+          "Preparation of complaints, reports and petitions. Engagement with public authorities, international organizations, professional associations and platforms.",
+          "Documentation of human rights violations and coordination of human rights initiatives. This right is set out in the UN Declaration on Human Rights Defenders.",
+          "Protection of creators of lawful adult content. The U.S. Supreme Court has confirmed that the First Amendment protects both sexual expression and the gay press.",
+          "Protection of members’ copyright. The federal court of appeals for the Fifth Circuit has held that copyright covers adult films too.",
           "The Association is the authorized DMCA agent for all of its members and, under the agreements concluded with them, for external partners.",
           "Under 17 U.S.C. § 512(c)(3), the Association is entitled to send notices of claimed infringement on behalf of the rights holder and to demand that material be removed or access to it disabled.",
           "The Association represents its members and partners before online platforms, hosting providers, search engines and other service providers.",
@@ -853,13 +860,14 @@ const en: Dict = {
         title: "Governing law",
         items: [
           "The legal regime of the Association is governed by the laws of the State of Texas, USA.",
+          "U.S. treaties with Germany and the Netherlands oblige those countries to recognize the legal status of associations formed under U.S. law, including nonprofit ones.",
           "The Association requires the courts and competent authorities of other states to apply to it the rules of their national law on equivalent forms of association, namely:",
           "States are bound to observe the international treaties to which they are parties, including the rules on freedom of association, freedom of expression and the prohibition of discrimination. The Association bases its activity on the following instruments:",
           "The generally recognized principles of international law apply: respect for human rights, non-discrimination, performance of obligations in good faith (pacta sunt servanda) and international comity. A state party to a treaty may not invoke its internal law as justification for failure to perform it.",
         ],
       },
     ],
-    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.3 и 5.4. Порядок стран как в FORMS (lib/law)
     countries: ["France", "England and Wales", "Germany", "Spain", "Netherlands"],
     acts: [
       "Universal Declaration of Human Rights, Art. 20",
@@ -980,6 +988,9 @@ const en: Dict = {
     udhrPrivacy: "Universal Declaration of Human Rights, Art. 12",
     trips: "TRIPS Agreement, Art. 61",
     iccpr: "UN International Covenant, Art. 17",
+    udhrAssociation: "Universal Declaration of Human Rights, Art. 20",
+    iccprAssociation: "UN International Covenant, Art. 22",
+    defenders: "UN Declaration on Human Rights Defenders",
     takeItDown: "Take It Down Act, 2025",
     berne: "Berne Convention, Art. 5(2)",
     beijing: "WIPO Beijing Treaty, 2012",

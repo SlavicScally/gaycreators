@@ -631,6 +631,7 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .legal__side { position: static; }
   .legal__row--offices { grid-template-rows: none; }
   /* Органы сразу под своим заголовком, доклады в ООН после них */
+  .legal__offices, .un { grid-area: auto; grid-template-rows: none; }
   .un { order: 1; margin-top: 2rem; }
   .un img { flex: none; height: 7rem; }
   .seal { width: 10rem; }

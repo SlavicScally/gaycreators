@@ -810,8 +810,10 @@ const it: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (di seguito «Associazione») è un’associazione internazionale indipendente senza scopo di lucro (Independent International Unincorporated Nonprofit Association, UNA). È istituita per mutuo consenso dei membri e opera in base al Capitolo 252 del Codice delle organizzazioni del Texas.",
+          "Un’associazione di questo tipo nasce dal mutuo consenso di almeno tre membri per uno scopo comune non lucrativo. Non è richiesta alcuna registrazione.",
           "L’Associazione ha per scopo la tutela dei diritti e degli interessi legittimi dei propri membri, l’advocacy collettiva e il contrasto della discriminazione e delle restrizioni illecite dell’attività professionale e pubblica.",
           "L’Associazione è un soggetto di diritto autonomo, distinto dai suoi membri. La sola qualità di membro non comporta responsabilità per le obbligazioni dell’Associazione.",
+          "I tribunali federali degli USA riconoscono un’associazione non costituita in società come parte in causa. Essa partecipa al processo con il proprio nome.",
           "L’Associazione opera esclusivamente per fini non lucrativi. Non distribuisce utili tra i membri e non prevede quote obbligatorie.",
         ],
       },
@@ -832,18 +834,23 @@ const it: Dict = {
       {
         title: "Adesione",
         items: [
-          "L’adesione all’Associazione è volontaria.",
-          "L’adesione si fonda sui principi di uguaglianza, autonomia organizzativa e autogoverno interno.",
+          "L’adesione è volontaria. Ognuno decide liberamente se entrare, restare o uscire.",
+          "L’Associazione decide chi ammettere e a quali condizioni. La Corte Suprema degli USA ha affermato che la libertà di associazione comprende il diritto di rifiutare un’ammissione.",
+          "I membri sono uguali. Orientamento, genere e cittadinanza non influiscono sull’ammissione.",
+          "L’Associazione gestisce da sé i propri affari. I tribunali del Texas rispettano questa autonomia e non interferiscono nella gestione interna delle associazioni volontarie.",
           "Le questioni disciplinari sono esaminate nel rispetto del giusto procedimento. Le decisioni adottate sono impugnabili.",
+          "La libertà di associazione protegge anche le informazioni sui membri. La Corte Suprema degli USA ha protetto due volte gli elenchi dei membri di associazioni dalla divulgazione forzata alle autorità.",
           "L’adesione non comporta il trasferimento all’Associazione dei diritti patrimoniali esclusivi dei membri sui risultati della loro attività intellettuale.",
         ],
       },
       {
         title: "Oggetto dell’attività",
         items: [
-          "Tutela collettiva degli interessi legittimi dei membri e preparazione di istanze e dichiarazioni.",
-          "Rapporti con autorità pubbliche, organizzazioni internazionali, associazioni professionali e soggetti privati.",
-          "Documentazione delle violazioni dei diritti e coordinamento di iniziative per la difesa dei diritti umani.",
+          "Tutela dei diritti e degli interessi legittimi dei membri, anche in giudizio. La Corte Suprema degli USA ha riconosciuto questo lavoro delle associazioni come forma di espressione protetta dal Primo Emendamento.",
+          "Preparazione di reclami, denunce e istanze. Rapporti con autorità pubbliche, organizzazioni internazionali, associazioni professionali e piattaforme.",
+          "Documentazione delle violazioni dei diritti umani e coordinamento di iniziative per difenderli. Questo diritto è sancito dalla Dichiarazione ONU sui difensori dei diritti umani.",
+          "Tutela dei creator di contenuti per adulti leciti. La Corte Suprema degli USA ha confermato che il Primo Emendamento protegge sia l’espressione sessuale sia la stampa gay.",
+          "Tutela del diritto d’autore dei membri. La Corte d’appello federale del Quinto Circuito ha stabilito che il diritto d’autore protegge anche i film per adulti.",
           "L’Associazione è l’agente DMCA autorizzato di tutti i suoi membri e, in forza dei contratti stipulati con loro, dei partner esterni.",
           "Ai sensi del 17 U.S.C. § 512(c)(3), l’Associazione è legittimata a inviare, per conto del titolare dei diritti, notifiche di violazione del diritto d’autore e a esigere la rimozione dei materiali o la disabilitazione dell’accesso agli stessi.",
           "L’Associazione rappresenta membri e partner presso piattaforme online, fornitori di hosting, motori di ricerca e altri prestatori di servizi.",
@@ -853,13 +860,14 @@ const it: Dict = {
         title: "Diritto applicabile",
         items: [
           "Il regime giuridico dell’Associazione è disciplinato dal diritto dello Stato del Texas, USA.",
+          "I trattati degli USA con la Germania e i Paesi Bassi obbligano questi paesi a riconoscere lo status giuridico delle associazioni costituite secondo il diritto statunitense, comprese quelle senza scopo di lucro.",
           "L’Associazione esige che i tribunali e le autorità competenti di altri Stati le applichino le norme del proprio diritto nazionale sulle forme analoghe di associazione, ossia:",
           "Gli Stati sono tenuti a rispettare i trattati internazionali di cui sono parti, comprese le norme sulla libertà di associazione, sulla libertà di espressione e sul divieto di discriminazione. L’Associazione fonda la propria attività sui seguenti atti:",
           "Si applicano i principi generalmente riconosciuti del diritto internazionale: rispetto dei diritti umani, non discriminazione, adempimento in buona fede degli obblighi (pacta sunt servanda) e cortesia internazionale. Uno Stato parte di un trattato non può invocare il proprio diritto interno per giustificarne la mancata esecuzione.",
         ],
       },
     ],
-    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.3 и 5.4. Порядок стран как в FORMS (lib/law)
     countries: ["Francia", "Inghilterra e Galles", "Germania", "Spagna", "Paesi Bassi"],
     acts: [
       "Dichiarazione universale dei diritti umani, art. 20",
@@ -980,6 +988,9 @@ const it: Dict = {
     udhrPrivacy: "Dichiarazione universale dei diritti umani, art. 12",
     trips: "Accordo TRIPS, art. 61",
     iccpr: "Patto internazionale ONU, art. 17",
+    udhrAssociation: "Dichiarazione universale dei diritti umani, art. 20",
+    iccprAssociation: "Patto internazionale ONU, art. 22",
+    defenders: "Dichiarazione ONU sui difensori dei diritti umani",
     takeItDown: "Take It Down Act, 2025",
     berne: "Convenzione di Berna, art. 5(2)",
     beijing: "Trattato OMPI di Pechino, 2012",

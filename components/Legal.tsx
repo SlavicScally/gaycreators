@@ -31,14 +31,14 @@ const Seal = () => (
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
-  [["una"], [], ["unaEntity"], []],
+  [["una"], ["unaDefinition"], ["defenders"], ["unaEntity"], ["federalRule17"], []],
   [
-    ["unaSue"], ["unaMembers"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
+    ["unaSue"], ["unaMembers", "hunt"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
     ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],
   ],
-  [],
-  [[], [], [], [], ["dmca"], []],
-  [],
+  [["udhrAssociation", "iccprAssociation"], ["roberts"], [], ["barrash"], [], ["naacp", "bates"], []],
+  [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], [], ["dmca"], []],
+  [["una"], ["treatyGermany", "treatyNetherlands"]],
 ];
 
 /** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
@@ -99,14 +99,14 @@ export default async function Legal() {
                       <p>{text}</p>
                       {NORMS[i][n]?.length > 0 && <Ref to={NORMS[i][n]} />}
                     </div>
-                    {i === 4 && n === 1 && (
+                    {i === 4 && n === 2 && (
                       <ul className="legal__list">
                         {FORMS.map(([lang, form, norm], k) => (
                           <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
                         ))}
                       </ul>
                     )}
-                    {i === 4 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                    {i === 4 && n === 3 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
                   </Fragment>
                 ))}
               </details>

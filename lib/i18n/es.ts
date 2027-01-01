@@ -810,8 +810,10 @@ const es: Dict = {
         title: "Estatus",
         items: [
           "Gay Creator Network (en adelante, la «Asociación») es una asociación internacional independiente sin ánimo de lucro (Independent International Unincorporated Nonprofit Association, UNA). Se creó por consentimiento mutuo de sus miembros y actúa conforme al Capítulo 252 del Código de Organizaciones Empresariales de Texas.",
+          "Una asociación de este tipo nace del consentimiento mutuo de tres o más miembros con un fin común no lucrativo. No se exige registro.",
           "La Asociación tiene por objeto la protección de los derechos e intereses legítimos de sus miembros, la incidencia colectiva y la lucha contra la discriminación y las restricciones ilícitas de la actividad profesional y pública.",
           "La Asociación es un sujeto de derecho propio, distinto de sus miembros. La mera condición de miembro no genera responsabilidad por las obligaciones de la Asociación.",
+          "Los tribunales federales de EE. UU. reconocen a una asociación no constituida como sociedad como parte en un proceso. Interviene en él con su propio nombre.",
           "La Asociación actúa exclusivamente con fines no lucrativos. No se reparten beneficios entre los miembros ni hay cuotas obligatorias.",
         ],
       },
@@ -832,18 +834,23 @@ const es: Dict = {
       {
         title: "Membresía",
         items: [
-          "La pertenencia a la Asociación es voluntaria.",
-          "La pertenencia se fundamenta en los principios de igualdad, autonomía organizativa y autogobierno interno.",
+          "La pertenencia es voluntaria. Cada persona decide libremente si entra, permanece o se marcha.",
+          "La Asociación decide a quién admite y en qué condiciones. El Tribunal Supremo de EE. UU. ha señalado que la libertad de asociación incluye el derecho a rechazar una admisión.",
+          "Los miembros son iguales. La orientación, el género y la nacionalidad no influyen en la admisión.",
+          "La Asociación gestiona sus propios asuntos. Los tribunales de Texas respetan esta autonomía y no interfieren en la gestión interna de las asociaciones voluntarias.",
           "Los asuntos disciplinarios se tramitan con las debidas garantías procedimentales. Las decisiones adoptadas son recurribles.",
+          "La libertad de asociación protege también los datos de los miembros. El Tribunal Supremo de EE. UU. ha protegido dos veces las listas de miembros de asociaciones frente a su revelación forzosa a las autoridades.",
           "La condición de miembro no implica la cesión a la Asociación de los derechos patrimoniales exclusivos de los miembros sobre los resultados de su actividad intelectual.",
         ],
       },
       {
         title: "Objeto de la actividad",
         items: [
-          "Defensa colectiva de los intereses legítimos de los miembros y preparación de peticiones y declaraciones.",
-          "Interlocución con autoridades públicas, organizaciones internacionales, asociaciones profesionales y entidades privadas.",
-          "Documentación de vulneraciones de derechos y coordinación de iniciativas de defensa de los derechos humanos.",
+          "Defensa de los derechos e intereses legítimos de los miembros, también ante los tribunales. El Tribunal Supremo de EE. UU. ha reconocido esta labor de las asociaciones como una forma de expresión protegida por la Primera Enmienda.",
+          "Preparación de quejas, denuncias y peticiones. Interlocución con autoridades públicas, organizaciones internacionales, asociaciones profesionales y plataformas.",
+          "Documentación de vulneraciones de derechos humanos y coordinación de iniciativas para defenderlos. Este derecho está recogido en la Declaración de la ONU sobre los defensores de los derechos humanos.",
+          "Defensa de los creadores de contenido adulto lícito. El Tribunal Supremo de EE. UU. ha confirmado que la Primera Enmienda protege tanto la expresión sexual como la prensa gay.",
+          "Defensa de los derechos de autor de los miembros. El Tribunal Federal de Apelaciones del Quinto Circuito ha declarado que el derecho de autor también ampara las películas para adultos.",
           "La Asociación es el agente DMCA autorizado de todos sus miembros y, en virtud de los contratos celebrados con ellos, de los socios externos.",
           "Conforme al 17 U.S.C. § 512(c)(3), la Asociación está facultada para enviar, en nombre del titular de los derechos, notificaciones de infracción de derechos de autor y exigir la retirada del material o la inhabilitación del acceso a este.",
           "La Asociación representa a sus miembros y socios externos ante plataformas en línea, proveedores de alojamiento, buscadores y otros proveedores de servicios.",
@@ -853,13 +860,14 @@ const es: Dict = {
         title: "Derecho aplicable",
         items: [
           "El régimen jurídico de la Asociación se rige por la legislación del estado de Texas, EE. UU.",
+          "Los tratados de EE. UU. con Alemania y los Países Bajos obligan a estos países a reconocer la condición jurídica de las asociaciones creadas conforme al derecho estadounidense, incluidas las no lucrativas.",
           "La Asociación exige a los tribunales y autoridades competentes de otros Estados que le apliquen las normas de su derecho nacional sobre formas análogas de asociación, a saber:",
           "Los Estados están obligados a respetar los tratados internacionales en los que son parte, incluidas las normas sobre libertad de asociación, libertad de expresión y prohibición de la discriminación. La Asociación fundamenta su actividad en los siguientes instrumentos:",
           "Se aplican los principios generalmente reconocidos del derecho internacional: respeto de los derechos humanos, no discriminación, cumplimiento de buena fe de las obligaciones (pacta sunt servanda) y cortesía internacional. Un Estado parte en un tratado no puede invocar su derecho interno como justificación de su incumplimiento.",
         ],
       },
     ],
-    // Списки к пунктам 5.2 и 5.3. Порядок стран как в FORMS (lib/law)
+    // Списки к пунктам 5.3 и 5.4. Порядок стран как в FORMS (lib/law)
     countries: ["Francia", "Inglaterra y Gales", "Alemania", "España", "Países Bajos"],
     acts: [
       "Declaración Universal de Derechos Humanos, art. 20",
@@ -980,6 +988,9 @@ const es: Dict = {
     udhrPrivacy: "Declaración Universal de Derechos Humanos, art. 12",
     trips: "Acuerdo sobre los ADPIC, art. 61",
     iccpr: "Pacto Internacional de la ONU, art. 17",
+    udhrAssociation: "Declaración Universal de Derechos Humanos, art. 20",
+    iccprAssociation: "Pacto Internacional de la ONU, art. 22",
+    defenders: "Declaración de la ONU sobre los defensores de los derechos humanos",
     takeItDown: "Take It Down Act, 2025",
     berne: "Convenio de Berna, art. 5.2",
     beijing: "Tratado de Beijing de la OMPI, 2012",
