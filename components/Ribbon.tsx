@@ -121,13 +121,24 @@ export default function Ribbon() {
     let stops: { el: HTMLElement; shape: ShapeName }[] = [];
     let bar: Element | null = null;
     let from: Shape = shapes.heart, to: Shape = shapes.heart;
-    let mix = 0, shownMix = 0;
+    let mix = 1, shownMix = 1;
+    let fresh = true; // знак ещё ни разу не показан
+    let opened = false; // страница только что сменилась
+    let turn = false; // открылась другая страница: знак меняется плавно и без скручивания
     let grow = calm ? 1 : 0;
     let px = 0, py = 0, tx = 0, ty = 0;
     let raf = 0, last = 0;
     let clock = 0, speed = 0, lastY = scrollY, seen = true;
 
     const cx = new Float32Array(N), cy = new Float32Array(N);
+
+    const turnTo = (b: Shape) => {
+      from = shownMix > 0.5 ? to : from;
+      to = b;
+      shownMix = 0;
+      mix = 1;
+      turn = true;
+    };
 
     // Какая пара знаков сейчас на экране и насколько далеко зашла перестройка
     const measure = () => {
@@ -142,6 +153,28 @@ export default function Ribbon() {
       const top = stops[i].el.getBoundingClientRect().top;
       const t = i === 0 ? 1 : Math.min(1, Math.max(0, (H - top) / (H * 0.72)));
       const a = shapes[stops[Math.max(0, i - 1)].shape], b = shapes[stops[i].shape];
+      if (fresh) {
+        fresh = opened = false;
+        from = to = b;
+        shownMix = mix = 1;
+        return;
+      }
+      if (turn) {
+        if (shownMix < 0.998) return;
+        turn = false;
+      }
+      if (opened) {
+        opened = false;
+        if (b !== (shownMix > 0.5 ? to : from)) {
+          turnTo(b);
+          return;
+        }
+      }
+      // Первый раздел: перестраиваться не из чего, знак просто стоит
+      if (i === 0 && (b === to || b === from)) {
+        mix = b === to ? 1 : 0;
+        return;
+      }
       if (b !== to || a !== from) {
         const forward = a === to;
         const back = b === from;
@@ -149,10 +182,7 @@ export default function Ribbon() {
         else if (back) shownMix = 1;
         else if (b !== to) {
           // Переход на другую страницу: перестраиваемся из текущего знака
-          from = shownMix > 0.5 ? to : from;
-          to = b;
-          shownMix = 0;
-          mix = 1;
+          turnTo(b);
           return;
         } else if (shownMix > 0.99 && t === 1) return;
         from = a;
@@ -163,7 +193,7 @@ export default function Ribbon() {
 
     const drawBand = (k: 0 | 1, m: number, ox: number, oy: number, scale: number) => {
       const A = from[k], B = to[k];
-      const wave = Math.sin(Math.PI * m);
+      const wave = turn ? 0 : Math.sin(Math.PI * m);
       const hw = lerp(A.hw, B.hw, m);
       for (let i = 0; i < N; i++) {
         const s = i / (N - 1);
@@ -227,7 +257,7 @@ export default function Ribbon() {
       last = now;
       measure();
       const k = calm ? 1 : 1 - Math.exp(-dt * 7);
-      shownMix = lerp(shownMix, calm ? Math.round(mix) : mix, k);
+      shownMix = lerp(shownMix, calm ? Math.round(mix) : mix, calm ? 1 : 1 - Math.exp(-dt * (turn ? 4 : 7)));
       const kick = calm ? 0 : Math.max(-1, Math.min(1, (scrollY - lastY) / Math.max(1, H) / dt / 2.2));
       lastY = scrollY;
       speed = lerp(speed, kick, 1 - Math.exp(-dt * 9));
@@ -283,6 +313,9 @@ export default function Ribbon() {
         el,
         shape: el.dataset.shape as ShapeName,
       }));
+      // Новая страница открывается с другой прокруткой: это не рывок, знак не качаем
+      lastY = scrollY;
+      opened = true;
       wake();
     };
 
