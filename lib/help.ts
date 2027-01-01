@@ -1,4 +1,4 @@
-// Внешние сервисы, на которые ссылаются инструкции. Условия сверены с их сайтами 31.12.2026.
+// Внешние сервисы, на которые ссылаются инструкции. Условия сверены с их сайтами 31.12.2026. Почты и формы для жалоб лежат в lib/desks.ts.
 export const URLS = {
   telegram: "https://telegram.org/faq",
   telegramDsa: "https://telegram.org/dsa-report",
@@ -15,20 +15,15 @@ export const URLS = {
   klgates: "https://www.cyberrightsproject.com/ContactUs.aspx",
   ccri: "https://cybercivilrights.org/professionals-helping-victims/",
   someturva: "https://www.someturva.fi/en-fi/",
-  paypal: "https://www.paypal.com/us/legalhub/paypal/infringementrpt-full",
-  visa: "https://corporate.visa.com/en/about-visa/visa-network-integrity.html",
-  mastercard: "https://www.mastercard.com/my/en/news-and-trends/press/2022/august/mastercard-statement-reinforcing-adult-content-standards.html",
   tronscan: "https://tronscan.org/",
   etherscan: "https://etherscan.io/",
   metasleuth: "https://metasleuth.io/",
   binance: "https://www.binance.com/en/support/faq/how-to-report-stolen-funds-transferred-to-binance-360000006051",
-  tether: "https://cs.tether.to/",
   chainabuse: "https://chainabuse.com/report",
   scamAlert: "https://scam-alert.io/",
   scamSearch: "https://scamsearch.io/",
   etherscanFlag: "https://info.etherscan.com/report-address/",
   icann: "https://lookup.icann.org/",
-  cloudflare: "https://www.cloudflare.com/trust-hub/reporting-abuse/",
   rainbow: "https://www.rainbowrailroad.org/request-help",
   accessNow: "https://www.accessnow.org/help/",
   frontLine: "https://www.frontlinedefenders.org/en/secure-contact-human-rights-defenders",

@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("Aux États-Unis, les deux sont punis par la loi : 47 U.S.C. § 223(h) interdit de publier des vidéos intimes privées sans consentement, 17 U.S.C. § 506 de vendre des vidéos volées. La vente à grande échelle est punie de cinq ans de prison au plus.");
 const money = [
   "Écris à tous ceux par qui passe l’argent",
-  "Si l’accès est payant, regarde sur la page de paiement et dans les coordonnées bancaires qui encaisse : une banque, une fintech, PayPal, un bot de paiement. Inutile d’écrire au pirate : c’est une fuite et de la pornographie illégale. Signale-le tout de suite à tous ceux qui encaissent et dis-le clairement : « porno publié sans consentement ». Visa et Mastercard exigent des banques que les sites retirent les contenus illégaux. Cite ces règles si le site accepte les cartes.",
+  "Si l’accès est payant, regarde sur la page de paiement et dans les coordonnées bancaires qui encaisse : une banque, une fintech, PayPal, un bot de paiement. Inutile d’écrire au pirate : c’est une fuite et de la pornographie illégale. Signale-le tout de suite à tous ceux qui encaissent et dis-le clairement : « porno publié sans consentement ». Les adresses, formulaires et textes sont ci-dessous. Écris à tous ceux dont le nom ou le logo figure sur la page de paiement. Visa et Mastercard retrouveront la banque du pirate et exigeront une enquête.",
 ];
 const trace = [
   "Suis la trace des cryptomonnaies",
   "Copie l’adresse du portefeuille depuis l’écran de paiement ou le message, mais n’envoie rien. Cherche les adresses en T dans Tronscan et celles en 0x dans Etherscan. MetaSleuth dessine le trajet de l’argent et signale les portefeuilles des plateformes connues. Note les adresses, les montants, les dates et les hachages des transferts.",
 ];
 const exchanges = [
-  "Écris aux plateformes d’échange et aux émetteurs",
-  "Signale tout de suite et partout : à chaque plateforme, service d’échange et émetteur de la monnaie par où l’argent est passé. Écris que le portefeuille tire ses revenus de porno publié sans consentement ou de chantage, et joins les hachages. Ajoute l’adresse à toutes les bases publiques : Chainabuse, Scam Alert, ScamSearch. Marque aussi dans Etherscan les adresses en 0x.",
+  "Écris aux plateformes et services d’échange",
+  "Signale tout de suite et partout : à chaque plateforme et service d’échange par où l’argent est passé. Écris que le portefeuille tire ses revenus de porno publié sans consentement ou de chantage, et joins les hachages. Ajoute l’adresse à toutes les bases publiques : Chainabuse, Scam Alert, ScamSearch. Marque aussi dans Etherscan les adresses en 0x.",
 ];
 const services = [
   "Écris aux autres services du pirate",
@@ -276,7 +276,7 @@ const fr: Dict = {
   ],
 
   crimes: {
-    lead: "Si tu te trouves dans l’un de ces pays, va à la police et porte plainte. Ta nationalité ne compte pas. N’attends pas : en Allemagne, le délai est en général de trois mois, en Italie de six. Si ton pays punit les relations homosexuelles ou le tournage de porno, parle d’abord à un avocat.",
+    lead: "Si tu te trouves dans l’un de ces pays, va à la police et porte plainte. Ta nationalité ne compte pas. N’attends pas : en Allemagne, le délai est en général de trois mois, en Italie de six.",
     leak: {
       title: "Où la fuite est un délit",
       items: [
@@ -458,11 +458,30 @@ const fr: Dict = {
     title: "Que s’est-il passé ?",
     steps: "Que faire",
     group: "Situations",
-    sample: "Lettre prête en anglais",
-    copy: "Copier la lettre",
-    copied: "Lettre copiée",
+    sample: "Texte prêt en anglais",
+    fill: "Remplace le jaune par tes informations et supprime ce qui est inutile",
+    copy: "Copier le texte",
+    copied: "Texte copié",
     manual: "Sélectionne le texte et copie-le à la main",
+    form: "Ouvrir le formulaire",
+    notes: {
+      mastercard: "Joins trois notifications DMCA déjà envoyées au site, une capture du paiement avec le logo Mastercard et une preuve que tu es l’auteur.",
+      visa: "Colle le texte dans Detailed Description of the Violation. Joins en PDF une capture du paiement avec le logo Visa, la preuve que tu es l’auteur, les notifications envoyées et une déclaration signée.",
+      unionpay: "Sur la page de contact, choisis la région où opère le pirate et envoie le texte à l’adresse de ce bureau. Joins une capture du paiement avec le logo UnionPay.",
+      bank: "Cherche l’adresse sur le site de la banque, dans Complaints, Fraud ou Report abuse.",
+      exchange: "Indique le numéro de ta plainte. Avec lui, la plateforme gèle l’argent à la demande des enquêteurs.",
+      host: "La recherche ICANN affiche l’adresse pour les signalements : Registrar Abuse Contact Email.",
+      ftc: "À envoyer si la plateforme n’a pas retiré l’enregistrement en 48 heures ou ne permet pas d’envoyer de demande.",
+      ic3: "Colle le texte dans Description of Incident.",
+    },
     links: {
+      ic3: "FBI, centre IC3",
+      bank: "Autre banque ou bot de paiement",
+      exchange: "Autre plateforme ou service d’échange",
+      host: "Registraire, hébergeur ou autre service",
+      platform: "Site ou plateforme",
+      ftc: "Commission fédérale du commerce des États-Unis (FTC)",
+      police: "Police",
       telegram: "Règles de Telegram",
       telegramDsa: "Formulaire Telegram pour l’UE",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const fr: Dict = {
       dmca: "Formulaire de Digital Media Copyright Alliance",
       google: "Droit d’auteur",
       googleIntimate: "Images intimes",
-      klgates: "Formulaire de K&L Gates",
       ncii: "Créer un dossier StopNCII",
-      ic3: "Déposer une plainte à l’IC3",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Texte du règlement sur les services numériques",
       dsaBodies: "Liste des organismes de l’UE",
-      paypal: "Signaler à PayPal",
-      visa: "Règles de Visa",
-      mastercard: "Règles de Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Mode d’emploi de Binance",
-      tether: "Assistance Tether",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "Marquer dans Etherscan",
       icann: "Recherche ICANN",
-      cloudflare: "Signaler à Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "Toutes les organisations",
       crimes: "Pays et lois",
     },
@@ -513,7 +520,7 @@ const fr: Dict = {
           exchanges,
           services,
         ],
-        warn: "Écris toi-même aux plateformes et services de ce guide. Si tu es en Russie ou dans un autre pays qui punit les personnes LGBT ou le porno, parle à un avocat avant de saisir une autorité publique.",
+        warn: "",
       },
       {
         title: "Ma vidéo a été publiée sur un autre site",
@@ -562,6 +569,7 @@ const fr: Dict = {
           ["Devance la publication", "Crée un dossier StopNCII avant que quoi que ce soit soit publié. OnlyFans, Pornhub, xHamster et d’autres partenaires compareront les nouveaux fichiers à ton empreinte."],
           ["Signale le compte", "Tous les grands réseaux interdisent le chantage avec des contenus intimes. Choisis le motif « chantage » ou « contenu intime »."],
           scam,
+          ["Écris à la banque où l’on te demande de payer", "Regarde vers quelle carte, quel compte ou quel portefeuille on te demande de payer. Signale l’extorsion à la banque ou au service et exige le blocage du destinataire. N’envoie rien."],
           trace,
           exchanges,
           ["Dépose une plainte au FBI", "Le centre IC3 reçoit en ligne les plaintes des citoyens de tous les pays. Indique dates, montants, coordonnées de paiement, pseudos et liens. Il faut ton vrai nom et ton adresse. Ne joins pas de fichiers et enregistre aussitôt une copie."],
@@ -569,7 +577,7 @@ const fr: Dict = {
           ["Parles-en à une personne", "Choisis quelqu’un de confiance. Le chantage tient parce que tu y fais face sans personne."],
           ngo,
         ],
-        warn: "Si tu es en Russie ou dans un autre pays qui punit les personnes LGBT ou le porno, parle à un avocat avant de saisir une autorité publique.",
+        warn: "",
       },
       {
         title: "On a révélé mon identité",

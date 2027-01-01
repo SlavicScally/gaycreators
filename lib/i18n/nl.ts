@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("In de VS is allebei strafbaar: 47 U.S.C. § 223(h) verbiedt het publiceren van intieme privéopnames zonder toestemming, 17 U.S.C. § 506 de verkoop van gestolen opnames. Op grootschalige verkoop staat tot vijf jaar cel.");
 const money = [
   "Schrijf iedereen via wie het geld loopt",
-  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. De piraat hoef je niet te schrijven: dit is een lek en illegale pornografie. Meld het meteen bij iedereen die het geld ontvangt en schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’. Visa en Mastercard eisen van banken dat sites illegale content verwijderen. Verwijs naar die regels als de site kaarten accepteert.",
+  "Vragen ze geld voor toegang, kijk dan op de betaalpagina en bij de betaalgegevens wie het ontvangt: een bank, een fintech, PayPal, een betaalbot. De piraat hoef je niet te schrijven: dit is een lek en illegale pornografie. Meld het meteen bij iedereen die het geld ontvangt en schrijf het duidelijk: ‘porno, zonder toestemming gepubliceerd’. De adressen, formulieren en teksten staan hieronder. Schrijf iedereen van wie de naam of het logo op de betaalpagina staat. Visa en Mastercard zoeken de bank van de piraat op en eisen een onderzoek.",
 ];
 const trace = [
   "Volg waar de crypto naartoe gaat",
   "Kopieer het walletadres van het betaalscherm of uit het bericht, maar maak niets over. Zoek adressen die met T beginnen in Tronscan en adressen met 0x in Etherscan. MetaSleuth tekent de route van het geld en benoemt wallets van bekende beurzen. Noteer adressen, bedragen, datums en transactiehashes.",
 ];
 const exchanges = [
-  "Schrijf beurzen en uitgevers",
-  "Meld het meteen en overal: bij elke beurs, wisseldienst en uitgever van de munt waar het geld langs ging. Schrijf dat de wallet verdient aan porno zonder toestemming of aan afpersing en voeg de hashes toe. Zet het adres in alle openbare databases: Chainabuse, Scam Alert, ScamSearch. Markeer adressen met 0x ook in Etherscan.",
+  "Schrijf beurzen en wisseldiensten",
+  "Meld het meteen en overal: bij elke beurs en wisseldienst waar het geld langs ging. Schrijf dat de wallet verdient aan porno zonder toestemming of aan afpersing en voeg de hashes toe. Zet het adres in alle openbare databases: Chainabuse, Scam Alert, ScamSearch. Markeer adressen met 0x ook in Etherscan.",
 ];
 const services = [
   "Schrijf de andere diensten van de piraat",
@@ -276,7 +276,7 @@ const nl: Dict = {
   ],
 
   crimes: {
-    lead: "Ben je in een van deze landen, ga dan naar de politie en doe aangifte. Je nationaliteit maakt niet uit. Wacht niet: in Duitsland heb je meestal drie maanden, in Italië zes. Straft jouw land homoseksuele relaties of het maken van porno, praat dan eerst met een advocaat.",
+    lead: "Ben je in een van deze landen, ga dan naar de politie en doe aangifte. Je nationaliteit maakt niet uit. Wacht niet: in Duitsland heb je meestal drie maanden, in Italië zes.",
     leak: {
       title: "Waar lekken strafbaar is",
       items: [
@@ -458,11 +458,30 @@ const nl: Dict = {
     title: "Wat is er gebeurd?",
     steps: "Wat te doen",
     group: "Situaties",
-    sample: "Kant-en-klare brief in het Engels",
-    copy: "Brief kopiëren",
-    copied: "Brief gekopieerd",
+    sample: "Kant-en-klare tekst in het Engels",
+    fill: "Vervang het geel door je eigen gegevens en verwijder wat niet past",
+    copy: "Tekst kopiëren",
+    copied: "Tekst gekopieerd",
     manual: "Selecteer de tekst en kopieer die zelf",
+    form: "Formulier openen",
+    notes: {
+      mastercard: "Voeg drie DMCA-meldingen toe die je al naar de site hebt gestuurd, een screenshot van de betaling met het Mastercard-logo en bewijs dat jij de maker bent.",
+      visa: "Plak de tekst in Detailed Description of the Violation. Voeg pdf’s toe: een screenshot van de betaling met het Visa-logo, bewijs dat jij de maker bent, de verstuurde meldingen en een ondertekende verklaring.",
+      unionpay: "Kies op de contactpagina de regio waar de piraat actief is en stuur de tekst naar het e-mailadres van dat kantoor. Voeg een screenshot van de betaling met het UnionPay-logo toe.",
+      bank: "Zoek het e-mailadres op de site van de bank onder Complaints, Fraud of Report abuse.",
+      exchange: "Vermeld het nummer van je aangifte. Daarmee bevriest de beurs het geld op verzoek van de recherche.",
+      host: "ICANN Lookup toont het adres voor klachten: Registrar Abuse Contact Email.",
+      ftc: "Dien dit in als het platform de opname niet binnen 48 uur heeft verwijderd of geen verzoek toelaat.",
+      ic3: "Plak de tekst in Description of Incident.",
+    },
     links: {
+      ic3: "FBI, IC3-centrum",
+      bank: "Andere bank of betaalbot",
+      exchange: "Andere beurs of wisseldienst",
+      host: "Registrar, hoster of andere dienst",
+      platform: "Site of platform",
+      ftc: "Amerikaanse handelscommissie (FTC)",
+      police: "Politie",
       telegram: "Regels van Telegram",
       telegramDsa: "Telegram-formulier voor de EU",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const nl: Dict = {
       dmca: "Formulier van Digital Media Copyright Alliance",
       google: "Auteursrecht",
       googleIntimate: "Intieme beelden",
-      klgates: "Formulier van K&L Gates",
       ncii: "Zaak aanmaken bij StopNCII",
-      ic3: "Aangifte doen bij het IC3",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Tekst van de digitaledienstenverordening",
       dsaBodies: "Lijst van EU-geschilleninstanties",
-      paypal: "Melden bij PayPal",
-      visa: "Regels van Visa",
-      mastercard: "Regels van Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Uitleg van Binance",
-      tether: "Support van Tether",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "Markeren in Etherscan",
       icann: "Zoeken bij ICANN",
-      cloudflare: "Melden bij Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "Alle organisaties",
       crimes: "Landen en wetten",
     },
@@ -513,7 +520,7 @@ const nl: Dict = {
           exchanges,
           services,
         ],
-        warn: "Bij de platforms en diensten uit deze gids klaag je zelf. Ben je in Rusland of een ander land dat lhbt’ers of porno bestraft, praat dan met een advocaat voordat je naar een overheidsinstantie stapt.",
+        warn: "",
       },
       {
         title: "Mijn video staat op een andere site",
@@ -562,6 +569,7 @@ const nl: Dict = {
           ["Wees de publicatie voor", "Maak een zaak aan bij StopNCII voordat er iets is geplaatst. OnlyFans, Pornhub, xHamster en andere partners vergelijken nieuwe uploads met jouw vingerafdruk."],
           ["Meld het account", "Alle grote sociale netwerken verbieden chantage met intiem materiaal. Kies als reden ‘chantage’ of ‘intieme content’."],
           scam,
+          ["Schrijf de bank waar het geld heen moet", "Kijk op welke kaart, rekening of wallet ze het geld willen. Meld de afpersing bij de bank of dienst en eis dat de ontvanger wordt geblokkeerd. Maak niets over."],
           trace,
           exchanges,
           ["Doe aangifte bij de FBI", "Het IC3 neemt online aangiftes aan van burgers van elk land. Vermeld data, bedragen, betaalgegevens, gebruikersnamen en links. Je echte naam en adres zijn nodig. Voeg geen bestanden toe en bewaar meteen een kopie."],
@@ -569,7 +577,7 @@ const nl: Dict = {
           ["Vertel het aan één iemand", "Kies iemand die je vertrouwt. Chantage werkt doordat je er alleen voor staat."],
           ngo,
         ],
-        warn: "Ben je in Rusland of een ander land dat lhbt’ers of porno bestraft, praat dan met een advocaat voordat je naar een overheidsinstantie stapt.",
+        warn: "",
       },
       {
         title: "Mijn identiteit is onthuld",

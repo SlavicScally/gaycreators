@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("Both are crimes in the US: 47 U.S.C. § 223(h) bans publishing private intimate recordings without consent, and 17 U.S.C. § 506 bans selling stolen ones. Large-scale sales carry up to five years in prison.");
 const money = [
   "Report to everyone who handles the money",
-  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. There is no need to write to the pirate: this is a leak and illegal pornography. Report it straight away to everyone who takes the money and say it plainly: “porn published without consent”. Visa and Mastercard require banks to make sure sites remove illegal content. Cite these rules if the site takes cards.",
+  "If access is being sold, check the payment page and payment details to see who takes the money: a bank, a fintech, PayPal, a payment bot. There is no need to write to the pirate: this is a leak and illegal pornography. Report it straight away to everyone who takes the money and say it plainly: “porn published without consent”. The addresses, forms and texts are below. Write to everyone whose name or logo is on the payment page. Visa and Mastercard will find the pirate’s bank and make it investigate.",
 ];
 const trace = [
   "Trace where the crypto goes",
   "Take the wallet address from the payment screen or the message, but don’t send anything. Look up addresses starting with T in Tronscan and with 0x in Etherscan. MetaSleuth draws the path of the money and labels the wallets of known exchanges. Write down addresses, amounts, dates and transaction hashes.",
 ];
 const exchanges = [
-  "Write to exchanges and coin issuers",
-  "Report straight away and everywhere: to every exchange, swap service and coin issuer the money passed through. Say that the wallet earns from porn published without consent or from blackmail, and attach the hashes. Add the address to every public database: Chainabuse, Scam Alert, ScamSearch. Flag addresses starting with 0x in Etherscan too.",
+  "Write to exchanges and swap services",
+  "Report straight away and everywhere: to every exchange and swap service the money passed through. Say that the wallet earns from porn published without consent or from blackmail, and attach the hashes. Add the address to every public database: Chainabuse, Scam Alert, ScamSearch. Flag addresses starting with 0x in Etherscan too.",
 ];
 const services = [
   "Write to the pirate’s other services",
@@ -276,7 +276,7 @@ const en: Dict = {
   ],
 
   crimes: {
-    lead: "If you are in one of these countries, go to the police and report it. Your citizenship doesn’t matter. Don’t wait: Germany usually gives you three months to file a complaint, Italy six. If your country punishes same-sex relations or making porn, talk to a lawyer first.",
+    lead: "If you are in one of these countries, go to the police and report it. Your citizenship doesn’t matter. Don’t wait: Germany usually gives you three months to file a complaint, Italy six.",
     leak: {
       title: "Where a leak is a crime",
       items: [
@@ -458,11 +458,30 @@ const en: Dict = {
     title: "What happened?",
     steps: "What to do",
     group: "Situations",
-    sample: "Ready-made letter",
-    copy: "Copy the letter",
-    copied: "Letter copied",
+    sample: "Ready-made text",
+    fill: "Replace the yellow parts with your details and delete what doesn’t apply",
+    copy: "Copy the text",
+    copied: "Text copied",
     manual: "Select the text and copy it manually",
+    form: "Open the form",
+    notes: {
+      mastercard: "Attach three DMCA notices you have already sent to the site, a screenshot of the payment page with the Mastercard logo and proof of authorship.",
+      visa: "Paste the text into Detailed Description of the Violation. Attach PDFs: a screenshot of the payment page with the Visa logo, proof of authorship, the notices you sent and a signed statement.",
+      unionpay: "On the contact page, choose the region where the pirate operates and send the text to that office’s email. Attach a screenshot of the payment page with the UnionPay logo.",
+      bank: "Look for the email on the bank’s website under Complaints, Fraud or Report abuse.",
+      exchange: "Give your police report number. With it, the exchange freezes money at the investigators’ request.",
+      host: "ICANN Lookup shows the address for complaints: Registrar Abuse Contact Email.",
+      ftc: "File it if the platform hasn’t removed the recording within 48 hours or has no way to send a request.",
+      ic3: "Paste the text into Description of Incident.",
+    },
     links: {
+      ic3: "FBI, IC3 centre",
+      bank: "Another bank or payment bot",
+      exchange: "Another exchange or swap service",
+      host: "Registrar, host or another service",
+      platform: "Website or platform",
+      ftc: "US Federal Trade Commission (FTC)",
+      police: "Police",
       telegram: "Telegram rules",
       telegramDsa: "Telegram form for the EU",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const en: Dict = {
       dmca: "Digital Media Copyright Alliance form",
       google: "Copyright",
       googleIntimate: "Intimate images",
-      klgates: "K&L Gates form",
       ncii: "Create a StopNCII case",
-      ic3: "File a report with IC3",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Text of the Digital Services Act",
       dsaBodies: "List of EU dispute bodies",
-      paypal: "Report to PayPal",
-      visa: "Visa rules",
-      mastercard: "Mastercard rules",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Binance instructions",
-      tether: "Tether support",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "Flag in Etherscan",
       icann: "ICANN Lookup",
-      cloudflare: "Report to Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "All organisations",
       crimes: "Countries and laws",
     },
@@ -513,7 +520,7 @@ const en: Dict = {
           exchanges,
           services,
         ],
-        warn: "Contact the platforms and services in this guide yourself. If you are in Russia or another country that punishes LGBT people or porn, talk to a lawyer before you report to a government body.",
+        warn: "",
       },
       {
         title: "My video was posted on another site",
@@ -562,6 +569,7 @@ const en: Dict = {
           ["Get ahead of publication", "Create a StopNCII case before anything is posted. OnlyFans, Pornhub, xHamster and other partners will check new uploads against your fingerprint."],
           ["Report the account", "Every major social network forbids blackmail with intimate material. Choose “blackmail” or “intimate content” as the reason."],
           scam,
+          ["Write to the bank they want the money sent to", "Check which card, account or wallet they want paid. Report the extortion to the bank or service and demand that it block the recipient. Don’t send anything."],
           trace,
           exchanges,
           ["File a report with the FBI", "The IC3 centre takes online reports from citizens of any country. Give dates, amounts, payment details, usernames and links. You need to use your real name and address. Don’t attach files, and save a copy of the report right away."],
@@ -569,7 +577,7 @@ const en: Dict = {
           ["Tell one person", "Choose someone you trust. Blackmail works because you face it alone."],
           ngo,
         ],
-        warn: "If you are in Russia or another country that punishes LGBT people or porn, talk to a lawyer before you report to a government body.",
+        warn: "",
       },
       {
         title: "My identity was exposed",

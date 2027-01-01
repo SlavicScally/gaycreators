@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("En EE. UU. ambas cosas son delito: 47 U.S.C. § 223(h) prohíbe publicar grabaciones íntimas privadas sin consentimiento y 17 U.S.C. § 506, vender grabaciones robadas. La venta a gran escala se castiga con hasta cinco años de cárcel.");
 const money = [
   "Escribe a todos los que mueven el dinero",
-  "Si cobran por el acceso, mira en la página de pago y en los datos de cobro quién recibe el dinero: un banco, una fintech, PayPal, un bot de pagos. No hace falta escribir al pirata: es una filtración y pornografía ilegal. Denuncia directamente ante todos los que cobran y dilo claro: «porno publicado sin consentimiento». Visa y Mastercard exigen a los bancos que los sitios retiren el contenido ilegal. Cita esas normas si el sitio acepta tarjetas.",
+  "Si cobran por el acceso, mira en la página de pago y en los datos de cobro quién recibe el dinero: un banco, una fintech, PayPal, un bot de pagos. No hace falta escribir al pirata: es una filtración y pornografía ilegal. Denuncia directamente ante todos los que cobran y dilo claro: «porno publicado sin consentimiento». Abajo tienes los correos, formularios y textos. Escribe a todos los que aparezcan con su nombre o logotipo en la página de pago. Visa y Mastercard localizarán el banco del pirata y le exigirán una investigación.",
 ];
 const trace = [
   "Sigue el rastro de las criptomonedas",
   "Copia la dirección del monedero de la pantalla de pago o del mensaje, pero no envíes nada. Busca las direcciones que empiezan por T en Tronscan y las que empiezan por 0x en Etherscan. MetaSleuth dibuja el recorrido del dinero y señala los monederos de plataformas conocidas. Anota direcciones, importes, fechas y hashes de las transferencias.",
 ];
 const exchanges = [
-  "Escribe a las plataformas y a los emisores",
-  "Denuncia enseguida y en todas partes: ante cada plataforma de intercambio, casa de cambio y emisor de la moneda por donde pasó el dinero. Di que el monedero gana dinero con porno publicado sin consentimiento o con chantaje, y adjunta los hashes. Añade la dirección a todas las bases públicas: Chainabuse, Scam Alert, ScamSearch. Marca también en Etherscan las direcciones que empiezan por 0x.",
+  "Escribe a las plataformas y casas de cambio",
+  "Denuncia enseguida y en todas partes: ante cada plataforma de intercambio y casa de cambio por donde pasó el dinero. Di que el monedero gana dinero con porno publicado sin consentimiento o con chantaje, y adjunta los hashes. Añade la dirección a todas las bases públicas: Chainabuse, Scam Alert, ScamSearch. Marca también en Etherscan las direcciones que empiezan por 0x.",
 ];
 const services = [
   "Escribe a los demás servicios del pirata",
@@ -276,7 +276,7 @@ const es: Dict = {
   ],
 
   crimes: {
-    lead: "Si estás en uno de estos países, ve a la policía y denuncia. Tu nacionalidad no importa. No lo dejes pasar: en Alemania el plazo suele ser de tres meses y en Italia, de seis. Si en tu país se castigan las relaciones homosexuales o grabar porno, habla antes con un abogado.",
+    lead: "Si estás en uno de estos países, ve a la policía y denuncia. Tu nacionalidad no importa. No lo dejes pasar: en Alemania el plazo suele ser de tres meses y en Italia, de seis.",
     leak: {
       title: "Dónde la filtración es delito",
       items: [
@@ -458,11 +458,30 @@ const es: Dict = {
     title: "¿Qué ha pasado?",
     steps: "Qué hacer",
     group: "Situaciones",
-    sample: "Carta lista en inglés",
-    copy: "Copiar la carta",
-    copied: "Carta copiada",
+    sample: "Texto listo en inglés",
+    fill: "Sustituye lo amarillo por tus datos y borra lo que sobre",
+    copy: "Copiar el texto",
+    copied: "Texto copiado",
     manual: "Selecciona el texto y cópialo a mano",
+    form: "Abrir el formulario",
+    notes: {
+      mastercard: "Adjunta tres avisos DMCA que ya hayas enviado al sitio, una captura del pago con el logotipo de Mastercard y una prueba de autoría.",
+      visa: "Pega el texto en Detailed Description of the Violation. Adjunta en PDF una captura del pago con el logotipo de Visa, la prueba de autoría, los avisos enviados y una declaración firmada.",
+      unionpay: "En la página de contacto elige la región donde opera el pirata y envía el texto al correo de esa oficina. Adjunta una captura del pago con el logotipo de UnionPay.",
+      bank: "Busca el correo en la web del banco, en Complaints, Fraud o Report abuse.",
+      exchange: "Indica el número de tu denuncia policial. Con él, la plataforma congela el dinero a petición de los investigadores.",
+      host: "La búsqueda de ICANN muestra el correo para denuncias: Registrar Abuse Contact Email.",
+      ftc: "Preséntala si la plataforma no retiró la grabación en 48 horas o no permite enviar la solicitud.",
+      ic3: "Pega el texto en Description of Incident.",
+    },
     links: {
+      ic3: "FBI, centro IC3",
+      bank: "Otro banco o bot de pagos",
+      exchange: "Otra plataforma o casa de cambio",
+      host: "Registrador, alojamiento u otro servicio",
+      platform: "Sitio o plataforma",
+      ftc: "Comisión Federal de Comercio de EE. UU. (FTC)",
+      police: "Policía",
       telegram: "Normas de Telegram",
       telegramDsa: "Formulario de Telegram para la UE",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const es: Dict = {
       dmca: "Formulario de Digital Media Copyright Alliance",
       google: "Derechos de autor",
       googleIntimate: "Imágenes íntimas",
-      klgates: "Formulario de K&L Gates",
       ncii: "Crear un caso en StopNCII",
-      ic3: "Presentar denuncia en IC3",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Texto del Reglamento de Servicios Digitales",
       dsaBodies: "Lista de organismos de la UE",
-      paypal: "Denunciar en PayPal",
-      visa: "Normas de Visa",
-      mastercard: "Normas de Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Instrucciones de Binance",
-      tether: "Soporte de Tether",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "Marcar en Etherscan",
       icann: "Búsqueda de ICANN",
-      cloudflare: "Denunciar en Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "Todas las organizaciones",
       crimes: "Países y leyes",
     },
@@ -513,7 +520,7 @@ const es: Dict = {
           exchanges,
           services,
         ],
-        warn: "Escribe tú directamente a las plataformas y servicios de esta guía. Si estás en Rusia o en otro país que castiga a las personas LGBT o el porno, habla con un abogado antes de denunciar ante un organismo público.",
+        warn: "",
       },
       {
         title: "Han publicado mi vídeo en otro sitio",
@@ -562,6 +569,7 @@ const es: Dict = {
           ["Adelántate a la publicación", "Crea un caso en StopNCII antes de que publiquen nada. OnlyFans, Pornhub, xHamster y otros socios compararán las nuevas subidas con tu huella."],
           ["Denuncia la cuenta", "Todas las grandes redes prohíben el chantaje con material íntimo. Elige el motivo «chantaje» o «contenido íntimo»."],
           scam,
+          ["Escribe al banco donde piden el dinero", "Mira a qué tarjeta, cuenta o monedero piden el pago. Informa de la extorsión al banco o servicio y exige que bloquee al destinatario. No envíes nada."],
           trace,
           exchanges,
           ["Denuncia ante el FBI", "El centro IC3 recibe denuncias en línea de personas de cualquier país. Indica fechas, importes, datos de pago, usuarios y enlaces. Hacen falta tu nombre real y tu dirección. No adjuntes archivos y guarda la copia en el momento."],
@@ -569,7 +577,7 @@ const es: Dict = {
           ["Cuéntaselo a una persona", "Elige a alguien de confianza. El chantaje se sostiene en que lo afrontes a solas."],
           ngo,
         ],
-        warn: "Si estás en Rusia o en otro país que castiga a las personas LGBT o el porno, habla con un abogado antes de denunciar ante un organismo público.",
+        warn: "",
       },
       {
         title: "Han revelado mi identidad",

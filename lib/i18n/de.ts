@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("In den USA ist beides strafbar: 47 U.S.C. § 223(h) verbietet, private intime Aufnahmen ohne Einwilligung zu veröffentlichen, 17 U.S.C. § 506 den Verkauf gestohlener Aufnahmen. Auf Verkauf in großem Stil stehen bis zu fünf Jahre Haft.");
 const money = [
   "Schreib allen, über die das Geld läuft",
-  "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Dem Piraten musst du nicht schreiben: Das ist ein Leak und illegale Pornografie. Melde es sofort allen, die das Geld annehmen, und schreib es klar: „Porno, ohne Einwilligung veröffentlicht“. Visa und Mastercard verlangen von Banken, dass Websites illegale Inhalte löschen. Beruf dich auf diese Regeln, wenn die Seite Karten akzeptiert.",
+  "Wird für den Zugang Geld verlangt, sieh auf der Bezahlseite und in den Zahlungsdaten nach, wer es annimmt: Bank, Fintech, PayPal, Zahlungsbot. Dem Piraten musst du nicht schreiben: Das ist ein Leak und illegale Pornografie. Melde es sofort allen, die das Geld annehmen, und schreib es klar: „Porno, ohne Einwilligung veröffentlicht“. Adressen, Formulare und Texte stehen unten. Schreib allen, deren Name oder Logo auf der Bezahlseite steht. Visa und Mastercard finden die Bank des Piraten und verlangen eine Prüfung.",
 ];
 const trace = [
   "Verfolge, wohin die Kryptowährung fließt",
   "Kopier die Wallet-Adresse von der Bezahlseite oder aus der Nachricht, aber überweise nichts. Adressen mit T am Anfang suchst du in Tronscan, mit 0x in Etherscan. MetaSleuth zeichnet den Weg des Geldes und benennt Wallets bekannter Börsen. Notier Adressen, Beträge, Daten und Transaktions-Hashes.",
 ];
 const exchanges = [
-  "Schreib an Börsen und Herausgeber",
-  "Melde es sofort und überall: jeder Börse, jedem Wechseldienst und jedem Herausgeber der Coins, über die das Geld lief. Schreib, dass die Wallet an Porno ohne Einwilligung oder an Erpressung verdient, und füg die Hashes an. Trag die Adresse in alle offenen Datenbanken ein: Chainabuse, Scam Alert, ScamSearch. Adressen mit 0x markierst du auch in Etherscan.",
+  "Schreib an Börsen und Wechseldienste",
+  "Melde es sofort und überall: jeder Börse und jedem Wechseldienst, über die das Geld lief. Schreib, dass die Wallet an Porno ohne Einwilligung oder an Erpressung verdient, und füg die Hashes an. Trag die Adresse in alle offenen Datenbanken ein: Chainabuse, Scam Alert, ScamSearch. Adressen mit 0x markierst du auch in Etherscan.",
 ];
 const services = [
   "Schreib an die übrigen Dienste des Piraten",
@@ -276,7 +276,7 @@ const de: Dict = {
   ],
 
   crimes: {
-    lead: "Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Deine Staatsangehörigkeit spielt keine Rolle. Warte nicht: In Deutschland hast du für den Strafantrag meist drei Monate, in Italien sechs. Bestraft dein Land gleichgeschlechtliche Beziehungen oder Pornodrehs, sprich zuerst mit einem Anwalt.",
+    lead: "Bist du in einem dieser Länder, geh zur Polizei und erstatte Anzeige. Deine Staatsangehörigkeit spielt keine Rolle. Warte nicht: In Deutschland hast du für den Strafantrag meist drei Monate, in Italien sechs.",
     leak: {
       title: "Wo ein Leak strafbar ist",
       items: [
@@ -458,11 +458,30 @@ const de: Dict = {
     title: "Was ist passiert?",
     steps: "Was tun",
     group: "Situationen",
-    sample: "Fertiger Brief auf Englisch",
-    copy: "Brief kopieren",
-    copied: "Brief kopiert",
+    sample: "Fertiger Text auf Englisch",
+    fill: "Ersetz das Gelbe durch deine Angaben und lösch, was nicht passt",
+    copy: "Text kopieren",
+    copied: "Text kopiert",
     manual: "Markier den Text und kopier ihn von Hand",
+    form: "Formular öffnen",
+    notes: {
+      mastercard: "Füg drei DMCA-Meldungen an, die du der Website schon geschickt hast, einen Screenshot der Bezahlseite mit dem Mastercard-Logo und einen Nachweis deiner Urheberschaft.",
+      visa: "Füg den Text in das Feld Detailed Description of the Violation ein. Häng PDFs an: Screenshot der Bezahlseite mit Visa-Logo, Nachweis der Urheberschaft, verschickte Meldungen und eine unterschriebene Erklärung.",
+      unionpay: "Wähl auf der Kontaktseite die Region, in der der Pirat arbeitet, und schick den Text an die E-Mail-Adresse dieses Büros. Häng einen Screenshot der Bezahlseite mit dem UnionPay-Logo an.",
+      bank: "Such die E-Mail-Adresse auf der Website der Bank unter Complaints, Fraud oder Report abuse.",
+      exchange: "Gib das Aktenzeichen deiner Anzeige an. Damit friert die Börse das Geld auf Anfrage der Ermittler ein.",
+      host: "Die Adresse für Beschwerden zeigt die ICANN-Suche: Registrar Abuse Contact Email.",
+      ftc: "Reich sie ein, wenn die Plattform die Aufnahme nicht in 48 Stunden gelöscht hat oder keine Anfrage zulässt.",
+      ic3: "Füg den Text in den Abschnitt Description of Incident ein.",
+    },
     links: {
+      ic3: "FBI, IC3-Zentrum",
+      bank: "Andere Bank oder Zahlungsbot",
+      exchange: "Andere Börse oder Wechseldienst",
+      host: "Registrar, Hoster oder anderer Dienst",
+      platform: "Website oder Plattform",
+      ftc: "US-Handelsbehörde FTC",
+      police: "Polizei",
       telegram: "Regeln von Telegram",
       telegramDsa: "Telegram-Formular für die EU",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const de: Dict = {
       dmca: "Formular der Digital Media Copyright Alliance",
       google: "Urheberrecht",
       googleIntimate: "Intime Bilder",
-      klgates: "Formular von K&L Gates",
       ncii: "Fall bei StopNCII anlegen",
-      ic3: "Anzeige beim IC3 einreichen",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Text des Gesetzes über digitale Dienste",
       dsaBodies: "Liste der EU-Streitbeilegungsstellen",
-      paypal: "Meldung an PayPal",
-      visa: "Regeln von Visa",
-      mastercard: "Regeln von Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Anleitung von Binance",
-      tether: "Support von Tether",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "In Etherscan markieren",
       icann: "ICANN-Suche",
-      cloudflare: "Meldung an Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "Alle Organisationen",
       crimes: "Länder und Gesetze",
     },
@@ -513,7 +520,7 @@ const de: Dict = {
           exchanges,
           services,
         ],
-        warn: "Bei den Plattformen und Diensten aus dieser Anleitung beschwerst du dich selbst. Bist du in Russland oder einem anderen Land, das LGBT oder Pornos bestraft, sprich mit einem Anwalt, bevor du zu einer Behörde gehst.",
+        warn: "",
       },
       {
         title: "Mein Video steht auf einer anderen Website",
@@ -562,6 +569,7 @@ const de: Dict = {
           ["Komm der Veröffentlichung zuvor", "Leg einen Fall bei StopNCII an, bevor etwas veröffentlicht wird. OnlyFans, Pornhub, xHamster und andere Partner gleichen neue Uploads mit deinem Fingerabdruck ab."],
           ["Melde das Konto", "Erpressung mit intimem Material verbieten alle großen Netzwerke. Wähl als Grund „Erpressung“ oder „intime Inhalte“."],
           scam,
+          ["Schreib der Bank, an die du zahlen sollst", "Sieh nach, auf welche Karte, welches Konto oder welche Wallet das Geld gehen soll. Melde der Bank oder dem Dienst die Erpressung und verlange, den Empfänger zu sperren. Überweise nichts."],
           trace,
           exchanges,
           ["Erstatte Anzeige beim FBI", "Das IC3 nimmt online Anzeigen von Bürgern aller Länder an. Nenn Daten, Beträge, Zahlungsdaten, Benutzernamen und Links. Du brauchst deinen echten Namen und deine Adresse. Häng keine Dateien an und speichere sofort eine Kopie."],
@@ -569,7 +577,7 @@ const de: Dict = {
           ["Erzähl es einem Menschen", "Wähl jemanden, dem du vertraust. Erpressung funktioniert, weil du damit allein bist."],
           ngo,
         ],
-        warn: "Bist du in Russland oder einem anderen Land, das LGBT oder Pornos bestraft, sprich mit einem Anwalt, bevor du zu einer Behörde gehst.",
+        warn: "",
       },
       {
         title: "Meine Identität wurde offengelegt",

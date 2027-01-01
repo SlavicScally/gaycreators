@@ -17,15 +17,15 @@ const fbi = (law: string) => [
 const fbiLeak = fbi("Nos EUA, as duas coisas são crime: 47 U.S.C. § 223(h) proíbe publicar gravações íntimas privadas sem consentimento, e 17 U.S.C. § 506, vender gravações roubadas. A venda em grande escala dá até cinco anos de prisão.");
 const money = [
   "Escreva para todos por onde passa o dinheiro",
-  "Se cobram pelo acesso, veja na página de pagamento e nos dados de cobrança quem recebe: um banco, uma fintech, o PayPal, um bot de pagamento. Não precisa escrever para o pirata: é um vazamento e pornografia ilegal. Denuncie logo a todos que recebem o dinheiro e diga com clareza: “pornô publicado sem consentimento”. A Visa e a Mastercard exigem dos bancos que os sites removam conteúdo ilegal. Cite essas regras se o site aceita cartões.",
+  "Se cobram pelo acesso, veja na página de pagamento e nos dados de cobrança quem recebe: um banco, uma fintech, o PayPal, um bot de pagamento. Não precisa escrever para o pirata: é um vazamento e pornografia ilegal. Denuncie logo a todos que recebem o dinheiro e diga com clareza: “pornô publicado sem consentimento”. Os e-mails, formulários e textos estão abaixo. Escreva para todos que aparecem com nome ou logotipo na página de pagamento. A Visa e a Mastercard vão localizar o banco do pirata e exigir uma investigação.",
 ];
 const trace = [
   "Siga o caminho das criptomoedas",
   "Copie o endereço da carteira da tela de pagamento ou da mensagem, mas não envie nada. Procure endereços que começam com T no Tronscan e com 0x no Etherscan. O MetaSleuth desenha o caminho do dinheiro e identifica carteiras de corretoras conhecidas. Anote endereços, valores, datas e hashes das transferências.",
 ];
 const exchanges = [
-  "Escreva para corretoras e emissores",
-  "Denuncie logo e em todo lugar: a cada corretora, serviço de troca e emissor da moeda por onde o dinheiro passou. Diga que a carteira ganha com pornô publicado sem consentimento ou com chantagem e anexe os hashes. Coloque o endereço em todas as bases públicas: Chainabuse, Scam Alert, ScamSearch. Marque também no Etherscan os endereços que começam com 0x.",
+  "Escreva para corretoras e serviços de troca",
+  "Denuncie logo e em todo lugar: a cada corretora e serviço de troca por onde o dinheiro passou. Diga que a carteira ganha com pornô publicado sem consentimento ou com chantagem e anexe os hashes. Coloque o endereço em todas as bases públicas: Chainabuse, Scam Alert, ScamSearch. Marque também no Etherscan os endereços que começam com 0x.",
 ];
 const services = [
   "Escreva para os outros serviços do pirata",
@@ -276,7 +276,7 @@ const pt: Dict = {
   ],
 
   crimes: {
-    lead: "Se você estiver em um destes países, vá à polícia e denuncie. Sua nacionalidade não importa. Não espere: na Alemanha o prazo costuma ser de três meses e na Itália, de seis. Se o seu país pune relações homossexuais ou gravar pornô, fale antes com um advogado.",
+    lead: "Se você estiver em um destes países, vá à polícia e denuncie. Sua nacionalidade não importa. Não espere: na Alemanha o prazo costuma ser de três meses e na Itália, de seis.",
     leak: {
       title: "Onde o vazamento é crime",
       items: [
@@ -458,11 +458,30 @@ const pt: Dict = {
     title: "O que aconteceu?",
     steps: "O que fazer",
     group: "Situações",
-    sample: "Carta pronta em inglês",
-    copy: "Copiar a carta",
-    copied: "Carta copiada",
+    sample: "Texto pronto em inglês",
+    fill: "Troque o que está em amarelo pelos seus dados e apague o que não se aplica",
+    copy: "Copiar o texto",
+    copied: "Texto copiado",
     manual: "Selecione o texto e copie manualmente",
+    form: "Abrir o formulário",
+    notes: {
+      mastercard: "Anexe três notificações DMCA já enviadas ao site, uma captura do pagamento com o logotipo da Mastercard e uma prova de autoria.",
+      visa: "Cole o texto em Detailed Description of the Violation. Anexe em PDF uma captura do pagamento com o logotipo da Visa, a prova de autoria, as notificações enviadas e uma declaração assinada.",
+      unionpay: "Na página de contato, escolha a região onde o pirata atua e envie o texto para o e-mail desse escritório. Anexe uma captura do pagamento com o logotipo da UnionPay.",
+      bank: "Procure o e-mail no site do banco, em Complaints, Fraud ou Report abuse.",
+      exchange: "Informe o número do boletim de ocorrência. Com ele, a corretora congela o dinheiro a pedido dos investigadores.",
+      host: "A busca da ICANN mostra o e-mail para denúncias: Registrar Abuse Contact Email.",
+      ftc: "Envie se a plataforma não removeu a gravação em 48 horas ou não permite enviar o pedido.",
+      ic3: "Cole o texto em Description of Incident.",
+    },
     links: {
+      ic3: "FBI, centro IC3",
+      bank: "Outro banco ou bot de pagamento",
+      exchange: "Outra corretora ou serviço de troca",
+      host: "Registrador, hospedagem ou outro serviço",
+      platform: "Site ou plataforma",
+      ftc: "Comissão Federal de Comércio dos EUA (FTC)",
+      police: "Polícia",
       telegram: "Regras do Telegram",
       telegramDsa: "Formulário do Telegram para a UE",
       noToScam: "@NoToScam",
@@ -470,29 +489,17 @@ const pt: Dict = {
       dmca: "Formulário da Digital Media Copyright Alliance",
       google: "Direitos autorais",
       googleIntimate: "Imagens íntimas",
-      klgates: "Formulário da K&L Gates",
       ncii: "Criar um caso no StopNCII",
-      ic3: "Fazer denúncia ao IC3",
-      pdc: "Point de Contact",
-      nmhh: "NMHH",
       dsa: "Texto do Regulamento dos Serviços Digitais",
       dsaBodies: "Lista de órgãos da UE",
-      paypal: "Denunciar ao PayPal",
-      visa: "Regras da Visa",
-      mastercard: "Regras da Mastercard",
       tronscan: "Tronscan",
       etherscan: "Etherscan",
       metasleuth: "MetaSleuth",
-      binance: "Instruções da Binance",
-      tether: "Suporte da Tether",
       chainabuse: "Chainabuse",
       scamAlert: "Scam Alert",
       scamSearch: "ScamSearch",
       etherscanFlag: "Marcar no Etherscan",
       icann: "Busca da ICANN",
-      cloudflare: "Denunciar à Cloudflare",
-      rainbow: "Rainbow Railroad",
-      accessNow: "Access Now",
       ngo: "Todas as organizações",
       crimes: "Países e leis",
     },
@@ -513,7 +520,7 @@ const pt: Dict = {
           exchanges,
           services,
         ],
-        warn: "Escreva você mesmo às plataformas e aos serviços deste guia. Se você está na Rússia ou em outro país que pune pessoas LGBT ou pornô, fale com um advogado antes de procurar um órgão público.",
+        warn: "",
       },
       {
         title: "Publicaram meu vídeo em outro site",
@@ -562,6 +569,7 @@ const pt: Dict = {
           ["Antecipe-se à publicação", "Crie um caso no StopNCII antes que publiquem algo. OnlyFans, Pornhub, xHamster e outros parceiros vão comparar novos envios com a sua impressão digital."],
           ["Denuncie a conta", "Todas as grandes redes proíbem chantagem com material íntimo. Escolha o motivo “chantagem” ou “conteúdo íntimo”."],
           scam,
+          ["Escreva para o banco que receberia o dinheiro", "Veja para qual cartão, conta ou carteira querem o pagamento. Denuncie a extorsão ao banco ou serviço e exija o bloqueio do destinatário. Não envie nada."],
           trace,
           exchanges,
           ["Faça uma denúncia ao FBI", "O centro IC3 recebe denúncias online de cidadãos de qualquer país. Informe datas, valores, dados de pagamento, nomes de usuário e links. São necessários nome verdadeiro e endereço. Não anexe arquivos e salve uma cópia na hora."],
@@ -569,7 +577,7 @@ const pt: Dict = {
           ["Conte a uma pessoa", "Escolha alguém de confiança. A chantagem se sustenta porque você a enfrenta sem ninguém."],
           ngo,
         ],
-        warn: "Se você está na Rússia ou em outro país que pune pessoas LGBT ou pornô, fale com um advogado antes de procurar um órgão público.",
+        warn: "",
       },
       {
         title: "Revelaram minha identidade",

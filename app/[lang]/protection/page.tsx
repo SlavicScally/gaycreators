@@ -9,6 +9,7 @@ import Trail from "@/components/Trail";
 import { CASES, casePath, LAWS } from "@/lib/cases";
 import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
+import { ngo } from "@/lib/letters";
 import { crumbs, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -19,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Protection() {
   const { lang, t } = await getText();
   const p = t.protection;
-  const { sample, copy, copied, manual } = t.guide;
+  const { sample, fill, copy, copied, manual } = t.guide;
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
@@ -102,7 +103,7 @@ export default async function Protection() {
             <h3>{t.ngo.write[0]}</h3>
             <div>
               <p>{t.ngo.write[1]}</p>
-              <Letter id="ngo" t={{ sample, copy, copied, manual }} />
+              <Letter text={ngo} t={{ sample, fill, copy, copied, manual }} />
               <div className="guide__warn">
                 <p>{t.ngo.warn}</p>
                 <Links to={[[t.safety.items[0].links[0], SAFETY_URLS[0][0]], [t.safety.more, "#safety"]]} />
