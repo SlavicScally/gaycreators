@@ -781,10 +781,12 @@ const en: Dict = {
     law: ["Law", "Laws of the United States and the State of Texas"],
     dmca: ["DMCA", "Authorized agent for members and contractual partners"],
     authorities: "Competent authorities",
+    association: "The First Amendment to the U.S. Constitution guarantees freedom of association. In NAACP v. Alabama (1958), the U.S. Supreme Court sided with an association and did not let the state obtain its membership list.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Office of the Attorney General of Texas", "Enforces the laws of Texas, including those on nonprofit organizations."],
-      ["U.S. Department of Justice", "Enforces federal law, including the law on copyright and extortion."],
+      ["Office of the Attorney General of Texas", "Protects the public interest in the nonprofit sector: may intervene in any proceeding over the charitable property of nonprofit organizations."],
+      ["U.S. Department of Justice, Civil Rights Division", "Protects people’s constitutional rights, including the right to associate. Prosecutes those who conspire to obstruct them through threats and intimidation."],
+      ["U.S. Department of State, Bureau of Democracy, Human Rights, and Labor", "Strengthens democratic institutions and civil society worldwide. The law tasks it with supporting nongovernmental organizations and protecting freedom of association."],
     ],
     coords: "Coordinates",
     site: "Website",

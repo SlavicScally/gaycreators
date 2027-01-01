@@ -87,6 +87,12 @@ const SOURCES = {
   pt193: { name: "Código Penal, art. 193 (Lei 26/2023)", url: "https://www.pgdlisboa.pt/leis/lei_mostra_articulado.php?nid=3649&tabela=leis&ficha=1&pagina=1&so_miolo=" },
   br218: { name: "Código Penal, art. 218-C", url: "https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.htm" },
   una: { name: "Texas Business Organizations Code, Chapter 252", url: "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf" },
+  texasCharity: { name: "Texas Property Code, § 123.002", url: "https://texas.public.law/statutes/tex._prop._code_section_123.002" },
+  usRights: { name: "18 U.S.C. § 241", url: "https://www.law.cornell.edu/uscode/text/18/241" },
+  usDemocracy: { name: "22 U.S.C. § 8202", url: "https://www.law.cornell.edu/uscode/text/22/8202" },
+  usNgo: { name: "22 U.S.C. § 8211", url: "https://www.law.cornell.edu/uscode/text/22/8211" },
+  firstAmendment: { name: "U.S. Constitution, First Amendment", url: "https://www.law.cornell.edu/constitution/first_amendment" },
+  naacp: { name: "NAACP v. Alabama, 357 U.S. 449", url: "https://www.law.cornell.edu/supremecourt/text/357/449" },
   fsc: { name: "Free Speech Coalition, 2023", url: "https://www.freespeechcoalition.com/banks" },
   kluger: { name: "Kluger, DeNisi. Psychological Bulletin, 1996", url: "https://doi.org/10.1037/0033-2909.119.2.254" },
   barrett: { name: "Barrett. Social Cognitive and Affective Neuroscience, 2017", url: "https://doi.org/10.1093/scan/nsw154" },
@@ -102,10 +108,16 @@ export const FORMS = [
   ["nl", "Informele vereniging", "Burgerlijk Wetboek, art. 2:26, 2:30"],
 ];
 
-/** Органы, которые следят за соблюдением права Техаса и США. Названия на языке читателя лежат в словарях, org.offices */
-export const AUTHORITIES = [
-  ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov"],
-  ["U.S. Department of Justice", "https://www.justice.gov"],
+/** Органы США и Техаса, которые защищают НКО, объединения и гражданское общество: официальное имя, сайт, нормы, знак public/emblem-*.svg. Названия на языке читателя лежат в словарях, org.offices */
+export const AUTHORITIES: [name: string, url: string, laws: LawKey[], emblem: string][] = [
+  ["Office of the Attorney General of Texas", "https://www.texasattorneygeneral.gov", ["texasCharity"], "texas"],
+  ["U.S. Department of Justice, Civil Rights Division", "https://www.justice.gov/crt", ["usRights"], "justice"],
+  [
+    "U.S. Department of State, Bureau of Democracy, Human Rights, and Labor",
+    "https://www.state.gov/bureaus-offices/under-secretary-for-foreign-assistance-humanitarian-affairs-and-religious-freedom/bureau-of-democracy-human-rights-and-labor/",
+    ["usDemocracy", "usNgo"],
+    "society",
+  ],
 ];
 
 export type LawKey = keyof typeof SOURCES;

@@ -781,10 +781,12 @@ const de: Dict = {
     law: ["Recht", "Recht der Vereinigten Staaten und des Bundesstaates Texas"],
     dmca: ["DMCA", "Bevollmächtigter Agent der Mitglieder und Vertragspartner"],
     authorities: "Zuständige Behörden",
+    association: "Der Erste Zusatzartikel zur Verfassung der USA garantiert die Vereinigungsfreiheit. In NAACP v. Alabama (1958) gab der Oberste Gerichtshof einer Vereinigung recht und verwehrte dem Bundesstaat ihre Mitgliederliste.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Generalstaatsanwaltschaft von Texas", "Setzt die Gesetze von Texas durch, auch die über nichtkommerzielle Organisationen."],
-      ["Justizministerium der Vereinigten Staaten", "Setzt Bundesrecht durch, auch bei Urheberrecht und Erpressung."],
+      ["Generalstaatsanwaltschaft von Texas", "Schützt das öffentliche Interesse im nichtkommerziellen Sektor: kann jedem Verfahren über wohltätiges Vermögen nichtkommerzieller Organisationen beitreten."],
+      ["Justizministerium der Vereinigten Staaten, Abteilung für Bürgerrechte", "Schützt die verfassungsmäßigen Rechte der Menschen, auch das Recht, sich zu vereinigen. Verfolgt alle, die sich verschwören, um sie durch Drohung und Einschüchterung daran zu hindern."],
+      ["Außenministerium der Vereinigten Staaten, Büro für Demokratie, Menschenrechte und Arbeit", "Stärkt demokratische Institutionen und die Zivilgesellschaft weltweit. Das Gesetz beauftragt es, NGOs zu unterstützen und die Vereinigungsfreiheit zu schützen."],
     ],
     coords: "Koordinaten",
     site: "Website",

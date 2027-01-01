@@ -781,10 +781,12 @@ const es: Dict = {
     law: ["Derecho", "Derecho de los Estados Unidos y del estado de Texas"],
     dmca: ["DMCA", "Agente autorizado de los miembros y socios por contrato"],
     authorities: "Autoridades competentes",
+    association: "La Primera Enmienda de la Constitución de EE. UU. garantiza la libertad de asociación. En NAACP v. Alabama (1958), el Tribunal Supremo dio la razón a una asociación e impidió que el estado obtuviera la lista de sus miembros.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Fiscalía General de Texas", "Vela por el cumplimiento de las leyes de Texas, incluidas las relativas a las entidades sin ánimo de lucro."],
-      ["Departamento de Justicia de EE. UU.", "Hace cumplir las leyes federales, incluidas las de derechos de autor y extorsión."],
+      ["Fiscalía General de Texas", "Protege el interés público en el sector no lucrativo: puede intervenir en cualquier proceso sobre el patrimonio benéfico de las entidades sin ánimo de lucro."],
+      ["Departamento de Justicia de EE. UU., División de Derechos Civiles", "Protege los derechos constitucionales de las personas, incluido el de asociarse. Persigue a quienes conspiran para impedir su ejercicio con amenazas e intimidación."],
+      ["Departamento de Estado de EE. UU., Oficina de Democracia, Derechos Humanos y Trabajo", "Refuerza las instituciones democráticas y la sociedad civil en el mundo. La ley le encarga apoyar a las ONG y proteger la libertad de asociación."],
     ],
     coords: "Coordenadas",
     site: "Sitio web",

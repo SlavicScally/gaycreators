@@ -1,5 +1,6 @@
 import { Fragment } from "react";
-import { Pride, STAR, Texas, Usa } from "@/components/Flags";
+import { Pride, Texas, Usa } from "@/components/Flags";
+import Ref from "@/components/Ref";
 import { AUTHORITIES, FORMS, LAW } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -27,20 +28,6 @@ const Seal = () => (
     <text textAnchor="middle"><textPath href="#seal-bottom" startOffset="50%">TEXAS ★ USA</textPath></text>
   </svg>
 );
-
-// Свои знаки для госорганов. Их печати ставить нельзя: Минюст США требует письменное разрешение (justice.gov/legalpolicies), печать Техаса защищает Bus. & Com. Code § 17.08
-const EMBLEMS = [
-  // Капитолий со звездой
-  <svg key="texas" viewBox="0 0 96 96" aria-hidden="true">
-    <path className="emblem__fill" d={STAR} transform="translate(48 13) scale(10)" />
-    <path d="M48 23v6M29 47a19 18 0 0 1 38 0M23 47h50M23 54h50M30 54v22M42 54v22M54 54v22M66 54v22M20 76h56M13 84h70" />
-  </svg>,
-  // Весы правосудия
-  <svg key="usa" viewBox="0 0 96 96" aria-hidden="true">
-    <circle className="emblem__fill" cx="48" cy="13" r="4" />
-    <path d="M48 17v67M19 27h58M19 27 7 57h24zM77 27 65 57h24zM7 57a12 10 0 0 0 24 0M65 57a12 10 0 0 0 24 0M36 77h24M28 84h40" />
-  </svg>,
-];
 
 /** Правовой статус объединения. Шапка со столбцом «§» — так оформляют судебные документы в Техасе */
 export default async function Legal() {
@@ -92,19 +79,24 @@ export default async function Legal() {
           ))}
         </div>
       </div>
+      {/* Знаки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
       <div className="legal__offices">
-        <h3>{org.authorities}</h3>
-        {org.offices.map(([name, text], i) => (
-          <a key={name} href={AUTHORITIES[i][1]} target="_blank" rel="noreferrer noopener">
-            {EMBLEMS[i]}
-            <span>
-              <b>{name}</b>
-              {name !== AUTHORITIES[i][0] && <span lang="en">{AUTHORITIES[i][0]}</span>}
-              <span>{text}</span>
-              <u>{new URL(AUTHORITIES[i][1]).host.replace("www.", "")}</u>
-            </span>
-          </a>
-        ))}
+        <div className="legal__freedom">
+          <h3>{org.authorities}</h3>
+          <p>{org.association}<Ref to={["firstAmendment", "naacp"]} /></p>
+        </div>
+        {org.offices.map(([name, text], i) => {
+          const [official, url, laws, emblem] = AUTHORITIES[i];
+          return (
+            <article key={name}>
+              <img src={`/emblem-${emblem}.svg`} alt="" loading="lazy" />
+              <h4>{name}</h4>
+              {name !== official && <p lang="en">{official}</p>}
+              <p>{text}<Ref to={laws} /></p>
+              <a href={url} target="_blank" rel="noreferrer noopener">{url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
+            </article>
+          );
+        })}
       </div>
       <div className="legal__rights">
         <p>© {site.name}. {org.rights}.</p>

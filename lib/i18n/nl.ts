@@ -781,10 +781,12 @@ const nl: Dict = {
     law: ["Recht", "Recht van de Verenigde Staten en de staat Texas"],
     dmca: ["DMCA", "Gemachtigd agent van leden en contractpartners"],
     authorities: "Bevoegde autoriteiten",
+    association: "Het Eerste Amendement van de Amerikaanse grondwet waarborgt de vrijheid van vereniging. In NAACP v. Alabama (1958) gaf het Hooggerechtshof een vereniging gelijk en kreeg de staat haar ledenlijst niet.",
     // Порядок как в AUTHORITIES (lib/law)
     offices: [
-      ["Procureur-generaal van Texas", "Handhaaft de wetten van Texas, ook die over organisaties zonder winstoogmerk."],
-      ["Ministerie van Justitie van de Verenigde Staten", "Handhaaft de federale wetten, ook die over auteursrecht en afpersing."],
+      ["Procureur-generaal van Texas", "Beschermt het algemeen belang in de non-profitsector: mag tussenkomen in elke zaak over liefdadig vermogen van organisaties zonder winstoogmerk."],
+      ["Ministerie van Justitie van de Verenigde Staten, afdeling Burgerrechten", "Beschermt de grondwettelijke rechten van mensen, ook het recht om zich te verenigen. Vervolgt wie samenspant om dat met dreigementen en intimidatie te beletten."],
+      ["Ministerie van Buitenlandse Zaken van de Verenigde Staten, bureau voor Democratie, Mensenrechten en Arbeid", "Versterkt democratische instellingen en het maatschappelijk middenveld wereldwijd. De wet draagt het op ngo’s te steunen en de vrijheid van vereniging te beschermen."],
     ],
     coords: "Coördinaten",
     site: "Website",
