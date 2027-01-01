@@ -720,7 +720,7 @@ const es: Dict = {
         items: [
           "El modelo jurídico y organizativo de la Asociación se basa en el Capítulo 252 del Código de Organizaciones Empresariales de Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
           "De conformidad con el § 252.007(a), la Asociación puede, en nombre propio, iniciar procedimientos judiciales, administrativos y otros procedimientos públicos, intervenir en ellos y ejercer su defensa.",
-          "La Asociación puede presentar reclamaciones en nombre propio y en interés de sus miembros, con sujeción a las condiciones establecidas en el § 252.007(b).",
+          "De conformidad con el § 252.007(b), la Asociación puede presentar reclamaciones en nombre propio y en interés de sus miembros.",
         ],
       },
       {
@@ -744,16 +744,27 @@ const es: Dict = {
         items: [
           "Defensa colectiva de los intereses legítimos de los miembros y preparación de peticiones y declaraciones.",
           "Interlocución con autoridades públicas, organizaciones internacionales, asociaciones profesionales y entidades privadas.",
-          "Documentación de presuntas vulneraciones de derechos y coordinación de iniciativas de defensa de los derechos humanos.",
+          "Documentación de vulneraciones de derechos y coordinación de iniciativas de defensa de los derechos humanos.",
         ],
       },
       {
         title: "Derecho aplicable",
         items: [
-          "El régimen jurídico de la Asociación se rige por la legislación del estado de Texas, dentro de los límites de su aplicabilidad jurídica.",
-          "Cuando la Asociación actúa en el territorio de otros Estados, se tienen en cuenta las normas nacionales y las obligaciones internacionales de dichos Estados.",
+          "El régimen jurídico de la Asociación se rige por la legislación del estado de Texas, EE. UU.",
+          "La Asociación exige a los tribunales y autoridades competentes de otros Estados que le apliquen las normas de su derecho nacional sobre formas análogas de asociación, a saber:",
+          "Los Estados están obligados a respetar los tratados internacionales en los que son parte, incluidas las normas sobre libertad de asociación, libertad de expresión y prohibición de la discriminación. La Asociación fundamenta su actividad en los siguientes instrumentos:",
+          "Se aplican los principios generalmente reconocidos del derecho internacional: respeto de los derechos humanos, no discriminación, cumplimiento de buena fe de las obligaciones (pacta sunt servanda) y cortesía internacional. Un Estado parte en un tratado no puede invocar su derecho interno como justificación de su incumplimiento.",
         ],
       },
+    ],
+    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    countries: ["Francia", "Inglaterra y Gales", "Alemania", "España", "Países Bajos"],
+    acts: [
+      "Declaración Universal de Derechos Humanos, art. 20",
+      "Pacto Internacional de Derechos Civiles y Políticos, arts. 19, 22 y 26",
+      "Convenio Europeo de Derechos Humanos, arts. 10, 11 y 14",
+      "Declaración de la ONU sobre los defensores de los derechos humanos (resolución 53/144), art. 5",
+      "Convención de Viena sobre el Derecho de los Tratados, arts. 26 y 27",
     ],
     form: ["Forma", "Asociación internacional independiente sin ánimo de lucro (UNA)"],
     country: ["País", "Estados Unidos de América"],

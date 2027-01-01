@@ -720,7 +720,7 @@ const it: Dict = {
         items: [
           "Il modello giuridico e organizzativo dell’Associazione si fonda sul Capitolo 252 del Codice delle organizzazioni del Texas (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
           "Ai sensi del § 252.007(a), l’Associazione può, in nome proprio, promuovere procedimenti giudiziari, amministrativi e altri procedimenti pubblici, intervenirvi, parteciparvi e difendersi.",
-          "L’Associazione può far valere pretese in nome proprio nell’interesse dei membri, alle condizioni stabilite dal § 252.007(b).",
+          "Ai sensi del § 252.007(b), l’Associazione può far valere pretese in nome proprio nell’interesse dei propri membri.",
         ],
       },
       {
@@ -744,16 +744,27 @@ const it: Dict = {
         items: [
           "Tutela collettiva degli interessi legittimi dei membri e preparazione di istanze e dichiarazioni.",
           "Rapporti con autorità pubbliche, organizzazioni internazionali, associazioni professionali e soggetti privati.",
-          "Documentazione di presunte violazioni dei diritti e coordinamento di iniziative per la difesa dei diritti umani.",
+          "Documentazione delle violazioni dei diritti e coordinamento di iniziative per la difesa dei diritti umani.",
         ],
       },
       {
         title: "Diritto applicabile",
         items: [
-          "Il regime giuridico dell’Associazione è disciplinato dal diritto dello Stato del Texas, nei limiti della sua applicabilità giuridica.",
-          "Quando l’Associazione opera nel territorio di altri Stati, si tiene conto delle norme nazionali e degli obblighi internazionali di tali Stati.",
+          "Il regime giuridico dell’Associazione è disciplinato dal diritto dello Stato del Texas, USA.",
+          "L’Associazione esige che i tribunali e le autorità competenti di altri Stati le applichino le norme del proprio diritto nazionale sulle forme analoghe di associazione, ossia:",
+          "Gli Stati sono tenuti a rispettare i trattati internazionali di cui sono parti, comprese le norme sulla libertà di associazione, sulla libertà di espressione e sul divieto di discriminazione. L’Associazione fonda la propria attività sui seguenti atti:",
+          "Si applicano i principi generalmente riconosciuti del diritto internazionale: rispetto dei diritti umani, non discriminazione, adempimento in buona fede degli obblighi (pacta sunt servanda) e cortesia internazionale. Uno Stato parte di un trattato non può invocare il proprio diritto interno per giustificarne la mancata esecuzione.",
         ],
       },
+    ],
+    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    countries: ["Francia", "Inghilterra e Galles", "Germania", "Spagna", "Paesi Bassi"],
+    acts: [
+      "Dichiarazione universale dei diritti umani, art. 20",
+      "Patto internazionale sui diritti civili e politici, artt. 19, 22 e 26",
+      "Convenzione europea dei diritti dell’uomo, artt. 10, 11 e 14",
+      "Dichiarazione ONU sui difensori dei diritti umani (risoluzione 53/144), art. 5",
+      "Convenzione di Vienna sul diritto dei trattati, artt. 26 e 27",
     ],
     form: ["Forma", "Associazione internazionale indipendente senza scopo di lucro (UNA)"],
     country: ["Paese", "Stati Uniti d’America"],

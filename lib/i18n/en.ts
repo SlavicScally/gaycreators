@@ -720,7 +720,7 @@ const en: Dict = {
         items: [
           "The legal and organizational model of the Association is based on Chapter 252 of the Texas Business Organizations Code (Unincorporated Nonprofit Associations).",
           "Pursuant to § 252.007(a), the Association may, in its own name, institute, defend, intervene in and participate in judicial, administrative and other governmental proceedings.",
-          "The Association may assert claims in its own name on behalf of its members, subject to the conditions set out in § 252.007(b).",
+          "Pursuant to § 252.007(b), the Association may assert claims in its own name on behalf of its members.",
         ],
       },
       {
@@ -744,16 +744,27 @@ const en: Dict = {
         items: [
           "Collective protection of members’ legitimate interests and preparation of petitions and statements.",
           "Engagement with public authorities, international organizations, professional associations and private entities.",
-          "Documentation of alleged rights violations and coordination of human rights initiatives.",
+          "Documentation of rights violations and coordination of human rights initiatives.",
         ],
       },
       {
         title: "Governing law",
         items: [
-          "The legal regime of the Association is governed by the laws of the State of Texas to the extent of their legal applicability.",
-          "Where the Association operates in the territory of other states, the national rules and international obligations of those states are taken into account.",
+          "The legal regime of the Association is governed by the laws of the State of Texas, USA.",
+          "The Association requires the courts and competent authorities of other states to apply to it the rules of their national law on equivalent forms of association, namely:",
+          "States are bound to observe the international treaties to which they are parties, including the rules on freedom of association, freedom of expression and the prohibition of discrimination. The Association bases its activity on the following instruments:",
+          "The generally recognized principles of international law apply: respect for human rights, non-discrimination, performance of obligations in good faith (pacta sunt servanda) and international comity. A state party to a treaty may not invoke its internal law as justification for failure to perform it.",
         ],
       },
+    ],
+    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    countries: ["France", "England and Wales", "Germany", "Spain", "Netherlands"],
+    acts: [
+      "Universal Declaration of Human Rights, Art. 20",
+      "International Covenant on Civil and Political Rights, Arts. 19, 22, 26",
+      "European Convention on Human Rights, Arts. 10, 11, 14",
+      "UN Declaration on Human Rights Defenders (Resolution 53/144), Art. 5",
+      "Vienna Convention on the Law of Treaties, Arts. 26, 27",
     ],
     form: ["Form", "Independent international unincorporated nonprofit association (UNA)"],
     country: ["Country", "United States of America"],

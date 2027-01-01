@@ -720,7 +720,7 @@ const nl: Dict = {
         items: [
           "Het juridische en organisatorische model van de Vereniging is gebaseerd op hoofdstuk 252 van het Texaanse wetboek voor organisaties (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
           "Op grond van § 252.007(a) kan de Vereniging op eigen naam gerechtelijke, bestuurlijke en andere overheidsprocedures instellen, daarin tussenkomen, daaraan deelnemen en daarin verweer voeren.",
-          "De Vereniging kan op eigen naam vorderingen instellen in het belang van haar leden, met inachtneming van de voorwaarden van § 252.007(b).",
+          "Op grond van § 252.007(b) kan de Vereniging op eigen naam vorderingen instellen in het belang van haar leden.",
         ],
       },
       {
@@ -744,16 +744,27 @@ const nl: Dict = {
         items: [
           "Collectieve bescherming van de gerechtvaardigde belangen van de leden en het opstellen van verzoeken en verklaringen.",
           "Contact met overheidsinstanties, internationale organisaties, beroepsverenigingen en private partijen.",
-          "Documentatie van vermeende rechtenschendingen en coördinatie van mensenrechteninitiatieven.",
+          "Documentatie van rechtenschendingen en coördinatie van mensenrechteninitiatieven.",
         ],
       },
       {
         title: "Toepasselijk recht",
         items: [
-          "Het juridische regime van de Vereniging wordt beheerst door het recht van de staat Texas, binnen de grenzen van de juridische toepasselijkheid daarvan.",
-          "Bij activiteiten op het grondgebied van andere staten wordt rekening gehouden met de nationale regels en de internationale verplichtingen van die staten.",
+          "Het juridische regime van de Vereniging wordt beheerst door het recht van de staat Texas, VS.",
+          "De Vereniging eist van rechters en bevoegde autoriteiten van andere staten dat zij op haar de regels van hun nationale recht over vergelijkbare verenigingsvormen toepassen, te weten:",
+          "Staten zijn verplicht de internationale verdragen na te leven waarbij zij partij zijn, met inbegrip van de regels over vrijheid van vereniging, vrijheid van meningsuiting en het discriminatieverbod. De Vereniging baseert haar werkzaamheden op de volgende instrumenten:",
+          "De algemeen erkende beginselen van internationaal recht zijn van toepassing: eerbiediging van de mensenrechten, non-discriminatie, nakoming van verplichtingen te goeder trouw (pacta sunt servanda) en internationale hoffelijkheid. Een staat die partij is bij een verdrag mag zich niet op zijn nationale recht beroepen om niet-nakoming daarvan te rechtvaardigen.",
         ],
       },
+    ],
+    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    countries: ["Frankrijk", "Engeland en Wales", "Duitsland", "Spanje", "Nederland"],
+    acts: [
+      "Universele Verklaring van de Rechten van de Mens, art. 20",
+      "Internationaal Verdrag inzake burgerrechten en politieke rechten, art. 19, 22 en 26",
+      "Europees Verdrag voor de Rechten van de Mens, art. 10, 11 en 14",
+      "VN-Verklaring over mensenrechtenverdedigers (resolutie 53/144), art. 5",
+      "Verdrag van Wenen inzake het verdragenrecht, art. 26 en 27",
     ],
     form: ["Rechtsvorm", "Onafhankelijke internationale vereniging zonder winstoogmerk (UNA)"],
     country: ["Land", "Verenigde Staten van Amerika"],

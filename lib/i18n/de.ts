@@ -720,7 +720,7 @@ const de: Dict = {
         items: [
           "Das rechtliche und organisatorische Modell der Vereinigung beruht auf Kapitel 252 des texanischen Gesetzbuchs über Organisationen (Texas Business Organizations Code, Chapter 252 — Unincorporated Nonprofit Associations).",
           "Gemäß § 252.007(a) kann die Vereinigung im eigenen Namen gerichtliche, behördliche und andere staatliche Verfahren einleiten, ihnen beitreten, sich an ihnen beteiligen und sich in ihnen verteidigen.",
-          "Die Vereinigung kann im eigenen Namen Ansprüche im Interesse ihrer Mitglieder geltend machen, sofern die Voraussetzungen des § 252.007(b) erfüllt sind.",
+          "Gemäß § 252.007(b) kann die Vereinigung im eigenen Namen Ansprüche im Interesse ihrer Mitglieder geltend machen.",
         ],
       },
       {
@@ -744,16 +744,27 @@ const de: Dict = {
         items: [
           "Kollektiver Schutz der berechtigten Interessen der Mitglieder sowie Ausarbeitung von Eingaben und Erklärungen.",
           "Zusammenarbeit mit Behörden, internationalen Organisationen, Berufsverbänden und privaten Akteuren.",
-          "Dokumentation mutmaßlicher Rechtsverletzungen und Koordination von Menschenrechtsinitiativen.",
+          "Dokumentation von Rechtsverletzungen und Koordination von Menschenrechtsinitiativen.",
         ],
       },
       {
         title: "Anwendbares Recht",
         items: [
-          "Die Rechtsverhältnisse der Vereinigung richten sich nach dem Recht des Bundesstaates Texas im Rahmen seiner rechtlichen Anwendbarkeit.",
-          "Bei Tätigkeiten auf dem Gebiet anderer Staaten werden die nationalen Vorschriften und die völkerrechtlichen Verpflichtungen dieser Staaten berücksichtigt.",
+          "Die Rechtsverhältnisse der Vereinigung richten sich nach dem Recht des Bundesstaates Texas, USA.",
+          "Die Vereinigung verlangt von Gerichten und zuständigen Behörden anderer Staaten, auf sie die Vorschriften ihres nationalen Rechts über vergleichbare Vereinigungsformen anzuwenden, namentlich:",
+          "Staaten sind verpflichtet, die völkerrechtlichen Verträge einzuhalten, deren Vertragsparteien sie sind, einschließlich der Vorschriften über Vereinigungsfreiheit, Meinungsfreiheit und das Diskriminierungsverbot. Die Vereinigung stützt ihre Tätigkeit auf folgende Dokumente:",
+          "Es gelten die allgemein anerkannten Grundsätze des Völkerrechts: Achtung der Menschenrechte, Nichtdiskriminierung, Erfüllung von Verpflichtungen nach Treu und Glauben (pacta sunt servanda) und Völkercourtoisie. Ein Vertragsstaat kann sich nicht auf sein innerstaatliches Recht berufen, um die Nichterfüllung eines Vertrags zu rechtfertigen.",
         ],
       },
+    ],
+    // Списки к пунктам 6.2 и 6.3. Порядок стран как в FORMS (lib/law)
+    countries: ["Frankreich", "England und Wales", "Deutschland", "Spanien", "Niederlande"],
+    acts: [
+      "Allgemeine Erklärung der Menschenrechte, Art. 20",
+      "Internationaler Pakt über bürgerliche und politische Rechte, Art. 19, 22, 26",
+      "Europäische Menschenrechtskonvention, Art. 10, 11, 14",
+      "UN-Erklärung über Menschenrechtsverteidiger (Resolution 53/144), Art. 5",
+      "Wiener Übereinkommen über das Recht der Verträge, Art. 26, 27",
     ],
     form: ["Rechtsform", "Unabhängige internationale nichtkommerzielle Vereinigung (UNA)"],
     country: ["Land", "Vereinigte Staaten von Amerika"],

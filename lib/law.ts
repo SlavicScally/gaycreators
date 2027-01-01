@@ -93,5 +93,14 @@ const SOURCES = {
   brown: { name: "Brown. Families in Society, 2006", url: "https://doi.org/10.1606/1044-3894.3483" },
 } satisfies Record<string, Source>;
 
+/** Аналоги неинкорпорированного объединения в других странах: язык, форма, норма. Названия стран лежат в словарях, org.countries */
+export const FORMS = [
+  ["fr", "Association non déclarée", "Loi du 1er juillet 1901, art. 2"],
+  ["en", "Unincorporated association", "Common law; Civil Procedure Rules, r. 19.8"],
+  ["de", "Verein ohne Rechtspersönlichkeit", "BGB § 54"],
+  ["es", "Asociación no inscrita", "Ley Orgánica 1/2002, art. 5, 10"],
+  ["nl", "Informele vereniging", "Burgerlijk Wetboek, art. 2:26, 2:30"],
+];
+
 export type LawKey = keyof typeof SOURCES;
 export const LAW: Record<LawKey, Source> = SOURCES;

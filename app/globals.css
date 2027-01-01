@@ -446,6 +446,11 @@ a.btn--send { --a: var(--magenta); --b: var(--white); min-height: 4.6rem; --c: 1
 .legal h3 { font-size: 1.7rem; }
 .legal details span { font-variant-numeric: tabular-nums; }
 .legal details p { max-width: 50rem; margin-bottom: 0.9rem; color: var(--mist); line-height: 1.55; }
+.legal__list { max-width: 50rem; margin: 0 0 1.4rem 3.6rem; border-top: 1px solid var(--hair); }
+.legal__list li { display: grid; gap: 0 1.5rem; padding: 0.6rem 0; border-bottom: 1px solid var(--hair); line-height: 1.4; }
+.legal__list li:has(b) { grid-template-columns: 2fr 3fr 3fr; }
+.legal__list b { font-weight: 700; }
+.legal__list span:last-child { color: var(--mist); }
 .legal details p:last-child { margin-bottom: 1.8rem; }
 .legal__rights { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; color: var(--mist); }
 .footer__name {
@@ -523,6 +528,8 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .legal__marks { width: auto; height: 1.6em; min-height: 0; margin: 1.8rem 0; letter-spacing: 0.55em; text-align: left; word-break: break-all; }
   .legal details p, .legal summary { grid-template-columns: 2.9rem minmax(0, 1fr); }
   .legal summary { grid-template-columns: 2.9rem minmax(0, 1fr) 1rem; }
+  .legal__list { margin-left: 2.9rem; }
+  .legal__list li:has(b) { grid-template-columns: minmax(0, 1fr); }
   .seal { width: 13rem; margin: 0 auto 1.5rem; }
   .btn { min-height: 3.4rem; }
 

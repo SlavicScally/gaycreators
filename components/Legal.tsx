@@ -1,4 +1,5 @@
-import { LAW } from "@/lib/law";
+import { Fragment } from "react";
+import { FORMS, LAW } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
 
@@ -86,7 +87,19 @@ export default async function Legal() {
           {org.sections.map(({ title, items }, i) => (
             <details key={title} open={i === 0}>
               <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
-              {items.map((text, n) => <p key={text}><span>{i + 1}.{n + 1}</span>{text}</p>)}
+              {items.map((text, n) => (
+                <Fragment key={text}>
+                  <p><span>{i + 1}.{n + 1}</span>{text}</p>
+                  {i === 5 && n === 1 && (
+                    <ul className="legal__list">
+                      {FORMS.map(([lang, form, norm], k) => (
+                        <li key={lang}><b>{org.countries[k]}</b><span lang={lang}>{form}</span><span lang={lang}>{norm}</span></li>
+                      ))}
+                    </ul>
+                  )}
+                  {i === 5 && n === 2 && <ul className="legal__list">{org.acts.map((act) => <li key={act}>{act}</li>)}</ul>}
+                </Fragment>
+              ))}
             </details>
           ))}
         </div>
