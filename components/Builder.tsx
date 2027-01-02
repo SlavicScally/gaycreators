@@ -12,14 +12,14 @@ import Heart from "./Heart";
 import { useCopy } from "./useCopy";
 
 type StepId = "age" | "role" | "closed" | "invite" | "proof" | "links" | "letter";
-type StopId = "young" | "fan" | "draft" | "manager" | "noClosed" | "noProof";
+type StopId = "young" | "fan" | "draft" | "noClosed" | "noProof";
 type Option = { id: string; stop?: StopId };
 type Text = Dict["builder"];
 
 // Подписи лежат в словарях, в разделе builder, в том же порядке
 const OPTIONS: Record<keyof Text["questions"], Option[]> = {
   age: [{ id: "yes" }, { id: "no", stop: "young" }],
-  role: [{ id: "yes" }, { id: "draft", stop: "draft" }, { id: "manager", stop: "manager" }, { id: "no", stop: "fan" }],
+  role: [{ id: "yes" }, { id: "draft", stop: "draft" }, { id: "manager" }, { id: "no", stop: "fan" }],
   closed: [{ id: "tg" }, { id: "page" }, { id: "both" }, { id: "none", stop: "noClosed" }],
   invite: [{ id: "yes" }, { id: "no" }],
 };
@@ -44,6 +44,8 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
   const [nick, setNick] = useState("");
   const [inviter, setInviter] = useState("");
   const [page, setPage] = useState("");
+  const [author, setAuthor] = useState("");
+  const [work, setWork] = useState("");
   const [at, setAt] = useState<StepId>("age");
   const [back, setBack] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -57,8 +59,10 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
   const timer = useRef(0);
   const shown = useRef("age");
 
-  const invited = picked.invite === "yes";
-  const steps: StepId[] = [
+  // Менеджер подаёт заявку и без автора: тогда он может стать только кандидатом
+  const manager = picked.role === "manager";
+  const invited = !manager && picked.invite === "yes";
+  const steps: StepId[] = manager ? ["age", "role", "links", "letter"] : [
     "age", "role", "closed", "invite", ...(invited ? [] : (["proof"] as const)), "links", "letter",
   ];
   const index = steps.indexOf(at);
@@ -77,14 +81,22 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
 
   const say = t.letter;
   const closed = { tg: say.tg, page: say.page, both: say.both }[picked.closed ?? ""];
-  const letter = [
-    say.hello,
-    nick.trim() && put(say.nick, nick.trim()),
+  const m = t.manager;
+  const oath = manager ? m.oath : t.oath;
+  const about = manager ? [
+    author.trim() ? put(m.invited, author.trim()) : m.alone,
+    put(m.page, work.trim() || "…"),
+  ] : [
     invited ? put(say.invited, inviter.trim() || "…") : picked.invite && say.notInvited,
     closed && put(say.closed, closed),
     !invited && proofs.length > 0 && [say.accounts, ...proofs.map((p) => `• ${p}: ${links[p]?.trim() || "…"}`)].join("\n"),
     invited && put(say.myPage, page.trim() || "…"),
-    at === "letter" && t.oath,
+  ];
+  const letter = [
+    manager ? m.hello : say.hello,
+    nick.trim() && put(say.nick, nick.trim()),
+    ...about,
+    at === "letter" && oath,
     at === "letter" && docs.agree,
   ].filter(Boolean).join("\n\n");
 
@@ -115,7 +127,9 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
         return;
       }
       tap();
-      go(at === "invite" ? (o.id === "yes" ? "links" : "proof") : steps[index + 1]);
+      // Ответ ещё не дошёл до steps, поэтому развилки считаем по нему
+      if (at === "role") go(o.id === "manager" ? "links" : "closed");
+      else go(at === "invite" ? (o.id === "yes" ? "links" : "proof") : steps[index + 1]);
     }, 420);
   };
   useEffect(() => { if (at === "letter") setDraft(letter); }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -137,14 +151,14 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
 
   const q = isQuestion(at) ? t.questions[at] : null;
   const options = isQuestion(at) ? OPTIONS[at] : [];
-  const linksReady = invited ? inviter.trim() !== "" && page.trim() !== "" : proofs.every((p) => links[p]?.trim());
+  const linksReady = manager ? work.trim() !== "" : invited ? inviter.trim() !== "" && page.trim() !== "" : proofs.every((p) => links[p]?.trim());
   const halt = stop && t.stops[stop];
   const done = at === "letter";
   const stage = done ? 1 : 0;
 
   // Строки бланка повторяют шаги. Открыть можно любую, до которой уже дошли
   const passed: Record<StepId, boolean> = {
-    age: picked.age === "yes", role: picked.role === "yes", closed: !!closed, invite: !!picked.invite,
+    age: picked.age === "yes", role: picked.role === "yes" || manager, closed: !!closed, invite: !!picked.invite,
     proof: proofs.length > 0, links: linksReady, letter: false,
   };
   const reach = steps.findIndex((s) => !passed[s]);
@@ -155,7 +169,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
     closed: closed ?? chosen("closed"),
     invite: chosen("invite"),
     proof: proofs.join(", "),
-    links: (invited ? [inviter, page] : proofs.map((p) => links[p] ?? "")).map((v) => v.trim()).filter(Boolean).join("\n"),
+    links: (manager ? [author, work] : invited ? [inviter, page] : proofs.map((p) => links[p] ?? "")).map((v) => v.trim()).filter(Boolean).join("\n"),
   };
   const rows = [
     ...steps.filter((s) => s !== "letter").map((s) => ({ id: s, step: s, label: s === "links" && invited ? t.inviter : t.form.rows[s], value: values[s] })),
@@ -229,10 +243,12 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
 
               {at === "links" && (
                 <form onSubmit={(e) => { e.preventDefault(); if (linksReady) next(); }}>
-                  <h3 ref={heading} tabIndex={-1}>{invited ? t.whoInvited : t.giveLinks}</h3>
+                  <h3 ref={heading} tabIndex={-1}>{manager ? m.title : invited ? t.whoInvited : t.giveLinks}</h3>
+                  {manager && input("author", m.author, author, setAuthor)}
+                  {manager && input("work", m.work, work, setWork)}
                   {invited && input("inviter", t.inviter, inviter, setInviter)}
                   {invited && input("page", t.page, page, setPage)}
-                  {!invited && proofs.map((p, i) => input(`link${i}`, p, links[p] ?? "", (v) => setLinks({ ...links, [p]: v })))}
+                  {!manager && !invited && proofs.map((p, i) => input(`link${i}`, p, links[p] ?? "", (v) => setLinks({ ...links, [p]: v })))}
                   {input("nick", t.nick, nick, setNick)}
                   <button className="btn" disabled={!linksReady}>{t.next}</button>
                 </form>
@@ -241,10 +257,10 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
               {at === "letter" && <>
                 <h3 ref={heading} tabIndex={-1}>{t.sendTitle}</h3>
                 <p>{t.form.check}</p>
-                <p><b>{t.real}</b></p>
+                {!manager && <p><b>{t.real}</b></p>}
                 <label className="check check--oath">
                   <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
-                  <span>{t.oath} {docs.agree}</span>
+                  <span>{oath} {docs.agree}</span>
                 </label>
                 <p className="quiz__docs">
                   <Link href={`/${lang}${docPath("nda")}`} target="_blank">{nda}</Link>

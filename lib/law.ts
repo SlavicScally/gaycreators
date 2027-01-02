@@ -146,6 +146,9 @@ const SOURCES = {
   usRicoSuit: { name: "18 U.S.C. § 1964(c)", url: "https://www.law.cornell.edu/uscode/text/18/1964" },
   usRetaliation: { name: "18 U.S.C. § 1513(e)", url: "https://www.law.cornell.edu/uscode/text/18/1513" },
   // Взлом, самозванцы и подброшенные материалы
+  usWire: { name: "18 U.S.C. § 1343", url: "https://www.law.cornell.edu/uscode/text/18/1343" },
+  usIdentity: { name: "18 U.S.C. § 1028A", url: "https://www.law.cornell.edu/uscode/text/18/1028A" },
+  usRico: { name: "18 U.S.C. §§ 1962, 1963", url: "https://www.law.cornell.edu/uscode/text/18/1963" },
   usHacking: { name: "18 U.S.C. § 1030", url: "https://www.law.cornell.edu/uscode/text/18/1030" },
   usMinors: { name: "18 U.S.C. § 2252A", url: "https://www.law.cornell.edu/uscode/text/18/2252A" },
   usFalseOrigin: { name: "15 U.S.C. § 1125(a)", url: "https://www.law.cornell.edu/uscode/text/15/1125" },

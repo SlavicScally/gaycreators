@@ -198,16 +198,20 @@ const nl: Dict = {
       ways: [
         ["Op uitnodiging", "Een actief lid nodigt je persoonlijk uit. Een geverifieerd account is niet nodig. Vermeld je platform en je pagina."],
         ["Met een aanmelding", "Je hebt een geverifieerd account nodig op OnlyFans, Fansly of een ander adult platform. Een geverifieerd account op X of Instagram met minstens 50.000 volgers mag ook."],
-        ["Voor managers", "Eerst wordt de creator lid, daarna nodigt die de eigen manager uit."],
+        ["Voor managers", "Een manager wordt lid op uitnodiging van de eigen creator. Zonder creator kun je je aanmelden als kandidaat."],
       ],
       button: "Aanmelden",
       terms: {
         title: "Regels voor leden",
         lead: "Er is geen verplichte contributie. We vragen niet naar je echte naam of identiteitsbewijs: je kiest zelf een pseudoniem.",
         statuses: [
-          ["Creator", "Lid met alle rechten. Je kunt op elk moment vertrekken: schrijf naar members@gaycreators.org."],
-          ["Manager", "Dezelfde rechten, maar het lidmaatschap hangt aan de creator. Vertrekt die, of wordt die geroyeerd of kandidaat gemaakt, dan vervalt het dezelfde dag."],
-          ["Kandidaat", "Wacht op een besluit over toelating of was eerder lid. Geen tijdslimiet, geen rechten van een lid."],
+          ["Lid", "Toegelaten door de voorzitter. Je kunt op elk moment vertrekken: schrijf naar members@gaycreators.org."],
+          ["Kandidaat", "Creator of manager die op een besluit wacht of eerder lid was. Een manager kan ook zonder creator kandidaat zijn. Geen tijdslimiet, geen rechten van een lid."],
+        ],
+        rolesTitle: "Creators en managers",
+        roles: [
+          ["Creator", "Maakt zelf adult content. Het lidmaatschap hangt niet van de manager af."],
+          ["Manager", "Alleen lid zolang de eigen creator lid is. Vertrekt die, of wordt die geroyeerd of kandidaat gemaakt, dan vervalt het lidmaatschap van de manager dezelfde dag."],
         ],
         complaints: [
           ["Heb je een klacht?", "Schrijf naar de voorzitter: chair@gaycreators.org."],
@@ -805,11 +809,6 @@ const nl: Dict = {
         text: "Aan gepubliceerd werk zien we dat de aanmelding van de creator zelf komt. Zo houden we vreemden buiten die leden kunnen ontmaskeren.",
         todo: [openPage, "Plaats je eerste werk.", comeBack],
       },
-      manager: {
-        title: "Eerst wordt de creator lid",
-        text: "Creators praten hier over persoonlijke zaken, en voor velen is het gevaarlijk om herkend te worden. Daarom komen managers er alleen bij op uitnodiging van de creator voor wie ze werken en die voor hen instaat.",
-        todo: ["Laat de creator deze pagina zien.", "De creator meldt zich aan en wordt lid.", "Daarna kan de creator jou uitnodigen."],
-      },
       noClosed: {
         title: "Het is nog te vroeg",
         text: "Een privékanaal op Telegram of een pagina op een adult platform laat zien dat je al als creator werkt. Zonder kunnen we je niet onderscheiden van een vreemde die leden kan ontmaskeren.",
@@ -839,6 +838,16 @@ const nl: Dict = {
       both: "privékanaal op Telegram en pagina op een adult platform",
       accounts: "Geverifieerde accounts:",
       myPage: "Mijn platform en pagina: {}",
+    },
+    manager: {
+      title: "Vertel iets over jezelf",
+      author: "Gebruikersnaam van de creator die je uitnodigt, als die er is",
+      work: "Link naar je werkpagina of contact",
+      hello: "Hallo! Ik ben manager van creators van adult content. Ik vraag jullie mijn aanmelding bij Gay Creator Network te beoordelen.",
+      invited: "Ik word uitgenodigd door een creator die lid is van de Vereniging: {}.",
+      alone: "Ik heb geen creator onder de leden. Ik vraag om toelating als kandidaat.",
+      page: "Mijn werkpagina of contact: {}",
+      oath: "Ik verklaar op straffe van meineed (under penalty of perjury) dat ik minstens 18 jaar ben en dat de gegevens in deze aanmelding kloppen. Ik handel niet in het belang van piraten, afpersers, oplichters of mensen die andermans identiteit onthullen. Ik accepteer de omgangsregels en de geheimhoudingsovereenkomst (NDA) van de Vereniging, die voor onbeperkte tijd geldt.",
     },
     stopped: "Aanmelding gestopt",
     ready: "Aanmelding klaar",
@@ -978,12 +987,18 @@ const nl: Dict = {
     },
     genuine: {
       title: "Zo herken je een bedrieger",
+      lead: [
+        "Grensoverschrijdende georganiseerde misdaad (piraten, witwassers, oplichters en afpersers) bedreigt de vrede, de democratie, de veiligheid en de mensheid. Ze kan ook ons schaden, met provocaties en vervalsingen uit naam van de Vereniging.",
+        "Fraude, identiteitsdiefstal en deelname aan een criminele organisatie zijn zware federale misdrijven in de VS. Samen kunnen ze tientallen jaren federale gevangenisstraf opleveren.",
+      ],
       items: [
-        "Officieel schrijven we alleen vanaf adressen met @gaycreators.org en via het kanaal",
+        "Uit eigen beweging schrijven we je alleen vanaf adressen met @gaycreators.org. Op Telegram antwoorden we alleen op aanvragen en meldingen in de privéberichten van het kanaal",
         "We vragen geen geld voor lidmaatschap, hulp of het verwijderen van opnames.",
         "We vragen nooit om wachtwoorden, codes uit berichten, seed phrases of toegang op afstand tot je apparaat.",
         "Het walletadres voor donaties publiceren we alleen op deze site.",
-        "Twijfel je of wij het zijn? Vraag het:",
+        "Twijfel je of wij het zijn, of heb je een vervalsing of provocatie gezien? Meld het ons:",
+        "Meld een nepaccount of nepkanaal op Telegram:",
+        "Doe bij de FBI aangifte van fraude, bedreiging en afpersing. Dat kan online vanuit elk land:",
       ],
     },
     coords: "Coördinaten",

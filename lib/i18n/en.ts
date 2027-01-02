@@ -198,16 +198,20 @@ const en: Dict = {
       ways: [
         ["By invitation", "A current member invites you personally. You don’t need a verified account. Name your platform and your page."],
         ["By application", "You need a verified account on OnlyFans, Fansly or another adult platform. A verified X or Instagram account with at least 50,000 followers also works."],
-        ["For managers", "The creator joins first, then invites their manager."],
+        ["For managers", "A manager becomes a member at the invitation of their creator. Without a creator, you can apply as a candidate."],
       ],
       button: "Apply",
       terms: {
         title: "Membership terms",
         lead: "There are no mandatory dues. We don’t ask for your legal name or ID: you choose your own pseudonym.",
         statuses: [
-          ["Creator", "A member with full rights. You can leave at any time: write to members@gaycreators.org."],
-          ["Manager", "The same rights, but membership depends on the creator. If the creator leaves, is expelled or becomes a candidate, the manager loses membership the same day."],
-          ["Candidate", "Awaiting a decision on admission, or moved from member status. There is no time limit, and candidates don’t have members’ rights."],
+          ["Member", "Admitted by decision of the Chair. You can leave at any time: write to members@gaycreators.org."],
+          ["Candidate", "A creator or manager awaiting a decision or moved from member status. A manager can be a candidate even without a creator. There is no time limit, and candidates don’t have members’ rights."],
+        ],
+        rolesTitle: "Creators and managers",
+        roles: [
+          ["Creator", "Makes adult content. A creator’s membership doesn’t depend on their manager."],
+          ["Manager", "A member only while their creator is a member. If the creator leaves, is expelled or becomes a candidate, the manager loses membership the same day."],
         ],
         complaints: [
           ["Have a complaint?", "Write to the Chair: chair@gaycreators.org."],
@@ -805,11 +809,6 @@ const en: Dict = {
         text: "Your published work shows us that the creator is the one applying. This keeps out strangers who could expose our members.",
         todo: [openPage, "Post your first works.", comeBack],
       },
-      manager: {
-        title: "The creator joins first",
-        text: "Creators discuss personal matters here, and for many of them exposure is dangerous. So managers can only join if invited by the creator they work with, who vouches for them.",
-        todo: ["Show the creator this page.", "Let the creator apply and join.", "After that, the creator can invite you."],
-      },
       noClosed: {
         title: "Not just yet",
         text: "A private Telegram channel or an adult platform page shows that you already work as a creator. Without one, we can’t tell you from a stranger who could expose our members.",
@@ -839,6 +838,16 @@ const en: Dict = {
       both: "private Telegram channel and adult platform page",
       accounts: "Verified accounts:",
       myPage: "My platform and page: {}",
+    },
+    manager: {
+      title: "Tell us about yourself",
+      author: "Username of the creator inviting you, if any",
+      work: "Link to your work page or contact",
+      hello: "Hello! I manage adult content creators. Please consider my application to Gay Creator Network.",
+      invited: "I am invited by a creator who is a member of the Association: {}.",
+      alone: "I don’t have a creator among the members. Please accept me as a candidate.",
+      page: "My work page or contact: {}",
+      oath: "Under penalty of perjury, I declare that I am at least 18 years old and the information in this application is accurate. I am not acting for pirates, extortionists, scammers or people who expose others’ identities. I accept the communication rules and the Association’s nondisclosure agreement (NDA), which has no time limit.",
     },
     stopped: "Application stopped",
     ready: "Application ready",
@@ -978,12 +987,18 @@ const en: Dict = {
     },
     genuine: {
       title: "How to tell us from an impostor",
+      lead: [
+        "Transnational organized crime — pirates, money launderers, fraudsters and extortionists — threatens peace, democracy, security and humanity. It may target us too, staging provocations and spreading fakes in the Association’s name.",
+        "Fraud, identity theft and taking part in a criminal enterprise are serious US federal crimes. Together they can carry decades in federal prison.",
+      ],
       items: [
-        "We write officially only from @gaycreators.org addresses and from the channel",
+        "We only ever contact you first from @gaycreators.org addresses. On Telegram we only reply to applications and reports in the channel’s direct messages",
         "We don’t charge for joining, help or getting recordings removed.",
         "We never ask for passwords, codes from messages, seed phrases or remote access to your device.",
         "We publish our donation wallet address only on this site.",
-        "Not sure it’s us? Ask:",
+        "Not sure it’s us, or spotted a fake or a provocation? Tell us:",
+        "Report a fake Telegram account or channel:",
+        "Report fraud, threats and extortion to the FBI. It takes online reports from any country:",
       ],
     },
     coords: "Coordinates",

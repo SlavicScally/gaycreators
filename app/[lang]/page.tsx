@@ -153,6 +153,12 @@ export default async function Home() {
           <ul className="member__who">
             {terms.statuses.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
           </ul>
+          <div className="member__roles">
+            <h3>{terms.rolesTitle}</h3>
+            <ul>
+              {terms.roles.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
+            </ul>
+          </div>
           <div className="member__nda">
             <h3>{terms.nda.title}</h3>
             <div>

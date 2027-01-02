@@ -198,16 +198,20 @@ const de: Dict = {
       ways: [
         ["Mit Einladung", "Ein aktives Mitglied lädt dich persönlich ein. Ein verifiziertes Konto brauchst du nicht. Nenne deine Plattform und deine Seite."],
         ["Mit Antrag", "Du brauchst ein verifiziertes Konto bei OnlyFans, Fansly oder einer anderen Adult-Plattform. Es geht auch ein verifiziertes Konto bei X oder Instagram mit mindestens 50.000 Followern."],
-        ["Für Manager", "Zuerst tritt der Creator bei, dann lädt er seinen Manager ein."],
+        ["Für Manager", "Mitglied wird ein Manager auf Einladung seines Creators. Ohne Creator kannst du dich als Kandidat bewerben."],
       ],
       button: "Antrag stellen",
       terms: {
         title: "Regeln der Mitgliedschaft",
         lead: "Es gibt keine Pflichtbeiträge. Wir fragen weder nach deinem echten Namen noch nach Ausweisen: Dein Pseudonym wählst du selbst.",
         statuses: [
-          ["Creator", "Mitglied mit allen Rechten. Austreten kannst du jederzeit: Schreib an members@gaycreators.org."],
-          ["Manager", "Gleiche Rechte, aber die Mitgliedschaft hängt am Creator. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, endet sie am selben Tag."],
-          ["Kandidat", "Wartet auf die Entscheidung über die Aufnahme oder war vorher Mitglied. Zeitlich unbegrenzt, ohne Mitgliedsrechte."],
+          ["Mitglied", "Durch Entscheidung des Vorsitzes aufgenommen. Austreten kannst du jederzeit: Schreib an members@gaycreators.org."],
+          ["Kandidat", "Creator oder Manager, der auf die Entscheidung wartet oder vorher Mitglied war. Ein Manager kann auch ohne Creator Kandidat sein. Zeitlich unbegrenzt, ohne Mitgliedsrechte."],
+        ],
+        rolesTitle: "Creator und Manager",
+        roles: [
+          ["Creator", "Erstellt selbst Adult-Content. Die Mitgliedschaft hängt nicht vom Manager ab."],
+          ["Manager", "Nur Mitglied, solange der eigene Creator Mitglied ist. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, endet die Mitgliedschaft des Managers am selben Tag."],
         ],
         complaints: [
           ["Du hast eine Beschwerde?", "Schreib an den Vorsitz: chair@gaycreators.org."],
@@ -805,11 +809,6 @@ const de: Dict = {
         text: "An veröffentlichten Arbeiten sehen wir, dass der Antrag vom Creator selbst kommt. So halten wir Fremde fern, die Mitglieder enttarnen könnten.",
         todo: [openPage, "Veröffentliche erste Arbeiten.", comeBack],
       },
-      manager: {
-        title: "Zuerst tritt der Creator bei",
-        text: "Creators sprechen hier über Persönliches, und für viele ist es gefährlich, erkannt zu werden. Deshalb nehmen wir Manager nur auf Einladung der Creators auf, für die sie arbeiten und die für sie bürgen.",
-        todo: ["Zeig dem Creator diese Seite.", "Der Creator stellt einen Antrag und tritt bei.", "Danach kann er dich einladen."],
-      },
       noClosed: {
         title: "Noch ist es zu früh",
         text: "Ein privater Telegram-Kanal oder eine Seite auf einer Adult-Plattform zeigt, dass du schon als Creator arbeitest. Ohne sie können wir dich nicht von Fremden unterscheiden, die Mitglieder enttarnen könnten.",
@@ -839,6 +838,16 @@ const de: Dict = {
       both: "privater Telegram-Kanal und Seite auf einer Adult-Plattform",
       accounts: "Verifizierte Konten:",
       myPage: "Meine Plattform und Seite: {}",
+    },
+    manager: {
+      title: "Erzähl uns von dir",
+      author: "Benutzername des Creators, der dich einlädt, falls vorhanden",
+      work: "Link zu deiner Arbeitsseite oder dein Kontakt",
+      hello: "Hallo! Ich manage Creator von Adult-Content. Bitte prüft meinen Antrag bei Gay Creator Network.",
+      invited: "Mich lädt ein Creator ein, der Mitglied der Vereinigung ist: {}.",
+      alone: "Unter den Mitgliedern habe ich keinen Creator. Bitte nehmt mich als Kandidaten auf.",
+      page: "Meine Arbeitsseite oder mein Kontakt: {}",
+      oath: "Ich erkläre unter Strafandrohung bei Falschaussage (under penalty of perjury): Ich bin mindestens 18 Jahre alt und die Angaben im Antrag sind richtig. Ich handle nicht im Interesse von Piraten, Erpressern, Betrügern oder Leuten, die fremde Identitäten offenlegen. Ich akzeptiere die Regeln für den Umgang miteinander und die unbefristete Geheimhaltungsvereinbarung (NDA) der Vereinigung.",
     },
     stopped: "Antrag gestoppt",
     ready: "Antrag fertig",
@@ -978,12 +987,18 @@ const de: Dict = {
     },
     genuine: {
       title: "So erkennst du Fälschungen",
+      lead: [
+        "Transnationale organisierte Kriminalität – Piraten, Geldwäscher, Betrüger und Erpresser – bedroht Frieden, Demokratie, Sicherheit und die Menschheit. Sie kann auch uns schaden: mit Provokationen und Fälschungen im Namen der Vereinigung.",
+        "Betrug, Identitätsdiebstahl und die Beteiligung an einer kriminellen Organisation sind schwere Bundesverbrechen in den USA. Zusammen drohen dafür Jahrzehnte im Bundesgefängnis.",
+      ],
       items: [
-        "Offiziell schreiben wir nur von Adressen mit @gaycreators.org und über den Kanal",
+        "Von uns aus schreiben wir dir nur von Adressen mit @gaycreators.org. Auf Telegram antworten wir nur auf Anträge und Meldungen in den Direktnachrichten des Kanals",
         "Wir nehmen kein Geld für den Beitritt, für Hilfe oder für das Löschen von Aufnahmen.",
         "Wir fragen nie nach Passwörtern, Codes aus Nachrichten, Seed-Phrasen oder Fernzugriff auf dein Gerät.",
         "Die Wallet-Adresse für Spenden veröffentlichen wir nur auf dieser Website.",
-        "Du bist nicht sicher, ob wir es sind? Frag nach:",
+        "Du bist nicht sicher, ob wir es sind, oder hast eine Fälschung oder Provokation entdeckt? Schreib uns:",
+        "Melde gefälschte Konten und Kanäle bei Telegram:",
+        "Zeige Betrug, Drohungen und Erpressung beim FBI an. Es nimmt Anzeigen online aus jedem Land an:",
       ],
     },
     coords: "Koordinaten",

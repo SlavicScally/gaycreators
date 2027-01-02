@@ -283,13 +283,16 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .member > .lead { margin-top: calc(1.8rem - clamp(2.5rem, 4.5vw, 4.5rem)); }
 .member > .btn { justify-self: start; }
 .member a:not(.btn) { overflow-wrap: anywhere; }
-.member__who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.member__who { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
 .member__who li { background: var(--white); color: var(--black); }
 /* Кандидат ещё не участник: вместо плашки только контур */
 .member__who li:last-child { background: none; color: var(--white); clip-path: none; border: 2px dashed #ffffff80; }
+.member__roles ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5vw; }
+.member__roles li { border-top: 2px solid #ffffff38; padding-top: 1rem; }
+.member__roles p { margin-top: 0.5rem; }
 .member__mail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5vw; }
 .member__mail h3 { font-size: clamp(1.9rem, 2.6vw, 2.9rem); margin-bottom: 0.7rem; }
-.member__judge > h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); margin-bottom: 1.3rem; }
+.member__roles > h3, .member__judge > h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); margin-bottom: 1.3rem; }
 /* НДА: самая жёсткая плашка раздела */
 .member__nda { --c: 3.4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem 4vw; background: var(--magenta); color: var(--black); padding: clamp(1.7rem, 3vw, 3rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .member__nda h3 { font-size: clamp(2.3rem, 4vw, 4.6rem); line-height: 0.92; }
@@ -302,7 +305,7 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .member__judge li:last-child { border-color: var(--cyan); }
 .member__judge p { margin-top: 0.5rem; color: var(--mist); }
 @media (max-width: 860px) {
-  .ways, .member__who, .member__mail, .member__nda, .member__judge ol { grid-template-columns: minmax(0, 1fr); }
+  .ways, .member__who, .member__roles ul, .member__mail, .member__nda, .member__judge ol { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Ссылки на источники */
@@ -674,10 +677,18 @@ html:has(.consent:modal) { overflow: hidden; scrollbar-gutter: stable; }
 .legal dt { margin-bottom: 0.35rem; color: var(--mist); font-size: 0.9em; }
 .legal dd { overflow-wrap: break-word; text-wrap: pretty; }
 .legal dd a[lang] { display: block; width: fit-content; margin-top: 0.2rem; }
-/* Почты: слева отдел, справа адрес тем же шрифтом. Общий для всех домен приглушён */
+/* Настоящий знак и подделка */
+.fake { display: flex; gap: 2.6rem; }
+.fake > div { position: relative; width: 11rem; }
+.fake .logo { width: 100%; overflow: visible; }
+.fake__mark { position: absolute; right: -0.5rem; bottom: -0.3rem; width: 2.6rem; fill: none; stroke: var(--black); stroke-width: 5; }
+.fake__mark path:first-child { fill: var(--cyan); stroke: none; }
+div + div > .fake__mark path:first-child { fill: var(--magenta); }
+.fake + h2 { margin-top: 2.2rem; }
 .genuine { border-bottom: 1px solid var(--hair); }
 .genuine li { padding: 1.2rem 0 1.3rem; border-top: 1px solid var(--hair); font-size: 1.15em; line-height: 1.45; text-wrap: pretty; }
 .genuine a { font-weight: 700; overflow-wrap: anywhere; }
+/* Почты: слева отдел, справа адрес тем же шрифтом. Общий для всех домен приглушён */
 .mail { border-bottom: 1px solid var(--hair); }
 .mail li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(19.5rem, 1fr); gap: 0.9rem clamp(1.5rem, 3vw, 3rem); align-items: baseline; padding: 1.7rem 0 1.9rem; border-top: 1px solid var(--hair); }
 .mail h3, .mail a { font: 800 clamp(1.8rem, 2.2vw, 2.4rem) / 1.05 var(--display), sans-serif; }

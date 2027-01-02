@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Fragment } from "react";
+import Fake from "@/components/Fake";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
 import Seal from "@/components/Seal";
 import { LAWS_PATH } from "@/lib/cases";
 import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE_LONG } from "@/lib/documents";
 import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
+import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
 
@@ -26,6 +28,12 @@ const NORMS: LawKey[][][] = [
 
 // Международные акты к пункту 5.4. Порядок тот же, что в словарях, в org.acts
 const ACTS: LawKey[] = ["udhrAssociation", "iccprAssociation", "echr", "defenders", "copenhagen", "vienna"];
+
+// Ссылки в конце пунктов «Как отличить нас от подделки». Порядок тот же, что в словарях, в org.genuine.items
+const GENUINE: (string | null)[] = [site.channel, null, null, null, `mailto:${MAIL[2]}`, URLS.noToScam, URLS.ic3];
+
+// Нормы к двум абзацам перед этими пунктами
+const THREATS: LawKey[][] = [["untoc"], ["usWire", "usIdentity", "usRico"]];
 
 // Три документа, которые по обычаю ищут в самой нижней строке сайта
 const BOTTOM = ["privacy", "cookies", "terms"];
@@ -58,16 +66,16 @@ export default async function Legal() {
       </section>
       <section className="legal__row" id="genuine" aria-labelledby="genuine-title">
         <div className="legal__side">
+          <Fake />
           <h2 id="genuine-title">{org.genuine.title}</h2>
+          {org.genuine.lead.map((text, i) => <Fragment key={text}><p>{text}</p><Ref to={THREATS[i]} /></Fragment>)}
         </div>
         <ul className="genuine">
-          {org.genuine.items.map((text, i) => (
-            <li key={text}>
-              {text}
-              {i === 0 && <> <a href={site.channel} target="_blank" rel="noreferrer noopener">{site.channel.replace("https://", "")}</a></>}
-              {i === org.genuine.items.length - 1 && <> <a href={`mailto:${MAIL[2]}`}>{MAIL[2]}</a></>}
-            </li>
-          ))}
+          {org.genuine.items.map((text, i) => {
+            const url = GENUINE[i];
+            const out = url?.startsWith("https") ? { target: "_blank", rel: "noreferrer noopener" } : {};
+            return <li key={text}>{text}{url && <> <a href={url} {...out}>{url.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, "")}</a></>}{i === 0 && <> <span className="whole">(ID {site.channelId})</span></>}</li>;
+          })}
         </ul>
       </section>
       <section className="legal__row" aria-labelledby="legal">

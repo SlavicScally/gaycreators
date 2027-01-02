@@ -198,16 +198,20 @@ const pt: Dict = {
       ways: [
         ["Por convite", "Um membro ativo convida você pessoalmente. Não é preciso ter conta verificada. Informe sua plataforma e sua página."],
         ["Por solicitação", "É preciso ter uma conta verificada no OnlyFans, Fansly ou em outra plataforma adulta. Também vale uma conta verificada no X ou no Instagram com pelo menos 50 mil seguidores."],
-        ["Para empresários", "Primeiro entra o criador, depois ele convida seu empresário."],
+        ["Para empresários", "O empresário vira membro a convite do seu criador. Sem criador, você pode se inscrever como candidato."],
       ],
       button: "Enviar solicitação",
       terms: {
         title: "Regras para membros",
         lead: "Não há contribuições obrigatórias. Não pedimos seu nome verdadeiro nem documentos: você escolhe seu pseudônimo.",
         statuses: [
-          ["Criador", "Membro com todos os direitos. Você pode sair a qualquer momento: escreva para members@gaycreators.org."],
-          ["Empresário", "Os mesmos direitos, mas a participação depende do criador. Se ele sair, for expulso ou passar a candidato, o empresário a perde no mesmo dia."],
-          ["Candidato", "Aguarda a decisão sobre a entrada ou antes era membro. Sem limite de tempo e sem direitos de membro."],
+          ["Membro", "Admitido por decisão da presidência. Você pode sair a qualquer momento: escreva para members@gaycreators.org."],
+          ["Candidato", "Criador ou empresário que aguarda a decisão ou que antes era membro. O empresário pode ser candidato mesmo sem criador. Sem limite de tempo e sem direitos de membro."],
+        ],
+        rolesTitle: "Criadores e empresários",
+        roles: [
+          ["Criador", "Cria conteúdo adulto. Sua participação não depende do empresário."],
+          ["Empresário", "É membro só enquanto o seu criador for. Se ele sair, for expulso ou passar a candidato, o empresário perde a participação no mesmo dia."],
         ],
         complaints: [
           ["Tem uma reclamação?", "Escreva à presidência: chair@gaycreators.org."],
@@ -805,11 +809,6 @@ const pt: Dict = {
         text: "Pelos trabalhos publicados, verificamos que a solicitação vem do próprio criador. Assim, não entram estranhos que possam expor os membros.",
         todo: [openPage, "Publique os primeiros trabalhos.", comeBack],
       },
-      manager: {
-        title: "Primeiro entra o criador",
-        text: "Aqui os criadores falam de assuntos pessoais, e para muitos a exposição é perigosa. Por isso, empresários só entram a convite do criador com quem trabalham, que responde por eles.",
-        todo: ["Mostre esta página ao criador.", "O criador envia a solicitação e entra.", "Depois disso, ele pode convidar você."],
-      },
       noClosed: {
         title: "Ainda é cedo",
         text: "Um canal privado no Telegram ou uma página em plataforma adulta mostra que você já trabalha como criador. Sem isso, não conseguimos diferenciar você de um estranho que possa expor os membros.",
@@ -839,6 +838,16 @@ const pt: Dict = {
       both: "canal privado no Telegram e página em uma plataforma adulta",
       accounts: "Contas verificadas:",
       myPage: "Minha plataforma e página: {}",
+    },
+    manager: {
+      title: "Fale sobre você",
+      author: "Nome de usuário do criador que convida você, se houver",
+      work: "Link da sua página de trabalho ou contato",
+      hello: "Olá! Sou empresário de criadores de conteúdo adulto. Peço que avaliem minha solicitação à Gay Creator Network.",
+      invited: "Fui convidado por um criador que é membro da Associação: {}.",
+      alone: "Não tenho um criador entre os membros. Peço para ser aceito como candidato.",
+      page: "Minha página de trabalho ou contato: {}",
+      oath: "Declaro, sob pena de perjúrio (under penalty of perjury), que tenho pelo menos 18 anos e que as informações da solicitação são verdadeiras. Não ajo no interesse de piratas, extorsionários, golpistas ou de quem revela a identidade alheia. Aceito as regras de convivência e o acordo de confidencialidade (NDA) da Associação, sem prazo de validade.",
     },
     stopped: "Solicitação interrompida",
     ready: "Solicitação pronta",
@@ -978,12 +987,18 @@ const pt: Dict = {
     },
     genuine: {
       title: "Como nos distinguir de um impostor",
+      lead: [
+        "O crime organizado transnacional (piratas, lavadores de dinheiro, golpistas e extorsionários) ameaça a paz, a democracia, a segurança e a humanidade. Ele também pode nos atacar, com provocações e falsificações em nome da Associação.",
+        "Fraude, roubo de identidade e participação em organização criminosa são crimes federais graves nos EUA. Somados, podem levar a décadas de prisão federal.",
+      ],
       items: [
-        "Oficialmente, só escrevemos de endereços @gaycreators.org e pelo canal",
+        "Só entramos em contato primeiro por endereços @gaycreators.org. No Telegram, só respondemos a pedidos e denúncias nas mensagens diretas do canal",
         "Não cobramos pela filiação, pela ajuda nem pela remoção de gravações.",
         "Nunca pedimos senhas, códigos recebidos por mensagem, frases-semente ou acesso remoto ao seu dispositivo.",
         "Só publicamos neste site o endereço da carteira para doações.",
-        "Não tem certeza de que somos nós? Pergunte:",
+        "Não tem certeza de que somos nós ou viu uma falsificação ou provocação? Avise-nos:",
+        "Denuncie uma conta ou um canal falso no Telegram:",
+        "Denuncie fraude, ameaças e extorsão ao FBI. Ele recebe denúncias online de qualquer país:",
       ],
     },
     coords: "Coordenadas",

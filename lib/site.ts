@@ -4,6 +4,8 @@ export const site = {
   /** Адрес сайта без косой черты в конце */
   url: "https://gaycreators.org",
   channel: "https://t.me/GayCreators",
+  /** Telegram ID канала. В отличие от названия и ссылки, его нельзя подделать */
+  channelId: "5915492149",
   /** Личные сообщения канала: сюда уходят заявки */
   direct: "https://t.me/GayCreators?direct",
   /** ID Google Analytics вида G-XXXXXXX. Пока пусто, аналитика не загружается совсем. */
