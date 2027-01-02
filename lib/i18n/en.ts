@@ -942,7 +942,6 @@ const en: Dict = {
           "Special Procedures of the Human Rights Council",
         ]],
         ["Crime and money laundering", [
-          "United Nations Office on Drugs and Crime (UNODC)",
           "Commission on Crime Prevention and Criminal Justice (CCPCJ)",
           "UNODC Global Programme on Cybercrime",
           "UNODC Global Programme against Money Laundering",

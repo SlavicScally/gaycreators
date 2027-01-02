@@ -942,7 +942,6 @@ const pt: Dict = {
           "Procedimentos Especiais do Conselho de Direitos Humanos",
         ]],
         ["Crime e lavagem de dinheiro", [
-          "Escritório das Nações Unidas sobre Drogas e Crime (UNODC)",
           "Comissão de Prevenção ao Crime e Justiça Criminal (CCPCJ)",
           "Programa Global do UNODC contra o Crime Cibernético",
           "Programa Global do UNODC contra a Lavagem de Dinheiro",

@@ -942,7 +942,6 @@ const es: Dict = {
           "Procedimientos especiales del Consejo de Derechos Humanos",
         ]],
         ["Delincuencia y blanqueo de dinero", [
-          "Oficina de las Naciones Unidas contra la Droga y el Delito (UNODC)",
           "Comisión de Prevención del Delito y Justicia Penal (CCPCJ)",
           "Programa Mundial de la UNODC contra el Delito Cibernético",
           "Programa Mundial de la UNODC contra el Blanqueo de Dinero",

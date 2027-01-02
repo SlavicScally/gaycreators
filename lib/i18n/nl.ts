@@ -942,7 +942,6 @@ const nl: Dict = {
           "Speciale procedures van de Mensenrechtenraad",
         ]],
         ["Misdaad en witwassen", [
-          "Bureau van de Verenigde Naties voor Drugs en Misdaad (UNODC)",
           "Commissie voor Misdaadpreventie en Strafrecht (CCPCJ)",
           "Wereldwijd UNODC-programma tegen cybercriminaliteit",
           "Wereldwijd UNODC-programma tegen witwassen",

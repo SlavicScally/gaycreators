@@ -942,7 +942,6 @@ const it: Dict = {
           "Procedure speciali del Consiglio per i diritti umani",
         ]],
         ["Criminalità e riciclaggio di denaro", [
-          "Ufficio delle Nazioni Unite contro la droga e il crimine (UNODC)",
           "Commissione per la prevenzione del crimine e la giustizia penale (CCPCJ)",
           "Programma globale UNODC sulla criminalità informatica",
           "Programma globale UNODC contro il riciclaggio di denaro",

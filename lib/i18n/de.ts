@@ -942,7 +942,6 @@ const de: Dict = {
           "Sonderverfahren des Menschenrechtsrats",
         ]],
         ["Kriminalität und Geldwäsche", [
-          "Büro der Vereinten Nationen für Drogen- und Verbrechensbekämpfung (UNODC)",
           "UN-Kommission für Verbrechensverhütung und Strafrechtspflege (CCPCJ)",
           "Globales UNODC-Programm gegen Cyberkriminalität",
           "Globales UNODC-Programm gegen Geldwäsche",

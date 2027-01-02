@@ -942,7 +942,6 @@ const fr: Dict = {
           "Procédures spéciales du Conseil des droits de l’homme",
         ]],
         ["Criminalité et blanchiment d’argent", [
-          "Office des Nations Unies contre la drogue et le crime (ONUDC)",
           "Commission pour la prévention du crime et la justice pénale (CCPCJ)",
           "Programme mondial de l’ONUDC contre la cybercriminalité",
           "Programme mondial de l’ONUDC contre le blanchiment d’argent",
