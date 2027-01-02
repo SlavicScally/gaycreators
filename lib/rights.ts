@@ -121,7 +121,7 @@ const EU: Article[] = [
 export const RIGHTS = {
   RU: [
     a("private", "УК РФ, ст. 137", ru("uk/137"), { years: 4 }),
-    a("stolenData", "УК РФ, ст. 272.1", ru("uk/272.1"), { years: 4 }),
+    a("stolenData", "УК РФ, ст. 272.1", ru("uk/272.1"), { years: 5 }),
     a("blackmail", "УК РФ, ст. 163", ru("uk/163"), { years: 4 }),
     a("threats", "УК РФ, ст. 119", ru("uk/119"), { years: 2 }),
     a("piracy", "УК РФ, ст. 146, ч. 2", ru("uk/146"), { years: 2 }),
