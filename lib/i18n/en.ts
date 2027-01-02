@@ -49,11 +49,11 @@ const who = [
 ];
 const claim = [
   "Demand compensation",
-  "Send a letter to the offender or, if you don’t know who it is, to the site. Give the links, the laws, the amount and a 14-day deadline. Include lost income, treatment, expenses and distress. If you know the person, write through a lawyer and don’t meet them yourself.",
+  "Take this step if you know the offender or the company that owns the site. Send a letter to the offender or, if you don’t know who it is, to the site. Give the links, the laws, the amount and a 14-day deadline. Include lost income, treatment, expenses and distress. If you know the person, write through a lawyer and don’t meet them yourself.",
 ];
 const suit = [
   "File a claim",
-  "Show the draft to a lawyer. Ask the court to ban publication right away until the judgment, disclose the offender’s details and hide your name. You usually file where you or the offender lives. If you can’t afford a lawyer, ask the court or the bar association about free legal aid.",
+  "Show the draft to a lawyer. Ask the court to ban publication right away until the judgment, disclose the offender’s details and hide your name. You usually file where the defendant lives or is registered, and in some countries where you live. Check jurisdiction and the applicable law with the lawyer first. If you can’t afford a lawyer, ask the court or the bar association about free legal aid.",
 ];
 const refused = [
   "If they refuse or stay silent, report the platform",
@@ -519,7 +519,7 @@ const en: Dict = {
       hsi: "US investigators of international crime. Choose Cyber Crimes and paste the text, up to 1,000 characters. You don’t have to give your name.",
       fincen: "US financial intelligence. It tracks criminal money and shares data with the US Department of Justice. Write in any case and describe everything in detail, they will take it from there. Choose Whistleblower Program Inquiry and give your name and phone number.",
       onlyfans: "This address is in OnlyFans’ terms. Write from the email linked to your account.",
-      telegramEu: "Telegram’s bot for EU users. Paste the text and the link to your channel.",
+      telegramEu: "Telegram’s bot for EU users. Paste the text and the link to your channel. If you live outside the EU and your account is limited, start with the @SpamBot bot.",
       coordinator: "Open the list, choose your country and find the Article 53 complaint on the authority’s site.",
       adroit: "Takes disputes with content-sharing platforms. Free for creators. Write in English, German, French, Spanish, Italian, Portuguese or Dutch.",
       ceah: "Takes disputes with all online platforms. Write in English, Czech or Slovak.",
@@ -551,7 +551,10 @@ const en: Dict = {
       bank: "Another bank or payment bot",
       exchange: "Another exchange or swap service",
       host: "Registrar, host or another service",
+      dmcaAgents: "US directory of DMCA agents",
       builder: "Bot builder or payment service",
+      agentNotice: "Telegram: complaint from an agent",
+      agentLetter: "Authorization for the agent",
       platform: "Website or platform",
       ftc: "US Federal Trade Commission (FTC)",
       police: "Police",
@@ -592,11 +595,13 @@ const en: Dict = {
         steps: [
           ["Record the leak", "Collect what you can: t.me links, usernames and IDs of the channel and bot, screenshots." + " " + record],
           ["Don’t try to leak-proof your channel", "On Telegram, content is easy to download even when forwarding is blocked. There is no need to fight it: don’t hunt for whoever leaked it and don’t cut off your subscribers. Put your energy into reports: go after the channels, accounts and bots that sell the leak."],
-          ["Send a copyright complaint", "Write to dmca@telegram.org. Telegram accepts complaints about public channels, bots and stickers. The letter is ready: fill in the gaps."],
+          ["Send a copyright complaint", "Write to dmca@telegram.org. Telegram handles these complaints only for public channels, groups, bots and stickers. If the leak sits in a private channel, report the public channel or bot where your recordings or previews are visible. Link to every post, not just the channel: t.me/channel/123. Describe the original: title, length, date, where it was published. Write only about copyright and only about your own recordings. If someone else filmed them, get the rights from that person first."],
+          ["Keep your legal name, phone and address private", "US law asks for a signature and a contact where you can be reached. It names a phone number and address as examples, so start with email. Sign with your stage name and say openly that it is a professional pseudonym. Set up a separate mailbox, check the sender name, and remove metadata from files and your name from screenshots. Don’t attach your passport. If they ask for full details, send the complaint through an agent: a lawyer, a takedown service, or GCN if we have agreed to be your agent. The letter then carries the agent’s name, address and phone. If an address is needed, a PO box or an office will do. Never give a made-up name or someone else’s: the complaint will be rejected, and lying can have legal consequences."],
           ["If you are in the recording, file a second complaint", "You allowed subscribers to watch, not anyone to publish. So this is also non-consensual intimate content. Telegram has a separate form for EU residents. Describe what is in the recording and why it is illegal, and add the links."],
           scam,
           ["If the channel is private, look for the way in", "People reach a private channel somehow: through a payment bot, a public channel with ads, a chat or the seller’s account. Report each entrance to Telegram separately, using the text from the previous step. Without new buyers, reselling makes no sense."],
           ["Find the bot builder and report illegal porn", "A bot that takes payments is usually made with a bot builder. Look for its name in the bot’s description, in the first message after you start the bot and in the line at the bottom of its messages. Write to the builder’s support and say it plainly: your bot is used to sell illegal porn published without consent. Add the bot’s username and screenshots. Send the same to the payment service: you’ll see it when the bot asks you to pay. Don’t pay anything yourself. Report the bot itself to abuse@telegram.org."],
+          ["Write to three organisations that help remove leaks", "Send the links to the public channels, posts and the bot to Point de Contact in France, NMHH in Hungary and PermessoNegato in Italy. Point de Contact and NMHH write to platforms themselves and demand removal. PermessoNegato helps with reports, evidence and emotional support for free. Give the reason as “non-consensual intimate content”: NMHH doesn’t handle copyright."],
           refused,
           money,
           trace,
@@ -611,12 +616,12 @@ const en: Dict = {
         title: "My video was posted on another site",
         steps: [
           save,
-          ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text. If you are a GCN member or contractual partner, the Association can send the notice on your behalf as your DMCA agent."],
+          ["Write a DMCA notice", "Digital Media Copyright Alliance puts it together for free from a form and prepares letters to the site and its host. You can use a stage name and a work address. If you’d rather write it yourself, use the ready text. If you are a GCN member or contractual partner, the Association can send the notice on your behalf as your DMCA agent. Look for the complaints address at the bottom of the site under DMCA or in the directory of agents. If you are in the recording, send the second letter too: under the Take It Down Act a platform must remove non-consensual intimate content within 48 hours."],
           ["Repeat after 48 hours", "Most sites reply within a few days. If they stay silent, send a second letter, and a third after another 48 hours. Copy the site’s payment partners on the fourth: losing payments costs a pirate more than deleting a file."],
           scam,
           services,
           ["Remove the copy from search", "Google takes separate complaints about copyright and about non-consensual intimate images. The page may stay up, but it will be harder to find."],
-          ["Bring in a hotline", "If you are in the recording and the site doesn’t reply, send the link to Point de Contact or NMHH marked “non-consensual intimate content”."],
+          ["Bring in a hotline", "If you are in the recording and the site doesn’t reply, send the link to Point de Contact, NMHH and PermessoNegato marked “non-consensual intimate content”."],
           refused,
           ["If you get a counter-notice, don’t miss the deadline", "Under US law, whoever posted the copy can object to a DMCA notice. The site will restore the copy in 10–14 business days unless you tell it you have filed a lawsuit. The counter-notice must give the offender’s name and address: keep them for the police and the court, and show the letter to a lawyer right away."],
           money,
@@ -645,7 +650,7 @@ const en: Dict = {
           services,
           ["Remove the fake from search", "Google removes non-consensual intimate images from its results, including fakes."],
           ["Report the service that makes the fakes", "The fake or the channel often shows the name of a bot or app. Write to the app store, host, registrar and payment service: it undresses people without their consent. Report a Telegram bot to abuse@telegram.org."],
-          ["Bring in a hotline and lawyers", "If the platform stays silent, send the link to Point de Contact or NMHH. If you know who made the video, write to K&L Gates."],
+          ["Bring in a hotline and lawyers", "If the platform stays silent, send the link to Point de Contact, NMHH and PermessoNegato. If you know who made the video, write to K&L Gates."],
           refused,
           money,
           trace,

@@ -54,7 +54,12 @@ export const services = (kind: Kind): Desk[] => [
 
 /** Бот, который продаёт доступ: на чём он работает и кто принимает оплату */
 export const bot = (kind: Kind): Desk[] => [{ label: "builder", letter: L.infrastructure("[name of the bot builder or payment service]", kind, "@username of the bot") }];
-export const telegramCopyright: Desk[] = [{ name: "Telegram", to: "dmca@telegram.org", letter: L.takedown("Telegram") }];
+export const telegramCopyright: Desk[] = [{ name: "Telegram", to: "dmca@telegram.org", letter: L.telegramDmca }];
+/** Если автор не хочет называть себя: жалобу подписывает агент со своими контактами */
+export const telegramAgent: Desk[] = [
+  { label: "agentNotice", to: "dmca@telegram.org", letter: L.telegramDmcaAgent },
+  { label: "agentLetter", letter: L.agentAuthorization },
+];
 export const telegramIntimate = (kind: Kind): Desk[] => [{ name: "Telegram", to: "abuse@telegram.org", letter: L.intimate("Telegram", kind) }];
 export const telegramScam: Desk[] = [{ name: "Telegram", to: "abuse@telegram.org", letter: L.scam }];
 export const x = (kind: Kind): Desk[] => [
@@ -62,7 +67,11 @@ export const x = (kind: Kind): Desk[] => [
   { label: "platform", letter: L.intimate("[name of the platform]", kind) },
 ];
 export const ftc: Desk[] = [{ label: "ftc", form: "https://takeitdown.ftc.gov/", note: "ftc", letter: L.ftc }];
-export const site: Desk[] = [{ label: "platform", letter: L.takedown("[name of the website and its host]") }];
+// Два разных письма: смешивать авторское право и интим без согласия нельзя, у каждого закона свои требования к запросу
+export const site: Desk[] = [
+  { label: "google", letter: L.takedown("[name of the website and its host]") },
+  { label: "googleIntimate", letter: L.intimate("[name of the website]", "leak") },
+];
 export const again: Desk[] = [{ label: "platform", letter: L.takedown("[name of the website and its host]", true) }];
 export const fbi = (kind: Kind): Desk[] => [{ label: "ic3", form: "https://complaint.ic3.gov/", note: "ic3", letter: L.fbi(kind) }];
 export const police = (kind: Kind): Desk[] => [{ label: "police", letter: L.police(kind) }];
@@ -74,7 +83,7 @@ export const gangs = (kind: L.Gang): Desk[] => [
   { name: "Homeland Security Investigations (HSI, ICE)", form: "https://www.ice.gov/webform/ice-tip-form", note: "hsi", letter: L.hsi(kind) },
 ];
 export const nmhh = (kind: Kind): Desk => ({ name: "NMHH", form: URLS.nmhh, letter: L.hotline("Internet Hotline, NMHH", kind) });
-export const hotlines = (kind: Kind): Desk[] => [{ name: "Point de Contact", form: URLS.pdc, letter: L.hotline("Point de Contact", kind) }, nmhh(kind)];
+export const hotlines = (kind: Kind): Desk[] => [{ name: "Point de Contact", form: URLS.pdc, letter: L.hotline("Point de Contact", kind) }, nmhh(kind), { name: "PermessoNegato", to: "info@permessonegato.it", form: URLS.permesso, letter: L.hotline("PermessoNegato", kind) }];
 export const klgates = (kind: Kind): Desk => ({ name: "K&L Gates", form: URLS.klgates, letter: L.lawyers(kind) });
 export const googleIntimate: Desk = { label: "googleIntimate", form: URLS.googleIntimate, letter: L.google };
 export const googleCopyright: Desk = { label: "google", form: URLS.google, letter: L.googleCopyright };
@@ -82,7 +91,8 @@ export const blackmail: Desk[] = [{ label: "platform", letter: L.blackmail }];
 export const doxxing: Desk[] = [{ label: "platform", letter: L.doxxing }];
 // Площадка отказала или молчит
 const OFCOM = "https://www.ofcom.org.uk/complaints/online-services-sites-apps/sites-and-apps/safety-measures";
-const UK_48 = "The Online Safety Act 2023, as amended by the Crime and Policing Act 2026, requires services to remove reported intimate images without consent within 48 hours. Ofcom enforces this duty.";
+// Обязанность из ст. 100 закона 2026 года вступила в силу 29.06.2026, но к площадкам применяется после утверждения кодексов Ofcom. Сверено 02.01.2027
+const UK_48 = "Under section 10(3)(b) of the Online Safety Act 2023 a service that is alerted to illegal content must take it down swiftly. Section 100 of the Crime and Policing Act 2026 adds a duty to remove reported intimate images within 48 hours.";
 const AU_24 = "Under the Online Safety Act 2021 eSafety can issue a removal notice, and the service must comply within 24 hours.";
 export const refused = (kind: Kind): Desk[] => [
   { label: "coordinator", form: URLS.dsaCoordinators, note: "coordinator", letter: L.ignored(kind) },

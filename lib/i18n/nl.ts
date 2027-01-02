@@ -49,11 +49,11 @@ const who = [
 ];
 const claim = [
   "Eis een schadevergoeding",
-  "Stuur de dader een sommatie, of de site als je niet weet wie het is. Noem de links, de wetten, het bedrag en een termijn van 14 dagen. Reken gemiste inkomsten, behandeling, kosten en immateriële schade mee. Weet je wie het is, schrijf dan via een advocaat en spreek niet zelf af.",
+  "Deze stap heeft zin als je de dader kent of het bedrijf achter de site. Stuur de dader een sommatie, of de site als je niet weet wie het is. Noem de links, de wetten, het bedrag en een termijn van 14 dagen. Reken gemiste inkomsten, behandeling, kosten en immateriële schade mee. Weet je wie het is, schrijf dan via een advocaat en spreek niet zelf af.",
 ];
 const suit = [
   "Begin een rechtszaak",
-  "Laat het concept aan een advocaat zien. Vraag de rechter publicatie meteen te verbieden tot de uitspraak, de gegevens van de dader te laten geven en je naam af te schermen. Meestal begin je de zaak waar jij of de dader woont. Kun je geen advocaat betalen, vraag dan bij de rechtbank of de orde van advocaten naar gratis rechtshulp.",
+  "Laat het concept aan een advocaat zien. Vraag de rechter publicatie meteen te verbieden tot de uitspraak, de gegevens van de dader te laten geven en je naam af te schermen. Meestal begin je de zaak waar de gedaagde woont of geregistreerd is, en in sommige landen waar jij woont. Vraag eerst aan de advocaat welke rechter bevoegd is en welk recht geldt. Kun je geen advocaat betalen, vraag dan bij de rechtbank of de orde van advocaten naar gratis rechtshulp.",
 ];
 const refused = [
   "Weigeren ze of zwijgen ze, klaag dan over het platform",
@@ -519,7 +519,7 @@ const nl: Dict = {
       hsi: "Amerikaanse rechercheurs voor internationale misdaad. Kies Cyber Crimes en plak de tekst, hooguit 1000 tekens. Je naam hoeft niet.",
       fincen: "Amerikaanse financiële inlichtingendienst. Die spoort crimineel geld op en deelt gegevens met het ministerie van Justitie. Schrijf in elk geval en beschrijf alles uitvoerig, zij zoeken de rest uit. Kies Whistleblower Program Inquiry en vul je naam en telefoonnummer in.",
       onlyfans: "Het adres staat in de voorwaarden van OnlyFans. Schrijf vanaf het e-mailadres van je account.",
-      telegramEu: "Bot van Telegram voor gebruikers in de EU. Plak de tekst en de link naar je kanaal.",
+      telegramEu: "Bot van Telegram voor gebruikers in de EU. Plak de tekst en de link naar je kanaal. Woon je buiten de EU en is je account beperkt, begin dan bij de bot @SpamBot.",
       coordinator: "Open de lijst, kies je land en zoek op de site van de instantie de klacht volgens artikel 53.",
       adroit: "Behandelt geschillen met platforms waar content wordt gedeeld. Gratis voor creators, ook in het Nederlands.",
       ceah: "Behandelt geschillen met alle onlineplatforms. Schrijf in het Engels, Tsjechisch of Slowaaks.",
@@ -551,7 +551,10 @@ const nl: Dict = {
       bank: "Andere bank of betaalbot",
       exchange: "Andere beurs of wisseldienst",
       host: "Registrar, hoster of andere dienst",
+      dmcaAgents: "Amerikaans register van DMCA-agenten",
       builder: "Botbouwer of betaaldienst",
+      agentNotice: "Telegram: klacht via een vertegenwoordiger",
+      agentLetter: "Machtiging voor de vertegenwoordiger",
       platform: "Site of platform",
       ftc: "Amerikaanse handelscommissie (FTC)",
       police: "Politie",
@@ -592,11 +595,13 @@ const nl: Dict = {
         steps: [
           ["Leg het lek vast", "Verzamel wat je kunt: t.me-links, gebruikersnamen en ID’s van het kanaal en de bot, screenshots." + " " + record],
           ["Probeer je kanaal niet lekdicht te maken", "Op Telegram is content makkelijk te downloaden, ook als doorsturen uitstaat. Je hoeft daar niet tegen te vechten: zoek niet uit wie er lekte en sluit je abonnees niet buiten. Steek je energie in meldingen: pak de kanalen, accounts en bots aan die het lek verkopen."],
-          ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Telegram neemt klachten aan over openbare kanalen, bots en stickers. De brief is klaar: vul de lege plekken in."],
+          ["Stuur een auteursrechtklacht", "Schrijf naar dmca@telegram.org. Telegram behandelt zulke klachten alleen over openbare kanalen, groepen, bots en stickers. Staat het lek in een besloten kanaal, meld dan het openbare kanaal of de bot waar je opnames of voorbeelden te zien zijn. Link naar elk bericht, niet alleen naar het kanaal: t.me/kanaal/123. Beschrijf het origineel: titel, lengte, datum en waar het is gepubliceerd. Schrijf alleen over auteursrecht en alleen over je eigen opnames. Heeft iemand anders gefilmd, laat dan eerst de rechten aan je overdragen."],
+          ["Houd je echte naam, telefoonnummer en adres geheim", "De Amerikaanse wet vraagt om een handtekening en een contact waarop je bereikbaar bent. Telefoon en adres staan er als voorbeelden in, dus begin met e-mail. Onderteken met je artiestennaam en zeg openlijk dat het een pseudoniem is. Maak een aparte mailbox, controleer de afzendernaam en haal metadata uit bestanden en je naam uit screenshots. Stuur geen paspoort mee. Vragen ze volledige gegevens, dien de klacht dan in via een vertegenwoordiger: een advocaat, een verwijderdienst of GCN, als we hebben ingestemd je te vertegenwoordigen. Dan staan diens naam, adres en telefoon in de brief. Is er een adres nodig, dan volstaat een postbus of kantoor. Geef nooit een verzonnen naam of die van een ander op: de klacht wordt afgewezen en liegen kan juridische gevolgen hebben."],
           ["Sta je zelf in beeld, dien dan een tweede klacht in", "Je gaf abonnees toestemming om te kijken, niet om het voor iedereen te publiceren. Het is dus ook intieme content zonder toestemming. Voor inwoners van de EU heeft Telegram een apart formulier. Beschrijf wat er te zien is, waarom het illegaal is en voeg de links toe."],
           scam,
           ["Is het kanaal besloten, zoek dan de ingang", "Mensen komen ergens binnen: via een betaalbot, een openbaar kanaal met reclame, een chat of het account van de verkoper. Meld elke ingang apart bij Telegram, met de tekst uit de vorige stap. Zonder nieuwe kopers heeft doorverkopen geen zin."],
           ["Zoek de botbouwer en meld illegale porno", "Een bot die geld ontvangt, is meestal met een botbouwer gemaakt. Zoek de naam in de beschrijving van de bot, in het eerste bericht na het starten en in de regel onder de berichten. Schrijf de helpdesk van de botbouwer en zeg het duidelijk: via jullie bot wordt illegale porno verkocht, zonder toestemming gepubliceerd. Voeg de gebruikersnaam van de bot en screenshots toe. Stuur hetzelfde naar de betaaldienst: die zie je als de bot om betaling vraagt. Betaal zelf niets. Meld de bot zelf bij abuse@telegram.org."],
+          ["Schrijf drie organisaties die lekken helpen verwijderen", "Stuur de links naar de openbare kanalen, berichten en de bot aan Point de Contact in Frankrijk, de NMHH in Hongarije en PermessoNegato in Italië. Point de Contact en de NMHH schrijven zelf naar platforms en eisen verwijdering. PermessoNegato helpt gratis met meldingen, bewijs en psychische steun. Geef als reden ‘intieme content zonder toestemming’ op: auteursrecht behandelt de NMHH niet."],
           refused,
           money,
           trace,
@@ -611,12 +616,12 @@ const nl: Dict = {
         title: "Mijn video staat op een andere site",
         steps: [
           save,
-          ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst. Ben je lid of contractpartner van GCN, dan kan de Vereniging de klacht namens jou versturen als je DMCA-agent."],
+          ["Stel een DMCA-klacht op", "Digital Media Copyright Alliance doet dat gratis op basis van een formulier en maakt brieven aan de site en de host. Je mag je artiestennaam en een werkadres gebruiken. Schrijf je liever zelf, gebruik dan de kant-en-klare tekst. Ben je lid of contractpartner van GCN, dan kan de Vereniging de klacht namens jou versturen als je DMCA-agent. Het adres voor klachten staat onderaan de site onder DMCA of in het register van agenten. Sta je zelf in beeld, stuur dan ook de tweede brief: volgens de Take It Down Act moet het platform intieme content zonder toestemming binnen 48 uur verwijderen."],
           ["Herhaal na 48 uur", "De meeste sites antwoorden binnen een paar dagen. Blijft het stil, stuur dan een tweede brief en na nog eens 48 uur een derde. Zet bij de vierde de betaalpartners van de site in de cc: betalingen verliezen kost een piraat meer dan een bestand verwijderen."],
           scam,
           services,
           ["Haal de kopie uit de zoekresultaten", "Google neemt klachten over auteursrecht en over intieme beelden zonder toestemming apart aan. De pagina blijft misschien staan, maar is moeilijker te vinden."],
-          ["Schakel een meldpunt in", "Sta je zelf in beeld en antwoordt de site niet, stuur de link dan naar Point de Contact of de NMHH met de vermelding ‘intieme content zonder toestemming’."],
+          ["Schakel een meldpunt in", "Sta je zelf in beeld en antwoordt de site niet, stuur de link dan naar Point de Contact, de NMHH en PermessoNegato met de vermelding ‘intieme content zonder toestemming’."],
           refused,
           ["Krijg je een tegenmelding, mis dan de termijn niet", "Volgens Amerikaans recht kan wie de kopie plaatste bezwaar maken tegen een DMCA-melding. De site zet de kopie na 10–14 werkdagen terug, tenzij je laat weten dat je een rechtszaak bent begonnen. In de tegenmelding moeten naam en adres staan: bewaar die voor politie en rechter en laat de brief meteen aan een advocaat zien."],
           money,
@@ -645,7 +650,7 @@ const nl: Dict = {
           services,
           ["Haal de vervalsing uit de zoekresultaten", "Google verwijdert intieme beelden zonder toestemming uit de resultaten, ook vervalste."],
           ["Meld de dienst die de vervalsingen maakt", "Op de vervalsing of in het kanaal staat vaak de naam van een bot of app. Schrijf naar de appwinkel, host, registrar en betaaldienst: de dienst kleedt mensen uit zonder toestemming. Meld een Telegram-bot bij abuse@telegram.org."],
-          ["Schakel een meldpunt en advocaten in", "Zwijgt het platform, stuur de link dan naar Point de Contact of de NMHH. Weet je wie de video maakte, schrijf dan K&L Gates."],
+          ["Schakel een meldpunt en advocaten in", "Zwijgt het platform, stuur de link dan naar Point de Contact, de NMHH en PermessoNegato. Weet je wie de video maakte, schrijf dan K&L Gates."],
           refused,
           money,
           trace,

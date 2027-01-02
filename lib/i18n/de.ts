@@ -49,11 +49,11 @@ const who = [
 ];
 const claim = [
   "Verlang Entschädigung",
-  "Schick dem Täter eine schriftliche Forderung oder, wenn du ihn nicht kennst, der Website. Nenn Links, Gesetze, Summe und eine Frist von 14 Tagen. Rechne entgangene Einnahmen, Behandlung, Ausgaben und seelischen Schaden ein. Kennst du die Person, schreib über einen Anwalt und triff dich nicht selbst mit ihr.",
+  "Dieser Schritt lohnt sich, wenn du den Täter oder die Firma hinter der Website kennst. Schick dem Täter eine schriftliche Forderung oder, wenn du ihn nicht kennst, der Website. Nenn Links, Gesetze, Summe und eine Frist von 14 Tagen. Rechne entgangene Einnahmen, Behandlung, Ausgaben und seelischen Schaden ein. Kennst du die Person, schreib über einen Anwalt und triff dich nicht selbst mit ihr.",
 ];
 const suit = [
   "Reich Klage ein",
-  "Zeig den Entwurf einem Anwalt. Bitte das Gericht, die Veröffentlichung sofort bis zum Urteil zu verbieten, die Daten des Täters offenlegen zu lassen und deinen Namen zu schützen. Geklagt wird meist dort, wo du oder der Täter wohnt. Fehlt dir Geld für einen Anwalt, frag beim Gericht oder der Anwaltskammer nach kostenloser Rechtshilfe.",
+  "Zeig den Entwurf einem Anwalt. Bitte das Gericht, die Veröffentlichung sofort bis zum Urteil zu verbieten, die Daten des Täters offenlegen zu lassen und deinen Namen zu schützen. Geklagt wird meist dort, wo der Beklagte wohnt oder eingetragen ist, in manchen Ländern auch dort, wo du wohnst. Klär Gerichtsstand und anwendbares Recht zuerst mit dem Anwalt. Fehlt dir Geld für einen Anwalt, frag beim Gericht oder der Anwaltskammer nach kostenloser Rechtshilfe.",
 ];
 const refused = [
   "Bei Ablehnung oder Schweigen: Beschwer dich über die Plattform",
@@ -519,7 +519,7 @@ const de: Dict = {
       hsi: "US-Ermittler für internationale Kriminalität. Wähl Cyber Crimes und füg den Text ein, höchstens 1000 Zeichen. Deinen Namen musst du nicht nennen.",
       fincen: "US-Finanzaufklärung. Sie verfolgt kriminelles Geld und gibt Daten an das US-Justizministerium weiter. Schreib auf jeden Fall und beschreib alles genau, den Rest klären die Ermittler. Wähl Whistleblower Program Inquiry und gib Name und Telefonnummer an.",
       onlyfans: "Die Adresse steht in den Bedingungen von OnlyFans. Schreib von der E-Mail, die mit dem Konto verknüpft ist.",
-      telegramEu: "Telegram-Bot für Nutzer in der EU. Füg den Text und den Link zum Kanal ein.",
+      telegramEu: "Telegram-Bot für Nutzer in der EU. Füg den Text und den Link zum Kanal ein. Wohnst du außerhalb der EU und ist dein Konto eingeschränkt, fang mit dem Bot @SpamBot an.",
       coordinator: "Öffne die Liste, wähl dein Land und such auf der Seite der Behörde die Beschwerde nach Artikel 53.",
       adroit: "Nimmt Streitfälle mit Plattformen an, auf denen Inhalte geteilt werden. Für Creator kostenlos, auch auf Deutsch.",
       ceah: "Nimmt Streitfälle mit allen Online-Plattformen an. Schreib auf Englisch, Tschechisch oder Slowakisch.",
@@ -551,7 +551,10 @@ const de: Dict = {
       bank: "Andere Bank oder Zahlungsbot",
       exchange: "Andere Börse oder Wechseldienst",
       host: "Registrar, Hoster oder anderer Dienst",
+      dmcaAgents: "US-Verzeichnis der DMCA-Agenten",
       builder: "Bot-Baukasten oder Zahlungsdienst",
+      agentNotice: "Telegram: Beschwerde durch einen Vertreter",
+      agentLetter: "Vollmacht für den Vertreter",
       platform: "Website oder Plattform",
       ftc: "US-Handelsbehörde FTC",
       police: "Polizei",
@@ -592,11 +595,13 @@ const de: Dict = {
         steps: [
           ["Halte den Leak fest", "Sammle, was du kannst: t.me-Links, Benutzernamen und IDs von Kanal und Bot, Screenshots." + " " + record],
           ["Versuch nicht, den Kanal gegen Leaks abzudichten", "Auf Telegram lassen sich Inhalte leicht herunterladen, auch wenn das Weiterleiten gesperrt ist. Du musst nicht dagegen ankämpfen: Such nicht nach dem, der geleakt hat, und sperr deine Abonnenten nicht aus. Steck deine Kraft in Meldungen: gegen die Kanäle, Konten und Bots, die den Leak verkaufen."],
-          ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Telegram nimmt Beschwerden zu öffentlichen Kanälen, Bots und Stickern an. Der Brief ist fertig, füll die Lücken aus."],
+          ["Schick eine Urheberrechtsbeschwerde", "Schreib an dmca@telegram.org. Telegram bearbeitet solche Beschwerden nur zu öffentlichen Kanälen, Gruppen, Bots und Stickern. Liegt der Leak in einem privaten Kanal, melde den öffentlichen Kanal oder Bot, in dem deine Aufnahmen oder Vorschauen zu sehen sind. Verlinke jeden Beitrag, nicht nur den Kanal: t.me/kanal/123. Beschreib das Original: Titel, Länge, Datum, wo es veröffentlicht ist. Schreib nur über das Urheberrecht und nur über deine eigenen Aufnahmen. Hat jemand anderes gefilmt, lass dir zuerst die Rechte übertragen."],
+          ["Halte Namen, Telefonnummer und Adresse geheim", "Das US-Gesetz verlangt eine Unterschrift und einen Kontakt, über den du erreichbar bist. Telefon und Adresse nennt es als Beispiele, fang also mit einer E-Mail-Adresse an. Unterschreib mit deinem Künstlernamen und sag offen, dass es ein Pseudonym ist. Leg ein eigenes Postfach an, prüf den Absendernamen, entfern Metadaten aus Dateien und deinen Namen aus Screenshots. Schick keinen Ausweis mit. Verlangt man vollständige Daten, schick die Beschwerde über einen Vertreter: einen Anwalt, einen Löschdienst oder GCN, wenn wir zugestimmt haben, dich zu vertreten. Dann stehen dessen Name, Adresse und Telefon im Brief. Wird eine Adresse gebraucht, reicht ein Postfach oder ein Büro. Gib nie einen erfundenen oder fremden Namen an: Die Beschwerde wird abgelehnt, und Lügen kann rechtliche Folgen haben."],
           ["Bist du zu sehen, reich eine zweite Beschwerde ein", "Du hast deinen Abonnenten das Ansehen erlaubt, nicht die Veröffentlichung für alle. Also ist es auch intimer Inhalt ohne Zustimmung. Für Menschen in der EU hat Telegram ein eigenes Formular. Beschreib, was zu sehen ist und warum es illegal ist, und füg die Links hinzu."],
           scam,
           ["Ist der Kanal privat, such den Eingang", "Irgendwie kommen die Leute in den privaten Kanal: über einen Bezahl-Bot, einen öffentlichen Kanal mit Werbung, einen Chat oder das Konto des Verkäufers. Melde jeden Eingang einzeln bei Telegram, den Text findest du im vorigen Schritt. Ohne neue Käufer lohnt sich der Weiterverkauf nicht."],
           ["Finde den Bot-Baukasten und melde illegale Pornos", "Ein Bot, der Geld annimmt, ist meist mit einem Baukasten erstellt. Such dessen Namen in der Beschreibung des Bots, in der ersten Nachricht nach dem Start und in der Zeile unter den Nachrichten. Schreib dem Support des Baukastens ganz klar: Über euren Bot werden illegale Pornos verkauft, ohne Einwilligung veröffentlicht. Füg den Benutzernamen des Bots und Screenshots hinzu. Schick dasselbe dem Zahlungsdienst: Du siehst ihn, wenn der Bot zur Zahlung auffordert. Zahl selbst nichts. Den Bot selbst meldest du an abuse@telegram.org."],
+          ["Schreib drei Organisationen, die beim Löschen helfen", "Schick die Links zu den öffentlichen Kanälen, Beiträgen und dem Bot an Point de Contact in Frankreich, die NMHH in Ungarn und PermessoNegato in Italien. Point de Contact und die NMHH schreiben selbst an Plattformen und verlangen die Löschung. PermessoNegato hilft kostenlos bei Meldungen, Beweisen und mit psychologischer Unterstützung. Gib als Grund „intimer Inhalt ohne Zustimmung“ an: Um Urheberrecht kümmert sich die NMHH nicht."],
           refused,
           money,
           trace,
@@ -611,12 +616,12 @@ const de: Dict = {
         title: "Mein Video steht auf einer anderen Website",
         steps: [
           save,
-          ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text. Bist du Mitglied oder Vertragspartner von GCN, kann die Vereinigung die Beschwerde als dein DMCA-Agent in deinem Namen senden."],
+          ["Erstell eine DMCA-Beschwerde", "Die Digital Media Copyright Alliance stellt sie über ein Formular kostenlos zusammen und bereitet Briefe an Website und Hoster vor. Künstlername und Geschäftsadresse genügen. Willst du selbst schreiben, nimm den fertigen Text. Bist du Mitglied oder Vertragspartner von GCN, kann die Vereinigung die Beschwerde als dein DMCA-Agent in deinem Namen senden. Die Adresse für Beschwerden findest du unten auf der Website unter DMCA oder im Verzeichnis der Agenten. Bist du selbst zu sehen, schick auch den zweiten Brief: Nach dem Take It Down Act muss die Plattform Intimes ohne Einwilligung innerhalb von 48 Stunden löschen."],
           ["Hak nach 48 Stunden nach", "Die meisten Websites antworten innerhalb weniger Tage. Bleibt es still, schick einen zweiten Brief und nach weiteren 48 Stunden einen dritten. Beim vierten setz die Zahlungspartner der Website in Kopie: Zahlungen zu verlieren kostet einen Piraten mehr, als eine Datei zu löschen."],
           scam,
           services,
           ["Entfern die Kopie aus der Suche", "Google nimmt Beschwerden zu Urheberrecht und zu intimen Bildern ohne Zustimmung getrennt an. Die Seite bleibt vielleicht online, ist aber schwerer zu finden."],
-          ["Schalte eine Hotline ein", "Bist du zu sehen und die Website antwortet nicht, schick den Link mit dem Hinweis „intimer Inhalt ohne Zustimmung“ an Point de Contact oder die NMHH."],
+          ["Schalte eine Hotline ein", "Bist du zu sehen und die Website antwortet nicht, schick den Link mit dem Hinweis „intimer Inhalt ohne Zustimmung“ an Point de Contact, die NMHH und PermessoNegato."],
           refused,
           ["Kommt ein Widerspruch, verpass die Frist nicht", "Nach US-Recht kann die Person, die die Kopie hochgeladen hat, der DMCA-Meldung widersprechen. Die Website stellt die Kopie nach 10–14 Werktagen wieder her, wenn du ihr keine Klage mitteilst. Im Widerspruch müssen Name und Adresse stehen: Heb sie für Polizei und Gericht auf und zeig den Brief sofort einem Anwalt."],
           money,
@@ -645,7 +650,7 @@ const de: Dict = {
           services,
           ["Entfern die Fälschung aus der Suche", "Google löscht intime Bilder ohne Zustimmung aus den Ergebnissen, auch gefälschte."],
           ["Melde den Dienst, der die Fälschungen macht", "Auf der Fälschung oder im Kanal steht oft der Name eines Bots oder einer App. Schreib an App-Store, Hoster, Registrar und Zahlungsdienst: Der Dienst zieht Menschen ohne Einwilligung aus. Einen Telegram-Bot meldest du an abuse@telegram.org."],
-          ["Schalte Hotline und Anwälte ein", "Schweigt die Plattform, schick den Link an Point de Contact oder die NMHH. Weißt du, wer das Video gemacht hat, schreib an K&L Gates."],
+          ["Schalte Hotline und Anwälte ein", "Schweigt die Plattform, schick den Link an Point de Contact, die NMHH und PermessoNegato. Weißt du, wer das Video gemacht hat, schreib an K&L Gates."],
           refused,
           money,
           trace,

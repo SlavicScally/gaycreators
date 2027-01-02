@@ -11,13 +11,14 @@ const WHAT: Record<Kind, string> = {
   doxxing: "my personal data, published without my consent to harm me",
 };
 const CRIME: Record<Kind, string> = {
-  leak: "Publishing intimate material without consent and selling pirated copies for profit are crimes (47 U.S.C. § 223(h), 17 U.S.C. § 506, 18 U.S.C. § 2319).",
+  // § 223(h) не действует, если человек сам показал запись в публичной или коммерческой обстановке: 47 U.S.C. § 223(h)(2)(A). Поэтому ссылка на неё условная
+  leak: "Selling pirated copies for profit is a crime (17 U.S.C. § 506, 18 U.S.C. § 2319).\n[Keep if the recording was private or shown only to a limited audience:] Publishing it without consent is a crime too (47 U.S.C. § 223(h)).",
   deepfake: "Publishing intimate deepfakes without consent is a crime (47 U.S.C. § 223(h)).",
   threat: "Blackmail is a crime (18 U.S.C. § 875(d)). Threatening to publish intimate recordings is a crime too (47 U.S.C. § 223(h)).",
   doxxing: "[If intimate material was published:] This is a crime under 47 U.S.C. § 223(h).\n[If money is demanded:] This is a crime under 18 U.S.C. § 875(d).",
 };
 // Платёжным системам, банкам и биржам пишем о порно без согласия, а не о пиратстве: авторство доказывать не нужно
-const NO_CONSENT: Record<Kind, string> = { ...CRIME, leak: "Publishing intimate recordings without consent is a crime (47 U.S.C. § 223(h))." };
+const NO_CONSENT: Record<Kind, string> = { ...CRIME, leak: "I did not consent to the publication or sale of these recordings there.\n[Keep if the recording was private or shown only to a limited audience:] Publishing them is a crime (47 U.S.C. § 223(h))." };
 // Дипфейка и слива нет в перечне преступлений, с которых начинается отмывание (18 U.S.C. § 1956(c)(7)), поэтому там только соучастие
 const LAUNDERING = (kind: Kind) => kind === "deepfake" || kind === "leak"
   ? "involves your company in the crime (18 U.S.C. § 2)"
@@ -40,7 +41,7 @@ const text = (...parts: string[]) => parts.join("\n\n");
 /** Почему адресат обязан подчиниться */
 const US = (name: string) => `${name} operates in the United States and is subject to US law.`;
 export const DUTY = {
-  mastercard: `${US("Mastercard")} Your BRAM program prohibits any illegal transaction on your network and requires the acquirer to investigate.`,
+  mastercard: `${US("Mastercard")} Your BRAM program prohibits any illegal transaction on your network and requires the acquirer to investigate. Your standards for adult content merchants require documented consent of every person shown. I gave none.`,
   visa: `${US("Visa")} Your rules prohibit using the Visa network to buy content depicting nonconsensual sexual behavior and require the acquirer to investigate.`,
   unionpay: "UnionPay is subject to the law of China and of every country where its cards are accepted. Your service agreement prohibits using UnionPay for pornography, money laundering and any other illegal activity.",
   paypal: US("PayPal"),
@@ -92,7 +93,8 @@ export const infrastructure = (to: string, kind: Kind, customer = "domain, bot o
   `To: ${to}`,
   `I report a crime. Your customer uses your service to distribute ${WHAT[kind]}. I am the person shown.`,
   `Customer: [${customer}]\nLinks: [one per line]${kind === "leak" ? "\nOriginal: [link or title]" : ""}`,
-  `${CRIME[kind]} Under the Take It Down Act, platforms must remove such content within 48 hours.`,
+  CRIME[kind],
+  "Under the Take It Down Act, platforms must remove such content within 48 hours.",
   `From this letter you know about this customer. Serving them further ${LAUNDERING(kind)}. Illegal content breaks your terms as well.`,
   "I demand that you suspend the customer, remove the content, keep all records for the police and confirm by reply. Do not share my details with the customer.",
   "I believe in good faith that the content was published without my consent.",
@@ -101,22 +103,83 @@ export const infrastructure = (to: string, kind: Kind, customer = "domain, bot o
   SIGN,
 );
 
-/** Площадке: авторское право */
-export const takedown = (to: string, again = false) => text(
-  `Subject: ${again ? "Second notice: illegal pornography is still on your service" : "Illegal pornography on your service, remove within 48 hours"}`,
+// Строгая жалоба по шести пунктам 17 U.S.C. § 512(c)(3)(A). Только авторское право: об интиме без согласия есть отдельное письмо.
+// Закрытые каналы Telegram по авторским жалобам не рассматривает: telegram.org/faq, сверено 02.01.2027.
+const TELEGRAM = {
+  target: "[@username of the channel, group or bot]",
+  to: "Telegram, dmca@telegram.org",
+  material: `Public channel, group or bot: [https://t.me/username]
+Posts with copies: [https://t.me/username/123, one per line]
+[For a bot:] Where the copies appear: [command or button, attach a screenshot]`,
+  more: "",
+};
+const dmca = (who: string, contact: string, statement: string, sign: string, { target, to, material, more } = TELEGRAM) => text(
+  `Subject: DMCA takedown notice, 17 U.S.C. § 512(c)(3): ${target}`,
   `To: ${to}`,
-  again
-    ? "On [date] I reported stolen pornography on your service. 48 hours have passed and it is still online. These are my recordings, published without my consent."
-    : "Your service hosts stolen pornography. These are my recordings, published without my consent.",
-  "Remove: [direct links, one per line]\nOriginal: [link or title]",
-  `${CRIME.leak} You ${again ? "have known" : "now know"} about this content${again ? " since my first notice" : ""}. Keeping it online costs you the protection of 17 U.S.C. § 512 and involves your service in the crime.`,
-  ...(again ? ["If the content is not removed within 48 hours, I will report your service to your host, registrar and payment providers, to Visa and Mastercard, to the FBI and to the Federal Trade Commission."] : []),
-  OWNER,
-  OATH,
-  "Please confirm the removal.",
-  `Date: [day, month, year]
-Signature: [name or stage name]
-Email: [your email]`,
+  `${who} This is a notice of claimed infringement under 17 U.S.C. § 512(c)(3)(A).`,
+  `1. COPYRIGHTED WORKS
+[Video or photo set: title or short description, length, date of first publication]
+Published by the author at: [link to the channel or page]
+Attached: [screenshot of the original post with its date]
+[If there are many works:] This is a representative list.`,
+  `2. INFRINGING MATERIAL
+${material}`,
+  `3. REQUEST
+Please remove the material listed above or disable access to it, and confirm by reply.
+[If this account was reported before:] This is a repeat infringer, reported on [dates]. Please terminate the account (17 U.S.C. § 512(i)).${more}`,
+  contact,
+  `5. STATEMENTS
+I have a good faith belief that the use of the material described above is not authorized by the copyright owner, its agent, or the law.
+The information in this notice is accurate. Under penalty of perjury, ${statement}`,
+  sign,
+);
+
+/** От автора. Псевдоним назван псевдонимом, контакт — почта: телефон и адрес в § 512(c)(3)(A)(iv) даны как примеры */
+const AUTHOR = [
+  "I am the author and copyright owner of the works listed below. I publish them under my professional name.",
+  `4. CONTACT
+Email: [separate email without your legal name]
+I can be reached at this address, as 17 U.S.C. § 512(c)(3)(A)(iv) requires. I use a professional pseudonym for my safety. Please do not share my contact details with the reported user. If you need anything else to process this notice, write to this address.`,
+  "I am the owner of the exclusive rights that are allegedly infringed.",
+  `Electronic signature: /s/ [stage name]
+[stage name], professional pseudonym of the author
+Date: [day, month, year]`,
+] as const;
+export const telegramDmca = dmca(...AUTHOR);
+
+/** Сайту и его хостингу. again — второе письмо через 48 часов */
+export const takedown = (to: string, again = false) => dmca(...AUTHOR, {
+  target: `[name of the website]${again ? ", SECOND NOTICE" : ""}`,
+  to,
+  material: "Website: [address]\nPages and files with copies: [direct links, one per line]",
+  more: again
+    ? "\nI sent the first notice on [date] and the material is still online. A service that does not act expeditiously after such a notice loses the protection of 17 U.S.C. § 512(c). If the material stays online for another 48 hours, I will report the website to its host, registrar, search engines and payment providers."
+    : "",
+});
+
+
+export const telegramDmcaAgent = dmca(
+  "I am authorized to act on behalf of the copyright owner of the works listed below, an author who publishes as [stage name].",
+  `4. CONTACT
+Agent: [name of the lawyer, company or organization]
+Address: [agent’s address]
+Phone: [agent’s phone]
+Email: [agent’s email]
+For safety reasons the author’s legal name is withheld. Please send all correspondence to the agent.`,
+  "I am authorized to act on behalf of the owner of the exclusive rights that are allegedly infringed.",
+  `Electronic signature: /s/ [name of the person signing for the agent]
+Date: [day, month, year]`,
+);
+
+/** Остаётся у агента и к жалобе не прикладывается */
+export const agentAuthorization = text(
+  "AUTHORIZATION TO SEND COPYRIGHT NOTICES",
+  "I, [your legal name], publishing as [stage name], own the copyright in the works listed below.",
+  "Works: [titles, or “all works published at” and the link]",
+  "I authorize [name of the agent] to send notices of claimed infringement under 17 U.S.C. § 512(c)(3) on my behalf, to sign them and to receive the replies.",
+  "The agent must keep my legal name and contact details confidential and may disclose them only with my written consent or if the law requires it.",
+  "This authorization is valid until [date] and I can withdraw it at any time in writing.",
+  "Date: [day, month, year]\nSignature: [your signature]",
 );
 
 /** Площадке: интимное без согласия, 48 часов по Take It Down Act */
@@ -128,7 +191,7 @@ export const intimate = (to: string, kind: Kind) => text(
     : "Your service hosts intimate recordings of me. I am the person shown. I did not consent to their publication here.",
   ...(kind === "deepfake" ? [] : [CONSENT]),
   "Remove: [direct links, one per line]\nWhat is shown: [one sentence, how to recognise me]",
-  "Publishing this is a crime (47 U.S.C. § 223(h)). Under section 3 of the Take It Down Act (47 U.S.C. § 223a) you must remove it and all known identical copies within 48 hours of this request. The Federal Trade Commission enforces this duty.",
+  `${kind === "deepfake" ? "Publishing this is a crime (47 U.S.C. § 223(h)). " : ""}Under section 3 of the Take It Down Act (47 U.S.C. § 223a) you must remove it and all known identical copies within 48 hours of this request. The Federal Trade Commission enforces this duty.`,
   "[If you are in the EU, add:] This is also a notice of illegal content under Article 16 of the Digital Services Act.",
   "I believe in good faith that this content was published without my consent. Please remove it and the copies, block new uploads, keep the records for the police and confirm by reply.",
   OATH,
@@ -193,7 +256,7 @@ export const hotline = (to: string, kind: Kind) => text(
   "Links: [one per line]\nFirst seen: [date]\nReported to the platform: [date, reply or “no reply”]",
   kind === "doxxing"
     ? "This violates my right to private life and data protection law (GDPR, Articles 6 and 9)."
-    : "This is a crime in most countries, including France (Code pénal, art. 226-2-1 and 226-8-1) and the United States (47 U.S.C. § 223(h)). EU Directive 2024/1385, Article 5, requires every member state to punish it.",
+    : "This is a crime in most countries, including France (Code pénal, art. 226-2-1 and 226-8-1). EU Directive 2024/1385, Article 5, requires every member state to punish it.",
   "Please contact the platform and the host, demand removal and pass the case to the police if needed.",
   "I confirm that the facts stated here are true. I understand that a knowingly false report is punishable by law.",
   SIGN,
@@ -232,7 +295,7 @@ export const fbi = (kind: Kind) => text(
   STORY[kind],
   SUSPECT,
   `Laws violated: ${({
-    leak: "47 U.S.C. § 223(h), publication of intimate images without consent; 17 U.S.C. § 506 and 18 U.S.C. § 2319, criminal copyright infringement; 18 U.S.C. § 1956, laundering of the proceeds",
+    leak: "17 U.S.C. § 506 and 18 U.S.C. § 2319, criminal copyright infringement; 18 U.S.C. § 1956, laundering of the proceeds; [keep if the recording was private or shown only to a limited audience:] 47 U.S.C. § 223(h), publication of intimate images without consent",
     deepfake: "47 U.S.C. § 223(h), publication of an intimate digital forgery without consent",
     threat: "18 U.S.C. § 875(d), extortion by threat to reputation; 47 U.S.C. § 223(h), threat to publish intimate images; 18 U.S.C. § 1956, laundering of the proceeds",
     doxxing: "47 U.S.C. § 223(h), publication of intimate images without consent, if they were published; 18 U.S.C. § 875(d), extortion, if money is demanded; 18 U.S.C. § 2261A(2), cyberstalking, if the conduct is repeated and causes fear or serious distress",
@@ -283,7 +346,7 @@ const GANG: Record<Gang, { did: string; fr: string; law: string; loi: string }> 
   leak: {
     did: "publish intimate recordings of me without my consent and sell access",
     fr: "diffusent des enregistrements intimes de moi sans mon accord et vendent l’accès",
-    law: "47 U.S.C. § 223(h); 18 U.S.C. § 371",
+    law: "17 U.S.C. § 506; 18 U.S.C. §§ 371, 2319",
     loi: "diffusion de contenus à caractère sexuel sans accord (art. 226-2-1 du Code pénal)",
   },
   deepfake: {
@@ -335,7 +398,7 @@ export const google = text(
   "These search results lead to intimate content showing me, published without my consent. I am the person shown.",
   "[For a real recording:] " + CONSENT,
   "Remove from search: [page addresses, one per line]\nSearch queries: [your name or stage name]",
-  `Publishing it is a crime (47 U.S.C. § 223(h)). Please remove the pages and identical copies from search and block explicit results for these queries.`,
+  `[Keep for a deepfake or a private recording:] Publishing it is a crime (47 U.S.C. § 223(h)).\nPlease remove the pages and identical copies from search and block explicit results for these queries.`,
   OATH,
   SIGN,
 );

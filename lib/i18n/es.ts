@@ -49,11 +49,11 @@ const who = [
 ];
 const claim = [
   "Exige una indemnización",
-  "Envía un requerimiento al responsable o, si no lo conoces, al sitio. Indica los enlaces, las leyes, la cantidad y un plazo de 14 días. Incluye ingresos perdidos, tratamiento, gastos y daño moral. Si sabes quién es, escribe a través de un abogado y no quedes con esa persona.",
+  "Este paso sirve si conoces al responsable o a la empresa dueña del sitio. Envía un requerimiento al responsable o, si no lo conoces, al sitio. Indica los enlaces, las leyes, la cantidad y un plazo de 14 días. Incluye ingresos perdidos, tratamiento, gastos y daño moral. Si sabes quién es, escribe a través de un abogado y no quedes con esa persona.",
 ];
 const suit = [
   "Presenta la demanda",
-  "Enseña el borrador a un abogado. Pide al juez que prohíba la publicación de inmediato hasta la sentencia, que se revelen los datos del responsable y que se oculte tu nombre. Lo habitual es demandar donde vives tú o donde vive el responsable. Si no puedes pagar un abogado, pregunta en el juzgado o en el colegio de abogados por la asistencia gratuita.",
+  "Enseña el borrador a un abogado. Pide al juez que prohíba la publicación de inmediato hasta la sentencia, que se revelen los datos del responsable y que se oculte tu nombre. Lo habitual es demandar donde vive o está registrado el demandado y, en algunos países, donde vives tú. Aclara antes con el abogado la competencia y la ley aplicable. Si no puedes pagar un abogado, pregunta en el juzgado o en el colegio de abogados por la asistencia gratuita.",
 ];
 const refused = [
   "Si se niegan o callan, denuncia a la plataforma",
@@ -519,7 +519,7 @@ const es: Dict = {
       hsi: "Investigadores de EE. UU. contra el crimen internacional. Elige Cyber Crimes y pega el texto, hasta 1000 caracteres. No hace falta dar tu nombre.",
       fincen: "Inteligencia financiera de EE. UU. Rastrea el dinero criminal y comparte datos con el Departamento de Justicia. Escribe en cualquier caso y cuéntalo todo con detalle, ellos se encargan del resto. Elige Whistleblower Program Inquiry e indica nombre y teléfono.",
       onlyfans: "El correo figura en las condiciones de OnlyFans. Escribe desde la dirección vinculada a la cuenta.",
-      telegramEu: "Bot de Telegram para usuarios de la UE. Pega el texto y el enlace al canal.",
+      telegramEu: "Bot de Telegram para usuarios de la UE. Pega el texto y el enlace al canal. Si vives fuera de la UE y tu cuenta está limitada, empieza por el bot @SpamBot.",
       coordinator: "Abre la lista, elige tu país y busca en la web del organismo la reclamación del artículo 53.",
       adroit: "Acepta conflictos con plataformas donde se comparte contenido. Gratis para creadores, también en español.",
       ceah: "Acepta conflictos con todas las plataformas en línea. Escribe en inglés, checo o eslovaco.",
@@ -551,7 +551,10 @@ const es: Dict = {
       bank: "Otro banco o bot de pagos",
       exchange: "Otra plataforma o casa de cambio",
       host: "Registrador, alojamiento u otro servicio",
+      dmcaAgents: "Directorio de agentes DMCA de EE. UU.",
       builder: "Creador de bots o servicio de pago",
+      agentNotice: "Telegram: reclamación de un agente",
+      agentLetter: "Autorización para el agente",
       platform: "Sitio o plataforma",
       ftc: "Comisión Federal de Comercio de EE. UU. (FTC)",
       police: "Policía",
@@ -592,11 +595,13 @@ const es: Dict = {
         steps: [
           ["Documenta la filtración", "Reúne lo que puedas: enlaces t.me, usuarios e ID del canal y del bot, capturas." + " " + record],
           ["No intentes blindar el canal", "En Telegram es fácil descargar el contenido aunque el reenvío esté bloqueado. No hace falta luchar contra eso: no busques a quien lo filtró ni cortes el acceso a tus suscriptores. Dedica tu energía a las denuncias: ve a por los canales, las cuentas y los bots que venden la filtración."],
-          ["Envía una reclamación de derechos de autor", "Escribe a dmca@telegram.org. Telegram acepta reclamaciones sobre canales públicos, bots y stickers. La carta está lista: completa los huecos."],
+          ["Envía una reclamación de derechos de autor", "Escribe a dmca@telegram.org. Telegram solo tramita estas reclamaciones sobre canales, grupos, bots y stickers públicos. Si la filtración está en un canal privado, denuncia el canal público o el bot donde se ven tus grabaciones o avances. Enlaza cada publicación, no solo el canal: t.me/canal/123. Describe el original: título, duración, fecha y dónde se publicó. Escribe solo sobre derechos de autor y solo sobre tus grabaciones. Si las filmó otra persona, consigue antes que te ceda los derechos."],
+          ["No reveles tu nombre legal, teléfono ni dirección", "La ley de EE. UU. pide una firma y un contacto para responderte. Cita el teléfono y la dirección como ejemplos, así que empieza con el correo. Firma con tu nombre artístico y di claramente que es un seudónimo. Crea un buzón aparte, revisa el nombre del remitente, quita los metadatos de los archivos y tu nombre de las capturas. No adjuntes el pasaporte. Si piden datos completos, envía la reclamación mediante un agente: un abogado, un servicio de retirada de contenido o GCN, si hemos aceptado ser tu agente. Entonces figuran su nombre, dirección y teléfono. Si hace falta una dirección, sirve un apartado de correos o una oficina. No pongas un nombre inventado ni ajeno: rechazarán la reclamación y mentir puede tener consecuencias legales."],
           ["Si apareces en la grabación, presenta otra reclamación", "Permitiste que la vieran tus suscriptores, no que se publicara para todos. Por tanto, también es contenido íntimo sin consentimiento. Telegram tiene un formulario aparte para residentes en la UE. Describe qué se ve, por qué es ilegal y adjunta los enlaces."],
           scam,
           ["Si el canal es privado, busca la entrada", "A un canal privado se llega de alguna forma: un bot de pago, un canal público con anuncios, un chat o la cuenta del vendedor. Denuncia cada entrada por separado ante Telegram con el texto del paso anterior. Sin compradores nuevos, la reventa pierde sentido."],
           ["Busca el creador del bot y denuncia porno ilegal", "Un bot que cobra suele estar hecho con un creador de bots. Busca su nombre en la descripción del bot, en el primer mensaje al iniciarlo y en la línea al pie de los mensajes. Escribe al soporte del creador y dilo claro: con vuestro bot se vende porno ilegal, publicado sin consentimiento. Añade el usuario del bot y capturas. Envía lo mismo al servicio de pago: lo verás cuando el bot pida pagar. No pagues nada. Denuncia el propio bot en abuse@telegram.org."],
+          ["Escribe a tres organizaciones que ayudan a retirar filtraciones", "Envía los enlaces de los canales públicos, las publicaciones y el bot a Point de Contact en Francia, la NMHH en Hungría y PermessoNegato en Italia. Point de Contact y la NMHH escriben a las plataformas y exigen la retirada. PermessoNegato ayuda gratis con las denuncias, las pruebas y el apoyo psicológico. Indica como motivo «contenido íntimo sin consentimiento»: la NMHH no se ocupa de derechos de autor."],
           refused,
           money,
           trace,
@@ -611,12 +616,12 @@ const es: Dict = {
         title: "Han publicado mi vídeo en otro sitio",
         steps: [
           save,
-          ["Prepara una reclamación DMCA", "Digital Media Copyright Alliance la prepara gratis a partir de un formulario, con cartas para el sitio y su alojamiento. Puedes usar tu nombre artístico y una dirección de trabajo. Si prefieres escribirla tú, usa el texto ya preparado. Si eres miembro o socio por contrato de GCN, la Asociación puede enviar la reclamación en tu nombre como tu agente DMCA."],
+          ["Prepara una reclamación DMCA", "Digital Media Copyright Alliance la prepara gratis a partir de un formulario, con cartas para el sitio y su alojamiento. Puedes usar tu nombre artístico y una dirección de trabajo. Si prefieres escribirla tú, usa el texto ya preparado. Si eres miembro o socio por contrato de GCN, la Asociación puede enviar la reclamación en tu nombre como tu agente DMCA. Busca el correo para denuncias al pie del sitio, bajo la palabra DMCA, o en el directorio de agentes. Si apareces en la grabación, envía también la segunda carta: según la Take It Down Act, la plataforma debe retirar el contenido íntimo sin consentimiento en 48 horas."],
           ["Repite a las 48 horas", "La mayoría de los sitios responde en unos días. Si callan, envía una segunda carta y, 48 horas después, una tercera. En la cuarta pon en copia a los socios de pago del sitio: a un pirata le cuesta más quedarse sin cobros que borrar un archivo."],
           scam,
           services,
           ["Quita la copia del buscador", "Google tramita por separado las reclamaciones de derechos de autor y las de imágenes íntimas sin consentimiento. La página puede seguir ahí, pero será más difícil encontrarla."],
-          ["Acude a una línea de ayuda", "Si apareces en la grabación y el sitio no responde, envía el enlace a Point de Contact o a la NMHH con la nota «contenido íntimo sin consentimiento»."],
+          ["Acude a una línea de ayuda", "Si apareces en la grabación y el sitio no responde, envía el enlace a Point de Contact, a la NMHH y a PermessoNegato con la nota «contenido íntimo sin consentimiento»."],
           refused,
           ["Si recibes una contranotificación, no dejes pasar el plazo", "Según la ley de EE. UU., quien subió la copia puede oponerse al aviso DMCA. El sitio la restaurará en 10–14 días hábiles si no le comunicas que has presentado una demanda. La contranotificación debe incluir nombre y dirección: guárdalos para la policía y el juez, y enseña la carta a un abogado enseguida."],
           money,
@@ -645,7 +650,7 @@ const es: Dict = {
           services,
           ["Quita el montaje del buscador", "Google retira de sus resultados las imágenes íntimas sin consentimiento, también las falsas."],
           ["Denuncia el servicio que hace los montajes", "En el montaje o en el canal suele aparecer el nombre de un bot o una aplicación. Escribe a la tienda de aplicaciones, al alojamiento, al registrador y al servicio de pago: desnuda a personas sin su consentimiento. Denuncia un bot de Telegram en abuse@telegram.org."],
-          ["Acude a una línea de ayuda y a abogados", "Si la plataforma calla, envía el enlace a Point de Contact o a la NMHH. Si sabes quién hizo el vídeo, escribe a K&L Gates."],
+          ["Acude a una línea de ayuda y a abogados", "Si la plataforma calla, envía el enlace a Point de Contact, a la NMHH y a PermessoNegato. Si sabes quién hizo el vídeo, escribe a K&L Gates."],
           refused,
           money,
           trace,
