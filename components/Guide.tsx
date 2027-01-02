@@ -61,7 +61,7 @@ const SEARCH: Extra = { desks: [D.googleCopyright, D.googleIntimate, D.bing] };
 const refused = (kind: Kind): Extra => ({ links: ["dsaBodies"], desks: D.refused(kind) });
 // Блок «Суд»: претензия и иск. Имя пирата автор узнаёт по повестке, поэтому она нужна только там, где есть авторское право
 const WHO: Extra = { desks: D.subpoena };
-const court = (kind: Kind): Extra[] => [{ desks: D.demand(kind) }, { links: ["moneyClaim"], desks: D.action(kind) }];
+const court = (kind: Kind): Extra[] => [{ desks: D.demand(kind) }, { desks: D.action(kind) }];
 // Ситуация → блок (сначала, распространение, деньги, преступление, суд) → шаг
 const PLAN: Extra[][][] = [
   // Слили телеграм-канал. Только то, что есть в Telegram: каналы, аккаунты, боты оплаты. Сайты и поисковики — в следующей ситуации
