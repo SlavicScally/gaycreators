@@ -937,9 +937,6 @@ const it: Dict = {
       bodies: [
         ["Diritti umani", [
           "Ufficio dell’Alto Commissario delle Nazioni Unite per i diritti umani (OHCHR)",
-          "Consiglio per i diritti umani delle Nazioni Unite",
-          "Comitato per i diritti umani delle Nazioni Unite",
-          "Procedure speciali del Consiglio per i diritti umani",
         ]],
         ["Criminalità e riciclaggio di denaro", [
           "Commissione per la prevenzione del crimine e la giustizia penale (CCPCJ)",

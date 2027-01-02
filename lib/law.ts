@@ -160,9 +160,6 @@ export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: stri
 export const UN_BODIES = [
   [
     "https://www.ohchr.org/en",
-    "https://www.ohchr.org/en/hrbodies/hrc/home",
-    "https://www.ohchr.org/en/treaty-bodies/ccpr",
-    "https://www.ohchr.org/en/special-procedures-human-rights-council",
   ],
   [
     "https://www.unodc.org/unodc/en/commissions/CCPCJ/index.html",

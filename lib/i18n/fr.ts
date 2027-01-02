@@ -937,9 +937,6 @@ const fr: Dict = {
       bodies: [
         ["Droits de l’homme", [
           "Haut-Commissariat des Nations Unies aux droits de l’homme (HCDH)",
-          "Conseil des droits de l’homme des Nations Unies",
-          "Comité des droits de l’homme des Nations Unies",
-          "Procédures spéciales du Conseil des droits de l’homme",
         ]],
         ["Criminalité et blanchiment d’argent", [
           "Commission pour la prévention du crime et la justice pénale (CCPCJ)",

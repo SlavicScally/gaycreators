@@ -937,9 +937,6 @@ const de: Dict = {
       bodies: [
         ["Menschenrechte", [
           "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
-          "Menschenrechtsrat der Vereinten Nationen",
-          "Menschenrechtsausschuss der Vereinten Nationen",
-          "Sonderverfahren des Menschenrechtsrats",
         ]],
         ["Kriminalität und Geldwäsche", [
           "UN-Kommission für Verbrechensverhütung und Strafrechtspflege (CCPCJ)",

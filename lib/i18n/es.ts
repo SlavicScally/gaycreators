@@ -937,9 +937,6 @@ const es: Dict = {
       bodies: [
         ["Derechos humanos", [
           "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
-          "Consejo de Derechos Humanos de las Naciones Unidas",
-          "Comité de Derechos Humanos de las Naciones Unidas",
-          "Procedimientos especiales del Consejo de Derechos Humanos",
         ]],
         ["Delincuencia y blanqueo de dinero", [
           "Comisión de Prevención del Delito y Justicia Penal (CCPCJ)",

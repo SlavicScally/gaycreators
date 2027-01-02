@@ -937,9 +937,6 @@ const en: Dict = {
       bodies: [
         ["Human rights", [
           "Office of the United Nations High Commissioner for Human Rights (OHCHR)",
-          "United Nations Human Rights Council",
-          "United Nations Human Rights Committee",
-          "Special Procedures of the Human Rights Council",
         ]],
         ["Crime and money laundering", [
           "Commission on Crime Prevention and Criminal Justice (CCPCJ)",

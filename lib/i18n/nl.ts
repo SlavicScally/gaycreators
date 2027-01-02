@@ -937,9 +937,6 @@ const nl: Dict = {
       bodies: [
         ["Mensenrechten", [
           "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
-          "Mensenrechtenraad van de Verenigde Naties",
-          "Mensenrechtencomité van de Verenigde Naties",
-          "Speciale procedures van de Mensenrechtenraad",
         ]],
         ["Misdaad en witwassen", [
           "Commissie voor Misdaadpreventie en Strafrecht (CCPCJ)",
