@@ -1,0 +1,285 @@
+import type { LawKey } from "./law";
+import type { MARKS } from "./marks";
+
+type Section = [caption: string, text: string, laws?: LawKey[]];
+type Document = { slug: string; title: string; short: string; seo: string; articles: [title: string, sections: Section[]][] };
+
+/** День и место подписания, со слов учредителей. Меняешь текст — документ подписывают заново, здесь ставят новую дату */
+export const EFFECTIVE = "2027-01-01";
+export const SIGNED_IN = "Austin, Texas";
+/** Кто подписал: устав — три учредителя, политики — председатель в пределах своих полномочий (раздел 4.3 устава) */
+export const signers = (slug: string): [office: string, mark: keyof typeof MARKS][] => {
+  const chair: [string, keyof typeof MARKS] = ["Chair of the Governing Council", "chair"];
+  return slug === "bylaws" ? [chair, ["Secretary", "secretary"], ["Trustee", "trustee"]] : [chair];
+};
+
+// Документы Объединения существуют только на английском. Номера статей и разделов ставит страница documents/[slug].
+// slug попадает в адрес: после публикации не менять. Порядок тот же, что в словарях, в docs.about
+export const DOCUMENTS: Document[] = [
+  {
+    slug: "bylaws",
+    title: "Articles of Association and Bylaws",
+    short: "Bylaws",
+    seo: "Articles of Association and Bylaws of Gay Creator Network, a Texas unincorporated nonprofit association: purposes, powers, Governing Council and membership.",
+    articles: [
+      ["Name, Status and Duration", [
+        ["Name and Form", "The name of the organization is Gay Creator Network (the “Association” or “GCN”). The Association is an unincorporated nonprofit association under Chapter 252 of the Texas Business Organizations Code, formed by three or more members joined by mutual consent for a common, nonprofit purpose.", ["una", "unaDefinition"]],
+        ["Separate Legal Entity", "The Association is a legal entity separate from its members. It acts, holds property, and sues and defends in its own name.", ["unaEntity", "unaSue"]],
+        ["Duration", "The Association exists in perpetuity until dissolved under these Bylaws."],
+        ["Notices", "The official website is gaycreators.org. Official correspondence shall be sent to legal@gaycreators.org. The Association gives its notices by email or messenger."],
+        ["Effect", "These Articles of Association and Bylaws (the “Bylaws”) take effect when signed by the three founders (the “Founders”). They bind every member and authorized person and control over any other document of the Association."],
+      ]],
+      ["Purposes", [
+        ["Protection of Creators", "The Association exists to protect the rights of creators of lawful adult content and to represent their interests before courts, public authorities, international organizations, platforms and the public."],
+        ["Freedom and Civil Society", "The Association promotes human rights, democracy, civil society, freedom of expression and association, creativity and the arts.", ["firstAmendment", "defenders", "udhr"]],
+        ["Nonprofit Operation", "The Association operates exclusively for nonprofit purposes. No part of its net earnings shall inure to the benefit of any Founder, member or other private person, except as reasonable payment for services actually rendered and reimbursement of documented expenses."],
+      ]],
+      ["Powers", [
+        ["General Powers", "The Association may take any lawful action that advances its purposes and has every power that the law allows to an unincorporated nonprofit association."],
+        ["Specific Powers", "These powers include bringing and defending claims through licensed attorneys where the law requires, asserting claims on behalf of members as permitted by law, acting as an authorized agent, entering into contracts, owning property, raising funds, publishing, petitioning any authority, and joining with other organizations.", ["unaMembers", "unaProperty", "texasPetition"]],
+      ]],
+      ["Governing Council", [
+        ["Council", "The Governing Council (the “Council”) leads the Association, sets its strategy and manages its affairs. It consists of the three Founders (each, a “Council Member”). All voting power in the Association belongs exclusively to the Council Members, each of whom has one vote."],
+        ["Offices", "The offices of the Council are Chair of the Governing Council (the “Chair”), Secretary and Trustee. Each Council Member holds one office. The Council may create other offices and delegate duties to them."],
+        ["Chair", "The Chair leads the work of the Council, represents the Association, and oversees the carrying out of the Council’s decisions. The Chair adopts policies, orders and forms on all matters that these Bylaws do not reserve to the Council. The address of the Chair is chair@gaycreators.org."],
+        ["Secretary", "The Secretary keeps the Council’s decisions and the membership roll and sends the notices required by these Bylaws."],
+        ["Trustee", "The Trustee safeguards the property of the Association and keeps a simple record of its income and expenses."],
+        ["Elections", "Every five years the Council elects the Chair, the Secretary and the Trustee from among the Council Members. They may be reelected without limit, hold office until their successors are elected, and may exchange offices at any time by decision of the Council."],
+        ["Succession", "A Council Member serves until death, resignation or removal. Removal requires the unanimous vote of the other Council Members. The remaining Council Members shall promptly appoint a successor, who has all the rights of a Founder."],
+        ["Authority and Decisions", "The Council has full authority over the Association and acts by a majority of the Council Members in office, unless these Bylaws provide otherwise."],
+        ["Online Governance", "The Council may work entirely online. Council Members may discuss, vote and sign by any email or messenger they choose. No meetings, minutes or formal reports are required. A saved message showing the decision is a sufficient record.", ["esign"]],
+        ["Interpretation", "The Council interprets these Bylaws and all policies of the Association. Its good-faith interpretation is final to the fullest extent permitted by law.", ["barrash"]],
+        ["Authority to Bind", "Only the Chair or a person authorized in writing by the Council may act on behalf of the Association."],
+      ]],
+      ["Membership", [
+        ["Admission", "Membership is a privilege, not a right. The Council may admit or decline any applicant aged 18 or older in its sole discretion, for any lawful reason, and is not required to state its reasons.", ["dale"]],
+        ["Equality of Members", "Members are equal among themselves. Each has the same rights and duties, regardless of orientation, gender, citizenship, income or audience. The offices and powers of the Council do not affect this equality."],
+        ["Participation of Members", "Strategy and governance belong to the Council, and members other than Council Members do not vote. Members take part in the development of policy by submitting proposals, which the Council shall consider. The Council decides whether to adopt them.", ["unaDefinition"]],
+        ["Duties of Members", "Each member shall give accurate information, keep the affairs of the Association confidential, treat others with respect, follow the decisions of the Council, and publish only lawful content made with consenting adults."],
+        ["Dues and Content", "No dues are mandatory. Membership does not transfer to the Association any right in a member’s content and gives a member no interest in the property of the Association."],
+        ["Copyright Agent", "With a member’s consent, the Association may act as that member’s authorized agent and send notices of claimed infringement concerning that member’s content. Membership alone does not create this authority.", ["dmca"]],
+        ["Resignation", "A member may resign at any time by written notice to members@gaycreators.org. The duty of confidentiality survives the end of membership."],
+      ]],
+      ["Discipline and Termination", [
+        ["Measures", "The Council may warn, restrict, suspend or expel a member when, in its good-faith judgment, this serves the interests of the Association."],
+        ["Grounds", "Grounds include a violation of these Bylaws or any policy; false or incomplete information; disclosure of confidential information; unlawful conduct; harassment, hostility or disruption; conduct that harms the reputation, security, unity or purposes of the Association; an undisclosed conflict of interest; prolonged inactivity; and loss of the Council’s confidence. This list is not exclusive."],
+        ["Procedure", "The member shall receive written notice of the grounds and seven (7) days to respond. The Council may suspend access immediately and consider the response afterward.", ["barrash"]],
+        ["Review", "The member may request review within fourteen (14) days of the decision by writing to members@gaycreators.org. The Council decides the request. Its decision is final to the fullest extent permitted by law.", ["barrash"]],
+      ]],
+      ["Confidentiality, Pseudonyms and Records", [
+        ["Confidential Affairs", "The identities of Founders and members, and the deliberations, votes and internal documents of the Association, are confidential. The Association discloses only what the law requires.", ["naacp", "bates", "afp"]],
+        ["Pseudonyms", "Founders and authorized persons may act and sign under pseudonyms. A pseudonym adopted with the intent to sign is that person’s signature, and electronic signatures and records have the same effect as those on paper.", ["mcintyre", "esign"]],
+        ["Identity Register", "The identity of each person who manages the Association under a pseudonym shall be recorded in a closed register. The register and the membership roll are known only to the Chair, the Secretary and the Trustee. Where the law requires a legal name, it is provided only to the recipient entitled to receive it. A pseudonym shall not be used to mislead a court, a public authority or a financial institution."],
+        ["Books of Account", "Members may inspect and copy the books and records of account as provided by law, under reasonable conditions that protect the identities of others.", ["unaRecords"]],
+      ]],
+      ["Compliance", [
+        ["Compliance Officer", "The Chair appoints a Compliance Officer, who oversees compliance with the law, these Bylaws and the policies of the Association. A Council Member may serve as Compliance Officer."],
+        ["Reports", "Any person, whether or not a member, may report a violation by a member, a partner, an authorized person or a Council Member to compliance@gaycreators.org. A report may be made anonymously."],
+        ["Review", "The Compliance Officer reviews each report, may request explanations, and refers findings to the Council for decision. No person may review a report about that person’s own conduct; the Council Members not concerned shall handle it."],
+        ["Confidentiality and Non-Retaliation", "The identity of a person who makes a report is kept confidential and disclosed only as required by law. Retaliation against a person who reports in good faith is prohibited."],
+        ["Protected Rights", "Nothing in these Bylaws prevents any person from reporting a crime, communicating with a public authority or an attorney, or giving testimony.", ["usRetaliation"]],
+      ]],
+      ["Liability and Indemnification", [
+        ["Limited Liability", "No person is liable for the obligations of the Association merely because that person is a member or takes part in its management.", ["unaEntity"]],
+        ["Council Members", "To the fullest extent permitted by law, Council Members are not liable to the Association or its members for decisions made in good faith."],
+        ["Indemnification", "To the extent permitted by law and its available funds, the Association may indemnify any Council Member or authorized person against claims and expenses arising from good-faith service to the Association."],
+      ]],
+      ["General Provisions", [
+        ["Amendment", "The Council may amend these Bylaws at any time by a vote of at least two of its three members. Amendments take effect when adopted, unless stated otherwise."],
+        ["Internal Remedies", "To the extent permitted by law, a member shall use the review procedure in these Bylaws before bringing a claim about the internal affairs of the Association."],
+        ["Dissolution", "The Council may dissolve the Association by unanimous vote, and its affairs shall be wound up as required by law. After liabilities are paid or provided for, the remaining property shall be transferred to a nonprofit organization with similar purposes. The same rule applies if the Association has been inactive for three years.", ["unaInactive"]],
+        ["Governing Law; Severability", "These Bylaws are governed by the laws of the State of Texas, and disputes shall be heard by the courts of Texas. If any provision is held invalid, the remaining provisions continue in effect."],
+      ]],
+    ],
+  },
+  {
+    slug: "confidentiality",
+    title: "Confidentiality and Pseudonym Policy",
+    short: "Confidentiality",
+    seo: "How Gay Creator Network protects the names of its founders and members: pseudonyms, a closed identity register, disclosure requests and breach response.",
+    articles: [
+      ["Principles", [
+        ["Confidential Information", "The identities of Founders and members are confidential. The Association does not publish them and does not confirm or deny that any particular person is a member."],
+        ["Constitutional Basis", "This Policy rests on the freedom of association and the right to speak anonymously, both protected by the First Amendment to the Constitution of the United States.", ["naacp", "bates", "afp", "mcintyre"]],
+        ["Data Minimization", "The Association does not require members to provide a legal name or a copy of an identity document. Creators are verified through their pages and verified accounts."],
+      ]],
+      ["Pseudonyms", [
+        ["Choice and Change", "Each person chooses a pseudonym for use in the Association and may change it. No two Council Members may use the same pseudonym."],
+        ["Prohibited Pseudonyms", "No person may use the name of another real person or a pseudonym that falsely claims an office or status."],
+      ]],
+      ["Identity Register", [
+        ["Contents", "The Identity Register (the “Register”) covers only persons authorized to manage the Association. Each entry contains the person’s pseudonym, legal name, current address, telephone number, role and term of authority. Other members are not listed.", ["unaManagers"]],
+        ["Storage", "The Register shall be encrypted and stored separately from all other records. It shall not be sent or stored without encryption."],
+        ["Access", "Only the Chair, the Secretary and the Trustee have access to the Register and to the membership roll."],
+        ["Retention", "An entry shall be deleted three years after the person’s authority ends, unless the law requires longer retention."],
+      ]],
+      ["Requests for Disclosure", [
+        ["When Disclosure Is Permitted", "The Association discloses identity information only when required by law or by the decision of a competent authority. It does not provide such information to private persons, platforms or the press."],
+        ["Review and Objection", "The Council shall verify the requester’s authority, the legal basis and the scope of each request, and shall object to any request that is excessive or unlawful.", ["naacp", "afp"]],
+        ["Minimum Disclosure", "In response to a lawful request, the Association shall provide only what is mandatory and shall ask that it be kept confidential."],
+        ["Notice to the Person Concerned", "The Association shall notify the person concerned before responding, unless the law prohibits such notice."],
+        ["Foreign Requests", "Requests from foreign authorities are handled under the laws of the United States and applicable international treaties. All requests shall be sent to legal@gaycreators.org."],
+      ]],
+      ["Duties of Members", [
+        ["Nondisclosure", "No member shall reveal who belongs to the Association or share its messages, screenshots or contacts with outsiders."],
+        ["Consequences", "A breach of this Article is grounds for expulsion under the Bylaws. The person harmed and the Association may seek damages."],
+        ["Protected Reports", "Nothing in this Policy prevents any person from reporting a crime, communicating with a public authority or an attorney, or giving testimony.", ["usRetaliation"]],
+      ]],
+      ["Security Incidents", [
+        ["Response", "On learning of an incident, the Council shall promptly close the affected access and determine what was exposed."],
+        ["Notification", "The Association shall notify affected persons without undue delay and the competent authorities within the time required by law.", ["texasBreach"]],
+      ]],
+    ],
+  },
+  {
+    slug: "finance",
+    title: "Financial Accountability and Conflict of Interest Policy",
+    short: "Finance",
+    seo: "How Gay Creator Network keeps books and records, accepts donations, approves expenditures and prevents conflicts of interest under Texas law.",
+    articles: [
+      ["Principles", [
+        ["Use of Funds", "The Association’s funds and property shall be used only for the purposes stated in the Bylaws."],
+        ["No Distribution of Profits", "The Association shall not distribute profits. The Council may approve reimbursement of documented expenses and reasonable payment for services actually rendered."],
+        ["No Loans", "The Association shall not make loans to Council Members, their family members or their business partners."],
+      ]],
+      ["Books and Records", [
+        ["Required Records", "The Association shall keep correct and complete books and records of account. A simple electronic table is sufficient, showing the date, amount, source or recipient and purpose of each transaction. The fiscal year is the calendar year.", ["unaRecords"]],
+        ["Retention", "Books and records shall be kept for at least three years after the end of each fiscal year.", ["unaRecords"]],
+        ["Inspection by Members", "A member may inspect and copy the books and records on request to members@gaycreators.org. Access shall be given within a reasonable time and under conditions that protect the identities of others.", ["unaRecords"]],
+        ["Protection of Names", "Individuals are identified in the books by pseudonym or code. The key is kept separately and disclosed only under the Confidentiality and Pseudonym Policy."],
+        ["Inspection by the Attorney General", "The Attorney General of Texas may inspect the books and records as provided by law.", ["unaRecords"]],
+        ["No Other Reports", "The Association prepares no other financial reports unless the law requires them."],
+      ]],
+      ["Donations", [
+        ["Voluntary Support", "Donations are voluntary and give the donor no privilege and no influence over the Association’s decisions."],
+        ["Refusal and Return", "The Association shall not accept funds that the law prohibits it from accepting or whose source is reasonably in doubt. Such funds shall be returned where lawful."],
+        ["Tax Statements", "The Association shall not state that a donation is tax-deductible unless the donor is legally entitled to the deduction."],
+      ]],
+      ["Expenditures", [
+        ["Approval", "The Council approves expenditures by email or messenger. The Trustee may make routine payments within limits set by the Council."],
+        ["Contracts", "Contracts are made in the name of the Association and may be concluded electronically."],
+      ]],
+      ["Conflicts of Interest", [
+        ["Definition", "A conflict of interest exists when a decision may personally benefit a Council Member or that person’s family member, partner or business."],
+        ["Disclosure", "A Council Member shall disclose any conflict to the other Council Members by message before the matter is decided."],
+        ["Voting", "An interested Council Member shall not vote. The other Council Members may approve the transaction only if it is fair and beneficial to the Association."],
+        ["Undisclosed Conflicts", "If a conflict was concealed, the Council may rescind the decision, recover the benefit and begin removal of the Council Member."],
+      ]],
+    ],
+  },
+  {
+    slug: "privacy",
+    title: "Privacy Policy",
+    short: "Privacy Policy",
+    seo: "What personal data Gay Creator Network receives from applications, reports and messages, why, who receives it, how long it is kept and how to delete it.",
+    articles: [
+      ["Scope and Controller", [
+        ["Controller", "The controller of personal data is Gay Creator Network, an unincorporated nonprofit association, Texas, United States of America. Questions and requests: members@gaycreators.org."],
+        ["Scope", "This Policy applies to the website gaycreators.org (the “Site”), to applications and reports, and to correspondence with the Association."],
+      ]],
+      ["Information We Receive", [
+        ["Forms on the Site", "The Site has no user accounts and no database. The text of an application or report stays in your browser until you send it by Telegram or email."],
+        ["Applications", "An application contains confirmation of age, occupation, platforms used, links to pages, a pseudonym if you choose to give one, and the nickname of the member who invited you."],
+        ["Sensitive Information", "An application may reveal your sex life or sexual orientation. We process this information with the explicit consent you give in the application or, where you ask us to protect your rights, as needed for legal claims.", ["gdprSpecial"]],
+        ["Scam Reports", "A scam report contains the reported accounts and their IDs, a description of the deception, payment details and screenshots."],
+        ["Correspondence and Compliance Reports", "When you write to us, including to the Compliance Officer, we receive your address or account and the content of your message."],
+        ["Technical Information", "The Site’s host records technical data, including IP addresses, to protect its service. Google Analytics runs only after you consent, as described in the Cookie Policy."],
+      ]],
+      ["Purposes and Legal Bases", [
+        ["Applications and Membership", "We use this information to review your application and manage your membership, on the basis of your request, the membership agreement and your explicit consent."],
+        ["Scam Reports", "We use reports to protect creators and the public from fraud, which is our legitimate interest."],
+        ["Protection of Content and Rights", "We act on the creator’s instructions, in pursuit of our legitimate interests, and to establish, exercise or defend legal claims."],
+        ["Legal Obligations and Analytics", "We keep financial records and answer lawful requests because the law requires it. We use analytics only with your consent."],
+      ]],
+      ["Disclosure of Information", [
+        ["No Sale of Data", "We do not sell personal data or use it for advertising."],
+        ["Service Providers", "We rely on GitHub (website hosting), Zoho (email), Telegram (messages) and, after you consent, Google (analytics). Each applies its own data protection terms."],
+        ["On Your Instructions", "When a creator instructs us to act, we send the necessary information to platforms, hosting providers, search engines and public authorities."],
+        ["Public Warnings", "To warn the public, we may publish the username, ID and links of an account used for fraud."],
+        ["International Transfers", "Data is processed in the United States and other countries. Transfers are made with safeguards provided by law or with your explicit consent."],
+        ["Official Requests", "Requests from public authorities are handled under the Confidentiality and Pseudonym Policy."],
+      ]],
+      ["Retention", [
+        ["Applications and Membership", "We keep declined and unfinished applications for 90 days, and members’ data for the term of membership and one year after it ends."],
+        ["Reports, Correspondence and Analytics", "We keep scam and compliance reports for three years, correspondence for two years after the last message, and analytics data for up to 14 months."],
+        ["Financial Records", "We keep financial records for at least three years after the end of the fiscal year.", ["unaRecords"]],
+        ["Longer Retention", "We keep data longer only if the law requires it or a dispute is pending."],
+      ]],
+      ["Your Rights", [
+        ["Your Choices", "You may obtain a copy of your data, correct it, delete it, restrict or object to its use, transfer it, and withdraw your consent at any time. Withdrawal does not affect what was done before it.", ["gdprRights"]],
+        ["How to Exercise Your Rights", "Write to members@gaycreators.org from the address or account by which we know you. No identity document is needed. We respond free of charge within one month."],
+        ["No Automated Decisions", "We do not make automated decisions about people."],
+        ["Complaints", "You may file a complaint with the data protection authority of your country."],
+      ]],
+      ["Security, Age and Changes", [
+        ["Security", "Access to data is limited to those who need it for their work. Sensitive files are encrypted."],
+        ["Adults Only", "The Site and the Association are intended for persons aged 18 and older. If we learn that we have received a minor’s data, we delete it unless the law requires us to preserve or report it."],
+        ["Changes", "We publish changes to this Policy on this page with a new effective date."],
+      ]],
+    ],
+  },
+  {
+    slug: "cookies",
+    title: "Cookie Policy",
+    short: "Cookie Policy",
+    seo: "What cookies and local storage entries gaycreators.org keeps in your browser, when Google Analytics runs and how to withdraw consent in one click.",
+    articles: [
+      ["Use of Cookies", [
+        ["What We Store", "The Site keeps small entries in your browser: cookies and local storage entries. Without your consent, only the necessary entries are used.", ["eprivacy"]],
+        ["No Advertising Cookies", "The Site does not use advertising cookies."],
+      ]],
+      ["Necessary Entries", [
+        ["Saved Until You Delete Them", "“lang” is the language you chose. “country” is the country you chose in the guides. “analytics” is your answer about analytics."],
+        ["Deleted When You Close the Tab", "“from” is the website that referred you. “reloaded” marks that a page was reloaded after an error."],
+        ["Use", "These entries stay on your device. The referring website is passed to Google Analytics only after you consent."],
+      ]],
+      ["Analytics", [
+        ["Google Analytics Cookies", "If you consent, Google Analytics sets the cookies “_ga” and “_ga_CZS5M3C1BE” for up to two years. They help us count visits."],
+        ["Data Received by Google", "Google receives data about your browser, device, approximate location and the pages you view. The text of applications and reports is never sent to Google Analytics."],
+        ["Disabled Features", "Advertising features and Google Signals are turned off."],
+      ]],
+      ["Your Choice", [
+        ["Changing Your Choice", "You may turn analytics on or off on this page at any time. When you turn it off, the Site deletes the Google Analytics cookies."],
+        ["Browser Settings", "You may delete all entries in your browser settings. The Site will continue to work."],
+      ]],
+    ],
+  },
+  {
+    slug: "terms",
+    title: "Terms of Use",
+    short: "Terms of Use",
+    seo: "Terms of Use of gaycreators.org: age requirement, guides and sample letters, prohibited conduct, copyright notices, liability and Texas law.",
+    articles: [
+      ["Acceptance", [
+        ["Agreement and Age", "By using the website gaycreators.org (the “Site”), you accept these Terms of Use and confirm that you are at least 18 years of age."],
+        ["Free Use", "The guides, sample letters and forms on the Site are free of charge."],
+      ]],
+      ["Guides and Forms", [
+        ["Legal Information", "The guides, sample letters and forms on the Site provide general legal information and are not a substitute for the advice of an attorney.", ["texasPractice"]],
+        ["No Attorney–Client Relationship", "The Association is not a law firm. Use of the Site does not create an attorney–client relationship."],
+        ["Your Statements", "You are responsible for the accuracy of every statement you sign and send."],
+      ]],
+      ["Prohibited Conduct", [
+        ["False Statements", "You may not use the Site’s materials to submit a knowingly false report or to impersonate another person or the Association."],
+        ["Privacy of Members", "You may not attempt to uncover the identity of Founders or members, collect information about them, or interfere with the operation of the Site."],
+      ]],
+      ["Intellectual Property", [
+        ["Permitted Use", "You may use the guides and samples to protect your own rights and may republish them for noncommercial purposes with a link to the Site. The name and logo of GCN may be used only with written permission."],
+        ["No Sexually Explicit Images", "The Site contains no sexually explicit images."],
+        ["Copyright Notices", "If material on the Site infringes your copyright, write to legal@gaycreators.org with the information listed in 17 U.S.C. § 512(c)(3).", ["dmca"]],
+      ]],
+      ["Liability", [
+        ["Limitation of Liability", "To the extent permitted by law, the Association is not liable for the decisions of platforms or public authorities, for third-party websites, or for interruptions of the Site."],
+        ["Rights Preserved", "These Terms do not limit any liability that cannot be limited by law."],
+      ]],
+      ["Governing Law", [
+        ["Governing Law and Venue", "These Terms are governed by the laws of the State of Texas, and disputes shall be heard by the courts of Texas. Mandatory rights under the law of your own country are preserved."],
+        ["Severability and Current Version", "If any provision is held invalid, the remaining provisions continue in effect. The version published on this page applies."],
+      ]],
+    ],
+  },
+];
+
+export const DOCS_PATH = "/documents/";
+export const docPath = (slug: string) => `${DOCS_PATH}${slug}/`;
+export const roman = (n: number) => ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"][n - 1];

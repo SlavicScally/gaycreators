@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import Report from "@/components/Report";
 import Trail from "@/components/Trail";
 import { casePath, SCAM_PATH } from "@/lib/cases";
+import { docPath } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
 import { crumbs, pageMeta } from "@/lib/seo";
 
@@ -32,6 +33,7 @@ export default async function ScamAlert() {
 
       <section className="solid">
         <Report t={s} send={{ sendTitle, sendText, letterLabel, send, ok, manual }} />
+        <p><Link href={`/${lang}${docPath("privacy")}`}>{t.docs.policy}</Link></p>
       </section>
 
       <section className="flood flood--ultra">

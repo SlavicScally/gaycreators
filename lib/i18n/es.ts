@@ -90,6 +90,7 @@ const es: Dict = {
     text: "¿Podemos contar las visitas con Google Analytics? Google recibirá datos de tu navegador y de las páginas que veas. El texto de tu solicitud nunca se envía.",
     no: "No",
     yes: "Sí, de acuerdo",
+    more: "Más información",
   },
   notFound: { title: "Esta página no existe", text: "Puede que haya una errata en la dirección o que la página se haya retirado.", home: "Ir al inicio" },
 
@@ -134,7 +135,7 @@ const es: Dict = {
         ["Grabación y promoción", "Luz, sonido y edición, elección de plataforma, verificación y bloqueos, cómo atraer y conservar suscriptores."],
         ["Dinero", "Precios y descuentos, ingresos más allá de las suscripciones, cobros con menos comisión e impuestos."],
         ["Contactos", "Creadores de distintos países y plataformas, gente con quien grabar y promocionarse."],
-        ["Tu propio agente DMCA", "La Asociación es el agente DMCA autorizado de todos los miembros: en tu nombre exige a webs, alojamientos y buscadores que retiren el contenido robado."],
+        ["Tu propio agente DMCA", "Con tu consentimiento, la Asociación puede ser tu agente DMCA: en tu nombre exige a webs, alojamientos y buscadores que retiren el contenido robado."],
         ["No estás solo", "Juntos reunimos pruebas y redactamos denuncias, y nos apoyamos ante el chantaje, la exposición de la identidad y el agotamiento."],
       ],
     },
@@ -810,7 +811,7 @@ const es: Dict = {
         title: "Estatus",
         items: [
           "Gay Creator Network (en adelante, la «Asociación») es una asociación internacional independiente sin ánimo de lucro (Independent International Unincorporated Nonprofit Association, UNA). Se creó por consentimiento mutuo de sus miembros y actúa conforme al Capítulo 252 del Código de Organizaciones Empresariales de Texas. Para ello bastan el consentimiento de tres miembros y un fin común no lucrativo; no se exige registro.",
-          "La Asociación tiene por objeto la protección de los derechos e intereses legítimos de sus miembros, la incidencia colectiva y la lucha contra la discriminación y las restricciones ilícitas de la actividad profesional y pública.",
+          "La Asociación tiene por objeto proteger los derechos de los creadores de contenido adulto, representar sus intereses y combatir su discriminación. Promueve los derechos humanos, la democracia, la sociedad civil, la libertad de expresión, la creatividad y las artes.",
           "La Asociación es un sujeto de derecho propio, distinto de sus miembros. La mera condición de miembro no genera responsabilidad por las obligaciones de la Asociación.",
           "Los tribunales federales de EE. UU. reconocen a una asociación no constituida como sociedad como parte en un proceso. Interviene en él con su propio nombre.",
           "La Asociación actúa exclusivamente con fines no lucrativos. No se reparten beneficios entre los miembros ni hay cuotas obligatorias.",
@@ -835,7 +836,7 @@ const es: Dict = {
         items: [
           "La pertenencia es voluntaria. Cada persona decide libremente si entra, permanece o se marcha.",
           "La Asociación decide a quién admite y en qué condiciones. El Tribunal Supremo de EE. UU. ha señalado que la libertad de asociación incluye el derecho a rechazar una admisión.",
-          "Los miembros son iguales. La orientación, el género y la nacionalidad no influyen en la admisión.",
+          "Los miembros son iguales entre sí. La orientación, el género y la nacionalidad no influyen en la admisión.",
           "La Asociación gestiona sus propios asuntos. Los tribunales de Texas respetan esta autonomía y no interfieren en la gestión interna de las asociaciones voluntarias.",
           "Los asuntos disciplinarios se tramitan con las debidas garantías procedimentales. Las decisiones adoptadas son recurribles.",
           "La libertad de asociación protege también los datos de los miembros. El Tribunal Supremo de EE. UU. ha protegido dos veces las listas de miembros de asociaciones frente a su revelación forzosa a las autoridades.",
@@ -850,7 +851,7 @@ const es: Dict = {
           "Documentación de vulneraciones de derechos humanos y coordinación de iniciativas para defenderlos. Este derecho está recogido en la Declaración de la ONU sobre los defensores de los derechos humanos.",
           "Defensa de los creadores de contenido adulto lícito. El Tribunal Supremo de EE. UU. ha confirmado que la Primera Enmienda protege tanto la expresión sexual como la prensa gay.",
           "Defensa de los derechos de autor de los miembros. El Tribunal Federal de Apelaciones del Quinto Circuito ha declarado que el derecho de autor también ampara las películas para adultos.",
-          "La Asociación es el agente DMCA autorizado de todos sus miembros y, en virtud de los contratos celebrados con ellos, de los socios externos. En su nombre envía notificaciones de infracción de derechos de autor conforme al 17 U.S.C. § 512(c)(3) y exige la retirada del material o la inhabilitación del acceso a este.",
+          "Con el consentimiento del miembro, la Asociación puede actuar como su agente DMCA autorizado y, en virtud de los contratos celebrados con ellos, como agente de los socios externos. En su nombre envía notificaciones de infracción de derechos de autor conforme al 17 U.S.C. § 512(c)(3) y exige la retirada del material o la inhabilitación del acceso a este.",
           "La Asociación representa a sus miembros y socios externos ante plataformas en línea, proveedores de alojamiento, buscadores y otros proveedores de servicios.",
         ],
       },
@@ -881,7 +882,7 @@ const es: Dict = {
     country: ["País", "Estados Unidos de América"],
     state: ["Estado", "Texas"],
     law: ["Derecho", "Derecho de los Estados Unidos y del estado de Texas"],
-    dmca: ["DMCA", "Agente autorizado de los miembros y socios por contrato"],
+    dmca: ["DMCA", "Agente autorizado de los miembros, con su consentimiento, y de los socios por contrato"],
     authorities: "Autoridades competentes",
     association: "La Primera Enmienda de la Constitución de EE. UU. garantiza la libertad de asociación. En NAACP v. Alabama (1958), el Tribunal Supremo dio la razón a una asociación e impidió que el estado obtuviera la lista de sus miembros.",
     // Порядок как в AUTHORITIES (lib/law)
@@ -904,15 +905,36 @@ const es: Dict = {
       items: [
         ["Preguntas generales", "Preguntas sobre la Asociación y todo lo que no tiene aquí una dirección propia."],
         ["Ingreso y membresía", "Solicitudes de ingreso, preguntas de los miembros sobre la membresía y sus datos, recursos contra decisiones de la Asociación."],
-        ["Cumplimiento de las normas", "Quejas sobre miembros y socios que incumplen las normas de la Asociación o la ley."],
+        ["Oficina de cumplimiento", "Puede escribir cualquier persona. El responsable de cumplimiento examina las denuncias sobre miembros, socios y dirección: infracciones de la ley, los estatutos o las normas. Se puede hacer de forma anónima."],
         ["Colaboraciones", "Propuestas de servicios, plataformas, abogados y otras ONG."],
         ["Prensa", "Solicitudes de periodistas y redacciones: comentarios, entrevistas, postura de la Asociación."],
         ["Autoridades", "Solicitudes oficiales de la policía, los tribunales y otros organismos públicos."],
+        ["Presidencia del Consejo de Gobierno", "Mensajes para la presidencia del Consejo de Gobierno (Chair of the Governing Council)."],
       ],
     },
     coords: "Coordenadas",
     site: "Sitio web",
     rights: "Todos los derechos reservados",
+  },
+
+  // Страницы /documents/. Сами документы на английском, в lib/documents.ts. Порядок about как там
+  docs: {
+    menu: "Documentos",
+    title: "Documentos de la Asociación",
+    lead: "Los estatutos y las políticas de Gay Creator Network. El texto oficial es el inglés.",
+    seo: { title: "Documentos de Gay Creator Network: estatutos y políticas", text: "Estatutos de una asociación sin ánimo de lucro de creadores de contenido adulto en Texas, confidencialidad y seudónimos, finanzas, datos y cookies." },
+    about: [
+      "Fines, membresía, gobierno, disciplina y recursos.",
+      "Por qué no se publican los nombres, quién los guarda y a quién pueden revelarse.",
+      "Contabilidad, donaciones, gastos y conflictos de intereses.",
+      "Qué datos recibimos, para qué, cuánto los guardamos y cómo eliminarlos.",
+      "Qué guarda el sitio en el navegador y cómo desactivar la analítica.",
+      "Normas del sitio, las guías y los modelos de cartas.",
+    ],
+    print: "Imprimir o guardar en PDF",
+    policy: "Cómo tratamos tus datos",
+    agree: "Doy mi consentimiento explícito al tratamiento de los datos de esta solicitud, incluidos los relativos a mi vida sexual y mi orientación, para que la Asociación la examine y gestione mi membresía.",
+    choice: { title: "Tu elección", on: "La analítica está activada.", off: "La analítica está desactivada.", allow: "Activar", deny: "Desactivar" },
   },
 
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы

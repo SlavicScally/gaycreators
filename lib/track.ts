@@ -18,7 +18,10 @@ function gtag(..._args: unknown[]) {
 export function start() {
   if (on || !site.gaId || location.origin !== site.url) return;
   on = true;
-  (window as unknown as Win).dataLayer ??= [];
+  (window as unknown as Record<string, unknown>)[`ga-disable-${site.gaId}`] = false;
+  // Тег уже загружен: человек выключил аналитику и снова включил
+  if ((window as unknown as Win).dataLayer) return;
+  (window as unknown as Win).dataLayer = [];
   gtag("consent", "default", {
     analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
   });
@@ -31,6 +34,15 @@ export function start() {
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${site.gaId}`;
   document.head.append(s);
+}
+
+/** Отзыв согласия: выключает Google Analytics и удаляет его cookie */
+export function stop() {
+  on = false;
+  page = "";
+  (window as unknown as Record<string, unknown>)[`ga-disable-${site.gaId}`] = true;
+  for (const name of document.cookie.split("; ").map((c) => c.split("=")[0]).filter((n) => n.startsWith("_ga")))
+    for (const domain of ["", `; domain=.${location.hostname}`]) document.cookie = `${name}=; path=/; max-age=0${domain}`;
 }
 
 /** Событие без личных данных: ответы, ссылки и текст заявки сюда не передавать */

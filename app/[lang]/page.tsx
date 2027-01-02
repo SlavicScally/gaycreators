@@ -147,7 +147,7 @@ export default async function Home() {
       </section>
 
       <section className="solid solid--quiz">
-        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} />
+        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} />
       </section>
     </>
   );

@@ -1,24 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { choose, consent, onChoice } from "@/lib/consent";
 import type { Dict } from "@/lib/i18n/ru";
 import { site } from "@/lib/site";
 import { start, track, view } from "@/lib/track";
 
-const KEY = "analytics";
-
 // Google Analytics включается только после согласия и никогда не видит текст заявки
-export default function Analytics({ t }: { t: Dict["consent"] }) {
+export default function Analytics({ t, policy }: { t: Dict["consent"]; policy: string }) {
   const [ask, setAsk] = useState(false);
   const path = usePathname();
 
   useEffect(() => {
     if (!site.gaId) return;
-    let saved: string | null = null;
-    try { saved = localStorage.getItem(KEY); } catch { /* хранилище закрыто, спросим ещё раз */ }
-    if (saved === "yes") start();
-    else if (!saved) setAsk(true);
+    const saved = consent();
+    if (saved) start();
+    else if (saved === null) setAsk(true);
+    return onChoice(() => setAsk(false));
   }, []);
   useEffect(() => view(path), [path]);
 
@@ -38,16 +38,11 @@ export default function Analytics({ t }: { t: Dict["consent"] }) {
   }, []);
 
   if (!ask) return null;
-  const answer = (yes: boolean) => {
-    try { localStorage.setItem(KEY, yes ? "yes" : "no"); } catch { /* ответ действует до перезагрузки */ }
-    if (yes) { start(); view(path); }
-    setAsk(false);
-  };
   return (
     <div className="consent" role="region" aria-label={t.label}>
-      <p>{t.text}</p>
-      <button type="button" onClick={() => answer(false)}>{t.no}</button>
-      <button type="button" onClick={() => answer(true)}>{t.yes}</button>
+      <p>{t.text} <Link href={policy}>{t.more}</Link></p>
+      <button type="button" onClick={() => choose(false)}>{t.no}</button>
+      <button type="button" onClick={() => choose(true)}>{t.yes}</button>
     </div>
   );
 }

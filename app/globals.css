@@ -694,3 +694,65 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .menu__toggle { width: 2.75rem; justify-content: center; font-size: 0; gap: 0; }
   .menu__toggle::before { width: 20px; height: 13px; }
 }
+
+/* Документы Объединения: список и белый лист, который можно распечатать */
+.solid > h1 + .lead { margin-top: 1.8rem; }
+.shelf { border-top: 2px solid var(--line); }
+.shelf a { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 0.6rem clamp(1.5rem, 5vw, 6rem); align-items: baseline; padding: 1.6rem 0; border-bottom: 2px solid var(--line); text-decoration: none; transition: color 0.25s; }
+.shelf h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); line-height: 1; letter-spacing: 0; }
+.shelf p { color: var(--mist); }
+.shelf a:hover { color: var(--cyan); }
+.legal__docs { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--hair); }
+.legal__docs a { display: flex; align-items: center; min-height: 2.75rem; }
+.desk { background: var(--black); padding: 2rem var(--pad) 5rem; }
+.desk > * { width: min(100%, 56rem); margin-inline: auto; }
+.desk__tools { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
+.paper__print { min-height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+.paper__print:hover { color: var(--cyan); }
+.paper { background: #fff; color: #111; padding: clamp(2.5rem, 7vw, 6rem) clamp(1.3rem, 8vw, 6.5rem) 2.5rem; outline: 1px solid #111; outline-offset: -0.8rem; font: 400 1.125rem/1.6 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+.paper header { text-align: center; padding-bottom: 2.2rem; border-bottom: 3px double #111; }
+.paper .seal { display: block; width: 8.5rem; margin: 0 auto 1.4rem; }
+.paper .seal__gap { stroke: #fff; }
+.paper__org { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.paper h1 { margin: 2rem 0 1.4rem; font: 700 clamp(1.8rem, 4vw, 2.7rem)/1.15 Georgia, "Times New Roman", serif; letter-spacing: 0; }
+.paper h2 { margin: 2.8rem 0 1.3rem; font: 700 1.3rem/1.35 Georgia, "Times New Roman", serif; letter-spacing: 0; text-align: center; }
+.paper h2 span { display: block; letter-spacing: 0.1em; text-transform: uppercase; }
+.paper__section + .paper__section { margin-top: 1.1rem; }
+.paper__section p { overflow-wrap: break-word; }
+.paper .paper__law { margin-top: 0.3rem; padding-left: 1.6rem; color: #444; font-size: 0.86em; font-style: italic; }
+.paper a:hover { color: #5b1fb8; }
+.paper a:focus-visible { outline-color: #5b1fb8; }
+.paper__signed { break-inside: avoid; }
+.paper__signed ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 2rem; margin-top: 1.5rem; }
+.paper__signed li { display: flex; flex-direction: column; max-width: 18rem; line-height: 1.35; }
+.paper__signed svg { display: block; width: 100%; margin-bottom: -0.9rem; color: #16265f; }
+.paper__signed b { padding-top: 0.5rem; border-top: 1px solid #111; }
+.paper__signed li span { color: #444; font-size: 0.86em; }
+.paper__contents { padding-bottom: 2rem; border-bottom: 1px solid #111; }
+.paper .paper__contents h2 { margin: 2rem 0 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.paper__contents a { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1rem; padding: 0.45rem 0; text-decoration: none; }
+.paper__contents a:hover { text-decoration: underline; }
+.paper footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1.5rem; margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid #111; font-size: 0.86em; }
+.paper__choice { margin-top: 3rem; }
+.paper__choice h2 { font-size: 2.6rem; }
+.paper__choice p { margin: 1rem 0 1.4rem; }
+.desk__more { display: grid; margin-top: 3rem; border-top: 1px solid var(--line); }
+.desk__more a { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.desk__more a:hover { color: var(--cyan); }
+@media (max-width: 760px) {
+  .shelf a { grid-template-columns: minmax(0, 1fr); }
+  .paper { margin-inline: calc(var(--pad) * -1); width: auto; }
+}
+@media print {
+  @page { size: letter; margin: 1in; }
+  /* Тема сайта тёмная, без light браузер красит поля листа чёрным */
+  :root { color-scheme: only light; }
+  :root, body { background: #fff; }
+  body > :not(main), .trail, .desk__tools, .desk__more, .paper__choice, .paper footer { display: none !important; }
+  .desk, .paper { padding: 0; margin: 0; width: auto; }
+  .paper { outline: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .paper { font-size: 11.5pt; line-height: 1.45; }
+  .paper h2 { break-after: avoid; break-inside: avoid; }
+  .paper h2 span { break-after: avoid; }
+  .paper__section { break-inside: avoid; }
+}

@@ -90,6 +90,7 @@ const nl: Dict = {
     text: "Mogen we bezoeken tellen met Google Analytics? Google krijgt gegevens over je browser en de pagina’s die je bekijkt. De tekst van je aanmelding wordt nooit verstuurd.",
     no: "Nee",
     yes: "Ja, dat mag",
+    more: "Meer informatie",
   },
   notFound: { title: "Deze pagina bestaat niet", text: "Misschien staat er een typefout in het adres of is de pagina verwijderd.", home: "Naar de startpagina" },
 
@@ -134,7 +135,7 @@ const nl: Dict = {
         ["Filmen en promotie", "Licht, geluid en montage, platformkeuze, verificatie en blokkades, abonnees werven en houden."],
         ["Geld", "Prijzen en kortingen, inkomsten naast abonnementen, uitbetaling met lagere kosten en belasting."],
         ["Netwerken", "Creators uit verschillende landen en van verschillende platforms, partners voor opnames en wederzijdse promotie."],
-        ["Je eigen DMCA-agent", "De Vereniging is de gemachtigde DMCA-agent van alle leden: namens jou eist ze dat sites, hosts en zoekmachines gestolen content verwijderen."],
+        ["Je eigen DMCA-agent", "Met jouw toestemming kan de Vereniging je DMCA-agent zijn: namens jou eist ze dat sites, hosts en zoekmachines gestolen content verwijderen."],
         ["Je staat er niet alleen voor", "Samen verzamelen we bewijs, schrijven we klachten en steunen we elkaar bij chantage, het onthullen van je identiteit en burn-out."],
       ],
     },
@@ -810,7 +811,7 @@ const nl: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties. Instemming van drie leden en een gemeenschappelijk doel zonder winstoogmerk volstaan; registratie is niet vereist.",
-          "De Vereniging heeft tot doel de rechten en gerechtvaardigde belangen van haar leden te beschermen, collectieve belangen te behartigen en discriminatie en onrechtmatige beperkingen van beroepsmatige en maatschappelijke activiteiten tegen te gaan.",
+          "De Vereniging heeft tot doel de rechten van makers van adult content te beschermen, hun belangen te vertegenwoordigen en discriminatie tegen hen tegen te gaan. Zij bevordert mensenrechten, democratie, het maatschappelijk middenveld, vrijheid van meningsuiting, creativiteit en kunst.",
           "De Vereniging is een zelfstandig rechtssubject, los van haar leden. Lidmaatschap alleen maakt een lid niet aansprakelijk voor verplichtingen van de Vereniging.",
           "Amerikaanse federale rechtbanken erkennen een vereniging die niet als vennootschap is opgericht als procespartij. Zij treedt in het proces onder haar eigen naam op.",
           "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld en er is geen verplichte contributie.",
@@ -835,7 +836,7 @@ const nl: Dict = {
         items: [
           "Het lidmaatschap is vrijwillig. Iedereen beslist zelf over toetreden, blijven of vertrekken.",
           "De Vereniging bepaalt zelf wie zij toelaat en onder welke voorwaarden. Het Amerikaanse Hooggerechtshof heeft gesteld dat de vrijheid van vereniging ook het recht omvat om een lid te weigeren.",
-          "Leden zijn gelijk. Oriëntatie, gender en nationaliteit hebben geen invloed op de toelating.",
+          "De leden zijn onderling gelijk. Oriëntatie, gender en nationaliteit hebben geen invloed op de toelating.",
           "De Vereniging regelt haar eigen zaken. Texaanse rechters respecteren die autonomie en mengen zich niet in het interne bestuur van vrijwillige verenigingen.",
           "Tuchtzaken worden volgens een behoorlijke procedure behandeld. Tegen genomen besluiten staat beroep open.",
           "De vrijheid van vereniging beschermt ook gegevens over leden. Het Amerikaanse Hooggerechtshof heeft ledenlijsten van verenigingen twee keer beschermd tegen gedwongen openbaarmaking aan de overheid.",
@@ -850,7 +851,7 @@ const nl: Dict = {
           "Documentatie van mensenrechtenschendingen en coördinatie van mensenrechteninitiatieven. Dit recht is vastgelegd in de VN-Verklaring over mensenrechtenverdedigers.",
           "Bescherming van makers van legale adult content. Het Amerikaanse Hooggerechtshof heeft bevestigd dat het Eerste Amendement zowel seksuele uitingen als de homopers beschermt.",
           "Bescherming van het auteursrecht van leden. Het federale hof van beroep voor het Vijfde Circuit heeft geoordeeld dat het auteursrecht ook films voor volwassenen beschermt.",
-          "De Vereniging is de gemachtigde DMCA-agent van al haar leden en, op grond van de met hen gesloten overeenkomsten, van externe partners. Namens hen verstuurt zij kennisgevingen van auteursrechtinbreuk op grond van 17 U.S.C. § 512(c)(3) en eist zij dat materiaal wordt verwijderd of de toegang ertoe wordt geblokkeerd.",
+          "Met toestemming van een lid kan de Vereniging optreden als diens gemachtigde DMCA-agent en, op grond van de met hen gesloten overeenkomsten, als agent van externe partners. Namens hen verstuurt zij kennisgevingen van auteursrechtinbreuk op grond van 17 U.S.C. § 512(c)(3) en eist zij dat materiaal wordt verwijderd of de toegang ertoe wordt geblokkeerd.",
           "De Vereniging vertegenwoordigt haar leden en partners bij onlineplatforms, hostingproviders, zoekmachines en andere dienstverleners.",
         ],
       },
@@ -881,7 +882,7 @@ const nl: Dict = {
     country: ["Land", "Verenigde Staten van Amerika"],
     state: ["Staat", "Texas"],
     law: ["Recht", "Recht van de Verenigde Staten en de staat Texas"],
-    dmca: ["DMCA", "Gemachtigd agent van leden en contractpartners"],
+    dmca: ["DMCA", "Gemachtigd agent van leden, met hun toestemming, en contractpartners"],
     authorities: "Bevoegde autoriteiten",
     association: "Het Eerste Amendement van de Amerikaanse grondwet waarborgt de vrijheid van vereniging. In NAACP v. Alabama (1958) gaf het Hooggerechtshof een vereniging gelijk en kreeg de staat haar ledenlijst niet.",
     // Порядок как в AUTHORITIES (lib/law)
@@ -904,15 +905,36 @@ const nl: Dict = {
       items: [
         ["Algemene vragen", "Vragen over de Vereniging en alles waarvoor hier geen apart adres staat."],
         ["Aanmelding en lidmaatschap", "Aanmeldingen, vragen van leden over het lidmaatschap en hun gegevens, bezwaar tegen besluiten van de Vereniging."],
-        ["Naleving van de regels", "Klachten over leden en partners die de regels van de Vereniging of de wet overtreden."],
+        ["Compliance-afdeling", "Iedereen kan hier schrijven. De compliance officer beoordeelt meldingen over leden, partners en de leiding: overtredingen van de wet, de statuten of de regels. Anoniem kan ook."],
         ["Samenwerking", "Voorstellen van diensten, platforms, advocaten en andere ngo’s."],
         ["Pers", "Verzoeken van journalisten en redacties: commentaar, interviews, het standpunt van de Vereniging."],
         ["Overheid en politie", "Officiële verzoeken van politie, rechtbanken en andere overheidsinstanties."],
+        ["Voorzitter van de Bestuursraad", "Berichten voor de voorzitter van de Bestuursraad (Chair of the Governing Council)."],
       ],
     },
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",
+  },
+
+  // Страницы /documents/. Сами документы на английском, в lib/documents.ts. Порядок about как там
+  docs: {
+    menu: "Documenten",
+    title: "Documenten van de Vereniging",
+    lead: "De statuten en het beleid van Gay Creator Network. De officiële tekst is Engels.",
+    seo: { title: "Documenten van Gay Creator Network: statuten en beleid", text: "Statuten van een vereniging zonder winstoogmerk van makers van adult content in Texas, vertrouwelijkheid en pseudoniemen, financiën, gegevens en cookies." },
+    about: [
+      "Doelen, lidmaatschap, bestuur, discipline en beroep.",
+      "Waarom namen niet worden gepubliceerd, wie ze bewaart en aan wie ze bekend mogen worden.",
+      "Boekhouding, donaties, uitgaven en belangenconflicten.",
+      "Welke gegevens we krijgen, waarom, hoelang we ze bewaren en hoe je ze laat wissen.",
+      "Wat de site in de browser bewaart en hoe je statistieken uitzet.",
+      "Regels voor de site, handleidingen en voorbeeldbrieven.",
+    ],
+    print: "Afdrukken of opslaan als pdf",
+    policy: "Hoe we met je gegevens omgaan",
+    agree: "Ik geef uitdrukkelijk toestemming voor de verwerking van de gegevens in deze aanmelding, ook over mijn seksleven en seksuele gerichtheid, zodat de Vereniging die kan beoordelen en mijn lidmaatschap kan beheren.",
+    choice: { title: "Jouw keuze", on: "Statistieken staan aan.", off: "Statistieken staan uit.", allow: "Aanzetten", deny: "Uitzetten" },
   },
 
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы

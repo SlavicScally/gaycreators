@@ -13,7 +13,7 @@ export const site = {
 };
 
 /** Почтовые ящики на gaycreators.org для блока «Официальные контакты» в подвале. Подписи к ним — org.mail в словарях */
-export const MAIL = ["contact", "members", "compliance", "partnerships", "press", "legal"].map((box) => `${box}@gaycreators.org`);
+export const MAIL = ["contact", "members", "compliance", "partnerships", "press", "legal", "chair"].map((box) => `${box}@gaycreators.org`);
 
 /** Сюда приходят заявки на вступление по почте */
 export const APPLY_MAIL = MAIL[1];

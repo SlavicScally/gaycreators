@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SCAM_PATH } from "@/lib/cases";
+import { DOCS_PATH } from "@/lib/documents";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { site } from "@/lib/site";
@@ -26,6 +27,7 @@ export default async function Header() {
           { href: `/${lang}/#about`, label: t.nav.about },
           { href: `/${lang}/#join`, label: t.nav.join },
           { href: `/${lang}/manifest/`, label: t.nav.position },
+          { href: `/${lang}${DOCS_PATH}`, label: t.docs.menu },
         ]}
         links={[
           { href: URLS.protect, label: t.builder.program },

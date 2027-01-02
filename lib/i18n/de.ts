@@ -90,6 +90,7 @@ const de: Dict = {
     text: "Dürfen wir Besuche mit Google Analytics zählen? Google erhält Daten über deinen Browser und die aufgerufenen Seiten. Der Text deines Antrags wird nie übertragen.",
     no: "Nein",
     yes: "Ja, in Ordnung",
+    more: "Mehr erfahren",
   },
   notFound: { title: "Diese Seite gibt es nicht", text: "Vielleicht steckt ein Tippfehler in der Adresse, oder die Seite wurde entfernt.", home: "Zur Startseite" },
 
@@ -134,7 +135,7 @@ const de: Dict = {
         ["Dreh und Werbung", "Licht, Ton und Schnitt, Wahl der Plattform, Verifizierung und Sperren, Abonnenten gewinnen und halten."],
         ["Geld", "Preise und Rabatte, Einnahmen neben Abos, Auszahlung mit niedrigeren Gebühren und Steuern."],
         ["Netzwerk", "Creators aus verschiedenen Ländern und von verschiedenen Plattformen, Partner für Drehs und gegenseitige Werbung."],
-        ["Dein eigener DMCA-Agent", "Die Vereinigung ist bevollmächtigter DMCA-Agent aller Mitglieder: In deinem Namen verlangt sie von Websites, Hostern und Suchmaschinen, gestohlene Inhalte zu löschen."],
+        ["Dein eigener DMCA-Agent", "Mit deiner Zustimmung kann die Vereinigung dein DMCA-Agent sein: In deinem Namen verlangt sie von Websites, Hostern und Suchmaschinen, gestohlene Inhalte zu löschen."],
         ["Du bist nicht allein", "Wir sammeln zusammen Beweise, schreiben Beschwerden und stehen uns bei Erpressung, Outing und Burnout bei."],
       ],
     },
@@ -810,7 +811,7 @@ const de: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen. Dafür genügen das Einvernehmen von drei Mitgliedern und ein gemeinsamer nichtkommerzieller Zweck, eine Registrierung ist nicht nötig.",
-          "Zweck der Vereinigung sind der Schutz der Rechte und berechtigten Interessen ihrer Mitglieder, die kollektive Interessenvertretung sowie das Vorgehen gegen Diskriminierung und rechtswidrige Einschränkungen beruflicher und gesellschaftlicher Tätigkeit.",
+          "Zweck der Vereinigung ist es, die Rechte von Adult-Creators zu schützen, ihre Interessen zu vertreten und ihrer Diskriminierung entgegenzuwirken. Sie fördert Menschenrechte, Demokratie, Zivilgesellschaft, Meinungsfreiheit, Kreativität und Kunst.",
           "Die Vereinigung ist ein eigenständiges Rechtssubjekt, getrennt von ihren Mitgliedern. Die Mitgliedschaft allein begründet keine Haftung für Verbindlichkeiten der Vereinigung.",
           "US-Bundesgerichte erkennen eine nicht eingetragene Vereinigung als Verfahrenspartei an. Sie tritt im Prozess unter ihrem eigenen Namen auf.",
           "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke. Gewinne werden nicht an Mitglieder ausgeschüttet, Pflichtbeiträge gibt es nicht.",
@@ -835,7 +836,7 @@ const de: Dict = {
         items: [
           "Die Mitgliedschaft ist freiwillig. Alle entscheiden frei, ob sie beitreten, bleiben oder austreten.",
           "Die Vereinigung entscheidet selbst, wen sie zu welchen Bedingungen aufnimmt. Der Oberste Gerichtshof der USA hat festgestellt: Die Vereinigungsfreiheit umfasst auch das Recht, eine Aufnahme abzulehnen.",
-          "Alle Mitglieder sind gleichberechtigt. Orientierung, Geschlecht und Staatsangehörigkeit spielen für die Aufnahme keine Rolle.",
+          "Die Mitglieder sind untereinander gleichberechtigt. Orientierung, Geschlecht und Staatsangehörigkeit spielen für die Aufnahme keine Rolle.",
           "Die Vereinigung verwaltet ihre Angelegenheiten selbst. Texanische Gerichte achten diese Autonomie und greifen nicht in die innere Verwaltung freiwilliger Vereinigungen ein.",
           "Disziplinarfragen werden in einem ordnungsgemäßen Verfahren behandelt. Getroffene Entscheidungen sind anfechtbar.",
           "Die Vereinigungsfreiheit schützt auch die Angaben über Mitglieder. Der Oberste Gerichtshof der USA hat Mitgliederlisten von Vereinigungen zweimal vor erzwungener Offenlegung gegenüber Behörden geschützt.",
@@ -850,7 +851,7 @@ const de: Dict = {
           "Dokumentation von Menschenrechtsverletzungen und Koordination von Menschenrechtsinitiativen. Dieses Recht ist in der UN-Erklärung über Menschenrechtsverteidiger verankert.",
           "Schutz der Creators legaler Adult-Inhalte. Der Oberste Gerichtshof der USA hat bestätigt, dass der Erste Verfassungszusatz sexuelle Ausdrucksformen ebenso schützt wie die schwule Presse.",
           "Schutz der Urheberrechte der Mitglieder. Das Bundesberufungsgericht für den Fünften Bezirk hat entschieden, dass das Urheberrecht auch Erwachsenenfilme schützt.",
-          "Die Vereinigung ist bevollmächtigter DMCA-Agent aller ihrer Mitglieder sowie, auf Grundlage der mit ihnen geschlossenen Verträge, externer Partner. In deren Namen versendet sie Meldungen über Urheberrechtsverletzungen gemäß 17 U.S.C. § 512(c)(3) und verlangt, Inhalte zu entfernen oder den Zugang zu ihnen zu sperren.",
+          "Die Vereinigung kann mit Zustimmung eines Mitglieds als dessen bevollmächtigter DMCA-Agent handeln sowie, auf Grundlage der mit ihnen geschlossenen Verträge, als Agent externer Partner. In deren Namen versendet sie Meldungen über Urheberrechtsverletzungen gemäß 17 U.S.C. § 512(c)(3) und verlangt, Inhalte zu entfernen oder den Zugang zu ihnen zu sperren.",
           "Die Vereinigung vertritt ihre Mitglieder und Partner gegenüber Online-Plattformen, Hosting-Anbietern, Suchmaschinen und anderen Diensteanbietern.",
         ],
       },
@@ -881,7 +882,7 @@ const de: Dict = {
     country: ["Land", "Vereinigte Staaten von Amerika"],
     state: ["Bundesstaat", "Texas"],
     law: ["Recht", "Recht der Vereinigten Staaten und des Bundesstaates Texas"],
-    dmca: ["DMCA", "Bevollmächtigter Agent der Mitglieder und Vertragspartner"],
+    dmca: ["DMCA", "Bevollmächtigter Agent der Mitglieder, mit deren Zustimmung, und der Vertragspartner"],
     authorities: "Zuständige Behörden",
     association: "Der Erste Zusatzartikel zur Verfassung der USA garantiert die Vereinigungsfreiheit. In NAACP v. Alabama (1958) gab der Oberste Gerichtshof einer Vereinigung recht und verwehrte dem Bundesstaat ihre Mitgliederliste.",
     // Порядок как в AUTHORITIES (lib/law)
@@ -904,15 +905,36 @@ const de: Dict = {
       items: [
         ["Allgemeine Fragen", "Fragen zur Vereinigung und alles, wofür es hier keine eigene Adresse gibt."],
         ["Aufnahme und Mitgliedschaft", "Aufnahmeanträge, Fragen von Mitgliedern zur Mitgliedschaft und zu ihren Daten, Einsprüche gegen Entscheidungen der Vereinigung."],
-        ["Einhaltung der Regeln", "Beschwerden über Mitglieder und Partner, die gegen die Regeln der Vereinigung oder das Gesetz verstoßen."],
+        ["Compliance-Stelle", "Hier kann jeder schreiben. Der Compliance-Beauftragte prüft Meldungen über Mitglieder, Partner und die Leitung: Verstöße gegen Gesetz, Satzung oder Regeln. Auch anonym."],
         ["Für Partner", "Kooperationsangebote von Diensten, Plattformen, Anwälten und anderen NGOs."],
         ["Presse", "Anfragen von Journalisten und Redaktionen: Kommentare, Interviews, Position der Vereinigung."],
         ["Behörden", "Offizielle Anfragen von Polizei, Gerichten und anderen staatlichen Stellen."],
+        ["Vorsitz des Leitungsrats", "Nachrichten an den Vorsitz des Leitungsrats (Chair of the Governing Council)."],
       ],
     },
     coords: "Koordinaten",
     site: "Website",
     rights: "Alle Rechte vorbehalten",
+  },
+
+  // Страницы /documents/. Сами документы на английском, в lib/documents.ts. Порядок about как там
+  docs: {
+    menu: "Dokumente",
+    title: "Dokumente der Vereinigung",
+    lead: "Satzung und Richtlinien von Gay Creator Network. Der offizielle Text ist englisch.",
+    seo: { title: "Dokumente von Gay Creator Network: Satzung, Richtlinien", text: "Satzung einer nichtkommerziellen Vereinigung von Adult-Creators in Texas, Vertraulichkeit und Pseudonyme, Finanzen, Datenschutz und Cookies." },
+    about: [
+      "Zwecke, Mitgliedschaft, Leitung, Disziplin und Beschwerde.",
+      "Warum Namen nicht veröffentlicht werden, wer sie verwahrt und wem sie offengelegt werden dürfen.",
+      "Buchführung, Spenden, Ausgaben und Interessenkonflikte.",
+      "Welche Daten wir erhalten, wozu, wie lange wir sie speichern und wie du sie löschen lässt.",
+      "Was die Website im Browser speichert und wie man die Analyse ausschaltet.",
+      "Regeln für Website, Anleitungen und Musterbriefe.",
+    ],
+    print: "Drucken oder als PDF speichern",
+    policy: "Wie wir deine Daten verarbeiten",
+    agree: "Ich willige ausdrücklich ein, dass die Vereinigung die Daten aus diesem Antrag, auch Angaben zu meinem Sexualleben und meiner sexuellen Orientierung, verarbeitet, um ihn zu prüfen und meine Mitgliedschaft zu führen.",
+    choice: { title: "Deine Wahl", on: "Die Analyse ist eingeschaltet.", off: "Die Analyse ist ausgeschaltet.", allow: "Einschalten", deny: "Ausschalten" },
   },
 
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы

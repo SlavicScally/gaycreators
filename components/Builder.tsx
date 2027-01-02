@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 import type { Locale } from "@/lib/i18n/locales";
+import { docPath } from "@/lib/documents";
 import { APPLY_MAIL, site } from "@/lib/site";
 import { track } from "@/lib/track";
 import { leave } from "./Exit";
@@ -35,7 +36,7 @@ const mailto = (subject: string, text: string) => {
 
 const tap = () => navigator.vibrate?.(12);
 
-export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t: Text; program: string; exitUrl: string }) {
+export default function Builder({ lang, t, program, exitUrl, docs }: { lang: Locale; t: Text; program: string; exitUrl: string; docs: Dict["docs"] }) {
   const allProofs = ["OnlyFans", "Fansly", "JustFor.Fans", ...t.proofs];
   const [picked, setPicked] = useState<Partial<Record<StepId, string>>>({});
   const [proofs, setProofs] = useState<string[]>([]);
@@ -84,6 +85,7 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
     !invited && proofs.length > 0 && [say.accounts, ...proofs.map((p) => `• ${p}: ${links[p]?.trim() || "…"}`)].join("\n"),
     invited && page.trim() && put(say.myPage, page.trim()),
     at === "letter" && t.oath,
+    at === "letter" && docs.agree,
   ].filter(Boolean).join("\n\n");
 
   const go = (to: StepId, backwards = false) => {
@@ -242,8 +244,9 @@ export default function Builder({ lang, t, program, exitUrl }: { lang: Locale; t
                 <p><b>{t.real}</b></p>
                 <label className="check check--oath">
                   <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
-                  <span>{t.oath}</span>
+                  <span>{t.oath} {docs.agree}</span>
                 </label>
+                <p><Link href={`/${lang}${docPath("privacy")}`}>{docs.policy}</Link></p>
                 <div className="actions">
                   {pledge ? <>
                     <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(draft); }}>{t.send}</a>

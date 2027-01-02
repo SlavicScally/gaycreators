@@ -37,7 +37,7 @@ const echr: Source = {
   by: { ru: echrDoc("RUS"), de: echrDoc("DEU"), es: echrDoc("SPA"), fr: echrDoc("FRA"), it: echrDoc("ITA"), nl: echrDoc("NLD"), pt: echrDoc("POR") },
 };
 
-const BOC = "https://statutes.capitol.texas.gov/docs/BO/pdf/BO.252.pdf";
+const BOC = "https://tcss.legis.texas.gov/resources/BO/pdf/BO.252.pdf";
 // Источники, на которые ссылается сайт: нормы права, правила площадок и исследования.
 const SOURCES = {
   udhr,
@@ -102,6 +102,18 @@ const SOURCES = {
   treatyGermany: { name: "U.S.–Germany Treaty, 1954, Art. XXV(5)", url: "https://treaties.un.org/doc/publication/unts/volume%20273/volume-273-i-3943-english.pdf#page=18" },
   treatyNetherlands: { name: "U.S.–Netherlands Treaty, 1956, Art. XXIII(3)", url: "https://treaties.un.org/doc/Publication/UNTS/Volume%20285/v285.pdf#page=273" },
   unaProperty: { name: "Texas Business Organizations Code, § 252.004", url: BOC },
+  unaInactive: { name: "Texas Business Organizations Code, § 252.009", url: BOC },
+  unaRecords: { name: "Texas Business Organizations Code, § 252.010", url: BOC },
+  unaManagers: { name: "Texas Business Organizations Code, § 252.013", url: BOC },
+  esign: { name: "Texas Business & Commerce Code, §§ 322.002, 322.007", url: "https://tcss.legis.texas.gov/resources/BC/pdf/BC.322.pdf" },
+  texasBreach: { name: "Texas Business & Commerce Code, § 521.053", url: "https://tcss.legis.texas.gov/resources/BC/pdf/BC.521.pdf" },
+  texasPractice: { name: "Texas Government Code, § 81.101(c)", url: "https://tcss.legis.texas.gov/resources/GV/pdf/GV.81.pdf" },
+  afp: { name: "Americans for Prosperity Foundation v. Bonta, 594 U.S. 595", url: "https://www.law.cornell.edu/supremecourt/text/19-251" },
+  dale: { name: "Boy Scouts of America v. Dale, 530 U.S. 640", url: "https://www.law.cornell.edu/supremecourt/text/530/640" },
+  mcintyre: { name: "McIntyre v. Ohio Elections Commission, 514 U.S. 334", url: "https://www.law.cornell.edu/supremecourt/text/514/334" },
+  gdprSpecial: { ...eurLex("reg/2016/679"), name: "Regulation (EU) 2016/679 (GDPR), Art. 9" },
+  gdprRights: { ...eurLex("reg/2016/679"), name: "Regulation (EU) 2016/679 (GDPR), Art. 15–22" },
+  eprivacy: { ...eurLex("dir/2002/58"), name: "Directive 2002/58/EC, Art. 5(3)" },
   unaEntity: { name: "Texas Business Organizations Code, § 252.006", url: BOC },
   unaSue: { name: "Texas Business Organizations Code, § 252.007(a)", url: BOC },
   unaMembers: { name: "Texas Business Organizations Code, § 252.007(b)", url: BOC },

@@ -90,6 +90,7 @@ const en: Dict = {
     text: "May we count visits with Google Analytics? Google will receive data about your browser and the pages you view. The text of your application is never sent.",
     no: "No",
     yes: "Yes, that’s fine",
+    more: "Learn more",
   },
   notFound: { title: "This page doesn’t exist", text: "There may be a typo in the address, or the page was removed.", home: "Go to home page" },
 
@@ -134,7 +135,7 @@ const en: Dict = {
         ["Filming and promotion", "Light, sound and editing, choosing a platform, verification and bans, finding and keeping subscribers."],
         ["Money", "Prices and discounts, earning beyond subscriptions, payouts with lower fees, and taxes."],
         ["Networking", "Creators from different countries and platforms, partners for shoots and shout-outs."],
-        ["Your own DMCA agent", "The Association is the authorized DMCA agent for all members: on your behalf, it demands that sites, hosts and search engines remove stolen content."],
+        ["Your own DMCA agent", "With your consent, the Association can act as your DMCA agent: on your behalf, it demands that sites, hosts and search engines remove stolen content."],
         ["You are not alone", "We gather evidence and write complaints together, and support each other through blackmail, outing and burnout."],
       ],
     },
@@ -810,7 +811,7 @@ const en: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code. The consent of three members and a common nonprofit purpose are sufficient; no registration is required.",
-          "The purpose of the Association is to protect the rights and legitimate interests of its members, to conduct collective advocacy, and to counter discrimination and unlawful restrictions on professional and public activity.",
+          "The purpose of the Association is to protect the rights of adult content creators, represent their interests and counter discrimination against them. The Association promotes human rights, democracy, civil society, freedom of expression, creativity and the arts.",
           "The Association is a legal entity separate from its members. Membership alone does not make a member liable for the Association’s obligations.",
           "U.S. federal courts recognize an unincorporated association as a party to a case. It takes part in proceedings under its own name.",
           "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members and no dues are mandatory.",
@@ -835,7 +836,7 @@ const en: Dict = {
         items: [
           "Membership is voluntary. Everyone is free to join, stay or leave.",
           "The Association decides whom to admit and on what terms. The U.S. Supreme Court has stated that freedom of association includes the right to decline a member.",
-          "Members are equal. Orientation, gender and citizenship do not affect admission.",
+          "Members are equal among themselves. Orientation, gender and citizenship do not affect admission.",
           "The Association governs its own affairs. Texas courts respect this autonomy and do not interfere with the internal management of voluntary associations.",
           "Disciplinary matters are subject to due process. Decisions may be appealed.",
           "Freedom of association also protects information about members. The U.S. Supreme Court has twice protected associations’ membership lists from compelled disclosure to the authorities.",
@@ -850,7 +851,7 @@ const en: Dict = {
           "Documentation of human rights violations and coordination of human rights initiatives. This right is set out in the UN Declaration on Human Rights Defenders.",
           "Protection of creators of lawful adult content. The U.S. Supreme Court has confirmed that the First Amendment protects both sexual expression and the gay press.",
           "Protection of members’ copyright. The federal court of appeals for the Fifth Circuit has held that copyright covers adult films too.",
-          "The Association is the authorized DMCA agent for all of its members and, under the agreements concluded with them, for external partners. On their behalf, it sends notices of claimed infringement under 17 U.S.C. § 512(c)(3) and demands that material be removed or access to it disabled.",
+          "With a member’s consent, the Association may act as that member’s authorized DMCA agent and, under the agreements concluded with them, as the agent of external partners. On their behalf, it sends notices of claimed infringement under 17 U.S.C. § 512(c)(3) and demands that material be removed or access to it disabled.",
           "The Association represents its members and partners before online platforms, hosting providers, search engines and other service providers.",
         ],
       },
@@ -881,7 +882,7 @@ const en: Dict = {
     country: ["Country", "United States of America"],
     state: ["State", "Texas"],
     law: ["Law", "Laws of the United States and the State of Texas"],
-    dmca: ["DMCA", "Authorized agent for members and contractual partners"],
+    dmca: ["DMCA", "Authorized agent for members, with their consent, and contractual partners"],
     authorities: "Competent authorities",
     association: "The First Amendment to the U.S. Constitution guarantees freedom of association. In NAACP v. Alabama (1958), the U.S. Supreme Court sided with an association and did not let the state obtain its membership list.",
     // Порядок как в AUTHORITIES (lib/law)
@@ -904,15 +905,36 @@ const en: Dict = {
       items: [
         ["General questions", "Questions about the Association and anything that has no separate address here."],
         ["Joining and membership", "Applications to join, members’ questions about membership and their data, appeals against the Association’s decisions."],
-        ["Compliance", "Complaints about members and partners who break the Association’s rules or the law."],
+        ["Compliance Office", "Anyone can write here. The Compliance Officer reviews reports about members, partners and leadership: breaches of the law, the bylaws or the rules. Reports may be anonymous."],
         ["Partnerships", "Proposals from services, platforms, lawyers and other non-profits."],
         ["Press", "Requests from journalists and newsrooms: comments, interviews, the Association’s position."],
         ["Government and police", "Official requests from police, courts and other public authorities."],
+        ["Chair of the Governing Council", "Messages for the Chair in person."],
       ],
     },
     coords: "Coordinates",
     site: "Website",
     rights: "All rights reserved",
+  },
+
+  // Страницы /documents/. Сами документы на английском, в lib/documents.ts. Порядок about как там
+  docs: {
+    menu: "Documents",
+    title: "Governing documents",
+    lead: "The bylaws and policies that Gay Creator Network works by.",
+    seo: { title: "Gay Creator Network documents: bylaws and policies", text: "Bylaws of a Texas nonprofit association of adult content creators, confidentiality and pseudonym rules, finances, personal data and cookies." },
+    about: [
+      "Purposes, membership, governance, discipline and appeals.",
+      "Why names are not published, who keeps them and when they may be disclosed.",
+      "Accounting, donations, spending and conflicts of interest.",
+      "What data we receive, why, how long we keep it and how to have it deleted.",
+      "What the website stores in the browser and how to turn analytics off.",
+      "Rules for the website, guides and sample letters.",
+    ],
+    print: "Print or save as PDF",
+    policy: "How we handle your data",
+    agree: "I explicitly consent to the processing of the data in this application, including information about my sex life and sexual orientation, so that the Association can review it and manage my membership.",
+    choice: { title: "Your choice", on: "Analytics is on.", off: "Analytics is off.", allow: "Turn on", deny: "Turn off" },
   },
 
   // Страница /scam-alert/. Подписи полей и ответы попадают в текст жалобы

@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Motion from "@/components/Motion";
 import Ribbon from "@/components/Ribbon";
+import { docPath } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
 import { locales } from "@/lib/i18n/locales";
 import { site } from "@/lib/site";
@@ -42,7 +43,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Anchors />
         <Motion />
         <Discreet />
-        <Analytics t={t.consent} />
+        <Analytics t={t.consent} policy={`/${lang}${docPath("cookies")}`} />
       </body>
     </html>
   );

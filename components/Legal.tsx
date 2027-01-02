@@ -1,33 +1,12 @@
+import Link from "next/link";
 import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
+import Seal from "@/components/Seal";
+import { docPath, DOCUMENTS } from "@/lib/documents";
 import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
-
-// Печать: знак сети одним цветом и надпись по кругу. Чёрная обводка разделяет ленты там, где они перекрещиваются
-const LEFT = "M322 250 273 201A85 85 0 1 0 153 321L313 481";
-const RIGHT = "M219 350 368 201A85 85 0 1 1 488 321L280 529";
-const Seal = () => (
-  <svg className="seal" viewBox="-101 -101 202 202" aria-hidden="true">
-    <defs>
-      <path id="seal-top" d="M-76 0A76 76 0 0 1 76 0" />
-      <path id="seal-bottom" d="M-88 0A88 88 0 0 0 88 0" />
-      <clipPath id="seal-a"><path d="M0 0h640v449H0z" /></clipPath>
-      <clipPath id="seal-b"><path d="M0 0h640v319H0zM330 319h310v177H200V450z" /></clipPath>
-    </defs>
-    <circle r="99.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
-    <g transform="translate(0 2) scale(.2) translate(-320 -319)" fill="none" stroke="currentColor" strokeWidth="62">
-      <path clipPath="url(#seal-a)" d={LEFT} />
-      <g clipPath="url(#seal-b)">
-        <path className="seal__gap" strokeWidth="90" d="M240 329 368 201M420 389 280 529" />
-        <path d={RIGHT} />
-      </g>
-    </g>
-    <text textAnchor="middle"><textPath href="#seal-top" startOffset="50%">GAY CREATOR NETWORK</textPath></text>
-    <text textAnchor="middle"><textPath href="#seal-bottom" startOffset="50%">TEXAS ★ USA</textPath></text>
-  </svg>
-);
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
@@ -49,7 +28,7 @@ const ACTS: LawKey[] = ["udhrAssociation", "iccprAssociation", "echr", "defender
 
 /** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
-  const { lang, t: { org, guide } } = await getText();
+  const { lang, t: { org, guide, docs } } = await getText();
   const { un } = org;
   return (
     <div className="legal">
@@ -154,6 +133,9 @@ export default async function Legal() {
           })}
         </div>
       </div>
+      <nav className="legal__docs" aria-label={docs.title}>
+        {DOCUMENTS.map(({ slug, title }) => <Link key={slug} href={`/${lang}${docPath(slug)}`} lang="en">{title}</Link>)}
+      </nav>
       <div className="legal__rights">
         <p>© {site.name}. {org.rights}.</p>
         <p className="legal__place"><Usa /><Texas />{org.state[1]}, {org.country[1]}</p>
