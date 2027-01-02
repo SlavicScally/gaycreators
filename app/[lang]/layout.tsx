@@ -7,13 +7,16 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Motion from "@/components/Motion";
 import Ribbon from "@/components/Ribbon";
-import { docPath } from "@/lib/documents";
+import { docPath, DOCS_PATH, DOCUMENTS } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
 import { locales } from "@/lib/i18n/locales";
 import { site } from "@/lib/site";
 import { Csp, fonts, verification } from "../shell";
 
 export { viewport } from "../shell";
+
+// Документы в окне согласия
+const POLICIES = ["cookies", "privacy", "terms"];
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
@@ -28,6 +31,10 @@ export const metadata: Metadata = {
 
 export default async function Layout({ children }: { children: React.ReactNode }) {
   const { lang, t } = await getText();
+  const policies = POLICIES.map((slug): [string, string] => {
+    const i = DOCUMENTS.findIndex((d) => d.slug === slug);
+    return [t.docs.names[i] ?? DOCUMENTS[i].title, `/${lang}${docPath(slug)}`];
+  });
   return (
     <html lang={lang === "pt" ? "pt-BR" : lang} className={fonts} data-scroll-behavior="smooth">
       <head>
@@ -43,7 +50,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
         <Anchors />
         <Motion />
         <Discreet />
-        <Analytics t={t.consent} policy={`/${lang}${docPath("cookies")}`} />
+        <Analytics t={t.consent} policies={policies} docs={`/${lang}${DOCS_PATH}`} />
       </body>
     </html>
   );

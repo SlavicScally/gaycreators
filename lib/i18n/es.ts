@@ -95,11 +95,12 @@ const es: Dict = {
     heart: { title: "Completa el corazón", text: "Abre las secciones: cada una añade una pieza", done: "Corazón completo", doneText: "Ya conoces lo esencial. ¡Únete!" },
   },
   consent: {
-    label: "Consentimiento de analítica",
-    text: "¿Podemos contar las visitas con Google Analytics? Google recibirá datos de tu navegador y de las páginas que veas. El texto de tu solicitud nunca se envía.",
-    no: "No",
-    yes: "Sí, de acuerdo",
-    more: "Más información",
+    title: "¿Podemos contar las visitas?",
+    text: "Las estadísticas muestran qué guías necesita la gente. Solo vemos cifras generales, sin nombres. Si aceptas, Google Analytics instalará sus cookies. Google recibirá datos de tu navegador, tu ubicación aproximada y las páginas que veas. El texto de tu solicitud nunca se envía.",
+    necessary: "Sin tu consentimiento, el sitio solo guarda en tu navegador lo necesario, como el idioma, el país y tu respuesta. El sitio funciona en ambos casos y puedes cambiar tu respuesta en la política de cookies.",
+    terms: "Sea cual sea tu respuesta, al usar este sitio confirmas que tienes al menos 18 años y aceptas las condiciones de uso, incluida la limitación de nuestra responsabilidad.",
+    no: "Rechazar",
+    yes: "Aceptar",
   },
   notFound: { title: "Esta página no existe", text: "Puede que haya una errata en la dirección o que la página se haya retirado.", home: "Ir al inicio" },
 

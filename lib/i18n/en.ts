@@ -95,11 +95,12 @@ const en: Dict = {
     heart: { title: "Build the heart", text: "Open the sections: each one adds a piece", done: "The heart is complete", doneText: "You know the essentials. Join us!" },
   },
   consent: {
-    label: "Analytics consent",
-    text: "May we count visits with Google Analytics? Google will receive data about your browser and the pages you view. The text of your application is never sent.",
-    no: "No",
-    yes: "Yes, that’s fine",
-    more: "Learn more",
+    title: "May we count visits?",
+    text: "Statistics show which guides people need. We see only general figures, without names. If you accept, Google Analytics will set its cookies. Google will receive data about your browser, approximate location and the pages you view. The text of your application is never sent.",
+    necessary: "Without your consent, the site keeps only what is necessary in your browser, such as your language, country and answer. The site works either way, and you can change your answer in the Cookie Policy.",
+    terms: "Whatever you answer, by using this site you confirm that you are at least 18 years old and accept the Terms of Use, including the limitation of our liability.",
+    no: "Decline",
+    yes: "Accept",
   },
   notFound: { title: "This page doesn’t exist", text: "There may be a typo in the address, or the page was removed.", home: "Go to home page" },
 

@@ -95,11 +95,12 @@ const fr: Dict = {
     heart: { title: "Assemble le cœur", text: "Ouvre les sections : chacune ajoute une pièce", done: "Le cœur est complet", doneText: "Tu connais l’essentiel. Rejoins-nous !" },
   },
   consent: {
-    label: "Consentement à la mesure d’audience",
-    text: "Pouvons-nous compter les visites avec Google Analytics ? Google recevra des données sur ton navigateur et les pages consultées. Le texte de ta candidature n’est jamais transmis.",
-    no: "Non",
-    yes: "Oui, d’accord",
-    more: "En savoir plus",
+    title: "Pouvons-nous compter les visites ?",
+    text: "Les statistiques montrent quels guides sont utiles. Nous ne voyons que des chiffres généraux, sans noms. Si tu acceptes, Google Analytics déposera ses cookies. Google recevra des données sur ton navigateur, ta position approximative et les pages consultées. Le texte de ta candidature n’est jamais transmis.",
+    necessary: "Sans ton consentement, le site ne conserve dans ton navigateur que le nécessaire, comme la langue, le pays et ta réponse. Le site fonctionne dans les deux cas, et tu peux changer ta réponse dans la politique relative aux cookies.",
+    terms: "Quelle que soit ta réponse, en utilisant ce site, tu confirmes avoir au moins 18 ans et tu acceptes les conditions d’utilisation, y compris la limitation de notre responsabilité.",
+    no: "Refuser",
+    yes: "Accepter",
   },
   notFound: { title: "Cette page n’existe pas", text: "L’adresse contient peut-être une erreur, ou la page a été retirée.", home: "Retour à l’accueil" },
 

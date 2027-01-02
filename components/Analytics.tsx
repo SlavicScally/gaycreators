@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { choose, consent, onChoice } from "@/lib/consent";
 import type { Dict } from "@/lib/i18n/ru";
 import { site } from "@/lib/site";
 import { start, track, view } from "@/lib/track";
 
 // Google Analytics включается только после согласия и никогда не видит текст заявки
-export default function Analytics({ t, policy }: { t: Dict["consent"]; policy: string }) {
+export default function Analytics({ t, policies, docs }: { t: Dict["consent"]; policies: [name: string, href: string][]; docs: string }) {
   const [ask, setAsk] = useState(false);
   const path = usePathname();
+  const box = useRef<HTMLDialogElement>(null);
+  // Документы человек должен прочитать до ответа, поэтому там окно не закрывает страницу
+  const modal = !path.startsWith(docs);
 
   useEffect(() => {
     if (!site.gaId) return;
@@ -21,6 +24,13 @@ export default function Analytics({ t, policy }: { t: Dict["consent"]; policy: s
     return onChoice(() => setAsk(false));
   }, []);
   useEffect(() => view(path), [path]);
+
+  useEffect(() => {
+    if (!ask || !box.current) return;
+    box.current.close();
+    if (modal) box.current.showModal(); else box.current.show();
+    box.current.querySelector("h2")?.focus({ preventScroll: true });
+  }, [ask, modal]);
 
   // Переходы в Telegram: отправка заявки и жалоба на скамера считаются отдельно от остальных ссылок
   useEffect(() => {
@@ -39,10 +49,26 @@ export default function Analytics({ t, policy }: { t: Dict["consent"]; policy: s
 
   if (!ask) return null;
   return (
-    <div className="consent" role="region" aria-label={t.label}>
-      <p>{t.text} <Link href={policy}>{t.more}</Link></p>
-      <button type="button" onClick={() => choose(false)}>{t.no}</button>
-      <button type="button" onClick={() => choose(true)}>{t.yes}</button>
-    </div>
+    <dialog
+      ref={box}
+      className="consent"
+      aria-labelledby="consent"
+      // Esc не закрывает окно без ответа. Двойной Esc по-прежнему уводит с сайта, см. components/Exit
+      onKeyDown={(e) => { if (e.key === "Escape") e.preventDefault(); }}
+      onCancel={(e) => e.preventDefault()}
+      // Кнопка «Назад» на телефоне закрывает окно в обход onCancel
+      onClose={(e) => { if (modal && !e.currentTarget.open) e.currentTarget.showModal(); }}
+    >
+      <h2 id="consent" tabIndex={-1}>{t.title}</h2>
+      <p>{t.text}</p>
+      <p>{t.necessary}</p>
+      {/* Кнопки одинаковые: отказаться должно быть так же легко, как согласиться */}
+      <div className="consent__answer">
+        <button type="button" onClick={() => choose(false)}>{t.no}</button>
+        <button type="button" onClick={() => choose(true)}>{t.yes}</button>
+      </div>
+      <p className="consent__terms">{t.terms}</p>
+      <ul>{policies.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}</ul>
+    </dialog>
   );
 }

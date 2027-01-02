@@ -95,11 +95,12 @@ const de: Dict = {
     heart: { title: "Setz das Herz zusammen", text: "Öffne die Bereiche: Jeder bringt ein Teil", done: "Das Herz ist komplett", doneText: "Du kennst das Wichtigste. Mach mit!" },
   },
   consent: {
-    label: "Einwilligung zur Analyse",
-    text: "Dürfen wir Besuche mit Google Analytics zählen? Google erhält Daten über deinen Browser und die aufgerufenen Seiten. Der Text deines Antrags wird nie übertragen.",
-    no: "Nein",
-    yes: "Ja, in Ordnung",
-    more: "Mehr erfahren",
+    title: "Dürfen wir Besuche zählen?",
+    text: "Die Statistik zeigt, welche Anleitungen gebraucht werden. Wir sehen nur allgemeine Zahlen, keine Namen. Wenn du zustimmst, setzt Google Analytics eigene Cookies. Google erhält Daten über deinen Browser, deinen ungefähren Standort und die aufgerufenen Seiten. Der Text deines Antrags wird nie übertragen.",
+    necessary: "Ohne deine Einwilligung speichert die Website im Browser nur das Notwendige, etwa Sprache, Land und deine Antwort. Die Website funktioniert in beiden Fällen, und du kannst deine Antwort in der Cookie-Richtlinie ändern.",
+    terms: "Unabhängig von deiner Antwort bestätigst du mit der Nutzung dieser Website, dass du mindestens 18 Jahre alt bist, und akzeptierst die Nutzungsbedingungen einschließlich unserer Haftungsbeschränkung.",
+    no: "Ablehnen",
+    yes: "Akzeptieren",
   },
   notFound: { title: "Diese Seite gibt es nicht", text: "Vielleicht steckt ein Tippfehler in der Adresse, oder die Seite wurde entfernt.", home: "Zur Startseite" },
 

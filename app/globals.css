@@ -586,9 +586,30 @@ a.btn--mail { --b: var(--cyan); }
 .needs { list-style: disc; padding-left: 1.1em; margin-top: 0.5rem; }
 .needs li + li { margin-top: 0.4rem; }
 
-.consent { position: fixed; z-index: 11; bottom: 1.2rem; right: var(--pad); width: min(27rem, 100% - 2 * var(--pad)); font-size: 0.9em; background: var(--white); color: var(--black); padding: 1rem 1.2rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
-.consent p { flex-basis: 100%; }
-.consent button { background: none; border: 0; padding: 0.5rem 0; cursor: pointer; font-weight: 700; text-decoration: underline; }
+/* Согласие на аналитику: окно поверх страницы, на страницах документов — плашка внизу */
+.consent { position: fixed; z-index: 11; inset: auto var(--pad) 1.2rem auto; margin: 0; width: min(32rem, 100% - 2 * var(--pad)); max-width: none; max-height: calc(100dvh - 2.4rem); overflow-y: auto; overscroll-behavior: contain; border: 0; padding: 1.4rem 1.5rem; font-size: 1rem; line-height: 1.4; background: var(--white); color: var(--black); }
+.consent:modal { inset: 0; margin: auto; }
+.consent::backdrop { background: #0a0420d9; }
+html:has(.consent:modal) { overflow: hidden; scrollbar-gutter: stable; }
+.consent h2 { font-size: 2.2rem; line-height: 1; letter-spacing: 0; }
+.consent p { margin-top: 0.7rem; }
+.consent__answer { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1.1rem; }
+.consent button { min-height: 3.2rem; padding: 0.5rem; border: 0; cursor: pointer; background: #2c1a5e; color: var(--white); font: 800 1.5rem / 1 var(--display), sans-serif; touch-action: manipulation; }
+.consent :focus-visible { outline-color: var(--violet); outline-offset: 2px; }
+.consent .consent__terms { margin-top: 1.1rem; font-weight: 700; }
+.consent ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
+.consent li a { display: inline-block; padding: 0.4rem 0; font-weight: 700; }
+@media (hover: hover) { .consent button:hover { background: var(--violet); } }
+/* Полоса на страницах документов: коротко, чтобы не закрывать текст. Условия и ссылки есть в окне и в подвале */
+.consent:not(:modal) { inset: auto 0 0; width: 100%; padding: 0.9rem var(--pad) 1rem; font-size: 0.9rem; background: #2c1a5e; color: var(--white); }
+.consent:not(:modal) h2 { font-size: 1.5rem; }
+.consent:not(:modal) p { margin-top: 0.3rem; }
+.consent:not(:modal) :is(p + p, .consent__terms, ul) { display: none; }
+.consent:not(:modal) .consent__answer { max-width: 26rem; margin-top: 0.7rem; }
+.consent:not(:modal) button { min-height: 2.75rem; background: var(--white); color: var(--black); }
+.consent:not(:modal) :focus-visible { outline-color: var(--cyan); }
+@media (max-width: 480px) { .consent:modal { font-size: 0.92rem; padding: 1.1rem 1.2rem; } }
+@media print { .consent { display: none; } }
 
 .footer { background: var(--black); padding: 6rem var(--pad) 0; overflow: clip; }
 /* Флаги: строка над заголовком главной и правовой статус */

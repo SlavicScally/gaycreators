@@ -95,11 +95,12 @@ const nl: Dict = {
     heart: { title: "Maak het hart compleet", text: "Open de onderdelen: elk voegt een stuk toe", done: "Het hart is compleet", doneText: "Je kent de hoofdzaken. Doe mee!" },
   },
   consent: {
-    label: "Toestemming voor statistieken",
-    text: "Mogen we bezoeken tellen met Google Analytics? Google krijgt gegevens over je browser en de pagina’s die je bekijkt. De tekst van je aanmelding wordt nooit verstuurd.",
-    no: "Nee",
-    yes: "Ja, dat mag",
-    more: "Meer informatie",
+    title: "Mogen we bezoeken tellen?",
+    text: "Statistieken laten zien welke handleidingen mensen nodig hebben. We zien alleen algemene cijfers, zonder namen. Als je akkoord gaat, plaatst Google Analytics eigen cookies. Google krijgt gegevens over je browser, je globale locatie en de pagina’s die je bekijkt. De tekst van je aanmelding wordt nooit verstuurd.",
+    necessary: "Zonder je toestemming bewaart de site in je browser alleen wat nodig is, zoals taal, land en je antwoord. De site werkt in beide gevallen en je kunt je antwoord wijzigen in het cookiebeleid.",
+    terms: "Wat je ook antwoordt: door deze site te gebruiken, bevestig je dat je minstens 18 jaar bent en accepteer je de gebruiksvoorwaarden, inclusief de beperking van onze aansprakelijkheid.",
+    no: "Weigeren",
+    yes: "Accepteren",
   },
   notFound: { title: "Deze pagina bestaat niet", text: "Misschien staat er een typefout in het adres of is de pagina verwijderd.", home: "Naar de startpagina" },
 
