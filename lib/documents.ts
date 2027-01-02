@@ -152,7 +152,9 @@ export const DOCUMENTS: Document[] = [
       ]],
       ["Donations", [
         ["Voluntary Support", "Donations are voluntary and give the donor no privilege and no influence over the Association’s decisions."],
-        ["Refusal and Return", "The Association shall not accept funds that the law prohibits it from accepting or whose source is reasonably in doubt. Such funds shall be returned where lawful."],
+        ["Donations in Monero", "The Association accepts donations in the cryptocurrency Monero (XMR) to protect the safety of donors and to avoid collecting their personal data. The donor is not asked for a name, address or contact details. The only valid wallet address is the one published on gaycreators.org."],
+        ["Records of Donations", "Each donation is recorded by date, amount and value in U.S. dollars on the day it is received. The Trustee safeguards access to the wallet.", ["unaRecords"]],
+        ["Refusal and Return", "The Association shall not accept funds that the law prohibits it from accepting or that it has reason to believe come from a crime. Such funds shall be returned where lawful and possible. A donation is not refused merely because the donor is anonymous."],
         ["Tax Statements", "The Association shall not state that a donation is tax-deductible unless the donor is legally entitled to the deduction."],
       ]],
       ["Expenditures", [
@@ -182,11 +184,12 @@ export const DOCUMENTS: Document[] = [
       ["What We Receive", [
         ["Applications", "An application contains your answers about age and occupation, links to your pages, a nickname if you choose to give one, and the nickname of the member who invited you. It may reveal your sex life or sexual orientation, so we use it only with the explicit consent you give in the application.", ["gdprSpecial"]],
         ["Messages and Reports", "When you write to us or report a scam, we receive your message and the account or address you write from. We use them to answer you, to protect creators and the public from fraud, which is our legitimate interest, and to defend legal claims."],
+        ["Donations", "We accept donations in Monero so that we do not have to collect donors’ personal data. We see only the amount and the time of a donation, not who sent it."],
         ["Help at Your Request", "If you ask us to act for you and the law requires more information, we ask for it separately and use it only for that purpose."],
       ]],
       ["Google Analytics and Service Providers", [
         ["Google Analytics", "Google Analytics runs only if you agree. Google collects and processes that data automatically under its own terms. We see only general statistics, without names, and use no other analytics. You may turn it off at any time in the Cookie Policy."],
-        ["Service Providers", "GitHub hosts the Site and records IP addresses to protect its service. Messages pass through Telegram or Zoho, our email provider. Each applies its own terms, and data may be processed in the United States and other countries with the safeguards provided by law."],
+        ["Service Providers", "GitHub hosts the Site and records IP addresses to protect its service. Messages pass through Telegram or Zoho, our email provider. If you choose a donation amount, your browser requests the Monero price from CoinGecko, which receives your IP address but not the amount. Each applies its own terms, and data may be processed in the United States and other countries with the safeguards provided by law."],
         ["Other Disclosure", "We send information to platforms or public authorities when you ask us to or when the law requires it, as described in the Confidentiality and Pseudonym Policy. To warn the public, we may publish the username, ID and links of an account used for fraud."],
       ]],
       ["Retention", [

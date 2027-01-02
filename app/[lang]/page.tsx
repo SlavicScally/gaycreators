@@ -4,6 +4,8 @@ import Builder from "@/components/Builder";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
+import Support from "@/components/Support";
+import Xmr from "@/components/Xmr";
 import { SCAM_PATH } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
@@ -47,6 +49,7 @@ export default async function Home() {
             <a href="#join" className="btn">{h.how}</a>
             <Link href={`/${lang}/protection/`} className="btn btn--sos">{h.sos}</Link>
             <Link href={`/${lang}${SCAM_PATH}`} className="btn btn--alert">{t.scam.button}</Link>
+            <a href="#support" className="btn btn--xmr"><Xmr />{t.support.button}</a>
           </div>
         </div>
       </section>
@@ -148,6 +151,10 @@ export default async function Home() {
 
       <section className="solid solid--quiz">
         <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} />
+      </section>
+
+      <section className="flood flood--xmr">
+        <Support lang={lang} t={t.support} wallets={URLS.monero} swap={URLS.swap} />
       </section>
     </>
   );

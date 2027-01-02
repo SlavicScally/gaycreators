@@ -192,6 +192,32 @@ const en: Dict = {
     },
   },
 
+  support: {
+    button: "Support us",
+    title: "Support us in Monero",
+    lead: "We accept donations in the cryptocurrency Monero (XMR). It hides the sender, the recipient and the amount.",
+    position: "Help us win these changes: send any amount in the cryptocurrency Monero.",
+    sum: "Amount in dollars",
+    any: "Any amount",
+    other: "Other",
+    rate: "at the CoinGecko rate: 1 XMR =",
+    loading: "Getting the Monero rate…",
+    failed: "The rate didn’t load. Enter the amount in your wallet.",
+    open: "Open wallet",
+    stuck: "Wallet didn’t open? Copy the address and paste it in your app or exchange.",
+    copy: "Copy address",
+    copied: "Address copied",
+    check: "Check the start and end of the address in your wallet:",
+    copySum: "Copy amount",
+    sumCopied: "Amount copied",
+    manual: "Your browser blocked copying. Select the address and copy it yourself.",
+    address: "Monero wallet address",
+    qr: "QR code with the Monero wallet address",
+    scan: "Scan it in your wallet app",
+    wallets: "Download a Monero wallet",
+    swap: "Swap Bitcoin for Monero with an atomic swap",
+  },
+
   position: {
     lead: "Gay Creator Network defends creators’ rights on the basis of international law. The rules we need already exist in international treaties and court rulings. We want them applied to adult content creators too.",
     basisTitle: "What we rely on",
@@ -210,9 +236,6 @@ const en: Dict = {
       ["A ban on financial blocking", "Banks and payment systems have no right to close accounts, hold payouts or refuse service because of a profession. This is discrimination too."],
       ["Protection by law and courts", "A creator can go to the police and to court like any other victim: without fear that their profession will be used against them, and with the right to full compensation."],
     ],
-    supportTitle: "Support the position by taking part",
-    supportText: "Every case described helps prove that the problem is shared. You don’t have to give your name.",
-    supportButton: "How to join",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const en: Dict = {
 
   crimes: {
     lead: "If this is a crime in your country, go to the police and report it. Your citizenship doesn’t matter. Don’t wait: Germany usually gives you three months to file a complaint, Italy six.",
-    more: "Also a crime in these countries",
     leak: "If recordings from your paid subscription were leaked, report two crimes at once: the leak and piracy. You opened them to subscribers, not to everyone, and selling other people’s work on a large scale is a crime in almost every country. Attach the pirate’s price page and proof that the recordings are yours.",
     deepfake: "By 14 June 2027, almost every EU country must make intimate deepfakes a crime.",
     threat: "Extortion is illegal almost everywhere. If your country isn’t listed, report it anyway.",

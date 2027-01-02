@@ -40,6 +40,8 @@ export const URLS = {
   helplineUs: "https://cybercivilrights.org/",
   aboutYou: "https://support.google.com/websearch/answer/12719076",
   protect: "https://protect.gaycreators.org/",
+  monero: "https://www.getmonero.org/downloads/",
+  swap: "https://eigenwallet.org/",
 } as const;
 
 // Адреса организаций из раздела «Кто поможет». Тексты лежат в словарях, в разделе help, в том же порядке
@@ -74,5 +76,5 @@ export const SAFETY_URLS: string[][] = [
   ["https://tuta.com/", "https://proton.me/mail"],
   ["https://signal.org/download/", "https://getsession.org/download", "https://delta.chat/", "https://telegram.org/faq#q-how-do-i-start-a-secret-chat"],
   ["https://amnezia.org/", "https://cryptostorm.is/", "https://storage.googleapis.com/amnezia/amnezia.org"],
-  ["https://www.getmonero.org/downloads/"],
+  [URLS.monero],
 ];

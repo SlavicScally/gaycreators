@@ -26,6 +26,7 @@ export default async function Header() {
           { href: `/${lang}/protection/`, label: t.nav.protection },
           { href: `/${lang}/#about`, label: t.nav.about },
           { href: `/${lang}/#join`, label: t.nav.join },
+          { href: `/${lang}/#support`, label: t.support.button },
           { href: `/${lang}/manifest/`, label: t.nav.position },
           { href: `/${lang}${DOCS_PATH}`, label: t.docs.menu },
         ]}

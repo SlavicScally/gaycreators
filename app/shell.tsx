@@ -26,7 +26,7 @@ const CSP = [
   `script-src 'self' 'unsafe-inline'${ga}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data:${ga}`,
-  `connect-src 'self'${ga}`,
+  `connect-src 'self' https://api.coingecko.com${ga}`,
   "font-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

@@ -192,6 +192,32 @@ const pt: Dict = {
     },
   },
 
+  support: {
+    button: "Apoiar",
+    title: "Apoie a gente em Monero",
+    lead: "Aceitamos doações na criptomoeda Monero (XMR). Ela esconde remetente, destinatário e valor.",
+    position: "Ajude a gente a conquistar essas mudanças: envie qualquer valor na criptomoeda Monero.",
+    sum: "Valor em dólares",
+    any: "Qualquer valor",
+    other: "Outro",
+    rate: "na cotação CoinGecko: 1 XMR =",
+    loading: "Buscando a cotação do Monero…",
+    failed: "A cotação não carregou. Digite o valor na carteira.",
+    open: "Abrir carteira",
+    stuck: "A carteira não abriu? Copie o endereço e cole no aplicativo ou na corretora.",
+    copy: "Copiar endereço",
+    copied: "Endereço copiado",
+    check: "Confira na carteira o começo e o fim do endereço:",
+    copySum: "Copiar valor",
+    sumCopied: "Valor copiado",
+    manual: "O navegador bloqueou a cópia. Selecione o endereço e copie.",
+    address: "Endereço da carteira Monero",
+    qr: "QR code com o endereço da carteira Monero",
+    scan: "Escaneie no aplicativo da carteira",
+    wallets: "Baixar uma carteira Monero",
+    swap: "Trocar Bitcoin por Monero com atomic swap",
+  },
+
   position: {
     lead: "A Gay Creator Network defende os direitos dos criadores com base no direito internacional. As normas necessárias já existem em tratados internacionais e decisões judiciais. Queremos que elas também valham para quem cria conteúdo adulto.",
     basisTitle: "Em que nos apoiamos",
@@ -210,9 +236,6 @@ const pt: Dict = {
       ["Proibição do bloqueio financeiro", "Bancos e sistemas de pagamento não têm o direito de encerrar contas, reter pagamentos ou negar serviços por causa da profissão. É a mesma discriminação."],
       ["Proteção da lei e da Justiça", "Um criador pode procurar a polícia e a Justiça como qualquer vítima: sem medo de que usem a profissão contra ele e com direito a reparação integral."],
     ],
-    supportTitle: "Apoie esta posição participando",
-    supportText: "Cada caso relatado ajuda a provar que o problema é de todos. Não é preciso dar seu nome.",
-    supportButton: "Quem pode participar",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const pt: Dict = {
 
   crimes: {
     lead: "Se isso é crime no seu país, vá à polícia e denuncie. Sua nacionalidade não importa. Não espere: na Alemanha o prazo costuma ser de três meses e na Itália, de seis.",
-    more: "Também é crime nestes países",
     leak: "Se vazaram gravações da sua assinatura paga, denuncie dois crimes de uma vez: o vazamento e a pirataria. Você as abriu para assinantes, não para todo mundo, e vender obras alheias em grande escala é crime em quase todos os países. Anexe a página de preços do pirata e provas de que as gravações são suas.",
     deepfake: "Até 14 de junho de 2027, quase todos os países da UE precisam punir deepfakes íntimos.",
     threat: "A extorsão é proibida em quase todos os países. Se o seu não está na lista, denuncie mesmo assim.",

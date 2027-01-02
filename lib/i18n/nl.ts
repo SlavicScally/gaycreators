@@ -192,6 +192,32 @@ const nl: Dict = {
     },
   },
 
+  support: {
+    button: "Steun ons",
+    title: "Steun ons met Monero",
+    lead: "We nemen donaties aan in de cryptomunt Monero (XMR). Die verbergt afzender, ontvanger en bedrag.",
+    position: "Help ons deze veranderingen te bereiken: stuur een bedrag naar keuze in de cryptomunt Monero.",
+    sum: "Bedrag in dollars",
+    any: "Elk bedrag",
+    other: "Anders",
+    rate: "tegen de CoinGecko-koers: 1 XMR =",
+    loading: "Monero-koers laden…",
+    failed: "De koers is niet geladen. Vul het bedrag in je wallet in.",
+    open: "Wallet openen",
+    stuck: "Wallet niet geopend? Kopieer het adres en plak het in je app of exchange.",
+    copy: "Adres kopiëren",
+    copied: "Adres gekopieerd",
+    check: "Controleer in je wallet het begin en einde van het adres:",
+    copySum: "Bedrag kopiëren",
+    sumCopied: "Bedrag gekopieerd",
+    manual: "De browser blokkeerde het kopiëren. Selecteer het adres en kopieer het zelf.",
+    address: "Adres van de Monero-wallet",
+    qr: "QR-code met het adres van de Monero-wallet",
+    scan: "Scan hem in je wallet-app",
+    wallets: "Monero-wallet downloaden",
+    swap: "Bitcoin omwisselen voor Monero met een atomic swap",
+  },
+
   position: {
     lead: "Gay Creator Network verdedigt de rechten van creators op basis van het internationaal recht. De nodige regels staan al in internationale verdragen en rechterlijke uitspraken. We willen dat ze ook gelden voor makers van content voor volwassenen.",
     basisTitle: "Waar we op steunen",
@@ -210,9 +236,6 @@ const nl: Dict = {
       ["Verbod op financiële blokkades", "Banken en betaalsystemen hebben niet het recht om vanwege een beroep rekeningen te sluiten, uitbetalingen vast te houden of diensten te weigeren. Ook dat is discriminatie."],
       ["Bescherming door wet en rechter", "Een creator kan naar de politie en de rechter stappen zoals elk ander slachtoffer: zonder angst dat het beroep tegen hen wordt gebruikt, en met recht op volledige schadevergoeding."],
     ],
-    supportTitle: "Steun dit standpunt door mee te doen",
-    supportText: "Elk beschreven geval helpt bewijzen dat het probleem breed speelt. Je naam is daarvoor niet nodig.",
-    supportButton: "Wie kan meedoen",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const nl: Dict = {
 
   crimes: {
     lead: "Is dit strafbaar in jouw land, ga dan naar de politie en doe aangifte. Je nationaliteit maakt niet uit. Wacht niet: in Duitsland heb je meestal drie maanden, in Italië zes.",
-    more: "Ook strafbaar in deze landen",
     leak: "Zijn er opnames uit je betaalde abonnement gelekt, doe dan meteen aangifte van twee misdrijven: het lek en piraterij. Je stelde ze open voor abonnees, niet voor iedereen, en andermans werk op grote schaal verkopen is in bijna elk land strafbaar. Voeg de prijspagina van de piraat toe en bewijs dat de opnames van jou zijn.",
     deepfake: "Uiterlijk 14 juni 2027 moeten bijna alle EU-landen intieme deepfakes strafbaar stellen.",
     threat: "Afpersing is bijna overal verboden. Staat jouw land er niet bij, doe dan toch aangifte.",

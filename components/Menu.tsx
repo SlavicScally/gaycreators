@@ -17,7 +17,7 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
   const box = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const section = useSection(["about", "goals", "talk", "join"]);
+  const section = useSection(["about", "goals", "talk", "join", "support"]);
   const close = () => setOpen(false);
   useDismiss(box, () => open, close, ".menu__toggle");
 

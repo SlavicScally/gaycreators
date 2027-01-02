@@ -192,6 +192,32 @@ const es: Dict = {
     },
   },
 
+  support: {
+    button: "Apóyanos",
+    title: "Apóyanos con Monero",
+    lead: "Aceptamos donaciones en la criptomoneda Monero (XMR). Oculta remitente, destinatario e importe.",
+    position: "Ayúdanos a lograr estos cambios: envía cualquier importe en la criptomoneda Monero.",
+    sum: "Importe en dólares",
+    any: "Lo que quieras",
+    other: "Otro",
+    rate: "al cambio de CoinGecko: 1 XMR =",
+    loading: "Consultando el precio de Monero…",
+    failed: "No se cargó el precio. Escribe el importe en el monedero.",
+    open: "Abrir monedero",
+    stuck: "¿No se abrió el monedero? Copia la dirección y pégala en la app o en el exchange.",
+    copy: "Copiar dirección",
+    copied: "Dirección copiada",
+    check: "Comprueba en el monedero el principio y el final de la dirección:",
+    copySum: "Copiar importe",
+    sumCopied: "Importe copiado",
+    manual: "El navegador no dejó copiar. Selecciona la dirección y cópiala.",
+    address: "Dirección del monedero Monero",
+    qr: "Código QR con la dirección del monedero Monero",
+    scan: "Escanéalo en la app de tu monedero",
+    wallets: "Descargar un monedero Monero",
+    swap: "Cambiar Bitcoin por Monero con un atomic swap",
+  },
+
   position: {
     lead: "Gay Creator Network defiende los derechos de los creadores con base en el derecho internacional. Las normas necesarias ya existen en tratados internacionales y sentencias. Queremos que se apliquen también a quienes crean contenido para adultos.",
     basisTitle: "En qué nos apoyamos",
@@ -210,9 +236,6 @@ const es: Dict = {
       ["Prohibir el bloqueo financiero", "Los bancos y sistemas de pago no tienen derecho a cerrar cuentas, retener pagos ni negar servicios por la profesión. Es la misma discriminación."],
       ["Protección de la ley y los tribunales", "Un creador puede acudir a la policía y a los tribunales como cualquier víctima: sin miedo a que usen su profesión en su contra y con derecho a una reparación completa."],
     ],
-    supportTitle: "Apoya esta posición con tu participación",
-    supportText: "Cada caso descrito ayuda a demostrar que el problema es común. No hace falta dar tu nombre.",
-    supportButton: "Condiciones para unirse",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const es: Dict = {
 
   crimes: {
     lead: "Si es delito en tu país, ve a la policía y denuncia. Tu nacionalidad no importa. No lo dejes pasar: en Alemania el plazo suele ser de tres meses y en Italia, de seis.",
-    more: "También es delito en estos países",
     leak: "Si filtraron grabaciones de tu suscripción de pago, denuncia dos delitos a la vez: la filtración y la piratería. Las abriste a tus suscriptores, no a todo el mundo, y vender obras ajenas a gran escala es delito en casi todos los países. Adjunta la página de precios del pirata y pruebas de que las grabaciones son tuyas.",
     deepfake: "Antes del 14 de junio de 2027, casi todos los países de la UE deben castigar los deepfakes íntimos.",
     threat: "La extorsión está prohibida en casi todos los países. Si el tuyo no aparece, denuncia igualmente.",

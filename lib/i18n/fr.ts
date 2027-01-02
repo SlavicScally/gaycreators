@@ -192,6 +192,32 @@ const fr: Dict = {
     },
   },
 
+  support: {
+    button: "Nous soutenir",
+    title: "Soutiens-nous en Monero",
+    lead: "Nous acceptons les dons dans la cryptomonnaie Monero (XMR). Elle masque l’expéditeur, le destinataire et le montant.",
+    position: "Aide-nous à obtenir ces changements : envoie le montant de ton choix dans la cryptomonnaie Monero.",
+    sum: "Montant en dollars",
+    any: "Montant libre",
+    other: "Autre",
+    rate: "au cours CoinGecko : 1 XMR =",
+    loading: "Chargement du cours de Monero…",
+    failed: "Le cours ne s’est pas chargé. Saisis le montant dans ton portefeuille.",
+    open: "Ouvrir le portefeuille",
+    stuck: "Le portefeuille ne s’est pas ouvert ? Copie l’adresse et colle-la dans ton appli ou sur ta plateforme.",
+    copy: "Copier l’adresse",
+    copied: "Adresse copiée",
+    check: "Vérifie dans ton portefeuille le début et la fin de l’adresse :",
+    copySum: "Copier le montant",
+    sumCopied: "Montant copié",
+    manual: "Le navigateur a bloqué la copie. Sélectionne l’adresse et copie-la.",
+    address: "Adresse du portefeuille Monero",
+    qr: "Code QR avec l’adresse du portefeuille Monero",
+    scan: "Scanne-le dans ton appli de portefeuille",
+    wallets: "Télécharger un portefeuille Monero",
+    swap: "Échanger du Bitcoin contre du Monero par atomic swap",
+  },
+
   position: {
     lead: "Gay Creator Network défend les droits des créateurs sur le fondement du droit international. Les règles nécessaires existent déjà dans les traités internationaux et les décisions de justice. Nous voulons qu’elles s’appliquent aussi aux créateurs de contenu pour adultes.",
     basisTitle: "Sur quoi nous nous appuyons",
@@ -210,9 +236,6 @@ const fr: Dict = {
       ["L’interdiction du blocage financier", "Les banques et les systèmes de paiement n’ont pas le droit de fermer un compte, de retenir un versement ou de refuser un service à cause d’un métier. C’est aussi une discrimination."],
       ["La protection de la loi et des tribunaux", "Un créateur peut s’adresser à la police et à la justice comme toute autre victime : sans craindre que son métier soit retenu contre lui, et avec droit à une réparation complète."],
     ],
-    supportTitle: "Soutenir cette position en participant",
-    supportText: "Chaque cas décrit aide à prouver que le problème est commun. Pas besoin de donner ton nom.",
-    supportButton: "Conditions d’adhésion",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const fr: Dict = {
 
   crimes: {
     lead: "Si c’est une infraction dans ton pays, va à la police et porte plainte. Ta nationalité ne compte pas. N’attends pas : en Allemagne, le délai est en général de trois mois, en Italie de six.",
-    more: "Également puni dans ces pays",
     leak: "Si la fuite concerne des vidéos de ton abonnement payant, signale deux infractions à la fois : la fuite et le piratage. Tu les as ouvertes à tes abonnés, pas à tout le monde, et vendre les œuvres d’autrui à grande échelle est puni dans presque tous les pays. Joins la page de prix du pirate et les preuves que les vidéos sont à toi.",
     deepfake: "D’ici au 14 juin 2027, presque tous les pays de l’UE doivent punir les deepfakes intimes.",
     threat: "L’extorsion est interdite presque partout. Si ton pays n’est pas dans la liste, porte plainte quand même.",

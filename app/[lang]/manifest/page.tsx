@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
+import Xmr from "@/components/Xmr";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { crumbs, pageMeta } from "@/lib/seo";
@@ -58,9 +59,9 @@ export default async function Manifest() {
 
       <section className="chapter" data-shape="heart">
         <div className="chapter__text">
-          <h2>{p.supportTitle}</h2>
-          <p className="lead">{p.supportText}</p>
-          <Link href={`/${lang}/#join`} className="btn">{p.supportButton}</Link>
+          <h2>{t.support.title}</h2>
+          <p className="lead">{t.support.position}</p>
+          <Link href={`/${lang}/#support`} className="btn btn--xmr"><Xmr />{t.support.button}</Link>
         </div>
       </section>
     </>

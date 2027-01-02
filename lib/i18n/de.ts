@@ -192,6 +192,32 @@ const de: Dict = {
     },
   },
 
+  support: {
+    button: "Unterstützen",
+    title: "Unterstütze uns mit Monero",
+    lead: "Wir nehmen Spenden in der Kryptowährung Monero (XMR) an. Sie verbirgt Absender, Empfänger und Betrag.",
+    position: "Hilf uns, diese Änderungen durchzusetzen: Schick einen beliebigen Betrag in der Kryptowährung Monero.",
+    sum: "Betrag in Dollar",
+    any: "Jeder Betrag",
+    other: "Anderer",
+    rate: "zum CoinGecko-Kurs: 1 XMR =",
+    loading: "Monero-Kurs wird geladen…",
+    failed: "Der Kurs wurde nicht geladen. Gib den Betrag in der Wallet ein.",
+    open: "Wallet öffnen",
+    stuck: "Wallet nicht geöffnet? Kopiere die Adresse und füge sie in der App oder Börse ein.",
+    copy: "Adresse kopieren",
+    copied: "Adresse kopiert",
+    check: "Vergleiche in der Wallet Anfang und Ende der Adresse:",
+    copySum: "Betrag kopieren",
+    sumCopied: "Betrag kopiert",
+    manual: "Der Browser hat das Kopieren blockiert. Markiere die Adresse und kopiere sie selbst.",
+    address: "Adresse der Monero-Wallet",
+    qr: "QR-Code mit der Adresse der Monero-Wallet",
+    scan: "Scanne ihn in deiner Wallet-App",
+    wallets: "Monero-Wallet herunterladen",
+    swap: "Bitcoin per Atomic Swap in Monero tauschen",
+  },
+
   position: {
     lead: "Gay Creator Network vertritt die Rechte von Creators auf der Grundlage des Völkerrechts. Die nötigen Regeln stehen bereits in internationalen Verträgen und Gerichtsurteilen. Wir wollen, dass sie auch für Creators von Inhalten für Erwachsene gelten.",
     basisTitle: "Worauf wir uns stützen",
@@ -210,9 +236,6 @@ const de: Dict = {
       ["Verbot finanzieller Sperren", "Banken und Zahlungsdienste haben kein Recht, wegen eines Berufs Konten zu kündigen, Auszahlungen zurückzuhalten oder den Service zu verweigern. Auch das ist Diskriminierung."],
       ["Schutz durch Gesetz und Gericht", "Creators können zu Polizei und Gericht gehen wie alle anderen Betroffenen: ohne Angst, dass ihr Beruf gegen sie verwendet wird, und mit Anspruch auf vollen Schadenersatz."],
     ],
-    supportTitle: "Unterstütze die Position durch Mitmachen",
-    supportText: "Jeder geschilderte Fall hilft zu beweisen, dass das Problem viele betrifft. Deinen Namen brauchst du dafür nicht zu nennen.",
-    supportButton: "Wer beitreten kann",
   },
 
   protection: {
@@ -299,7 +322,6 @@ const de: Dict = {
 
   crimes: {
     lead: "Ist das in deinem Land strafbar, geh zur Polizei und erstatte Anzeige. Deine Staatsangehörigkeit spielt keine Rolle. Warte nicht: In Deutschland hast du für den Strafantrag meist drei Monate, in Italien sechs.",
-    more: "Auch in diesen Ländern strafbar",
     leak: "Wurden Aufnahmen aus deinem Bezahlabo geleakt, zeig gleich zwei Straftaten an: den Leak und die Piraterie. Du hast sie für Abonnenten freigegeben, nicht für alle, und fremde Werke in großem Stil zu verkaufen ist in fast jedem Land strafbar. Leg die Preisseite des Piraten und Belege bei, dass die Aufnahmen dir gehören.",
     deepfake: "Bis zum 14. Juni 2027 müssen fast alle EU-Länder intime Deepfakes unter Strafe stellen.",
     threat: "Erpressung ist fast überall verboten. Fehlt dein Land in der Liste, erstatte trotzdem Anzeige.",

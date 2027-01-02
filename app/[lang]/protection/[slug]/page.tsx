@@ -8,10 +8,11 @@ import { pressSteps } from "@/components/Press";
 import Ref from "@/components/Ref";
 import Rights from "@/components/Rights";
 import Trail from "@/components/Trail";
-import { CASES, casePath, LAWS, MORE_LEAK } from "@/lib/cases";
+import { CASES, casePath, LAWS } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
+import { locales } from "@/lib/i18n/locales";
 import { RIGHTS_TEXT } from "@/lib/i18n/rights";
-import { articles, COUNTRIES, HOME, type Country } from "@/lib/rights";
+import { articles, COUNTRIES, HOME, NEAR, type Country } from "@/lib/rights";
 import { cover, crumbs, pageMeta, SITE } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -41,6 +42,15 @@ function namer(lang: string) {
   return (code: string) => (lang === "ru" && SHORT_RU[code]) || (names.of(code) ?? code);
 }
 
+/** Как ещё ищут страну, кроме названий на языках сайта */
+const ALIAS: Partial<Record<Country, string>> = {
+  GB: "Англия Британия England Britain UK", US: "Америка America USA", NL: "Голландия Holland", CZ: "Чешская Республика Czech Republic",
+  KR: "Корея Korea", ZA: "Южная Африка Южно-Африканская Республика", BY: "Белоруссия", KG: "Киргизстан Кыргызстан", MD: "Молдавия Moldavia", EU: "ЕС EC European Union",
+};
+const NAMERS = locales.map(namer);
+/** Слова для поиска: название на всех языках сайта, код и запасные варианты */
+const words = (code: Country) => [...new Set([...NAMERS.map((n) => n(code)), code, ALIAS[code] ?? ""])].join(" ").trim();
+
 export default async function Case({ params }: Props) {
   const i = await find(params);
   const { lang, t } = await getText();
@@ -49,7 +59,8 @@ export default async function Case({ params }: Props) {
   const { slug, crime, prepare } = CASES[i];
   const r = RIGHTS_TEXT[lang];
   const name = namer(lang);
-  const countries = COUNTRIES.filter((c) => articles(slug, c).length > 0).map((c): [Country, string] => [c, name(c)]);
+  const countries = COUNTRIES.filter((c) => articles(slug, c).length > 0).map((c): [Country, string, string] => [c, name(c), words(c)])
+    .sort(([, x], [, y]) => x.localeCompare(y, lang));
   const url = `${SITE}/${lang}${casePath(i)}`;
   return (
     <>
@@ -85,7 +96,7 @@ export default async function Case({ params }: Props) {
         <div className="limits">
           <h2 id="law">{r.title}</h2>
           <p className="lead">{r.lead}</p>
-          <Rights slug={slug} lang={lang} home={HOME[lang]} countries={countries} t={r} world={
+          <Rights slug={slug} lang={lang} home={HOME[lang]} near={NEAR[lang]} countries={countries} t={r} world={
             <ul>
               {CASES[i].law.map((n) => {
                 const [title, how] = p.law.items[n];
@@ -94,9 +105,6 @@ export default async function Case({ params }: Props) {
             </ul>
           } />
           {crime && <p>{t.crimes.lead}</p>}
-          {crime === "leak" && (
-            <p><b>{t.crimes.more}</b>{MORE_LEAK.map(name).sort(new Intl.Collator(lang).compare).join(", ")}.</p>
-          )}
           {crime && <p>{t.crimes[crime]}</p>}
         </div>
       </section>

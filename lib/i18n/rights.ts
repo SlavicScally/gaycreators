@@ -5,12 +5,16 @@ const ru = {
   title: "Твои права и законы",
   lead: "Выбери страну, где живёшь ты, где находится нарушитель или где работает сайт. Статьи ниже можно указать в жалобе, в заявлении в полицию и в суде.",
   pick: "Страна",
-  world: "Все страны",
+  world: "Весь мир",
   max: "Самое строгое наказание",
   prison: "тюрьмы",
   life: "пожизненное заключение",
   time: "Срок удаления",
   sum: "Компенсация",
+  find: "Найди страну",
+  none: "Такой страны пока нет. Открой «Весь мир»: эти нормы действуют почти везде.",
+  more: "Показать все",
+  less: "Свернуть",
   rights: {
     intimate: ["Публиковать интим без согласия — преступление", "Закон защищает человека на записи. Согласие на съёмку или на показ подписчикам не даёт права выкладывать запись в другом месте. Назови статью в заявлении в полицию и в жалобе площадке."],
     intimateEu: ["Интим и дипфейки без согласия", "Директива обязывает страны ЕС наказывать за публикацию интимных записей и дипфейков без согласия и за угрозу их опубликовать. Срок для принятия законов — 14 июня 2027 года. Ссылайся на неё, если закон твоей страны неполный."],
@@ -45,7 +49,11 @@ export type Right = keyof (typeof ru)["rights"];
 const en: RightsText = {
   title: "Your rights and the law",
   lead: "Choose the country where you live, where the offender is or where the site operates. You can cite the articles below in a complaint, a police report and in court.",
-  pick: "Country", world: "All countries", max: "Maximum penalty", prison: "in prison", life: "life imprisonment", time: "Removal deadline", sum: "Compensation",
+  pick: "Country", world: "Worldwide", max: "Maximum penalty", prison: "in prison", life: "life imprisonment", time: "Removal deadline", sum: "Compensation",
+  find: "Find a country",
+  none: "This country isn’t here yet. Open “Worldwide”: those rules apply almost everywhere.",
+  more: "Show all",
+  less: "Show fewer",
   rights: {
     intimate: ["Publishing intimate content without consent is a crime", "The law protects the person in the recording. Agreeing to be filmed or to show it to subscribers does not allow anyone to post it elsewhere. Cite the article in your police report and your complaint to the platform."],
     intimateEu: ["Intimate content and deepfakes without consent", "The directive requires EU countries to punish publishing intimate recordings and deepfakes without consent, and threatening to do so. They have until 14 June 2027 to pass the laws. Cite it if your country’s law has gaps."],
@@ -78,7 +86,11 @@ const en: RightsText = {
 const de: RightsText = {
   title: "Deine Rechte und die Gesetze",
   lead: "Wähl das Land, in dem du lebst, in dem der Täter sitzt oder in dem die Website arbeitet. Die Artikel kannst du in der Beschwerde, in der Anzeige und vor Gericht nennen.",
-  pick: "Land", world: "Alle Länder", max: "Höchststrafe", prison: "Haft", life: "lebenslange Haft", time: "Frist zur Löschung", sum: "Entschädigung",
+  pick: "Land", world: "Weltweit", max: "Höchststrafe", prison: "Haft", life: "lebenslange Haft", time: "Frist zur Löschung", sum: "Entschädigung",
+  find: "Land suchen",
+  none: "Dieses Land fehlt noch. Öffne „Weltweit“: Diese Regeln gelten fast überall.",
+  more: "Alle anzeigen",
+  less: "Weniger anzeigen",
   rights: {
     intimate: ["Intimes ohne Einwilligung zu veröffentlichen ist strafbar", "Das Gesetz schützt die Person auf der Aufnahme. Wer dem Dreh oder dem Zeigen vor Abonnenten zugestimmt hat, erlaubt damit keine Veröffentlichung anderswo. Nenn den Artikel in der Anzeige und in der Beschwerde an die Plattform."],
     intimateEu: ["Intimes und Deepfakes ohne Einwilligung", "Die Richtlinie verpflichtet die EU-Länder, das Veröffentlichen intimer Aufnahmen und Deepfakes ohne Einwilligung und die Drohung damit zu bestrafen. Frist für die Gesetze: 14. Juni 2027. Beruf dich darauf, wenn das Recht deines Landes Lücken hat."],
@@ -111,7 +123,11 @@ const de: RightsText = {
 const es: RightsText = {
   title: "Tus derechos y las leyes",
   lead: "Elige el país donde vives, donde está quien te perjudica o donde opera el sitio. Puedes citar estos artículos en la queja, en la denuncia y ante un juez.",
-  pick: "País", world: "Todos los países", max: "Pena máxima", prison: "de prisión", life: "cadena perpetua", time: "Plazo de retirada", sum: "Indemnización",
+  pick: "País", world: "Todo el mundo", max: "Pena máxima", prison: "de prisión", life: "cadena perpetua", time: "Plazo de retirada", sum: "Indemnización",
+  find: "Busca un país",
+  none: "Este país aún no está. Abre «Todo el mundo»: esas normas rigen en casi cualquier país.",
+  more: "Mostrar todos",
+  less: "Mostrar menos",
   rights: {
     intimate: ["Publicar contenido íntimo sin consentimiento es delito", "La ley protege a la persona que aparece en la grabación. Aceptar que te graben o mostrarlo a tus suscriptores no permite publicarlo en otro sitio. Cita el artículo en la denuncia y en la queja a la plataforma."],
     intimateEu: ["Contenido íntimo y deepfakes sin consentimiento", "La directiva obliga a los países de la UE a castigar la publicación de grabaciones íntimas y deepfakes sin consentimiento y la amenaza de hacerlo. Tienen hasta el 14 de junio de 2027 para aprobar las leyes. Cítala si la ley de tu país tiene lagunas."],
@@ -144,7 +160,11 @@ const es: RightsText = {
 const fr: RightsText = {
   title: "Tes droits et les lois",
   lead: "Choisis le pays où tu vis, où se trouve l’auteur des faits ou où le site exerce son activité. Tu peux citer ces articles dans un signalement, une plainte et devant un tribunal.",
-  pick: "Pays", world: "Tous les pays", max: "Peine maximale", prison: "de prison", life: "prison à vie", time: "Délai de retrait", sum: "Indemnisation",
+  pick: "Pays", world: "Monde entier", max: "Peine maximale", prison: "de prison", life: "prison à vie", time: "Délai de retrait", sum: "Indemnisation",
+  find: "Cherche un pays",
+  none: "Ce pays n’est pas encore là. Ouvre « Monde entier » : ces règles s’appliquent presque partout.",
+  more: "Tout afficher",
+  less: "Réduire",
   rights: {
     intimate: ["Publier un contenu intime sans accord est une infraction pénale", "La loi protège la personne filmée. Accepter d’être filmé ou montrer la vidéo à des abonnés n’autorise personne à la publier ailleurs. Cite l’article dans ta plainte et dans ton signalement à la plateforme."],
     intimateEu: ["Contenus intimes et deepfakes sans accord", "La directive oblige les pays de l’UE à punir la publication de contenus intimes et de deepfakes sans accord, ainsi que la menace de les publier. Ils ont jusqu’au 14 juin 2027 pour adopter ces lois. Cite-la si la loi de ton pays est incomplète."],
@@ -177,7 +197,11 @@ const fr: RightsText = {
 const it: RightsText = {
   title: "I tuoi diritti e le leggi",
   lead: "Scegli il paese in cui vivi, in cui si trova chi ti danneggia o in cui opera il sito. Puoi citare questi articoli nel reclamo, nella denuncia e in tribunale.",
-  pick: "Paese", world: "Tutti i paesi", max: "Pena massima", prison: "di reclusione", life: "ergastolo", time: "Termine per la rimozione", sum: "Risarcimento",
+  pick: "Paese", world: "Tutto il mondo", max: "Pena massima", prison: "di reclusione", life: "ergastolo", time: "Termine per la rimozione", sum: "Risarcimento",
+  find: "Cerca un paese",
+  none: "Questo paese non c’è ancora. Apri «Tutto il mondo»: quelle norme valgono quasi ovunque.",
+  more: "Mostra tutti",
+  less: "Mostra meno",
   rights: {
     intimate: ["Pubblicare contenuti intimi senza consenso è reato", "La legge protegge la persona ripresa. Accettare di essere filmato o mostrare il video agli abbonati non autorizza nessuno a pubblicarlo altrove. Cita l’articolo nella denuncia e nel reclamo alla piattaforma."],
     intimateEu: ["Contenuti intimi e deepfake senza consenso", "La direttiva obbliga i paesi UE a punire chi pubblica contenuti intimi e deepfake senza consenso e chi minaccia di farlo. Hanno tempo fino al 14 giugno 2027 per adottare le leggi. Citala se la legge del tuo paese è incompleta."],
@@ -210,7 +234,11 @@ const it: RightsText = {
 const nl: RightsText = {
   title: "Je rechten en de wet",
   lead: "Kies het land waar je woont, waar de dader zit of waar de site actief is. Je kunt deze artikelen noemen in een klacht, in je aangifte en bij de rechter.",
-  pick: "Land", world: "Alle landen", max: "Maximale straf", prison: "cel", life: "levenslang", time: "Termijn voor verwijdering", sum: "Schadevergoeding",
+  pick: "Land", world: "Wereldwijd", max: "Maximale straf", prison: "cel", life: "levenslang", time: "Termijn voor verwijdering", sum: "Schadevergoeding",
+  find: "Zoek een land",
+  none: "Dit land staat er nog niet bij. Open ‘Wereldwijd’: die regels gelden bijna overal.",
+  more: "Alles tonen",
+  less: "Minder tonen",
   rights: {
     intimate: ["Intieme beelden zonder toestemming publiceren is strafbaar", "De wet beschermt de persoon op de opname. Toestemming om te filmen of om het aan abonnees te tonen geeft niemand het recht het ergens anders te plaatsen. Noem het artikel in je aangifte en in je klacht aan het platform."],
     intimateEu: ["Intieme beelden en deepfakes zonder toestemming", "De richtlijn verplicht EU-landen om het publiceren van intieme beelden en deepfakes zonder toestemming te bestraffen, en ook het dreigen daarmee. Ze hebben tot 14 juni 2027 om de wetten in te voeren. Beroep je erop als de wet van je land tekortschiet."],
@@ -243,7 +271,11 @@ const nl: RightsText = {
 const pt: RightsText = {
   title: "Seus direitos e as leis",
   lead: "Escolha o país onde você mora, onde está quem te prejudicou ou onde o site funciona. Você pode citar estes artigos na reclamação, no boletim de ocorrência e na Justiça.",
-  pick: "País", world: "Todos os países", max: "Pena máxima", prison: "de prisão", life: "prisão perpétua", time: "Prazo de remoção", sum: "Indenização",
+  pick: "País", world: "Mundo todo", max: "Pena máxima", prison: "de prisão", life: "prisão perpétua", time: "Prazo de remoção", sum: "Indenização",
+  find: "Busque um país",
+  none: "Este país ainda não está aqui. Abra “Mundo todo”: essas normas valem em quase qualquer país.",
+  more: "Mostrar todos",
+  less: "Mostrar menos",
   rights: {
     intimate: ["Publicar conteúdo íntimo sem consentimento é crime", "A lei protege a pessoa que aparece na gravação. Aceitar ser filmado ou mostrar o vídeo a assinantes não autoriza ninguém a publicar em outro lugar. Cite o artigo na denúncia à polícia e na reclamação à plataforma."],
     intimateEu: ["Conteúdo íntimo e deepfakes sem consentimento", "A diretiva obriga os países da UE a punir quem publica gravações íntimas e deepfakes sem consentimento e quem ameaça publicar. Eles têm até 14 de junho de 2027 para aprovar as leis. Cite a diretiva se a lei do seu país for incompleta."],
