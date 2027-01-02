@@ -532,9 +532,9 @@ a.btn--mail { --b: var(--cyan); }
 .legal__list span:last-child { color: var(--mist); }
 .legal__item:last-child { margin-bottom: 1.8rem; }
 /* Органы и доклады в ООН стоят на общих строках: линия докладов вровень с линией Минюста */
-.legal__row--offices { grid-template-rows: repeat(4, auto); row-gap: 0; align-items: stretch; }
+.legal__row--offices { grid-template-rows: repeat(3, auto); row-gap: 0; align-items: stretch; }
 .legal__row--offices > .legal__side { position: static; padding-bottom: 2rem; }
-.legal__offices { display: grid; grid-area: 1 / 2 / span 4; grid-template-rows: subgrid; }
+.legal__offices { display: grid; grid-area: 1 / 2 / span 3; grid-template-rows: subgrid; }
 .un { grid-area: 2 / 1 / span 2; display: flex; flex-direction: column; justify-content: space-between; padding: 2rem 0; border-top: 1px solid var(--hair); }
 /* Рисунок забирает свободную высоту */
 .un img { display: block; flex: 1 0 5rem; width: 100%; height: 0; max-height: 9rem; margin-bottom: 1.2rem; object-fit: contain; object-position: 0 50%; }

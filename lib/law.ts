@@ -78,7 +78,6 @@ const SOURCES = {
   koap621: { url: "https://www.zakonrf.info/koap/6.21/" },
   kz: { url: "https://www.azattyqasia.org/a/tokaev-podpisal-spornyy-zakonoproekt-o-zaprete-propagandy-lgbt-/33636497.html" },
   // Уголовные законы о публикации интимных материалов без согласия
-  usNcii: { name: "47 U.S.C. § 223(h)", url: "https://www.law.cornell.edu/uscode/text/47/223" },
   una: { name: "Texas Business Organizations Code, Chapter 252", url: BOC },
   echr,
   echrApplication: echr,
@@ -125,9 +124,6 @@ const SOURCES = {
   texasVictims: { name: "Texas Code of Criminal Procedure, Art. 56B.101", url: "https://texas.public.law/statutes/tex._code_of_crim._proc._article_56b.101" },
   texasCharity: { name: "Texas Property Code, § 123.002", url: "https://texas.public.law/statutes/tex._prop._code_section_123.002" },
   usRights: { name: "18 U.S.C. § 241", url: "https://www.law.cornell.edu/uscode/text/18/241" },
-  usRico: { name: "18 U.S.C. § 1962", url: "https://www.law.cornell.edu/uscode/text/18/1962" },
-  usLaundering: { name: "18 U.S.C. § 1956", url: "https://www.law.cornell.edu/uscode/text/18/1956" },
-  usPiracy: { name: "18 U.S.C. § 2319", url: "https://www.law.cornell.edu/uscode/text/18/2319" },
   usDemocracy: { name: "22 U.S.C. § 8202", url: "https://www.law.cornell.edu/uscode/text/22/8202" },
   usNgo: { name: "22 U.S.C. § 8211", url: "https://www.law.cornell.edu/uscode/text/22/8211" },
   firstAmendment: { name: "U.S. Constitution, First Amendment", url: "https://www.law.cornell.edu/constitution/first_amendment" },
@@ -157,7 +153,6 @@ export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: stri
     ["usDemocracy", "usNgo"],
     "society",
   ],
-  ["Federal Bureau of Investigation, Internet Crime Complaint Center", "https://www.ic3.gov/", ["usRico", "usLaundering", "usPiracy", "usNcii"], "cyber"],
 ];
 
 export type LawKey = keyof typeof SOURCES;

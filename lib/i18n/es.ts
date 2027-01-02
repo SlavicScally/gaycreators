@@ -890,7 +890,6 @@ const es: Dict = {
       ["Fiscalía General de Texas", "Protege a las personas y a las organizaciones frente al fraude: demanda en nombre del estado. Paga indemnizaciones a las víctimas de delitos. Defiende ante los tribunales el interés público en el sector no lucrativo."],
       ["Departamento de Justicia de EE. UU., División de Derechos Civiles", "Protege los derechos constitucionales de las personas, incluido el de asociarse. Persigue a quienes conspiran para impedir su ejercicio con amenazas e intimidación."],
       ["Departamento de Estado de EE. UU., Oficina de Democracia, Derechos Humanos y Trabajo", "Refuerza las instituciones democráticas y la sociedad civil en el mundo. La ley le encarga apoyar a las ONG y proteger la libertad de asociación."],
-      ["FBI, Centro de Denuncias de Delitos en Internet (IC3)", "Combate el crimen organizado en la red: grupos que filtran y venden contenido ajeno, blanquean dinero y distribuyen pornografía de forma ilegal. Recibe denuncias de ciudadanos de cualquier país."],
     ],
     // Доклады в УВКПЧ ООН
     un: {

@@ -890,7 +890,6 @@ const nl: Dict = {
       ["Procureur-generaal van Texas", "Beschermt mensen en organisaties tegen bedrog: procedeert namens de staat. Betaalt schadevergoeding aan slachtoffers van misdrijven. Verdedigt voor de rechter het algemeen belang in de non-profitsector."],
       ["Ministerie van Justitie van de Verenigde Staten, afdeling Burgerrechten", "Beschermt de grondwettelijke rechten van mensen, ook het recht om zich te verenigen. Vervolgt wie samenspant om dat met dreigementen en intimidatie te beletten."],
       ["Ministerie van Buitenlandse Zaken van de Verenigde Staten, bureau voor Democratie, Mensenrechten en Arbeid", "Versterkt democratische instellingen en het maatschappelijk middenveld wereldwijd. De wet draagt het op ngo’s te steunen en de vrijheid van vereniging te beschermen."],
-      ["FBI, meldpunt voor internetcriminaliteit (IC3)", "Bestrijdt georganiseerde misdaad op internet: groepen die andermans content lekken en verkopen, geld witwassen en illegaal pornografie verspreiden. Neemt aangiften aan van burgers uit elk land."],
     ],
     // Доклады в УВКПЧ ООН
     un: {

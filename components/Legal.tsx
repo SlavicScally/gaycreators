@@ -31,7 +31,7 @@ const BOTTOM = ["privacy", "cookies", "terms"];
 
 /** Официальные контакты, правовой статус, документы и органы. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
-  const { lang, t: { org, guide, docs } } = await getText();
+  const { lang, t: { org, docs } } = await getText();
   const { un } = org;
   return (
     <div className="legal">
@@ -153,7 +153,7 @@ export default async function Legal() {
                 <div>
                   <p>{text}</p>
                   <Ref to={laws} />
-                  <a href={url} target="_blank" rel="noreferrer noopener">{icon === "cyber" ? guide.links.ic3 : url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
+                  <a href={url} target="_blank" rel="noreferrer noopener">{url.length > 50 ? new URL(url).host.replace("www.", "") : url.replace("https://www.", "")}</a>
                 </div>
               </article>
             );
