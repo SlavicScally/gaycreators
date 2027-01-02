@@ -7,6 +7,7 @@ import Mission from "@/components/Mission";
 import Ref from "@/components/Ref";
 import Support from "@/components/Support";
 import { LAWS_PATH, SCAM_PATH } from "@/lib/cases";
+import { docPath } from "@/lib/documents";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
@@ -25,6 +26,7 @@ const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 export default async function Home() {
   const { lang, t } = await getText();
   const h = t.home;
+  const { terms } = h.join;
   return (
     <>
       <JsonLd graph={organization(lang, t)} />
@@ -129,28 +131,65 @@ export default async function Home() {
         <div className="chapter__text">
           <h2 id="join">{h.join.title}</h2>
           <p className="lead">{h.join.lead}</p>
-          <dl className="facts">
-            <div>
-              <dt>{h.join.invite}</dt>
-              <dd>{h.join.inviteText}</dd>
-            </div>
-            <div>
-              <dt>{h.join.apply}</dt>
-              <dd>
-                {h.join.applyText}
-                <ul className="needs">
-                  {h.join.needs.map((n) => <li key={n}>{n}</li>)}
-                </ul>
-              </dd>
-            </div>
+          <dl className="facts facts--gives">
+            {h.join.needs.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
           </dl>
-          <p>{h.join.only}</p>
+        </div>
+      </section>
+
+      <section className="solid solid--ways">
+        <ul className="ways">
+          {h.join.ways.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
+        </ul>
+        <div className="actions">
           <a href="#apply" className="btn">{h.join.button}</a>
         </div>
       </section>
 
+      <section className="flood flood--ultra">
+        <div className="member">
+          <h2 id="membership">{terms.title}</h2>
+          <p className="lead">{terms.lead}</p>
+          <ul className="member__who">
+            {terms.statuses.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
+          </ul>
+          <div className="member__deal">
+            {[[terms.rightsTitle, terms.rights] as const, [terms.dutiesTitle, terms.duties] as const].map(([title, items]) => (
+              <div key={title}>
+                <h3>{title}</h3>
+                <dl>
+                  {items.map(([name, text], i) => (
+                    <div key={name}>
+                      <dt>{name}</dt>
+                      <dd>
+                        {mails(text)}
+                        {items === terms.rights && i === items.length - 1 && <Ref to={["unaRecords", "unaEntity"]} />}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+          <div className="member__nda">
+            <h3>{terms.nda.title}</h3>
+            <div>
+              {terms.nda.text.map((text) => <p key={text}>{text}</p>)}
+              <Link href={`/${lang}${docPath("nda")}`} className="btn btn--dark">{terms.nda.link}</Link>
+            </div>
+          </div>
+          <div className="member__judge">
+            <h3>{terms.decisionsTitle}</h3>
+            <ol>
+              {terms.decisions.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{mails(text)}</p></li>)}
+            </ol>
+          </div>
+          <Link href={`/${lang}${docPath("bylaws")}`} className="btn">{terms.bylaws}</Link>
+        </div>
+      </section>
+
       <section className="solid solid--quiz">
-        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} />
+        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} />
       </section>
 
       <section className="flood flood--xmr">
@@ -163,6 +202,11 @@ export default async function Home() {
 /** Слова с дефисом не рвутся на две строки */
 function whole(title: string) {
   return title.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span key={i} className="whole">{part}</span> : part));
+}
+
+/** Почта Объединения внутри текста становится ссылкой */
+function mails(text: string) {
+  return text.split(/(\w+@gaycreators\.org)/).map((part, i) => (i % 2 ? <a key={i} href={`mailto:${part}`}>{part}</a> : part));
 }
 
 function Items({ items, refs, className }: { items: string[][]; refs: LawKey[][]; className?: string }) {

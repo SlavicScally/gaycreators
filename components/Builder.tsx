@@ -36,7 +36,7 @@ const mailto = (subject: string, text: string) => {
 
 const tap = () => navigator.vibrate?.(12);
 
-export default function Builder({ lang, t, program, exitUrl, docs }: { lang: Locale; t: Text; program: string; exitUrl: string; docs: Dict["docs"] }) {
+export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang: Locale; t: Text; program: string; exitUrl: string; docs: Dict["docs"]; nda: string }) {
   const allProofs = ["OnlyFans", "Fansly", "JustFor.Fans", ...t.proofs];
   const [picked, setPicked] = useState<Partial<Record<StepId, string>>>({});
   const [proofs, setProofs] = useState<string[]>([]);
@@ -246,7 +246,10 @@ export default function Builder({ lang, t, program, exitUrl, docs }: { lang: Loc
                   <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
                   <span>{t.oath} {docs.agree}</span>
                 </label>
-                <p><Link href={`/${lang}${docPath("privacy")}`}>{docs.policy}</Link></p>
+                <p className="quiz__docs">
+                  <Link href={`/${lang}${docPath("nda")}`} target="_blank">{nda}</Link>
+                  <Link href={`/${lang}${docPath("privacy")}`} target="_blank">{docs.policy}</Link>
+                </p>
                 <div className="actions">
                   {pledge ? <>
                     <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(draft); }}>{t.send}</a>

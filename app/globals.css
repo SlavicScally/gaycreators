@@ -269,6 +269,44 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 4vw; margin-top: clamp(2.5rem, 4vw, 4rem); }
 .rules b { display: block; font: 800 clamp(1.8rem, 2.4vw, 2.6rem) / 1 var(--display), sans-serif; margin-bottom: 0.5rem; }
 
+/* Вступление: три плашки — как попасть в Объединение */
+.solid--ways { padding-block: 2rem clamp(4rem, 7vw, 7rem); }
+.ways { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 0.5rem; margin-bottom: 2rem; }
+.ways li, .member__who li { --c: 2.6rem; padding: 1.7rem 1.7rem 2.6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.ways li { background: var(--magenta); color: var(--black); }
+.ways li:nth-child(2) { background: var(--cyan); }
+.ways li:nth-child(3) { background: #2c1a5e; color: var(--white); }
+.ways p, .member__who p { margin-top: 0.9rem; font-weight: 600; }
+
+/* Членство: статусы, права рядом с обязанностями, порядок решений */
+.member { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2.5rem, 4.5vw, 4.5rem); }
+.member > .lead { margin-top: calc(1.8rem - clamp(2.5rem, 4.5vw, 4.5rem)); }
+.member > .btn { justify-self: start; }
+.member a:not(.btn) { overflow-wrap: anywhere; }
+.member__who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.member__who li { background: var(--white); color: var(--black); }
+/* Кандидат ещё не участник: вместо плашки только контур */
+.member__who li:last-child { background: none; color: var(--white); clip-path: none; border: 2px dashed #ffffff80; }
+.member__deal { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 5vw; }
+.member__deal h3, .member__judge > h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); margin-bottom: 1.3rem; }
+.member__deal dl > div { display: grid; grid-template-columns: minmax(0, 10.5rem) minmax(0, 1fr); gap: 0.2rem 1.4rem; align-items: baseline; padding: 0.95rem 0; border-top: 2px solid #ffffff38; }
+.member__deal dt { font: 800 1.6rem / 1 var(--display), sans-serif; hyphens: auto; }
+/* НДА: самая жёсткая плашка раздела */
+.member__nda { --c: 3.4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem 4vw; background: var(--magenta); color: var(--black); padding: clamp(1.7rem, 3vw, 3rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.member__nda h3 { font-size: clamp(2.3rem, 4vw, 4.6rem); line-height: 0.92; }
+.member__nda p { font-weight: 600; margin-bottom: 1rem; }
+.member__nda .btn { margin-top: 0.6rem; }
+.quiz__docs { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.member__judge { --c: 3.4rem; background: var(--black); padding: clamp(1.7rem, 3vw, 3rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.member__judge ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3vw; }
+.member__judge li { border-top: 4px solid var(--magenta); padding-top: 1rem; }
+.member__judge li:last-child { border-color: var(--cyan); }
+.member__judge p { margin-top: 0.5rem; color: var(--mist); }
+@media (max-width: 1100px) { .member__deal dl > div { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 860px) {
+  .ways, .member__who, .member__deal, .member__nda, .member__judge ol { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* Ссылки на источники */
 .refs { display: flex; flex-wrap: wrap; gap: 0.2rem 1.2rem; margin-top: 0.6rem; font-size: 0.86em; font-weight: 600; }
 .refs a { color: var(--cyan); }
@@ -583,8 +621,6 @@ a.btn--mail { --b: var(--cyan); }
 .back { background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 0.18em; padding: 0.7rem 0; }
 
 
-.needs { list-style: disc; padding-left: 1.1em; margin-top: 0.5rem; }
-.needs li + li { margin-top: 0.4rem; }
 
 /* Согласие на аналитику: окно поверх страницы, на страницах документов — плашка внизу */
 .consent { position: fixed; z-index: 11; inset: auto var(--pad) 1.2rem auto; margin: 0; width: min(32rem, 100% - 2 * var(--pad)); max-width: none; max-height: calc(100dvh - 2.4rem); overflow-y: auto; overscroll-behavior: contain; border: 0; padding: 1.4rem 1.5rem; font-size: 1rem; line-height: 1.4; background: var(--white); color: var(--black); }
