@@ -9,8 +9,12 @@ import Trail from "@/components/Trail";
 import { CASES, casePath, LAWS, LAWS_PATH } from "@/lib/cases";
 import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
+import type { LawKey } from "@/lib/law";
 import { ngo } from "@/lib/letters";
 import { crumbs, pageMeta } from "@/lib/seo";
+
+// Источники к пунктам. Порядок тот же, что в словарях, в protection.leak
+const LEAK: LawKey[][] = [[], ["berne"], ["dmca"], ["mitchell", "victimsUn"]];
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -35,6 +39,18 @@ export default async function Protection() {
           <nav className="pick" aria-label={t.guide.group}>
             {t.guide.cases.map((c, i) => <a key={c.title} href={`#${CASES[i].slug}`}>{c.title}</a>)}
           </nav>
+        </div>
+      </section>
+
+      <section className="flood flood--ultra">
+        <div className="limits">
+          <h2>{p.leak.title}</h2>
+          <p className="lead">{p.leak.lead}</p>
+          <ul>
+            {p.leak.items.map(([title, text], i) => (
+              <li key={title}><b>{title}</b>{text}{LEAK[i].length > 0 && <Ref to={LEAK[i]} />}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

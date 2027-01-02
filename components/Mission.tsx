@@ -4,11 +4,11 @@ import type { LawKey } from "@/lib/law";
 
 // Источники к целям. Порядок тот же, что в словарях, в разделе mission
 const SOURCES: LawKey[][] = [
-  ["untoc", "cyberUn", "usRicoSuit"],
-  ["victimsUn", "untocVictims", "victims"],
-  ["udhrAssociation", "iccprAssociation", "defenders", "firstAmendment"],
-  ["udhr", "iccpr", "yogyakarta"],
-  ["udhrDemocracy", "iccprDemocracy", "copenhagen", "usDemocracy"],
+  ["udhr", "iccpr", "yogyakarta", "berne", "sable"],
+  ["unaMembers", "hunt", "button"],
+  ["firstAmendment", "texasPetition", "usLobbying", "texasLobbying"],
+  ["untoc", "cyberUn", "usRicoSuit", "victimsUn", "victims"],
+  ["udhrDemocracy", "iccprDemocracy", "iccprAssociation", "defenders", "copenhagen", "usDemocracy"],
 ];
 
 /** Цели Объединения: на главной и на странице правовой позиции */

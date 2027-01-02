@@ -116,6 +116,7 @@ const LONG: Record<string, string> = {
   udhrWork: "Universal Declaration of Human Rights, Arts. 7, 23",
   udhrAssociation: "Universal Declaration of Human Rights, Art. 20",
   iccprAssociation: "International Covenant on Civil and Political Rights, Art. 22",
+  udhrDemocracy: "Universal Declaration of Human Rights, Art. 21",
   iccprDemocracy: "International Covenant on Civil and Political Rights, Art. 25",
   victimsUn: "UN Declaration of Basic Principles of Justice for Victims of Crime and Abuse of Power, 1985",
 };

@@ -11,7 +11,7 @@ import { MAIL, site } from "@/lib/site";
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
-  [["una", "unaDefinition"], ["defenders", "untoc", "victimsUn"], ["unaEntity"], ["federalRule17"], []],
+  [["una", "unaDefinition"], ["defenders", "texasPetition", "untoc", "victimsUn"], ["unaEntity"], ["federalRule17"], []],
   [
     ["unaSue"], ["unaMembers", "hunt"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
     ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],

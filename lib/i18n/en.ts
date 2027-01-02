@@ -133,56 +133,37 @@ const en: Dict = {
     why: {
       title: "Why the Association exists",
       lead: "An LGBTQIA+ creator is judged twice: for who they are and for how they earn a living. A platform, a bank or an official can ignore one creator. An association is much harder to ignore.",
-      together: "What the Association does",
       items: [
-        ["Laws against relationships", "In more than 60 countries, consensual sex between men is still a crime.", "We push to repeal these laws and protect our members’ anonymity."],
+        ["Laws against relationships", "In more than 60 countries, consensual sex between men is still a crime.", "We keep members’ names confidential: in many countries a person’s freedom depends on it."],
         ["Laws against the profession", "In some places shooting porn is an ordinary business, in others it is a criminal offence. Russia and Kazakhstan also ban LGBT “propaganda”.", "We push for a world where filming consenting adults is a crime nowhere and creators have the same labour rights as anyone who works."],
         ["Bans", "A platform deletes your page, a bank closes your account. In a survey of the US adult industry, 63% of respondents had lost a bank account or payment service.", "We help appeal bans, with ready-made letters and contacts for authorities and human rights groups."],
         ["Judgement", "Even where everything is legal, it can be hard to tell family, friends or a doctor what you do.", "You don’t have to explain your work here: everyone else does it too."],
-        ["Theft", "Content gets copied and resold, and creators are left to prove their rights alone.", "We gather evidence and write complaints. With your consent, the Association becomes your DMCA agent."],
-        ["Nobody teaches you", "How to shoot, set prices, promote yourself and run a business: creators learn it all from their own mistakes.", "Experienced creators share what worked for them and what didn’t."],
+        ["Theft", "Content gets copied and resold, and creators are left to prove their rights alone.", "We find the evidence and get the copies taken down."],
+        ["Nobody teaches you", "There is nowhere to study this profession. Creators pay for every mistake themselves.", "We share what we have tested ourselves."],
       ],
       answer: "Together we are heard",
-      answerText: "At the core of the Association are men who film for men. Creators of any orientation, gender and genre, from any country, are welcome. We protect each other and push for laws that treat our profession like any other. This is a social revolution: we are turning work people are used to shaming into work that is respected and protected.",
+      answerText: "At the core of the Association are men who film for men. Creators of any orientation, gender and genre, from any country, are welcome. This is a social revolution: we are turning work people are used to shaming into work that is respected and protected.",
     },
     gives: {
       title: "What you get",
-      lead: "You get people, knowledge and protection that no creator has alone. And you become protection for others.",
+      lead: "You get people, knowledge and protection that no creator has alone.",
       items: [
         ["A network", "Meet vetted creators from different countries and platforms. Find partners for shoots, trade shout-outs and get recommendations from people who have already worked with someone or used a service."],
         ["Knowledge and experience", "Ask, and creators who have been through it answer: how to film and edit, which platform to choose, what to charge, how to keep subscribers, get paid with lower fees and handle taxes."],
-        ["Safety", "We check every application and keep members’ names confidential. We warn you about scammers. If you face blackmail, doxxing or a leak, you are not alone: we work out together what to do in the first hours."],
+        ["Safety", "We warn you about scammers and unreliable partners. If you face blackmail, doxxing or a leak, you are not alone: we work out together what to do in the first hours."],
         ["Your own DMCA agent", "With your consent, the Association can act as your DMCA agent. It then demands in its own name that sites, hosts and search engines remove stolen content, and the pirate doesn’t see your contact details."],
-        ["Legal support", "We help you gather evidence, write a complaint or report, cite the law of your country and appeal a ban. The Association represents its members before platforms and authorities."],
-        ["A chance to help and change the world", "Your experience can save someone’s channel, money or peace of mind. Together we support victims, report crimes and push for laws that will make it easier for the creators who come after us."],
+        ["Legal support", "We help you write a complaint or report, cite the law of your country and prepare documents for a lawyer or a court."],
+        ["A chance to help and change the world", "Your experience can save someone’s channel, money or peace of mind. The more creators help each other, the safer the profession becomes for those who come after us."],
       ],
-    },
-    leak: {
-      title: "Leaking your content is illegal",
-      lead: "It doesn’t matter where it was taken from: OnlyFans, a private Telegram channel, social media or a personal chat. Nobody may copy, post or sell your photos and videos without permission.",
-      items: [
-        ["The rights are already yours", "Copyright exists from the moment you create a photo or video. You don’t need to register it or add a © sign."],
-        ["Subscribers only paid to watch", "A subscription gives no right to forward, post or resell your content, or to use it in ads and on other accounts."],
-        ["Intimate means only with your consent", "US and EU laws forbid publishing intimate images of a person without their consent. That includes deepfakes."],
-      ],
-      act: "What to do about a leak",
-      prepare: "Protect content in advance",
     },
     goals: {
       title: "The laws exist. Make them work everywhere",
       lead: "International treaties and the laws of the US and the EU already protect adult creators. We are pushing for that protection to apply in every country, and for platforms to act on it at once.",
-      items: [
-        ["Fast", "Leaks come down within hours, not after weeks of emails."],
-        ["In every country", "Protection doesn’t depend on a creator’s passport or on where the server is."],
-        ["For our profession too", "An adult creator has the same rights as a musician, a photographer or a journalist."],
-        ["In the creator’s favour", "While a dispute is open, stolen content stays hidden, the creator’s page stays up and payouts continue."],
-      ],
-      rowsTitle: "What exists and what must change",
       now: "Already law",
       must: "What we demand",
       // Что требуем, какой закон уже есть, как должно быть. Источники в app/[lang]/page.tsx
       rows: [
-        ["Platforms decide fast and in the creator’s favour", "In the EU, a platform must explain a ban and review a complaint free of charge. It can’t leave the decision to an algorithm alone.", "This must be the rule in every country. A person reads the complaint, answers within hours and resolves any doubt in the creator’s favour."],
+        ["Platforms decide fast and in the creator’s favour", "In the EU, a platform must explain a ban and review a complaint free of charge. It can’t leave the decision to an algorithm alone.", "This must be the rule in every country. A person reads the complaint, answers within hours and resolves any doubt in the creator’s favour. During the review the page stays up and payouts continue."],
         ["Leaked intimate content is gone in 48 hours", "In the US, a platform must remove an intimate video within 48 hours of a request and act against its copies. The EU has required its member states to punish such publication as a crime.", "48 hours is the limit for every site and messenger in the world. A creator’s profession or earlier posts are no reason to refuse."],
         ["Stolen videos don’t come back", "The Berne Convention protects videos without registration. In the US, a host that fails to act promptly on a DMCA notice loses its protection from lawsuits.", "One complaint is enough for a copy to disappear and stay gone. The pirate compensates the creator in full."],
         ["Accounts and payouts are left alone", "In the EU, every consumer legally resident there has the right to a basic bank account, and discrimination in opening one is banned.", "Banks and payment services in every country treat a creator like any other business and never hold payouts because of the profession."],
@@ -208,7 +189,7 @@ const en: Dict = {
     },
     join: {
       title: "Who can join",
-      lead: "You can join if you already have exclusive content: a private Telegram channel or a page on an adult platform (OnlyFans, Fansly and others). Orientation and gender don’t affect the decision. We check every application, because everyone’s safety depends on each newcomer.",
+      lead: "You can join if you already have exclusive content: a private Telegram channel or a page on an adult platform (OnlyFans, Fansly and others). We check every application, because everyone’s safety depends on each newcomer.",
       invite: "By invitation",
       inviteText: "A current member invites you personally. A manager can only be invited by the creator they work with.",
       apply: "By application",
@@ -252,11 +233,11 @@ const en: Dict = {
   mission: {
     title: "Purposes of the Association",
     items: [
-      ["Fighting crime", "We fight crime, including organized and transnational crime. Piracy networks, extortionists and sellers of other people’s intimate videos operate across borders. We gather evidence, report crimes to the police and the FBI, and report to the UN."],
-      ["Helping victims", "We help people harmed by leaks, blackmail, doxxing and fraud: we explain what to do, prepare reports and complaints, and point to those who offer free support."],
-      ["Civil society", "We bring creators together, act alongside other nonprofits and defend freedom of association."],
-      ["Human rights", "We defend privacy, freedom of expression, the right to work and equality for people of every orientation and gender."],
-      ["Democracy", "We want people to take part in making the laws they live by, and authorities and courts to answer to the law. We petition lawmakers on behalf of creators."],
+      ["Creators’ rights and human rights", "Creators’ rights are human rights. We stand up for the authorship, image, income and safety of people who make lawful adult content, and for their privacy, freedom of expression, right to work and equality, whatever their orientation or gender."],
+      ["Representation", "We negotiate and file complaints and official petitions on behalf of creators. Texas law also lets the Association act for its members in court."],
+      ["Advocacy and lobbying", "We propose amendments to lawmakers and explain in public why they are needed. We act openly and within the law."],
+      ["Fighting crime and helping victims", "Pirates, extortionists and sellers of other people’s intimate videos operate in several countries at once. We gather evidence, including against organized and transnational groups, and pass it to the police, the FBI and the UN. After a leak, blackmail, doxxing or fraud, we explain what to do, prepare reports and point to those who offer free support."],
+      ["Democracy and civil society", "People should take part in making the laws they live by, and authorities and courts should obey those laws too. We act alongside other nonprofits and defend freedom of association."],
     ],
   },
   position: {
@@ -282,6 +263,17 @@ const en: Dict = {
   protection: {
     lead: "Six situations, steps for each one, and organisations that help for free. You don’t need to join the Association.",
     who: "Who can help",
+    // Сомнения того, у кого контент уже слили, и ответы. Источники в app/[lang]/protection/page.tsx
+    leak: {
+      title: "The law is on your side",
+      lead: "Has your content been leaked, stolen or resold? These are the doubts that keep creators from complaining. None of them stops you from getting it taken down.",
+      items: [
+        ["“I sold it myself”", "A subscriber paid only to watch. They have no right to forward, post or resell your recordings, wherever they came from: OnlyFans, a private Telegram channel or a chat."],
+        ["“I never registered anything”", "You don’t have to. Copyright arose when you took the photo or shot the video. To report a leak, a link to the original and a link to the copy are enough."],
+        ["“I don’t know who the pirate is”", "You don’t need a name to get a copy removed. The complaint goes to the platform or the host, and it’s up to them to take the copy down."],
+        ["“It’s porn, nobody will listen”", "A US federal court has held that copyright protects adult films too. Your profession doesn’t take away your right to complain or to go to the police."],
+      ],
+    },
     prepare: {
       title: "Protect content before you post it",
       lead: "Authorship is easier to prove if you prepare before a leak. Content Protection System collects the evidence for you. It’s free.",
@@ -872,7 +864,7 @@ const en: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (the “Association”) is an Independent International Unincorporated Nonprofit Association (UNA). It was formed by the mutual consent of its members and operates under Chapter 252 of the Texas Business Organizations Code. The consent of three members and a common nonprofit purpose are sufficient; no registration is required.",
-          "The purposes of the Association are to protect the rights of adult content creators, represent their interests and counter discrimination against them; to combat crime, including organized and transnational crime; to assist victims of crime; to develop civil society; and to defend human rights and democracy. The Association promotes freedom of expression, creativity and the arts.",
+          "The purposes of the Association are to defend human rights and the rights of adult content creators, represent their interests and counter discrimination against them; to engage in advocacy and lobbying within the law; to combat crime, including organized and transnational crime; to assist victims of crime; and to strengthen democracy and civil society. The Association promotes freedom of expression, creativity and the arts.",
           "The Association is a legal entity separate from its members. Membership alone does not make a member liable for the Association’s obligations.",
           "U.S. federal courts recognize an unincorporated association as a party to a case. It takes part in proceedings under its own name.",
           "The Association operates exclusively for nonprofit purposes. No profits are distributed among its members and no dues are mandatory.",

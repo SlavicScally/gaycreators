@@ -21,7 +21,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Источники к пунктам. Порядок тот же, что в словарях, в разделе home
 const WHY: LawKey[][] = [["ilga"], ["uk242", "koap621", "kz"], ["fsc"], [], [], []];
-const LEAK: LawKey[][] = [["berne"], [], ["takeItDown", "violence"]];
 const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"], ["toonen", "ilga"]];
 const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 
@@ -47,7 +46,7 @@ export default async function Home() {
       <section className="chapter chapter--hero" data-shape="heart">
         <div className="chapter__text">
           <p className="status"><Usa /><Texas /><Pride /><span>{t.org.state[1]}, {t.org.country[1]}</span></p>
-          <h1>{h.title}</h1>
+          <h1>{whole(h.title)}</h1>
           <p className="lead">{h.lead}</p>
           <div className="actions">
             <a href="#join" className="btn">{h.how}</a>
@@ -66,7 +65,7 @@ export default async function Home() {
               <li key={title}>
                 <b>{title}</b>
                 <div>{text}{WHY[i].length > 0 && <Ref to={WHY[i]} />}</div>
-                <p><strong>{h.why.together}</strong>{together}</p>
+                <p>{together}</p>
               </li>
             ))}
           </ul>
@@ -79,51 +78,14 @@ export default async function Home() {
 
       <Mission />
 
-      <section className="chapter" data-shape="links">
-        <div className="chapter__text">
-          <h2>{h.gives.title}</h2>
-          <p className="lead">{h.gives.lead}</p>
-          <dl className="facts facts--gives">
-            {h.gives.items.map(([title, text], i) => (
-              <div key={title} className={i === h.gives.items.length - 1 ? "facts__main" : undefined}>
-                <dt>{title}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href="#join" className="btn">{h.how}</a>
-        </div>
-      </section>
-
-      <section className="flood flood--ultra">
-        <div className="limits limits--three">
-          <h2>{h.leak.title}</h2>
-          <p className="lead">{h.leak.lead}</p>
-          <Items items={h.leak.items} refs={LEAK} />
-          <div className="actions">
-            <Link href={`/${lang}/protection/#guide`} className="btn">{h.leak.act}</Link>
-            <a href={URLS.protect} target="_blank" rel="noreferrer noopener" className="btn btn--dark">{h.leak.prepare}</a>
-          </div>
-        </div>
-      </section>
-
-      <section className="chapter" data-shape="copyright">
+      <section className="chapter chapter--intro" data-shape="copyright">
         <div className="chapter__text">
           <h2 id="goals">{h.goals.title}</h2>
           <p className="lead">{h.goals.lead}</p>
-          <dl className="facts">
-            {h.goals.items.map(([title, text], i) => (
-              <div key={title} className={i === h.goals.items.length - 1 ? "facts__main" : undefined}>
-                <dt>{title}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
 
-      <section className="solid">
-        <h2 className="wide">{h.goals.rowsTitle}</h2>
+      <section className="solid solid--claims">
         <div className="demands claims">
           {h.goals.rows.map(([title, now, must], i) => (
             <article key={title}>
@@ -143,6 +105,22 @@ export default async function Home() {
         <div className="actions">
           <Link href={`/${lang}/manifest/`} className="btn">{h.goals.position}</Link>
           <Link href={`/${lang}${LAWS_PATH}`} className="btn btn--dark">{t.laws.menu}</Link>
+        </div>
+      </section>
+
+      <section className="chapter" data-shape="links">
+        <div className="chapter__text">
+          <h2>{h.gives.title}</h2>
+          <p className="lead">{h.gives.lead}</p>
+          <dl className="facts facts--gives">
+            {h.gives.items.map(([title, text], i) => (
+              <div key={title} className={i === h.gives.items.length - 1 ? "facts__main" : undefined}>
+                <dt>{title}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <a href="#join" className="btn">{h.how}</a>
         </div>
       </section>
 
@@ -195,6 +173,11 @@ export default async function Home() {
       </section>
     </>
   );
+}
+
+/** Слова с дефисом не рвутся на две строки */
+function whole(title: string) {
+  return title.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span key={i} className="whole">{part}</span> : part));
 }
 
 function Items({ items, refs, className }: { items: string[][]; refs: LawKey[][]; className?: string }) {

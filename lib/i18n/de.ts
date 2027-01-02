@@ -133,56 +133,37 @@ const de: Dict = {
     why: {
       title: "Warum es die Vereinigung braucht",
       lead: "LGBTQIA+ Creators werden doppelt verurteilt: dafür, wer sie sind, und dafür, womit sie Geld verdienen. Einzelne können Plattformen, Banken und Behörden ignorieren. Eine Vereinigung lässt sich viel schwerer übergehen.",
-      together: "Was die Vereinigung tut",
       items: [
-        ["Gesetze gegen Beziehungen", "In mehr als 60 Ländern ist einvernehmlicher Sex zwischen Männern noch immer strafbar.", "Wir setzen uns für die Abschaffung solcher Gesetze ein und schützen die Anonymität unserer Mitglieder."],
+        ["Gesetze gegen Beziehungen", "In mehr als 60 Ländern ist einvernehmlicher Sex zwischen Männern noch immer strafbar.", "Wir behandeln die Namen der Mitglieder vertraulich: In vielen Ländern hängt davon die Freiheit eines Menschen ab."],
         ["Gesetze gegen den Beruf", "Mancherorts ist ein Pornodreh ein normales Geschäft, anderswo eine Straftat. Russland und Kasachstan verbieten auch LGBT-„Propaganda“.", "Wir setzen uns dafür ein, dass einvernehmliche Drehs unter Erwachsenen nirgends strafbar sind und Creators dieselben Arbeitsrechte haben wie alle, die arbeiten."],
         ["Sperren", "Eine Plattform löscht deine Seite, eine Bank kündigt dein Konto. In einer Umfrage in der US-Adult-Branche hatten 63 % schon ein Konto oder einen Zahlungsdienst verloren.", "Wir helfen, Sperren anzufechten: mit fertigen Schreiben und Adressen von Behörden und Menschenrechtsorganisationen."],
         ["Verurteilung", "Selbst wo alles legal ist, fällt es oft schwer, Familie, Freunden oder Ärzten von der Arbeit zu erzählen.", "Hier musst du deine Arbeit nicht erklären: Alle anderen machen sie auch."],
-        ["Diebstahl", "Inhalte werden kopiert und weiterverkauft, und Creators müssen ihre Rechte allein beweisen.", "Wir sammeln Beweise und schreiben Beschwerden. Mit deiner Zustimmung wird die Vereinigung dein DMCA-Agent."],
-        ["Niemand bringt es dir bei", "Drehen, Preise festlegen, sich vermarkten, ein Geschäft führen: Das alles lernen Creators aus eigenen Fehlern.", "Erfahrene Creators erzählen, was bei ihnen funktioniert hat und was nicht."],
+        ["Diebstahl", "Inhalte werden kopiert und weiterverkauft, und Creators müssen ihre Rechte allein beweisen.", "Wir finden Beweise und sorgen dafür, dass Kopien gelöscht werden."],
+        ["Niemand bringt es dir bei", "Diesen Beruf kann man nirgends lernen. Für jeden Fehler zahlen Creators selbst.", "Wir teilen, was wir selbst ausprobiert haben."],
       ],
       answer: "Gemeinsam werden wir gehört",
-      answerText: "Den Kern der Vereinigung bilden Männer, die für Männer drehen. Willkommen sind Creators jeder Orientierung, jedes Geschlechts und Genres, aus jedem Land. Wir schützen einander und fordern Gesetze, die unseren Beruf jedem anderen gleichstellen. Das ist eine soziale Revolution: Aus einer Arbeit, für die man sich schämen soll, machen wir eine geachtete und geschützte.",
+      answerText: "Den Kern der Vereinigung bilden Männer, die für Männer drehen. Willkommen sind Creators jeder Orientierung, jedes Geschlechts und Genres, aus jedem Land. Das ist eine soziale Revolution: Aus einer Arbeit, für die man sich schämen soll, machen wir eine geachtete und geschützte.",
     },
     gives: {
       title: "Was du davon hast",
-      lead: "Du bekommst Menschen, Wissen und Schutz, die man allein nicht hat. Und du wirst selbst zum Schutz für andere.",
+      lead: "Du bekommst Menschen, Wissen und Schutz, die man allein nicht hat.",
       items: [
         ["Ein Netzwerk", "Lerne geprüfte Creators aus verschiedenen Ländern und von verschiedenen Plattformen kennen. Finde Partner für Drehs, tauscht Werbung aus und hol dir Empfehlungen von Leuten, die mit jemandem oder einem Dienst schon gearbeitet haben."],
         ["Wissen und Erfahrung", "Du fragst, und es antworten Creators, die das schon hinter sich haben: wie man dreht und schneidet, welche Plattform passt, was man verlangt, wie man Abonnenten hält, mit weniger Gebühren auszahlt und Steuern regelt."],
-        ["Sicherheit", "Wir prüfen jede Bewerbung und geben keine Namen von Mitgliedern preis. Wir warnen vor Betrügern. Bei Erpressung, Doxxing oder einem Leak bist du nicht allein: Gemeinsam klären wir, was in den ersten Stunden zu tun ist."],
+        ["Sicherheit", "Wir warnen vor Betrügern und unzuverlässigen Partnern. Bei Erpressung, Doxxing oder einem Leak bist du nicht allein: Gemeinsam klären wir, was in den ersten Stunden zu tun ist."],
         ["Dein eigener DMCA-Agent", "Mit deiner Zustimmung kann die Vereinigung dein DMCA-Agent werden. Dann verlangt sie im eigenen Namen von Websites, Hostern und Suchmaschinen, Gestohlenes zu löschen, und Piraten sehen deine Kontaktdaten nicht."],
-        ["Rechtliche Unterstützung", "Wir helfen dir, Beweise zu sammeln, eine Beschwerde oder Anzeige zu schreiben, dich auf das Gesetz deines Landes zu berufen und eine Sperre anzufechten. Die Vereinigung vertritt ihre Mitglieder gegenüber Plattformen und Behörden."],
-        ["Anderen helfen und die Welt verändern", "Deine Erfahrung kann jemandem den Kanal, das Geld oder die Ruhe retten. Gemeinsam stehen wir Opfern bei, melden Straftaten und fordern Gesetze, mit denen es die Creators nach uns leichter haben."],
+        ["Rechtliche Unterstützung", "Wir helfen dir, eine Beschwerde oder Anzeige zu schreiben, dich auf das Gesetz deines Landes zu berufen und Unterlagen für Anwalt oder Gericht vorzubereiten."],
+        ["Anderen helfen und die Welt verändern", "Deine Erfahrung kann jemandem den Kanal, das Geld oder die Ruhe retten. Je mehr Creators einander helfen, desto sicherer wird der Beruf für alle, die nach uns kommen."],
       ],
-    },
-    leak: {
-      title: "Deine Inhalte zu leaken ist illegal",
-      lead: "Egal, woher sie stammen: von OnlyFans, aus einem privaten Telegram-Kanal, aus sozialen Netzwerken oder einem privaten Chat. Niemand darf deine Fotos und Videos ohne Erlaubnis kopieren, veröffentlichen oder verkaufen.",
-      items: [
-        ["Die Rechte gehören dir schon", "Das Urheberrecht entsteht, sobald du ein Foto oder Video erstellst. Du musst es weder anmelden noch ein © setzen."],
-        ["Abonnenten zahlen nur fürs Ansehen", "Ein Abo gibt niemandem das Recht, deine Inhalte weiterzuleiten, zu veröffentlichen, weiterzuverkaufen oder für Werbung und fremde Konten zu nutzen."],
-        ["Intimes nur mit deiner Zustimmung", "Gesetze in den USA und der EU verbieten es, intime Bilder ohne Zustimmung der gezeigten Person zu veröffentlichen. Das gilt auch für Deepfakes."],
-      ],
-      act: "Was tun bei einem Leak",
-      prepare: "Inhalte vorab schützen",
     },
     goals: {
       title: "Die Gesetze gibt es. Sie müssen überall wirken",
       lead: "Internationale Verträge und die Gesetze der USA und der EU schützen Adult-Creators schon heute. Wir fordern, dass dieser Schutz in jedem Land gilt und Plattformen ihn sofort anwenden.",
-      items: [
-        ["Schnell", "Geleaktes verschwindet in Stunden, nicht nach wochenlangem Schriftwechsel."],
-        ["In jedem Land", "Der Schutz hängt weder vom Pass ab noch davon, wo der Server steht."],
-        ["Auch für unseren Beruf", "Adult-Creators haben dieselben Rechte wie Musiker, Fotografen und Journalisten."],
-        ["Zugunsten der Creators", "Solange ein Streit läuft, bleibt Gestohlenes verborgen, die Seite online und das Geld fließt."],
-      ],
-      rowsTitle: "Was gilt und was gelten muss",
       now: "Schon Gesetz",
       must: "Was wir fordern",
       // Что требуем, какой закон уже есть, как должно быть. Источники в app/[lang]/page.tsx
       rows: [
-        ["Plattformen entscheiden schnell und zugunsten der Creators", "In der EU muss eine Plattform eine Sperre begründen und Beschwerden kostenlos prüfen. Sie darf die Entscheidung nicht allein einem Algorithmus überlassen.", "Das muss in jedem Land gelten. Ein Mensch liest die Beschwerde, antwortet in Stunden und entscheidet im Zweifel für die Creators."],
+        ["Plattformen entscheiden schnell und zugunsten der Creators", "In der EU muss eine Plattform eine Sperre begründen und Beschwerden kostenlos prüfen. Sie darf die Entscheidung nicht allein einem Algorithmus überlassen.", "Das muss in jedem Land gelten. Ein Mensch liest die Beschwerde, antwortet in Stunden und entscheidet im Zweifel für die Creators. Während der Prüfung bleibt die Seite online und das Geld fließt."],
         ["Geleakte Intimaufnahmen sind in 48 Stunden weg", "In den USA muss eine Plattform ein intimes Video binnen 48 Stunden nach der Meldung löschen und gegen Kopien vorgehen. Die EU verpflichtet ihre Staaten, solche Veröffentlichungen als Straftat zu ahnden.", "48 Stunden sind die Grenze für jede Website und jeden Messenger der Welt. Beruf und frühere Veröffentlichungen sind kein Grund abzulehnen."],
         ["Gestohlene Videos kommen nicht zurück", "Die Berner Übereinkunft schützt Videos ohne Registrierung. In den USA verliert ein Hoster, der auf eine DMCA-Meldung nicht zügig reagiert, seinen Schutz vor Klagen.", "Eine Beschwerde reicht, damit eine Kopie verschwindet und nicht wieder auftaucht. Piraten ersetzen den ganzen Schaden."],
         ["Konten und Auszahlungen bleiben unangetastet", "In der EU haben alle Verbraucher mit rechtmäßigem Aufenthalt das Recht auf ein Basiskonto. Diskriminierung bei der Eröffnung ist verboten.", "Banken und Zahlungsdienste aller Länder behandeln Creators wie jedes andere Unternehmen und halten kein Geld wegen des Berufs zurück."],
@@ -208,7 +189,7 @@ const de: Dict = {
     },
     join: {
       title: "Wer beitreten kann",
-      lead: "Beitreten kannst du, wenn du schon exklusive Inhalte hast: einen privaten Telegram-Kanal oder eine Seite auf einer Adult-Plattform (OnlyFans, Fansly und andere). Orientierung und Geschlecht spielen für die Entscheidung keine Rolle. Wir prüfen jeden Antrag, denn von jedem neuen Mitglied hängt die Sicherheit aller ab.",
+      lead: "Beitreten kannst du, wenn du schon exklusive Inhalte hast: einen privaten Telegram-Kanal oder eine Seite auf einer Adult-Plattform (OnlyFans, Fansly und andere). Wir prüfen jeden Antrag, denn von jedem neuen Mitglied hängt die Sicherheit aller ab.",
       invite: "Mit Einladung",
       inviteText: "Ein aktives Mitglied lädt dich persönlich ein. Manager können nur von den Creators eingeladen werden, für die sie arbeiten.",
       apply: "Mit Antrag",
@@ -252,11 +233,11 @@ const de: Dict = {
   mission: {
     title: "Ziele der Vereinigung",
     items: [
-      ["Kampf gegen Kriminalität", "Wir bekämpfen Kriminalität, auch organisierte und grenzüberschreitende. Piraterienetzwerke, Erpresser und Händler fremder Intimvideos arbeiten über Grenzen hinweg. Wir sammeln Beweise, melden Straftaten der Polizei und dem FBI und berichten an die UN."],
-      ["Hilfe für Opfer", "Wir helfen Betroffenen von Leaks, Erpressung, Doxxing und Betrug: Wir erklären, was zu tun ist, bereiten Anzeigen und Beschwerden vor und nennen Stellen, die kostenlos unterstützen."],
-      ["Zivilgesellschaft", "Wir bringen Creators zusammen, handeln gemeinsam mit anderen nichtkommerziellen Organisationen und verteidigen die Vereinigungsfreiheit."],
-      ["Menschenrechte", "Wir verteidigen Privatsphäre, Meinungsfreiheit, das Recht auf Arbeit und die Gleichheit von Menschen jeder Orientierung und jedes Geschlechts."],
-      ["Demokratie", "Wir wollen, dass Menschen an den Gesetzen mitwirken, nach denen sie leben, und dass Behörden und Gerichte an das Gesetz gebunden sind. Im Namen der Creators wenden wir uns an Gesetzgeber."],
+      ["Rechte der Creators und Menschenrechte", "Die Rechte der Creators sind Menschenrechte. Wir treten ein für Urheberschaft, Bild, Einkommen und Sicherheit von Menschen, die legale Adult-Inhalte drehen, und für ihre Privatsphäre, Meinungsfreiheit, ihr Recht auf Arbeit und ihre Gleichheit, unabhängig von Orientierung und Geschlecht."],
+      ["Interessenvertretung", "Wir verhandeln und reichen im Namen der Creators Beschwerden und offizielle Eingaben ein. Nach texanischem Recht darf die Vereinigung auch vor Gericht für ihre Mitglieder auftreten."],
+      ["Advocacy und Lobbyarbeit", "Wir schlagen Gesetzgebern Änderungen vor und erklären öffentlich, warum sie nötig sind. Wir handeln offen und im Rahmen des Gesetzes."],
+      ["Kampf gegen Kriminalität und Hilfe für Opfer", "Piraten, Erpresser und Händler fremder Intimvideos arbeiten in mehreren Ländern zugleich. Wir sammeln Beweise, auch gegen organisierte und grenzüberschreitende Gruppen, und geben sie an Polizei, FBI und UN weiter. Nach einem Leak, Erpressung, Doxxing oder Betrug erklären wir, was zu tun ist, bereiten Anzeigen vor und nennen Stellen, die kostenlos unterstützen."],
+      ["Demokratie und Zivilgesellschaft", "Menschen sollen an den Gesetzen mitwirken, nach denen sie leben, und Behörden und Gerichte sollen sich selbst daran halten. Wir handeln gemeinsam mit anderen nichtkommerziellen Organisationen und verteidigen die Vereinigungsfreiheit."],
     ],
   },
   position: {
@@ -282,6 +263,17 @@ const de: Dict = {
   protection: {
     lead: "Sechs Situationen, die passenden Schritte und Organisationen, die kostenlos helfen. Dafür musst du der Vereinigung nicht beitreten.",
     who: "Wer dir hilft",
+    // Сомнения того, у кого контент уже слили, и ответы. Источники в app/[lang]/protection/page.tsx
+    leak: {
+      title: "Das Gesetz ist auf deiner Seite",
+      lead: "Deine Inhalte wurden geleakt, gestohlen oder weiterverkauft? Diese Zweifel halten Creators von einer Beschwerde ab. Keiner davon hindert dich daran, die Löschung zu erreichen.",
+      items: [
+        ["„Ich habe es selbst verkauft“", "Abonnenten haben nur fürs Ansehen bezahlt. Sie dürfen deine Aufnahmen nicht weiterleiten, hochladen oder weiterverkaufen, egal woher sie stammen: von OnlyFans, aus einem privaten Telegram-Kanal oder aus einem Chat."],
+        ["„Ich habe nichts registriert“", "Das musst du auch nicht. Das Urheberrecht entstand, als du das Foto oder Video aufgenommen hast. Für die Meldung eines Leaks genügen ein Link zum Original und einer zur Kopie."],
+        ["„Ich weiß nicht, wer dahintersteckt“", "Für die Löschung brauchst du keinen Namen. Die Beschwerde geht an die Plattform oder den Hoster, und die müssen die Kopie entfernen."],
+        ["„Das ist Porno, mir hört niemand zu“", "Ein US-Bundesgericht hat entschieden, dass das Urheberrecht auch Filme für Erwachsene schützt. Dein Beruf nimmt dir weder das Recht auf eine Beschwerde noch auf eine Anzeige bei der Polizei."],
+      ],
+    },
     prepare: {
       title: "Schütze Inhalte, bevor du sie veröffentlichst",
       lead: "Urheberschaft lässt sich leichter beweisen, wenn du dich vor einem Leak vorbereitest. Das Programm Content Protection System sammelt die Beweise. Es ist kostenlos.",
@@ -872,7 +864,7 @@ const de: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (nachfolgend „Vereinigung“) ist eine unabhängige internationale nichtkommerzielle Vereinigung (Independent International Unincorporated Nonprofit Association, UNA). Sie wurde im gegenseitigen Einvernehmen der Mitglieder gegründet und handelt auf Grundlage von Kapitel 252 des texanischen Gesetzbuchs über Organisationen. Dafür genügen das Einvernehmen von drei Mitgliedern und ein gemeinsamer nichtkommerzieller Zweck, eine Registrierung ist nicht nötig.",
-          "Zwecke der Vereinigung sind: die Rechte von Adult-Creators zu schützen, ihre Interessen zu vertreten und ihrer Diskriminierung entgegenzuwirken; Kriminalität zu bekämpfen, auch organisierte und grenzüberschreitende; Opfern von Straftaten zu helfen; die Zivilgesellschaft zu stärken; Menschenrechte und Demokratie zu verteidigen. Die Vereinigung fördert Meinungsfreiheit, Kreativität und Kunst.",
+          "Zwecke der Vereinigung sind: Menschenrechte und die Rechte von Adult-Creators zu schützen, ihre Interessen zu vertreten und ihrer Diskriminierung entgegenzuwirken; im Rahmen des Gesetzes Advocacy und Lobbyarbeit zu betreiben; Kriminalität zu bekämpfen, auch organisierte und grenzüberschreitende; Opfern von Straftaten zu helfen; Demokratie und Zivilgesellschaft zu stärken. Die Vereinigung fördert Meinungsfreiheit, Kreativität und Kunst.",
           "Die Vereinigung ist ein eigenständiges Rechtssubjekt, getrennt von ihren Mitgliedern. Die Mitgliedschaft allein begründet keine Haftung für Verbindlichkeiten der Vereinigung.",
           "US-Bundesgerichte erkennen eine nicht eingetragene Vereinigung als Verfahrenspartei an. Sie tritt im Prozess unter ihrem eigenen Namen auf.",
           "Die Vereinigung verfolgt ausschließlich nichtkommerzielle Zwecke. Gewinne werden nicht an Mitglieder ausgeschüttet, Pflichtbeiträge gibt es nicht.",

@@ -137,6 +137,8 @@ const SOURCES = {
   unaSue: { name: "Texas Business Organizations Code, § 252.007(a)", url: BOC },
   unaMembers: { name: "Texas Business Organizations Code, § 252.007(b)", url: BOC },
   texasPetition: { name: "Texas Constitution, Art. I, § 27", url: "https://statutes.capitol.texas.gov/Docs/CN/htm/CN.1.htm" },
+  usLobbying: { name: "2 U.S.C. § 1603", url: "https://www.law.cornell.edu/uscode/text/2/1603" },
+  texasLobbying: { name: "Texas Government Code, § 305.003", url: "https://texas.public.law/statutes/tex._gov't_code_section_305.003" },
   texasSlapp: { name: "Texas Civil Practice & Remedies Code, § 27.003", url: "https://statutes.capitol.texas.gov/docs/CP/pdf/CP.27.pdf" },
   usRicoSuit: { name: "18 U.S.C. § 1964(c)", url: "https://www.law.cornell.edu/uscode/text/18/1964" },
   usRetaliation: { name: "18 U.S.C. § 1513(e)", url: "https://www.law.cornell.edu/uscode/text/18/1513" },

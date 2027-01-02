@@ -133,56 +133,37 @@ const it: Dict = {
     why: {
       title: "Perché serve l’Associazione",
       lead: "Un creator LGBTQIA+ viene giudicato due volte: per chi è e per come si guadagna da vivere. Una piattaforma, una banca o un ufficio pubblico possono ignorare un singolo creator. Ignorare un’associazione è molto più difficile.",
-      together: "Che cosa fa l’Associazione",
       items: [
-        ["Leggi contro le relazioni", "In più di 60 paesi il sesso consensuale tra uomini è ancora un reato.", "Ci battiamo per abrogare queste leggi e proteggiamo l’anonimato dei membri."],
+        ["Leggi contro le relazioni", "In più di 60 paesi il sesso consensuale tra uomini è ancora un reato.", "Non riveliamo i nomi dei membri: in molti paesi ne dipende la libertà di una persona."],
         ["Leggi contro il mestiere", "In certi posti girare porno è un’attività normale, in altri è un reato. Russia e Kazakistan vietano anche la «propaganda» LGBT.", "Ci battiamo perché filmare adulti consenzienti non sia reato in nessun paese e perché il creator abbia gli stessi diritti di chiunque lavori."],
         ["Blocchi", "Una piattaforma cancella la tua pagina, una banca ti chiude il conto. In un sondaggio sull’industria per adulti americana, il 63% aveva perso un conto o un servizio di pagamento.", "Aiutiamo a contestare i blocchi, con lettere pronte e contatti di autorità e organizzazioni per i diritti umani."],
         ["Giudizio", "Anche dove tutto è legale, può essere difficile parlare del proprio lavoro a famiglia, amici o medico.", "Qui non devi spiegare il tuo lavoro: gli altri fanno lo stesso."],
-        ["Furto", "I contenuti vengono copiati e rivenduti, e ogni creator deve dimostrare i propri diritti da solo.", "Raccogliamo prove e scriviamo reclami. Con il tuo consenso, l’Associazione diventa il tuo agente DMCA."],
-        ["Nessuno te lo insegna", "Come girare, fissare i prezzi, promuoversi e gestire un’attività: si impara tutto dai propri errori.", "Creator esperti raccontano che cosa ha funzionato per loro e che cosa no."],
+        ["Furto", "I contenuti vengono copiati e rivenduti, e ogni creator deve dimostrare i propri diritti da solo.", "Troviamo le prove e facciamo rimuovere le copie."],
+        ["Nessuno te lo insegna", "Questo mestiere non si studia da nessuna parte. Ogni errore lo paga il creator.", "Condividiamo ciò che abbiamo provato di persona."],
       ],
       answer: "Insieme ci ascoltano",
-      answerText: "Il cuore dell’Associazione sono uomini che girano per uomini. Accogliamo creator di ogni orientamento, genere e stile, da qualsiasi paese. Ci proteggiamo a vicenda e ci battiamo per leggi che trattino il nostro mestiere come ogni altro. È una rivoluzione sociale: di un lavoro che si è abituati a coprire di vergogna, facciamo un lavoro rispettato e tutelato.",
+      answerText: "Il cuore dell’Associazione sono uomini che girano per uomini. Accogliamo creator di ogni orientamento, genere e stile, da qualsiasi paese. È una rivoluzione sociale: di un lavoro che si è abituati a coprire di vergogna, facciamo un lavoro rispettato e tutelato.",
     },
     gives: {
       title: "Cosa ti offre",
-      lead: "Trovi persone, conoscenze e protezione che da solo non hai. E diventi a tua volta una protezione per gli altri.",
+      lead: "Trovi persone, conoscenze e protezione che da solo non hai.",
       items: [
         ["Una rete", "Conosci creator verificati di paesi e piattaforme diverse. Trovi partner per le riprese, scambi promozione e ricevi consigli da chi ha già lavorato con una persona o usato un servizio."],
         ["Conoscenze ed esperienza", "Tu chiedi, e rispondono creator che ci sono già passati: come girare e montare, quale piattaforma scegliere, quanto chiedere, come tenere gli abbonati, incassare con meno commissioni e gestire le tasse."],
-        ["Sicurezza", "Verifichiamo ogni candidatura e non riveliamo i nomi dei membri. Ti avvisiamo dei truffatori. Davanti a un ricatto, una fuga di contenuti o all’identità svelata non sei solo: decidiamo insieme che cosa fare nelle prime ore."],
+        ["Sicurezza", "Ti avvisiamo dei truffatori e dei partner inaffidabili. Davanti a un ricatto, una fuga di contenuti o all’identità svelata non sei solo: decidiamo insieme che cosa fare nelle prime ore."],
         ["Il tuo agente DMCA", "Con il tuo consenso, l’Associazione può diventare il tuo agente DMCA. Allora chiede a proprio nome a siti, hosting e motori di ricerca di rimuovere i contenuti rubati, e il pirata non vede i tuoi contatti."],
-        ["Supporto legale", "Ti aiutiamo a raccogliere prove, scrivere un reclamo o una denuncia, richiamare la legge del tuo paese e contestare un blocco. L’Associazione rappresenta i membri davanti a piattaforme e autorità."],
-        ["La possibilità di aiutare e cambiare il mondo", "La tua esperienza può salvare il canale, i soldi o la serenità di qualcuno. Insieme sosteniamo le vittime, segnaliamo i reati e ci battiamo per leggi che rendano la vita più facile ai creator dopo di noi."],
+        ["Supporto legale", "Ti aiutiamo a scrivere un reclamo o una denuncia, richiamare la legge del tuo paese e preparare i documenti per un avvocato o un tribunale."],
+        ["La possibilità di aiutare e cambiare il mondo", "La tua esperienza può salvare il canale, i soldi o la serenità di qualcuno. Più i creator si aiutano, più il mestiere diventa sicuro per chi verrà dopo di noi."],
       ],
-    },
-    leak: {
-      title: "Diffondere i tuoi contenuti senza permesso è illegale",
-      lead: "Non importa da dove li abbiano presi: OnlyFans, un canale Telegram privato, i social o una chat personale. Nessuno può copiare, pubblicare o vendere le tue foto e i tuoi video senza permesso.",
-      items: [
-        ["I diritti sono già tuoi", "Il diritto d’autore nasce appena crei una foto o un video. Non serve registrarlo né aggiungere il simbolo ©."],
-        ["Chi si abbona paga solo per guardare", "L’abbonamento non dà il diritto di inoltrare, pubblicare o rivendere i tuoi contenuti, né di usarli in pubblicità o su altri account."],
-        ["L’intimità solo con il tuo consenso", "Le leggi di Stati Uniti e UE vietano di pubblicare immagini intime di una persona senza il suo consenso. Vale anche per i deepfake."],
-      ],
-      act: "Cosa fare in caso di leak",
-      prepare: "Proteggere i contenuti in anticipo",
     },
     goals: {
       title: "Le leggi ci sono già. Devono funzionare ovunque",
       lead: "I trattati internazionali e le leggi di USA e UE proteggono già chi crea contenuti per adulti. Chiediamo che questa tutela valga in ogni paese e che le piattaforme la applichino subito.",
-      items: [
-        ["In fretta", "I contenuti trapelati spariscono in poche ore, non dopo settimane di email."],
-        ["In ogni paese", "La tutela non dipende dal passaporto del creator né da dove si trova il server."],
-        ["Anche per il nostro mestiere", "Un creator per adulti ha gli stessi diritti di un musicista, un fotografo o un giornalista."],
-        ["A favore del creator", "Finché la disputa è aperta, il materiale rubato resta nascosto, la pagina resta online e i pagamenti continuano."],
-      ],
-      rowsTitle: "Che cosa c’è e che cosa deve esserci",
       now: "È già legge",
       must: "Che cosa chiediamo",
       // Что требуем, какой закон уже есть, как должно быть. Источники в app/[lang]/page.tsx
       rows: [
-        ["Le piattaforme decidono in fretta e a favore del creator", "Nell’UE la piattaforma deve motivare un blocco ed esaminare gratis il reclamo. Non può lasciare la decisione al solo algoritmo.", "Deve essere così in ogni paese. Una persona legge il reclamo, risponde in poche ore e risolve ogni dubbio a favore del creator."],
+        ["Le piattaforme decidono in fretta e a favore del creator", "Nell’UE la piattaforma deve motivare un blocco ed esaminare gratis il reclamo. Non può lasciare la decisione al solo algoritmo.", "Deve essere così in ogni paese. Una persona legge il reclamo, risponde in poche ore e risolve ogni dubbio a favore del creator. Durante l’esame la pagina resta online e i pagamenti continuano."],
         ["I contenuti intimi trapelati spariscono in 48 ore", "Negli USA la piattaforma deve rimuovere un video intimo entro 48 ore dalla richiesta e agire contro le copie. L’UE obbliga i suoi Stati a punire questa pubblicazione come reato.", "48 ore sono il limite per ogni sito e app di messaggistica del mondo. Né il mestiere né le pubblicazioni passate giustificano un rifiuto."],
         ["Il video rubato non torna", "La Convenzione di Berna protegge i video senza registrazione. Negli USA l’hosting che non agisce in fretta dopo una segnalazione DMCA perde la protezione dalle cause.", "Basta un reclamo perché la copia sparisca e non ricompaia. Il pirata risarcisce tutto il danno."],
         ["Conti e pagamenti non si toccano", "Nell’UE ogni consumatore che vi risiede legalmente ha diritto a un conto bancario di base, ed è vietato discriminare chi lo apre.", "Banche e servizi di pagamento di ogni paese trattano il creator come qualsiasi imprenditore e non trattengono pagamenti per il suo mestiere."],
@@ -208,7 +189,7 @@ const it: Dict = {
     },
     join: {
       title: "Chi può entrare",
-      lead: "Puoi entrare se hai già contenuti esclusivi: un canale Telegram privato o una pagina su una piattaforma per adulti (OnlyFans, Fansly e altre). Orientamento e genere non influiscono sulla decisione. Verifichiamo ogni richiesta, perché la sicurezza di tutti dipende da ogni nuovo ingresso.",
+      lead: "Puoi entrare se hai già contenuti esclusivi: un canale Telegram privato o una pagina su una piattaforma per adulti (OnlyFans, Fansly e altre). Verifichiamo ogni richiesta, perché la sicurezza di tutti dipende da ogni nuovo ingresso.",
       invite: "Su invito",
       inviteText: "Ti invita personalmente un membro attivo. Un manager può essere invitato solo dal creator con cui lavora.",
       apply: "Su richiesta",
@@ -252,11 +233,11 @@ const it: Dict = {
   mission: {
     title: "Gli scopi dell’Associazione",
     items: [
-      ["Lotta alla criminalità", "Combattiamo la criminalità, anche organizzata e transnazionale. Reti pirata, ricattatori e venditori di video intimi altrui agiscono oltre i confini. Raccogliamo prove, segnaliamo i reati alla polizia e all’FBI e riferiamo all’ONU."],
-      ["Aiuto alle vittime", "Aiutiamo chi subisce fughe di contenuti, ricatti, rivelazione dell’identità e truffe: spieghiamo che cosa fare, prepariamo denunce e reclami e indichiamo chi aiuta gratis."],
-      ["Società civile", "Uniamo i creator, agiamo insieme ad altre organizzazioni senza scopo di lucro e difendiamo la libertà di associazione."],
-      ["Diritti umani", "Difendiamo la vita privata, la libertà di espressione, il diritto al lavoro e l’uguaglianza delle persone di ogni orientamento e genere."],
-      ["Democrazia", "Vogliamo che le persone partecipino alla scrittura delle leggi che le riguardano e che autorità e tribunali rispondano alla legge. Ci rivolgiamo ai legislatori a nome dei creator."],
+      ["Diritti dei creator e diritti umani", "I diritti dei creator sono diritti umani. Difendiamo la paternità delle opere, l’immagine, il reddito e la sicurezza di chi crea contenuti per adulti legali, e anche la vita privata, la libertà di espressione, il diritto al lavoro e l’uguaglianza, qualunque siano orientamento e genere."],
+      ["Rappresentanza", "Trattiamo e presentiamo reclami e istanze ufficiali a nome dei creator. La legge del Texas consente all’Associazione di agire per i membri anche in tribunale."],
+      ["Advocacy e lobbying", "Proponiamo emendamenti ai legislatori e spieghiamo in pubblico perché servono. Agiamo in modo aperto e nel rispetto della legge."],
+      ["Lotta alla criminalità e aiuto alle vittime", "Pirati, ricattatori e venditori di video intimi altrui operano in più paesi contemporaneamente. Raccogliamo prove, anche contro gruppi organizzati e transnazionali, e le trasmettiamo a polizia, FBI e ONU. Dopo una fuga di contenuti, un ricatto, la rivelazione dell’identità o una truffa spieghiamo che cosa fare, prepariamo le denunce e indichiamo chi aiuta gratis."],
+      ["Democrazia e società civile", "Le persone devono partecipare alla scrittura delle leggi che le riguardano, e autorità e tribunali devono rispettarle a loro volta. Agiamo insieme ad altre organizzazioni senza scopo di lucro e tuteliamo la libertà di associazione."],
     ],
   },
   position: {
@@ -282,6 +263,17 @@ const it: Dict = {
   protection: {
     lead: "Sei situazioni, i passi per ciascuna e le organizzazioni che aiutano gratis. Non serve aderire all’Associazione.",
     who: "Chi può aiutarti",
+    // Сомнения того, у кого контент уже слили, и ответы. Источники в app/[lang]/protection/page.tsx
+    leak: {
+      title: "La legge è dalla tua parte",
+      lead: "I tuoi contenuti sono stati diffusi, rubati o rivenduti? Ecco i dubbi che frenano i creator dal protestare. Nessuno ti impedisce di ottenere la rimozione.",
+      items: [
+        ["«L’ho venduto io»", "L’abbonato ha pagato solo per guardare. Non ha il diritto di inoltrare, pubblicare o rivendere le tue registrazioni, da qualunque parte arrivino: OnlyFans, un canale Telegram privato o una chat."],
+        ["«Non ho registrato niente»", "Non serve. Il diritto d’autore è nato quando hai scattato la foto o girato il video. Per segnalare una fuga di contenuti bastano un link all’originale e uno alla copia."],
+        ["«Non so chi sia il pirata»", "Per far rimuovere una copia il suo nome non serve. Il reclamo va alla piattaforma o all’hosting, e sono loro a doverla togliere."],
+        ["«È porno, nessuno mi ascolterà»", "Una corte federale degli USA ha riconosciuto che il diritto d’autore protegge anche i film per adulti. Il tuo mestiere non ti toglie il diritto di fare reclamo né di andare alla polizia."],
+      ],
+    },
     prepare: {
       title: "Proteggi i contenuti prima di pubblicarli",
       lead: "È più facile dimostrare di essere l’autore se ti prepari prima di un leak. Il programma Content Protection System raccoglie le prove. È gratuito.",
@@ -872,7 +864,7 @@ const it: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (di seguito «Associazione») è un’associazione internazionale indipendente senza scopo di lucro (Independent International Unincorporated Nonprofit Association, UNA). È istituita per mutuo consenso dei membri e opera in base al Capitolo 252 del Codice delle organizzazioni del Texas. Bastano il consenso di tre membri e uno scopo comune non lucrativo; non è richiesta alcuna registrazione.",
-          "Gli scopi dell’Associazione sono: tutelare i diritti dei creator di contenuti per adulti, rappresentarne gli interessi e contrastarne la discriminazione; combattere la criminalità, anche organizzata e transnazionale; aiutare le vittime di reati; sviluppare la società civile; difendere i diritti umani e la democrazia. L’Associazione promuove la libertà di espressione, la creatività e le arti.",
+          "Gli scopi dell’Associazione sono: tutelare i diritti umani e i diritti dei creator di contenuti per adulti, rappresentarne gli interessi e contrastarne la discriminazione; svolgere attività di advocacy e lobbying nel rispetto della legge; combattere la criminalità, anche organizzata e transnazionale; aiutare le vittime di reati; rafforzare la democrazia e la società civile. L’Associazione promuove la libertà di espressione, la creatività e le arti.",
           "L’Associazione è un soggetto di diritto autonomo, distinto dai suoi membri. La sola qualità di membro non comporta responsabilità per le obbligazioni dell’Associazione.",
           "I tribunali federali degli USA riconoscono un’associazione non costituita in società come parte in causa. Essa partecipa al processo con il proprio nome.",
           "L’Associazione opera esclusivamente per fini non lucrativi. Non distribuisce utili tra i membri e non prevede quote obbligatorie.",

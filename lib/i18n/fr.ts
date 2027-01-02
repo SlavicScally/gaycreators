@@ -133,56 +133,37 @@ const fr: Dict = {
     why: {
       title: "Pourquoi l’Association existe",
       lead: "Un créateur LGBTQIA+ est jugé deux fois : pour ce qu’il est et pour la façon dont il gagne sa vie. Une plateforme, une banque ou une administration peut ignorer un créateur seul. Il est bien plus difficile d’ignorer une association.",
-      together: "Ce que fait l’Association",
       items: [
-        ["Des lois contre les relations", "Dans plus de 60 pays, les rapports sexuels consentis entre hommes restent un crime ou un délit.", "Nous luttons pour l’abrogation de ces lois et protégeons l’anonymat de nos membres."],
+        ["Des lois contre les relations", "Dans plus de 60 pays, les rapports sexuels consentis entre hommes restent un crime ou un délit.", "Nous gardons confidentiel le nom des membres : dans bien des pays, la liberté d’une personne en dépend."],
         ["Des lois contre le métier", "Ici, tourner du porno est une activité ordinaire ; ailleurs, c’est une infraction pénale. La Russie et le Kazakhstan interdisent aussi la « propagande » LGBT.", "Nous luttons pour que filmer des adultes consentants ne soit un délit nulle part et que le créateur ait les mêmes droits que toute personne qui travaille."],
         ["Les blocages", "Une plateforme supprime ta page, une banque ferme ton compte. Dans une enquête auprès de l’industrie adulte américaine, 63 % des personnes interrogées avaient perdu un compte ou un service de paiement.", "Nous aidons à contester les blocages, avec des lettres prêtes et les contacts d’autorités et d’associations de défense des droits."],
         ["Le jugement", "Même là où tout est légal, il est parfois difficile d’en parler à sa famille, à ses amis ou à son médecin.", "Ici, tu n’as pas à expliquer ton travail : les autres font le même."],
-        ["Le vol", "Les contenus sont copiés et revendus, et chacun doit prouver ses droits seul.", "Nous réunissons les preuves et rédigeons les plaintes. Avec ton accord, l’Association devient ton agent DMCA."],
-        ["Personne ne t’apprend", "Tourner, fixer ses prix, se faire connaître, gérer son activité : tout s’apprend en se trompant.", "Des créateurs expérimentés racontent ce qui a marché pour eux, et ce qui n’a pas marché."],
+        ["Le vol", "Les contenus sont copiés et revendus, et chacun doit prouver ses droits seul.", "Nous trouvons les preuves et faisons retirer les copies."],
+        ["Personne ne t’apprend", "Ce métier ne s’apprend nulle part. Chaque erreur, le créateur la paie lui-même.", "Nous partageons ce que nous avons testé nous-mêmes."],
       ],
       answer: "Ensemble, on nous entend",
-      answerText: "Au cœur de l’Association, il y a des hommes qui filment pour des hommes. Nous accueillons les créateurs de toute orientation, de tout genre et de tout style, de n’importe quel pays. Nous nous protégeons et nous battons pour des lois qui traitent notre métier comme les autres. C’est une révolution sociale : d’un travail qu’on a l’habitude de couvrir de honte, nous faisons un travail respecté et protégé.",
+      answerText: "Au cœur de l’Association, il y a des hommes qui filment pour des hommes. Nous accueillons les créateurs de toute orientation, de tout genre et de tout style, de n’importe quel pays. C’est une révolution sociale : d’un travail qu’on a l’habitude de couvrir de honte, nous faisons un travail respecté et protégé.",
     },
     gives: {
       title: "Ce que tu y gagnes",
-      lead: "Tu y trouves des personnes, des connaissances et une protection qu’on n’a pas seul. Et tu protèges les autres à ton tour.",
+      lead: "Tu y trouves des personnes, des connaissances et une protection qu’on n’a pas seul.",
       items: [
         ["Un réseau", "Tu rencontres des créateurs vérifiés de différents pays et plateformes. Tu trouves des partenaires de tournage, échanges de la promotion et reçois les conseils de ceux qui ont déjà travaillé avec une personne ou un service."],
         ["Des connaissances et de l’expérience", "Tu poses tes questions, et des créateurs déjà passés par là répondent : comment filmer et monter, quelle plateforme choisir, quels prix fixer, comment garder ses abonnés, payer moins de frais et gérer ses impôts."],
-        ["La sécurité", "Nous vérifions chaque candidature et gardons confidentiel le nom des membres. Nous alertons sur les escrocs. Face au chantage, à une fuite ou à la révélation de ton identité, tu n’es pas seul : nous décidons ensemble quoi faire dès les premières heures."],
+        ["La sécurité", "Nous alertons sur les escrocs et les partenaires peu fiables. Face au chantage, à une fuite ou à la révélation de ton identité, tu n’es pas seul : nous décidons ensemble quoi faire dès les premières heures."],
         ["Ton propre agent DMCA", "Avec ton accord, l’Association peut devenir ton agent DMCA. Elle exige alors en son propre nom que les sites, hébergeurs et moteurs de recherche retirent les contenus volés, et le pirate ne voit pas tes coordonnées."],
-        ["Un soutien juridique", "Nous t’aidons à réunir les preuves, à rédiger une réclamation ou une plainte, à invoquer la loi de ton pays et à contester un blocage. L’Association représente ses membres auprès des plateformes et des autorités."],
-        ["La possibilité d’aider et de changer le monde", "Ton expérience peut sauver la chaîne, l’argent ou la tranquillité de quelqu’un. Ensemble, nous soutenons les victimes, signalons les infractions et défendons des lois qui faciliteront la vie des créateurs après nous."],
+        ["Un soutien juridique", "Nous t’aidons à rédiger une réclamation ou une plainte, à invoquer la loi de ton pays et à préparer les documents pour un avocat ou un tribunal."],
+        ["La possibilité d’aider et de changer le monde", "Ton expérience peut sauver la chaîne, l’argent ou la tranquillité de quelqu’un. Plus les créateurs s’entraident, plus le métier devient sûr pour ceux qui viendront après nous."],
       ],
-    },
-    leak: {
-      title: "Diffuser tes contenus sans accord est illégal",
-      lead: "Peu importe d’où ils viennent : OnlyFans, un canal Telegram privé, les réseaux sociaux ou une conversation privée. Personne ne peut copier, publier ou vendre tes photos et vidéos sans ta permission.",
-      items: [
-        ["Les droits sont déjà à toi", "Le droit d’auteur naît dès que tu crées la photo ou la vidéo. Inutile de l’enregistrer ou d’ajouter le signe ©."],
-        ["L’abonné n’a payé que pour regarder", "Un abonnement ne donne pas le droit de transférer, publier ou revendre tes contenus, ni de les utiliser dans des publicités ou sur d’autres comptes."],
-        ["L’intime, seulement avec ton accord", "Les lois des États-Unis et de l’UE interdisent de publier des images intimes d’une personne sans son consentement. Les deepfakes sont aussi concernés."],
-      ],
-      act: "Que faire en cas de fuite",
-      prepare: "Protéger ses contenus à l’avance",
     },
     goals: {
       title: "Les lois existent. Qu’elles s’appliquent partout",
       lead: "Les traités internationaux et les lois des États-Unis et de l’UE protègent déjà les créateurs de contenu adulte. Nous exigeons que cette protection vaille dans chaque pays et que les plateformes l’appliquent sans attendre.",
-      items: [
-        ["Vite", "Les fuites sont retirées en quelques heures, pas après des semaines d’échanges."],
-        ["Dans chaque pays", "La protection ne dépend ni du passeport du créateur ni de l’emplacement du serveur."],
-        ["Pour notre métier aussi", "Un créateur adulte a les mêmes droits qu’un musicien, un photographe ou un journaliste."],
-        ["En faveur du créateur", "Pendant le litige, le contenu volé reste masqué, la page du créateur reste ouverte et les versements continuent."],
-      ],
-      rowsTitle: "Ce qui existe et ce qui doit changer",
       now: "Déjà dans la loi",
       must: "Ce que nous exigeons",
       // Что требуем, какой закон уже есть, как должно быть. Источники в app/[lang]/page.tsx
       rows: [
-        ["Les plateformes décident vite et en faveur du créateur", "Dans l’UE, une plateforme doit motiver un blocage et examiner gratuitement la réclamation. Elle ne peut pas laisser un algorithme décider seul.", "Il doit en être ainsi dans chaque pays. Une personne lit la réclamation, répond en quelques heures et tranche tout doute en faveur du créateur."],
+        ["Les plateformes décident vite et en faveur du créateur", "Dans l’UE, une plateforme doit motiver un blocage et examiner gratuitement la réclamation. Elle ne peut pas laisser un algorithme décider seul.", "Il doit en être ainsi dans chaque pays. Une personne lit la réclamation, répond en quelques heures et tranche tout doute en faveur du créateur. Pendant l’examen, la page reste ouverte et les versements continuent."],
         ["Les contenus intimes divulgués disparaissent en 48 heures", "Aux États-Unis, une plateforme doit retirer une vidéo intime dans les 48 heures suivant la demande et agir contre ses copies. L’UE oblige ses États à punir cette diffusion comme une infraction pénale.", "48 heures, c’est la limite pour tout site et toute messagerie au monde. Ni le métier ni les publications passées ne justifient un refus."],
         ["Une vidéo volée ne revient pas", "La Convention de Berne protège les vidéos sans enregistrement. Aux États-Unis, un hébergeur qui n’agit pas rapidement après une notification DMCA perd sa protection contre les poursuites.", "Une seule plainte suffit pour que la copie disparaisse et ne revienne plus. Le pirate répare tout le préjudice."],
         ["On ne touche ni aux comptes ni aux versements", "Dans l’UE, tout consommateur en séjour légal a droit à un compte bancaire de base, et toute discrimination à l’ouverture est interdite.", "Les banques et services de paiement de tous les pays traitent le créateur comme tout entrepreneur et ne retiennent aucun versement à cause de son métier."],
@@ -208,7 +189,7 @@ const fr: Dict = {
     },
     join: {
       title: "Conditions d’adhésion",
-      lead: "Tu peux adhérer si tu as déjà du contenu exclusif : un canal Telegram privé ou une page sur une plateforme adulte (OnlyFans, Fansly et autres). L’orientation et le genre n’influencent pas la décision. Nous vérifions chaque candidature, car la sécurité de tous dépend de chaque nouveau membre.",
+      lead: "Tu peux adhérer si tu as déjà du contenu exclusif : un canal Telegram privé ou une page sur une plateforme adulte (OnlyFans, Fansly et autres). Nous vérifions chaque candidature, car la sécurité de tous dépend de chaque nouveau membre.",
       invite: "Sur invitation",
       inviteText: "Un membre actif t’invite personnellement. Un manager ne peut être invité que par le créateur avec qui il travaille.",
       apply: "Sur candidature",
@@ -252,11 +233,11 @@ const fr: Dict = {
   mission: {
     title: "Les buts de l’Association",
     items: [
-      ["La lutte contre le crime", "Nous luttons contre la criminalité, y compris organisée et transnationale. Les réseaux de piratage, les maîtres chanteurs et les vendeurs de vidéos intimes volées agissent par-delà les frontières. Nous réunissons les preuves, signalons les infractions à la police et au FBI et faisons rapport à l’ONU."],
-      ["L’aide aux victimes", "Nous aidons les victimes de fuites, de chantage, de révélation d’identité et d’escroquerie : nous expliquons quoi faire, préparons plaintes et réclamations et indiquons qui aide gratuitement."],
-      ["La société civile", "Nous réunissons les créateurs, agissons avec d’autres organisations à but non lucratif et défendons la liberté d’association."],
-      ["Les droits humains", "Nous défendons la vie privée, la liberté d’expression, le droit au travail et l’égalité des personnes de toute orientation et de tout genre."],
-      ["La démocratie", "Nous voulons que chacun participe à l’élaboration des lois qui le régissent et que les autorités et les tribunaux répondent devant la loi. Nous nous adressons aux législateurs au nom des créateurs."],
+      ["Droits des créateurs et droits humains", "Les droits des créateurs sont des droits humains. Nous défendons la qualité d’auteur, l’image, les revenus et la sécurité de celles et ceux qui créent du contenu adulte légal, ainsi que leur vie privée, leur liberté d’expression, leur droit au travail et leur égalité, quels que soient leur orientation et leur genre."],
+      ["La représentation", "Nous négocions et déposons des réclamations et des requêtes officielles au nom des créateurs. Le droit texan permet aussi à l’Association d’agir en justice pour ses membres."],
+      ["Le plaidoyer et le lobbying", "Nous proposons des amendements aux législateurs et expliquons publiquement pourquoi ils sont nécessaires. Nous agissons ouvertement et dans le respect de la loi."],
+      ["La lutte contre le crime et l’aide aux victimes", "Pirates, maîtres chanteurs et vendeurs de vidéos intimes volées opèrent dans plusieurs pays à la fois. Nous réunissons des preuves, y compris contre des groupes organisés et transnationaux, et les transmettons à la police, au FBI et à l’ONU. Après une fuite, un chantage, une révélation d’identité ou une escroquerie, nous expliquons quoi faire, préparons les plaintes et indiquons qui aide gratuitement."],
+      ["La démocratie et la société civile", "Chacun doit pouvoir participer à l’élaboration des lois qui le régissent, et les autorités et les tribunaux doivent les respecter aussi. Nous agissons avec d’autres organisations à but non lucratif et protégeons la liberté d’association."],
     ],
   },
   position: {
@@ -282,6 +263,17 @@ const fr: Dict = {
   protection: {
     lead: "Six situations, les étapes pour chacune et des organisations qui aident gratuitement. Pas besoin d’adhérer à l’Association.",
     who: "Qui peut aider",
+    // Сомнения того, у кого контент уже слили, и ответы. Источники в app/[lang]/protection/page.tsx
+    leak: {
+      title: "La loi est de ton côté",
+      lead: "Tes contenus ont été divulgués, volés ou revendus ? Voici les doutes qui empêchent les créateurs d’agir. Aucun ne t’empêche d’obtenir le retrait.",
+      items: [
+        ["« C’est moi qui l’ai vendu »", "L’abonné n’a payé que pour regarder. Il n’a le droit ni de transférer, ni de publier, ni de revendre tes enregistrements, d’où qu’ils viennent : OnlyFans, un canal Telegram privé ou une conversation."],
+        ["« Je n’ai rien enregistré »", "Ce n’est pas nécessaire. Le droit d’auteur est né quand tu as pris la photo ou tourné la vidéo. Pour signaler une fuite, un lien vers l’original et un lien vers la copie suffisent."],
+        ["« Je ne sais pas qui est le pirate »", "Pas besoin de son nom pour faire retirer une copie. La réclamation va à la plateforme ou à l’hébergeur, et c’est à eux de la supprimer."],
+        ["« C’est du porno, personne ne m’écoutera »", "Un tribunal fédéral américain a reconnu que le droit d’auteur protège aussi les films pour adultes. Ton métier ne t’enlève ni le droit de réclamer, ni celui de porter plainte."],
+      ],
+    },
     prepare: {
       title: "Protège tes contenus avant de publier",
       lead: "Prouver qu’une œuvre est à toi est plus simple si tu t’y prépares avant une fuite. Le programme Content Protection System réunit les preuves. Il est gratuit.",
@@ -872,7 +864,7 @@ const fr: Dict = {
         title: "Statut",
         items: [
           "Gay Creator Network (ci-après « l’Association ») est une association internationale indépendante à but non lucratif (Independent International Unincorporated Nonprofit Association, UNA). Créée par consentement mutuel de ses membres, elle agit sur le fondement du chapitre 252 du Code des organisations commerciales du Texas. Le consentement de trois membres et un but commun non lucratif suffisent ; aucun enregistrement n’est exigé.",
-          "L’Association a pour buts : de protéger les droits des créateurs de contenu adulte, de représenter leurs intérêts et de lutter contre leur discrimination ; de combattre la criminalité, y compris organisée et transnationale ; d’aider les victimes d’infractions ; de développer la société civile ; de défendre les droits humains et la démocratie. Elle promeut la liberté d’expression, la création et les arts.",
+          "L’Association a pour buts : de défendre les droits humains et les droits des créateurs de contenu adulte, de représenter leurs intérêts et de lutter contre leur discrimination ; de mener un plaidoyer et un lobbying dans le respect de la loi ; de combattre la criminalité, y compris organisée et transnationale ; d’aider les victimes d’infractions ; de renforcer la démocratie et la société civile. Elle promeut la liberté d’expression, la création et les arts.",
           "L’Association est un sujet de droit à part entière, distinct de ses membres. La seule qualité de membre n’engage pas sa responsabilité pour les obligations de l’Association.",
           "Les tribunaux fédéraux américains reconnaissent une association non constituée en société comme partie à un procès. Elle y agit sous son propre nom.",
           "L’Association agit exclusivement à des fins non lucratives. Aucun bénéfice n’est distribué entre les membres, aucune cotisation n’est obligatoire.",

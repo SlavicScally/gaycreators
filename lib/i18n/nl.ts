@@ -133,56 +133,37 @@ const nl: Dict = {
     why: {
       title: "Waarom de Vereniging nodig is",
       lead: "Een LHBTQIA+ creator wordt twee keer veroordeeld: om wie je bent en om hoe je je geld verdient. Een platform, bank of ambtenaar kan één creator negeren. Een vereniging negeren is veel moeilijker.",
-      together: "Wat de Vereniging doet",
       items: [
-        ["Wetten tegen relaties", "In meer dan 60 landen is seks met wederzijds goedvinden tussen mannen nog altijd strafbaar.", "We strijden voor afschaffing van zulke wetten en beschermen de anonimiteit van onze leden."],
+        ["Wetten tegen relaties", "In meer dan 60 landen is seks met wederzijds goedvinden tussen mannen nog altijd strafbaar.", "We houden de namen van leden vertrouwelijk: in veel landen hangt iemands vrijheid daarvan af."],
         ["Wetten tegen het beroep", "Op de ene plek is porno maken een gewoon bedrijf, op de andere een misdrijf. Rusland en Kazachstan verbieden ook lhbt-‘propaganda’.", "We strijden ervoor dat filmen met instemmende volwassenen nergens strafbaar is en dat een creator dezelfde arbeidsrechten heeft als ieder ander die werkt."],
         ["Blokkades", "Een platform verwijdert je pagina, een bank sluit je rekening. In een enquête onder de Amerikaanse adult-industrie was 63% ooit een rekening of betaaldienst kwijtgeraakt.", "We helpen blokkades aan te vechten, met kant-en-klare brieven en adressen van instanties en mensenrechtenorganisaties."],
         ["Veroordeling", "Zelfs waar alles legaal is, kan het moeilijk zijn om familie, vrienden of je arts over je werk te vertellen.", "Hier hoef je je werk niet uit te leggen: de anderen doen hetzelfde."],
-        ["Diefstal", "Content wordt gekopieerd en doorverkocht, en creators moeten hun rechten in hun eentje bewijzen.", "We verzamelen bewijs en schrijven klachten. Met jouw toestemming wordt de Vereniging je DMCA-agent."],
-        ["Niemand leert het je", "Filmen, prijzen bepalen, jezelf promoten, een bedrijf runnen: creators leren het van hun eigen fouten.", "Ervaren creators vertellen wat bij hen werkte en wat niet."],
+        ["Diefstal", "Content wordt gekopieerd en doorverkocht, en creators moeten hun rechten in hun eentje bewijzen.", "We vinden het bewijs en zorgen dat kopieën worden verwijderd."],
+        ["Niemand leert het je", "Dit beroep kun je nergens leren. Voor elke fout betaalt een creator zelf.", "We delen wat we zelf hebben uitgeprobeerd."],
       ],
       answer: "Samen worden we gehoord",
-      answerText: "De kern van de Vereniging bestaat uit mannen die voor mannen filmen. Creators van elke oriëntatie, elk gender en elk genre zijn welkom, uit elk land. We beschermen elkaar en strijden voor wetten die ons beroep behandelen als elk ander. Dit is een sociale revolutie: van werk waar mensen op neerkijken maken we gerespecteerd en beschermd werk.",
+      answerText: "De kern van de Vereniging bestaat uit mannen die voor mannen filmen. Creators van elke oriëntatie, elk gender en elk genre zijn welkom, uit elk land. Dit is een sociale revolutie: van werk waar mensen op neerkijken maken we gerespecteerd en beschermd werk.",
     },
     gives: {
       title: "Wat het je oplevert",
-      lead: "Je krijgt mensen, kennis en bescherming die je in je eentje niet hebt. En je wordt zelf een bescherming voor anderen.",
+      lead: "Je krijgt mensen, kennis en bescherming die je in je eentje niet hebt.",
       items: [
         ["Een netwerk", "Je leert gecontroleerde creators kennen uit verschillende landen en van verschillende platforms. Je vindt partners voor opnames, ruilt promotie en krijgt aanbevelingen van mensen die al met iemand of een dienst hebben gewerkt."],
         ["Kennis en ervaring", "Jij vraagt, en creators die het al hebben meegemaakt geven antwoord: hoe je filmt en monteert, welk platform je kiest, wat je vraagt, hoe je abonnees houdt, goedkoper laat uitbetalen en je belasting regelt."],
-        ["Veiligheid", "We controleren elke aanmelding en houden de namen van leden vertrouwelijk. We waarschuwen voor oplichters. Bij chantage, doxing of een lek sta je er niet alleen voor: samen bepalen we wat je in de eerste uren doet."],
+        ["Veiligheid", "We waarschuwen voor oplichters en onbetrouwbare partners. Bij chantage, doxing of een lek sta je er niet alleen voor: samen bepalen we wat je in de eerste uren doet."],
         ["Je eigen DMCA-agent", "Met jouw toestemming kan de Vereniging je DMCA-agent worden. Dan eist zij in eigen naam dat sites, hosts en zoekmachines gestolen content verwijderen, en ziet de piraat jouw contactgegevens niet."],
-        ["Juridische steun", "We helpen je bewijs te verzamelen, een klacht of aangifte te schrijven, je op de wet van je land te beroepen en een blokkade aan te vechten. De Vereniging vertegenwoordigt haar leden bij platforms en overheden."],
-        ["De kans om te helpen en de wereld te veranderen", "Jouw ervaring kan iemands kanaal, geld of gemoedsrust redden. Samen steunen we slachtoffers, melden we misdrijven en strijden we voor wetten die het makkelijker maken voor de creators na ons."],
+        ["Juridische steun", "We helpen je een klacht of aangifte te schrijven, je op de wet van je land te beroepen en documenten voor een advocaat of rechter voor te bereiden."],
+        ["De kans om te helpen en de wereld te veranderen", "Jouw ervaring kan iemands kanaal, geld of gemoedsrust redden. Hoe meer creators elkaar helpen, hoe veiliger het beroep wordt voor wie na ons komt."],
       ],
-    },
-    leak: {
-      title: "Jouw content lekken is illegaal",
-      lead: "Het maakt niet uit waar het vandaan komt: OnlyFans, een privékanaal op Telegram, sociale media of een privégesprek. Niemand mag je foto’s en video’s zonder toestemming kopiëren, plaatsen of verkopen.",
-      items: [
-        ["De rechten zijn al van jou", "Auteursrecht ontstaat zodra je een foto of video maakt. Je hoeft niets te registreren en geen © te plaatsen."],
-        ["Een abonnee betaalt alleen om te kijken", "Een abonnement geeft geen recht om je content door te sturen, te plaatsen, door te verkopen of te gebruiken in reclame en op andere accounts."],
-        ["Intiem mag alleen met jouw toestemming", "Wetten in de VS en de EU verbieden het om intieme beelden van iemand zonder toestemming te publiceren. Dat geldt ook voor deepfakes."],
-      ],
-      act: "Wat te doen bij een lek",
-      prepare: "Content vooraf beschermen",
     },
     goals: {
       title: "De wetten zijn er al. Laat ze overal werken",
       lead: "Internationale verdragen en de wetten van de VS en de EU beschermen adult creators nu al. Wij eisen dat die bescherming in elk land geldt en dat platforms haar meteen toepassen.",
-      items: [
-        ["Snel", "Gelekte content verdwijnt binnen uren, niet na weken mailen."],
-        ["In elk land", "Bescherming hangt niet af van je paspoort of van waar de server staat."],
-        ["Ook voor ons beroep", "Een adult creator heeft dezelfde rechten als een muzikant, fotograaf of journalist."],
-        ["In het voordeel van de creator", "Zolang een geschil loopt, blijft gestolen content verborgen, blijft de pagina online en gaan uitbetalingen door."],
-      ],
-      rowsTitle: "Wat er is en wat er moet komen",
       now: "Al wet",
       must: "Wat wij eisen",
       // Что требуем, какой закон уже есть, как должно быть. Источники в app/[lang]/page.tsx
       rows: [
-        ["Platforms beslissen snel en in het voordeel van de creator", "In de EU moet een platform een blokkade uitleggen en een klacht gratis behandelen. Het mag de beslissing niet alleen aan een algoritme overlaten.", "Zo moet het in elk land zijn. Een mens leest de klacht, antwoordt binnen uren en beslist bij twijfel in het voordeel van de creator."],
+        ["Platforms beslissen snel en in het voordeel van de creator", "In de EU moet een platform een blokkade uitleggen en een klacht gratis behandelen. Het mag de beslissing niet alleen aan een algoritme overlaten.", "Zo moet het in elk land zijn. Een mens leest de klacht, antwoordt binnen uren en beslist bij twijfel in het voordeel van de creator. Tijdens de behandeling blijft de pagina online en gaan uitbetalingen door."],
         ["Gelekte intieme beelden zijn binnen 48 uur weg", "In de VS moet een platform een intieme video binnen 48 uur na het verzoek verwijderen en kopieën aanpakken. De EU verplicht haar landen zulke publicatie als misdrijf te bestraffen.", "48 uur is de grens voor elke site en berichtendienst ter wereld. Je beroep en eerdere publicaties zijn geen reden om te weigeren."],
         ["Een gestolen video komt niet terug", "De Berner Conventie beschermt video’s zonder registratie. In de VS verliest een host die niet snel reageert op een DMCA-melding zijn bescherming tegen rechtszaken.", "Eén klacht is genoeg om een kopie te laten verdwijnen en weg te houden. De piraat vergoedt alle schade."],
         ["Van rekeningen en uitbetalingen blijf je af", "In de EU heeft elke consument die er legaal verblijft recht op een basisbankrekening. Discriminatie bij het openen is verboden.", "Banken en betaaldiensten in elk land behandelen een creator als elke ondernemer en houden geen geld vast vanwege het beroep."],
@@ -208,7 +189,7 @@ const nl: Dict = {
     },
     join: {
       title: "Wie kan meedoen",
-      lead: "Je kunt meedoen als je al exclusieve content hebt: een privékanaal op Telegram of een pagina op een adult platform (OnlyFans, Fansly en andere). Oriëntatie en gender hebben geen invloed op het besluit. We controleren elke aanmelding, want ieders veiligheid hangt af van elk nieuw lid.",
+      lead: "Je kunt meedoen als je al exclusieve content hebt: een privékanaal op Telegram of een pagina op een adult platform (OnlyFans, Fansly en andere). We controleren elke aanmelding, want ieders veiligheid hangt af van elk nieuw lid.",
       invite: "Op uitnodiging",
       inviteText: "Een actief lid nodigt je persoonlijk uit. Een manager kan alleen worden uitgenodigd door de creator voor wie die werkt.",
       apply: "Met een aanmelding",
@@ -252,11 +233,11 @@ const nl: Dict = {
   mission: {
     title: "Doelen van de Vereniging",
     items: [
-      ["Strijd tegen misdaad", "We bestrijden criminaliteit, ook georganiseerde en grensoverschrijdende. Piraterijnetwerken, afpersers en verkopers van andermans intieme video’s werken over grenzen heen. We verzamelen bewijs, melden misdrijven bij de politie en de FBI en rapporteren aan de VN."],
-      ["Hulp aan slachtoffers", "We helpen slachtoffers van lekken, chantage, doxing en oplichting: we leggen uit wat je moet doen, bereiden aangiftes en klachten voor en wijzen op gratis hulp."],
-      ["Maatschappelijk middenveld", "We brengen creators samen, trekken op met andere organisaties zonder winstoogmerk en verdedigen de vrijheid van vereniging."],
-      ["Mensenrechten", "We verdedigen privacy, vrijheid van meningsuiting, het recht op werk en gelijkheid van mensen van elke oriëntatie en elk gender."],
-      ["Democratie", "We willen dat mensen meebeslissen over de wetten waaronder ze leven en dat overheid en rechter zich aan de wet houden. Namens creators richten we ons tot wetgevers."],
+      ["Rechten van creators en mensenrechten", "Rechten van creators zijn mensenrechten. We komen op voor het auteurschap, het beeld, het inkomen en de veiligheid van mensen die legale adult content maken, en voor hun privacy, vrijheid van meningsuiting, recht op werk en gelijkheid, ongeacht oriëntatie of gender."],
+      ["Vertegenwoordiging", "We onderhandelen en dienen namens creators klachten en officiële verzoeken in. Volgens de wet van Texas mag de Vereniging ook voor de rechter namens haar leden optreden."],
+      ["Belangenbehartiging en lobby", "We stellen wetgevers wijzigingen voor en leggen publiek uit waarom die nodig zijn. We werken openlijk en binnen de wet."],
+      ["Strijd tegen misdaad en hulp aan slachtoffers", "Piraten, afpersers en verkopers van andermans intieme video’s werken in meerdere landen tegelijk. We verzamelen bewijs, ook tegen georganiseerde en grensoverschrijdende groepen, en geven het door aan de politie, de FBI en de VN. Na een lek, chantage, doxing of oplichting leggen we uit wat je moet doen, bereiden we aangiftes voor en wijzen we op gratis hulp."],
+      ["Democratie en maatschappelijk middenveld", "Mensen moeten kunnen meebeslissen over de wetten waaronder ze leven, en overheid en rechter moeten zich er zelf ook aan houden. We trekken op met andere organisaties zonder winstoogmerk en beschermen de vrijheid van vereniging."],
     ],
   },
   position: {
@@ -282,6 +263,17 @@ const nl: Dict = {
   protection: {
     lead: "Zes situaties, de stappen voor elke situatie en organisaties die gratis helpen. Je hoeft geen lid te worden van de Vereniging.",
     who: "Wie kan helpen",
+    // Сомнения того, у кого контент уже слили, и ответы. Источники в app/[lang]/protection/page.tsx
+    leak: {
+      title: "De wet staat aan jouw kant",
+      lead: "Is je content gelekt, gestolen of doorverkocht? Dit zijn de twijfels waardoor creators geen klacht indienen. Geen ervan belet je om verwijdering te krijgen.",
+      items: [
+        ["‘Ik heb het zelf verkocht’", "Een abonnee heeft alleen betaald om te kijken. Je opnames doorsturen, plaatsen of doorverkopen mag niet, waar ze ook vandaan komen: OnlyFans, een privékanaal op Telegram of een chat."],
+        ["‘Ik heb niets geregistreerd’", "Dat hoeft ook niet. Het auteursrecht ontstond toen je de foto of video maakte. Om een lek te melden zijn een link naar het origineel en een link naar de kopie genoeg."],
+        ["‘Ik weet niet wie de piraat is’", "Voor verwijdering heb je geen naam nodig. De klacht gaat naar het platform of de host, en die moeten de kopie weghalen."],
+        ["‘Het is porno, niemand luistert’", "Een Amerikaanse federale rechter heeft erkend dat het auteursrecht ook films voor volwassenen beschermt. Je beroep ontneemt je niet het recht om te klagen of naar de politie te gaan."],
+      ],
+    },
     prepare: {
       title: "Bescherm content voordat je publiceert",
       lead: "Je bewijst makkelijker dat iets van jou is als je je voorbereidt op een lek. Het programma Content Protection System verzamelt het bewijs. Het is gratis.",
@@ -872,7 +864,7 @@ const nl: Dict = {
         title: "Status",
         items: [
           "Gay Creator Network (hierna: de Vereniging) is een onafhankelijke internationale vereniging zonder winstoogmerk (Independent International Unincorporated Nonprofit Association, UNA). Zij is opgericht met wederzijdse instemming van de leden en handelt op grond van hoofdstuk 252 van het Texaanse wetboek voor organisaties. Instemming van drie leden en een gemeenschappelijk doel zonder winstoogmerk volstaan; registratie is niet vereist.",
-          "De Vereniging heeft tot doel: de rechten van makers van adult content te beschermen, hun belangen te vertegenwoordigen en discriminatie tegen hen tegen te gaan; criminaliteit te bestrijden, ook georganiseerde en grensoverschrijdende; slachtoffers van misdrijven te helpen; het maatschappelijk middenveld te versterken; mensenrechten en democratie te verdedigen. Zij bevordert vrijheid van meningsuiting, creativiteit en kunst.",
+          "De Vereniging heeft tot doel: mensenrechten en de rechten van makers van adult content te beschermen, hun belangen te vertegenwoordigen en discriminatie tegen hen tegen te gaan; binnen de wet aan belangenbehartiging en lobby te doen; criminaliteit te bestrijden, ook georganiseerde en grensoverschrijdende; slachtoffers van misdrijven te helpen; democratie en het maatschappelijk middenveld te versterken. Zij bevordert vrijheid van meningsuiting, creativiteit en kunst.",
           "De Vereniging is een zelfstandig rechtssubject, los van haar leden. Lidmaatschap alleen maakt een lid niet aansprakelijk voor verplichtingen van de Vereniging.",
           "Amerikaanse federale rechtbanken erkennen een vereniging die niet als vennootschap is opgericht als procespartij. Zij treedt in het proces onder haar eigen naam op.",
           "De Vereniging werkt uitsluitend voor niet-commerciële doeleinden. Er wordt geen winst onder de leden verdeeld en er is geen verplichte contributie.",
