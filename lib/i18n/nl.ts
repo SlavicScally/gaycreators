@@ -104,9 +104,9 @@ const nl: Dict = {
   notFound: { title: "Deze pagina bestaat niet", text: "Misschien staat er een typefout in het adres of is de pagina verwijderd.", home: "Naar de startpagina" },
 
   seo: {
-    home: { title: "Internationale vereniging van gay adult creators", text: "Gay Creator Network is een onafhankelijke vereniging zonder winstoogmerk van LHBTQIA+ adult creators. Texas, VS. We beschermen content en rechten wereldwijd." },
+    home: { title: "Vereniging van gay adult creators: rechten en veiligheid", text: "Gay Creator Network, een non-profitvereniging uit Texas, beschermt LHBTQIA+ creators: belangenbehartiging, lobby, strijd tegen piraterij, hulp aan slachtoffers." },
     position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Verklaring van Gay Creator Network: werk, expressie, toestemming, auteursrecht, anonimiteit, blokkades en banken. Tien artikelen met wetten en uitspraken." },
-    protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Wat te doen bij lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades: stappen, kant-en-klare brieven, wetten van bijna 80 landen en gratis hulp." },
+    protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Hulp aan slachtoffers van lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades: stappen, brieven, wetten van bijna 80 landen en aangifte." },
     laws: { title: "Wraakporno, deepfakes en sextortion: wetten per land", text: "Wetten van bijna 80 landen: intieme beelden zonder toestemming, deepfakeporno, chantage, doxing, piraterij en geblokkeerde accounts. Straffen en bronnen." },
     scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
     cases: [
@@ -126,8 +126,8 @@ const nl: Dict = {
   },
 
   home: {
-    title: "Rechten van adult creators zijn mensenrechten",
-    lead: "Gay Creator Network is een onafhankelijke internationale vereniging zonder winstoogmerk van homo- en andere LHBTQIA+ adult creators en hun bondgenoten, naar het recht van de staat Texas, VS. We beschermen het werk en het portret van onze leden, controleren zakenpartners en vertegenwoordigen creators bij platforms, overheden en wetgevers.",
+    title: "Wij beschermen de rechten en veiligheid van\u00a0adult creators",
+    lead: "Gay Creator Network is een onafhankelijke internationale vereniging zonder winstoogmerk van homo- en andere LHBTQIA+ adult creators en hun bondgenoten. We vertegenwoordigen creators bij platforms, overheden en wetgevers. We bestrijden piraterij en afpersing, en helpen slachtoffers van deze misdrijven. We komen op voor mensenrechten, democratie en het maatschappelijk middenveld.",
     how: "Zo doe je mee",
     sos: "SOS: ik heb hulp nodig",
     why: {
@@ -234,7 +234,7 @@ const nl: Dict = {
     items: [
       ["Rechten van creators en mensenrechten", "Rechten van creators zijn mensenrechten. We komen op voor het auteurschap, het beeld, het inkomen en de veiligheid van mensen die legale adult content maken, en voor hun privacy, vrijheid van meningsuiting, recht op werk en gelijkheid, ongeacht oriëntatie of gender."],
       ["Vertegenwoordiging, belangenbehartiging en lobby", "We onderhandelen en dienen namens creators klachten en officiële verzoeken in. Volgens de wet van Texas mag de Vereniging ook voor de rechter namens haar leden optreden. We stellen wetgevers wijzigingen voor en leggen publiek uit waarom die nodig zijn. We werken openlijk en binnen de wet."],
-      ["Strijd tegen misdaad en hulp aan slachtoffers", "Piraten, afpersers en verkopers van andermans intieme video’s werken in meerdere landen tegelijk. We verzamelen bewijs, ook tegen georganiseerde en grensoverschrijdende groepen, en geven het door aan de politie, de FBI en de VN. Na een lek, chantage, doxing of oplichting leggen we uit wat je moet doen, bereiden we aangiftes voor en wijzen we op gratis hulp."],
+      ["Strijd tegen misdaad en hulp aan slachtoffers", "Piraten en afpersers werken in meerdere landen tegelijk. We verzamelen bewijs, ook tegen georganiseerde en grensoverschrijdende groepen, en geven het door aan de politie, de FBI en de VN. Na een lek, chantage, doxing of oplichting leggen we uit wat je moet doen, bereiden we aangiftes voor en wijzen we op gratis hulp."],
       ["Democratie en maatschappelijk middenveld", "Mensen moeten kunnen meebeslissen over de wetten waaronder ze leven, en overheid en rechter moeten zich er zelf ook aan houden. We trekken op met andere organisaties zonder winstoogmerk en beschermen de vrijheid van vereniging."],
     ],
   },
@@ -954,7 +954,7 @@ const nl: Dict = {
     menu: "Documenten",
     title: "Documenten van de Vereniging",
     lead: "De statuten en het beleid van Gay Creator Network. De officiële tekst is Engels.",
-    seo: { title: "Documenten van Gay Creator Network: statuten en beleid", text: "Statuten van een vereniging zonder winstoogmerk van makers van adult content in Texas, vertrouwelijkheid en pseudoniemen, financiën, gegevens en cookies." },
+    seo: { title: "Documenten van Gay Creator Network: statuten en beleid", text: "Statuten van een vereniging van adult creators in Texas: doelen, belangenbehartiging, lobby, leden. Beleid voor vertrouwelijkheid, financiën en gegevens." },
     names: ["Statuten", "Vertrouwelijkheid en pseudoniemen", "Financiën en belangenconflicten", "Privacybeleid", "Cookiebeleid", "Gebruiksvoorwaarden"],
     about: [
       "Doelen, lidmaatschap, bestuur, discipline en beroep.",

@@ -8,8 +8,7 @@ import { namer } from "@/lib/countries";
 import { getText } from "@/lib/i18n";
 import { RIGHTS_TEXT } from "@/lib/i18n/rights";
 import { COUNTRIES, MEMBERS, own } from "@/lib/rights";
-import { crumbs, pageMeta, SITE } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { crumbs, pageMeta, webPage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -19,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
 /** Каталог законов. В инструкциях статьи открываются кнопками и поисковикам видна одна страна, здесь видны все */
 export default async function Laws() {
   const { lang, t } = await getText();
-  const { title, text } = t.seo.laws;
+  const { title } = t.seo.laws;
   const r = RIGHTS_TEXT[lang];
   const name = namer(lang, true);
   const countries = COUNTRIES.map((code) => ({ code, id: code.toLowerCase(), label: name(code) }))
@@ -30,8 +29,7 @@ export default async function Laws() {
       <JsonLd graph={[
         crumbs(lang, [[t.nav.protection, "/protection/"], [t.laws.menu, LAWS_PATH]]),
         {
-          "@type": "CollectionPage", name: title, description: text, url: `${SITE}/${lang}${LAWS_PATH}`, inLanguage: lang,
-          publisher: { "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` },
+          ...webPage("CollectionPage", lang, LAWS_PATH, t.seo.laws),
           about: countries.map(({ label }) => ({ "@type": "Country", name: label })),
         },
       ]} />

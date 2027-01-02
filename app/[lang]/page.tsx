@@ -7,12 +7,10 @@ import Mission from "@/components/Mission";
 import Ref from "@/components/Ref";
 import Support from "@/components/Support";
 import { LAWS_PATH, SCAM_PATH } from "@/lib/cases";
-import { docPath, DOCS_PATH } from "@/lib/documents";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
-import { cover, pageMeta, SITE } from "@/lib/seo";
-import { MAIL, site } from "@/lib/site";
+import { organization, pageMeta } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -29,20 +27,7 @@ export default async function Home() {
   const h = t.home;
   return (
     <>
-      <JsonLd graph={[
-        {
-          "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
-          logo: `${SITE}/logo.png`, sameAs: [site.channel], description: t.seo.home.text,
-          image: cover(lang).url, address: { "@type": "PostalAddress", addressRegion: "TX", addressCountry: "US" }, areaServed: "Worldwide",
-          email: MAIL[0], publishingPrinciples: `${SITE}/en${DOCS_PATH}`, ethicsPolicy: `${SITE}/en${docPath("finance")}`,
-          contactPoint: MAIL.map((email, i) => ({ "@type": "ContactPoint", email, contactType: t.org.mail.items[i][0] })),
-          slogan: h.title.replace("\u00a0", " "), knowsAbout: [...t.mission.items.map(([title]) => title), ...[t.seo.position, t.seo.protection, t.seo.laws, ...t.seo.cases].map((s) => s.title)],
-        },
-        {
-          "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
-          inLanguage: lang, publisher: { "@id": `${SITE}/#org` },
-        },
-      ]} />
+      <JsonLd graph={organization(lang, t)} />
       <section className="chapter chapter--hero" data-shape="heart">
         <div className="chapter__text">
           <p className="status"><Usa /><Texas /><Pride /><span>{t.org.state[1]}, {t.org.country[1]}</span></p>

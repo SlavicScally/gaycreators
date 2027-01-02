@@ -6,7 +6,7 @@ import Trail from "@/components/Trail";
 import { casePath, SCAM_PATH } from "@/lib/cases";
 import { docPath } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
-import { crumbs, pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta, webPage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -19,7 +19,7 @@ export default async function ScamAlert() {
   const { sendTitle, sendText, letterLabel, send, ok, manual } = t.builder;
   return (
     <>
-      <JsonLd graph={[crumbs(lang, [[s.button, SCAM_PATH]])]} />
+      <JsonLd graph={[crumbs(lang, [[s.button, SCAM_PATH]]), webPage("WebPage", lang, SCAM_PATH, t.seo.scam)]} />
       <Trail to={[[s.button]]} />
       <section className="chapter chapter--page" data-shape="alert">
         <div className="chapter__text">

@@ -4,7 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import Trail from "@/components/Trail";
 import { docPath, DOCS_PATH, DOCUMENTS } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
-import { crumbs, pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta, webPage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -15,7 +15,7 @@ export default async function Documents() {
   const { lang, t: { docs } } = await getText();
   return (
     <>
-      <JsonLd graph={[crumbs(lang, [[docs.menu, DOCS_PATH]])]} />
+      <JsonLd graph={[crumbs(lang, [[docs.menu, DOCS_PATH]]), webPage("CollectionPage", lang, DOCS_PATH, docs.seo)]} />
       <Trail to={[[docs.menu]]} />
       <section className="solid">
         <h1>{docs.title}</h1>

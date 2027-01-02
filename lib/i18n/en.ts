@@ -104,9 +104,9 @@ const en: Dict = {
   notFound: { title: "This page doesn’t exist", text: "There may be a typo in the address, or the page was removed.", home: "Go to home page" },
 
   seo: {
-    home: { title: "International Association of Gay Adult Content Creators", text: "Gay Creator Network is an independent nonprofit association of LGBTQIA+ adult content creators. Texas, USA. We defend creators’ content and rights worldwide." },
+    home: { title: "Gay Adult Content Creators Association: Rights and Safety", text: "Gay Creator Network, a Texas nonprofit, defends LGBTQIA+ adult content creators: advocacy and lobbying, action against piracy and blackmail, help for victims." },
     position: { title: "Adult content creators’ rights: our legal position", text: "The Gay Creator Network Declaration: work, free expression, consent, copyright, anonymity, account bans and banks. Ten articles with laws and court rulings." },
-    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "What to do about leaks, stolen videos, deepfakes, sextortion, doxxing and bans: steps, ready-made letters, laws of almost 80 countries and free help." },
+    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Help for victims of leaks, stolen videos, deepfakes, sextortion, doxxing and bans: steps, ready-made letters, laws of almost 80 countries, police and FBI reports." },
     laws: { title: "Revenge porn, deepfake and sextortion laws by country", text: "Laws of almost 80 countries on non-consensual intimate images, deepfake porn, blackmail, doxxing, piracy and account bans. Penalties and links to sources." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
     cases: [
@@ -126,8 +126,8 @@ const en: Dict = {
   },
 
   home: {
-    title: "Adult creators’ rights are\u00a0human rights",
-    lead: "Gay Creator Network is an independent international nonprofit association of gay and other LGBTQIA+ adult content creators and their allies, operating under the laws of the State of Texas, USA. We protect our members’ authorship and image, vet partners, and represent creators before platforms, public authorities and lawmakers.",
+    title: "We defend the rights and safety of\u00a0adult creators",
+    lead: "Gay Creator Network is an independent international nonprofit association of gay and other LGBTQIA+ adult content creators and their allies. We represent creators before platforms, public authorities and lawmakers. We fight piracy and extortion and help victims of these crimes. We stand up for human rights, democracy and civil society.",
     how: "How to join",
     sos: "SOS: I need help",
     why: {
@@ -234,7 +234,7 @@ const en: Dict = {
     items: [
       ["Creators’ rights and human rights", "Creators’ rights are human rights. We stand up for the authorship, image, income and safety of people who make lawful adult content, and for their privacy, freedom of expression, right to work and equality, whatever their orientation or gender."],
       ["Representation, advocacy and lobbying", "We negotiate and file complaints and official petitions on behalf of creators. Texas law also lets the Association act for its members in court. We propose amendments to lawmakers and explain in public why they are needed. We act openly and within the law."],
-      ["Fighting crime and helping victims", "Pirates, extortionists and sellers of other people’s intimate videos operate in several countries at once. We gather evidence, including against organized and transnational groups, and pass it to the police, the FBI and the UN. After a leak, blackmail, doxxing or fraud, we explain what to do, prepare reports and point to those who offer free support."],
+      ["Fighting crime and helping victims", "Pirates and extortionists operate in several countries at once. We gather evidence, including against organized and transnational groups, and pass it to the police, the FBI and the UN. After a leak, blackmail, doxxing or fraud, we explain what to do, prepare reports and point to those who offer free support."],
       ["Democracy and civil society", "People should take part in making the laws they live by, and authorities and courts should obey those laws too. We act alongside other nonprofits and defend freedom of association."],
     ],
   },
@@ -954,7 +954,7 @@ const en: Dict = {
     menu: "Documents",
     title: "Governing documents",
     lead: "The bylaws and policies that Gay Creator Network works by.",
-    seo: { title: "Gay Creator Network documents: bylaws and policies", text: "Bylaws of a Texas nonprofit association of adult content creators, confidentiality and pseudonym rules, finances, personal data and cookies." },
+    seo: { title: "Gay Creator Network documents: bylaws and policies", text: "Bylaws of a Texas nonprofit association of adult content creators: purposes, advocacy, lobbying, membership. Policies on confidentiality, finances and data." },
     names: [],
     about: [
       "Purposes, membership, governance, discipline and appeals.",

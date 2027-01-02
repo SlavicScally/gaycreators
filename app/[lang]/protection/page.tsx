@@ -11,7 +11,7 @@ import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { ngo } from "@/lib/letters";
-import { crumbs, pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta, webPage } from "@/lib/seo";
 
 // Источники к пунктам. Порядок тот же, что в словарях, в protection.leak
 const LEAK: LawKey[][] = [[], ["berne"], ["dmca"], ["mitchell", "victimsUn"]];
@@ -27,7 +27,7 @@ export default async function Protection() {
   const { sample, fill, copy, copied, manual } = t.guide;
   return (
     <>
-      <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]])]} />
+      <JsonLd graph={[crumbs(lang, [[t.nav.protection, "/protection/"]]), webPage("CollectionPage", lang, "/protection/", t.seo.protection)]} />
       <Trail to={[[t.nav.sos]]} sections={[
         [t.guide.steps, "guide"], [p.who, "help"], [t.ngo.title, "ngo"], [t.evidence.title, "evidence"],
         [t.safety.title, "safety"], [p.prepare.title, "prepare"], [p.law.title, "law"],

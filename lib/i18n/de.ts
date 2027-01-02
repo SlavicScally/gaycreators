@@ -104,9 +104,9 @@ const de: Dict = {
   notFound: { title: "Diese Seite gibt es nicht", text: "Vielleicht steckt ein Tippfehler in der Adresse, oder die Seite wurde entfernt.", home: "Zur Startseite" },
 
   seo: {
-    home: { title: "Internationale Vereinigung schwuler Adult-Creators", text: "Gay Creator Network ist eine unabhängige nichtkommerzielle Vereinigung von LGBTQIA+ Adult-Creators. Texas, USA. Wir schützen Inhalte und Rechte weltweit." },
+    home: { title: "Vereinigung schwuler Adult-Creators: Rechte und Schutz", text: "Gay Creator Network, nichtkommerzielle Vereinigung aus Texas, schützt LGBTQIA+ Creators: Advocacy, Lobbyarbeit, Kampf gegen Piraterie, Hilfe für Opfer." },
     position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Erklärung von Gay Creator Network: Arbeit, Meinungsfreiheit, Einwilligung, Urheberrecht, Anonymität, Sperren und Banken. Zehn Artikel mit Gesetzen und Urteilen." },
-    protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Was tun bei Leaks, geklauten Videos, Deepfakes, Sextortion, Doxing und Sperren: Schritte, fertige Schreiben, Gesetze aus fast 80 Ländern und kostenlose Hilfe." },
+    protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Hilfe für Opfer von Leaks, Videodiebstahl, Deepfakes, Sextortion, Doxing und Sperren: Schritte, fertige Schreiben, Gesetze aus fast 80 Ländern und Anzeige." },
     laws: { title: "Rachepornos, Deepfakes, Sextortion: Gesetze nach Ländern", text: "Gesetze aus fast 80 Ländern: intime Aufnahmen ohne Einwilligung, Deepfake-Pornos, Erpressung, Doxing, Piraterie, Kontosperren. Strafen und Quellen." },
     scam: { title: "Telegram-Scam: Betrüger oder Fake-Account melden", text: "Ein Fake verkauft fremde intime Videos, oder du hast für einen privaten Kanal bezahlt und keinen Zugang bekommen? Melde ihn, wir warnen in unseren Kanälen." },
     cases: [
@@ -126,8 +126,8 @@ const de: Dict = {
   },
 
   home: {
-    title: "Rechte von Adult-Creators sind Menschenrechte",
-    lead: "Gay Creator Network ist eine unabhängige internationale nichtkommerzielle Vereinigung von schwulen und anderen LGBTQIA+ Adult-Creators und ihren Verbündeten nach dem Recht des Bundesstaates Texas, USA. Wir schützen Urheberschaft und Bild unserer Mitglieder, prüfen Geschäftspartner und vertreten Creators gegenüber Plattformen, Behörden und Gesetzgebern.",
+    title: "Wir schützen Rechte und Sicherheit von Adult-Creators",
+    lead: "Gay Creator Network ist eine unabhängige internationale nichtkommerzielle Vereinigung von schwulen und anderen LGBTQIA+ Adult-Creators und ihren Verbündeten. Wir vertreten Creators gegenüber Plattformen, Behörden und Gesetzgebern. Wir bekämpfen Piraterie und Erpressung und helfen den Opfern dieser Straftaten. Wir treten ein für Menschenrechte, Demokratie und Zivilgesellschaft.",
     how: "So trittst du bei",
     sos: "SOS: Ich brauche Hilfe",
     why: {
@@ -234,7 +234,7 @@ const de: Dict = {
     items: [
       ["Rechte der Creators und Menschenrechte", "Die Rechte der Creators sind Menschenrechte. Wir treten ein für Urheberschaft, Bild, Einkommen und Sicherheit von Menschen, die legale Adult-Inhalte drehen, und für ihre Privatsphäre, Meinungsfreiheit, ihr Recht auf Arbeit und ihre Gleichheit, unabhängig von Orientierung und Geschlecht."],
       ["Interessenvertretung, Advocacy und Lobbyarbeit", "Wir verhandeln und reichen im Namen der Creators Beschwerden und offizielle Eingaben ein. Nach texanischem Recht darf die Vereinigung auch vor Gericht für ihre Mitglieder auftreten. Wir schlagen Gesetzgebern Änderungen vor und erklären öffentlich, warum sie nötig sind. Wir handeln offen und im Rahmen des Gesetzes."],
-      ["Kampf gegen Kriminalität und Hilfe für Opfer", "Piraten, Erpresser und Händler fremder Intimvideos arbeiten in mehreren Ländern zugleich. Wir sammeln Beweise, auch gegen organisierte und grenzüberschreitende Gruppen, und geben sie an Polizei, FBI und UN weiter. Nach einem Leak, Erpressung, Doxxing oder Betrug erklären wir, was zu tun ist, bereiten Anzeigen vor und nennen Stellen, die kostenlos unterstützen."],
+      ["Kampf gegen Kriminalität und Hilfe für Opfer", "Piraten und Erpresser arbeiten in mehreren Ländern zugleich. Wir sammeln Beweise, auch gegen organisierte und grenzüberschreitende Gruppen, und geben sie an Polizei, FBI und UN weiter. Nach einem Leak, Erpressung, Doxxing oder Betrug erklären wir, was zu tun ist, bereiten Anzeigen vor und nennen Stellen, die kostenlos unterstützen."],
       ["Demokratie und Zivilgesellschaft", "Menschen sollen an den Gesetzen mitwirken, nach denen sie leben, und Behörden und Gerichte sollen sich selbst daran halten. Wir handeln gemeinsam mit anderen nichtkommerziellen Organisationen und verteidigen die Vereinigungsfreiheit."],
     ],
   },
@@ -954,7 +954,7 @@ const de: Dict = {
     menu: "Dokumente",
     title: "Dokumente der Vereinigung",
     lead: "Satzung und Richtlinien von Gay Creator Network. Der offizielle Text ist englisch.",
-    seo: { title: "Dokumente von Gay Creator Network: Satzung, Richtlinien", text: "Satzung einer nichtkommerziellen Vereinigung von Adult-Creators in Texas, Vertraulichkeit und Pseudonyme, Finanzen, Datenschutz und Cookies." },
+    seo: { title: "Dokumente von Gay Creator Network: Satzung, Richtlinien", text: "Satzung einer Vereinigung von Adult-Creators in Texas: Ziele, Advocacy, Lobbyarbeit, Mitgliedschaft. Richtlinien zu Vertraulichkeit, Finanzen und Daten." },
     names: ["Satzung", "Vertraulichkeit und Pseudonyme", "Finanzen und Interessenkonflikte", "Datenschutzerklärung", "Cookie-Richtlinie", "Nutzungsbedingungen"],
     about: [
       "Zwecke, Mitgliedschaft, Leitung, Disziplin und Beschwerde.",

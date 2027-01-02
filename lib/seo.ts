@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { docPath, DOCS_PATH } from "./documents";
+import type { Dict } from "./i18n/ru";
 import { locales, type Locale } from "./i18n/locales";
-import { site } from "./site";
+import { MAIL, site } from "./site";
 
 // Поисковикам нужны полные адреса
 export const SITE = site.url;
@@ -14,9 +16,9 @@ export const translations = (path: string) => ({
   "x-default": `${SITE}/en${path}`,
 });
 
-/** Обложка ссылки в мессенджерах и соцсетях, у каждого языка своя. Исходник: design/cover.html. При замене картинок меняй номер в имени, иначе мессенджеры покажут старые из кэша */
-export const cover = (lang: Locale) => ({
-  url: `${SITE}/cover-2-${lang}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: site.name,
+/** Обложка ссылки в мессенджерах и соцсетях, у каждого языка своя, у адреса без языка — org. Исходник: design/cover.html. При замене картинок меняй номер в имени, иначе мессенджеры покажут старые из кэша */
+export const cover = (lang: Locale | "org") => ({
+  url: `${SITE}/cover-3-${lang}.jpg`, width: 1200, height: 630, type: "image/jpeg", alt: site.name,
 });
 
 export function pageMeta(lang: Locale, path: string, { title, text }: { title: string; text: string }): Metadata {
@@ -38,6 +40,26 @@ export function pageMeta(lang: Locale, path: string, { title, text }: { title: s
     twitter: { card: "summary_large_image", title, description: text, images: [cover(lang)] },
   };
 }
+
+const ORG = { "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` };
+
+/** Объединение и сайт для разметки schema.org: на главных страницах. Название сайта Google берёт с адреса без языка */
+export const organization = (lang: Locale, t: Dict) => [
+  {
+    ...ORG, alternateName: "GCN", logo: `${SITE}/logo.png`, sameAs: [site.channel], description: t.seo.home.text, slogan: t.home.title.replace("\u00a0", " "),
+    image: cover(lang).url, address: { "@type": "PostalAddress", addressRegion: "TX", addressCountry: "US" }, areaServed: "Worldwide",
+    email: MAIL[0], publishingPrinciples: `${SITE}/en${DOCS_PATH}`, ethicsPolicy: `${SITE}/en${docPath("finance")}`,
+    contactPoint: MAIL.map((email, i) => ({ "@type": "ContactPoint", email, contactType: t.org.mail.items[i][0] })),
+    knowsAbout: [...t.mission.items.map(([title]) => title), ...[t.seo.position, t.seo.protection, t.seo.laws, ...t.seo.cases].map((s) => s.title)],
+  },
+  { "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`, inLanguage: [...locales], publisher: { "@id": ORG["@id"] } },
+];
+
+/** Страница для разметки schema.org: о чём она и кто её издаёт */
+export const webPage = (type: string, lang: Locale, path: string, { title, text }: { title: string; text: string }) => ({
+  "@type": type, name: title, description: text, url: `${SITE}/${lang}${path}`, inLanguage: lang, image: cover(lang).url,
+  isPartOf: { "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, url: `${SITE}/` }, publisher: ORG,
+});
 
 /** Путь от главной к странице для разметки schema.org */
 export const crumbs = (lang: Locale, items: [name: string, path: string][]) => ({

@@ -8,7 +8,7 @@ import { LAWS_PATH } from "@/lib/cases";
 import { getText } from "@/lib/i18n";
 import { POSITION_TEXT } from "@/lib/i18n/position";
 import type { LawKey } from "@/lib/law";
-import { crumbs, pageMeta } from "@/lib/seo";
+import { crumbs, pageMeta, webPage } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -36,7 +36,7 @@ export default async function Manifest() {
   const p = POSITION_TEXT[lang];
   return (
     <>
-      <JsonLd graph={[crumbs(lang, [[t.nav.position, "/manifest/"]])]} />
+      <JsonLd graph={[crumbs(lang, [[t.nav.position, "/manifest/"]]), webPage("WebPage", lang, "/manifest/", t.seo.position)]} />
       <Trail
         to={[[t.nav.position]]}
         sections={[

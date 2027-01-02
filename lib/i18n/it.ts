@@ -104,9 +104,9 @@ const it: Dict = {
   notFound: { title: "Questa pagina non esiste", text: "Forse c’è un errore nell’indirizzo o la pagina è stata rimossa.", home: "Vai alla home" },
 
   seo: {
-    home: { title: "Associazione internazionale di creator gay per adulti", text: "Gay Creator Network è un’associazione indipendente senza scopo di lucro di creator LGBTQIA+ per adulti. Texas, USA. Difendiamo contenuti e diritti nel mondo." },
+    home: { title: "Associazione per la tutela dei creator gay per adulti", text: "Gay Creator Network, associazione non profit del Texas, difende i creator LGBTQIA+: advocacy e lobbying, lotta a pirateria e ricatti, aiuto alle vittime." },
     position: { title: "Diritti dei creator per adulti: la nostra posizione giuridica", text: "Dichiarazione di Gay Creator Network: lavoro, espressione, consenso, diritto d’autore, anonimato, blocchi e banche. Dieci articoli con leggi e sentenze." },
-    protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Cosa fare in caso di leak, video rubati, deepfake, sextortion, doxing e blocchi: passi, lettere pronte, leggi di quasi 80 paesi e aiuto gratuito." },
+    protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Aiuto alle vittime di leak, furto di video, deepfake, sextortion, doxing e blocchi: passi, lettere pronte, leggi di quasi 80 paesi e denuncia alla polizia." },
     laws: { title: "Revenge porn, deepfake e sextortion: le leggi per paese", text: "Leggi di quasi 80 paesi: immagini intime diffuse senza consenso, deepfake porno, ricatto, doxing, pirateria, blocco dell’account. Pene e fonti." },
     scam: { title: "Truffa su Telegram: segnala un truffatore o un fake", text: "Un fake vende video intimi altrui o hai pagato un canale privato senza ricevere l’accesso? Segnalalo e avviseremo le persone nei nostri canali." },
     cases: [
@@ -126,8 +126,8 @@ const it: Dict = {
   },
 
   home: {
-    title: "I diritti dei creator per adulti sono\u00a0diritti umani",
-    lead: "Gay Creator Network è un’associazione internazionale indipendente senza scopo di lucro di creator per adulti gay e LGBTQIA+, e dei loro alleati, che opera secondo il diritto dello Stato del Texas, USA. Proteggiamo le opere e l’immagine dei membri, verifichiamo i partner e rappresentiamo i creator davanti a piattaforme, autorità pubbliche e legislatori.",
+    title: "Difendiamo i diritti e la sicurezza dei\u00a0creator per adulti",
+    lead: "Gay Creator Network è un’associazione internazionale indipendente senza scopo di lucro di creator per adulti gay e LGBTQIA+, e dei loro alleati. Rappresentiamo i creator davanti a piattaforme, autorità pubbliche e legislatori. Combattiamo la pirateria e l’estorsione, e aiutiamo le vittime di questi reati. Difendiamo i diritti umani, la democrazia e la società civile.",
     how: "Come entrare",
     sos: "SOS: ho bisogno di aiuto",
     why: {
@@ -234,7 +234,7 @@ const it: Dict = {
     items: [
       ["Diritti dei creator e diritti umani", "I diritti dei creator sono diritti umani. Difendiamo la paternità delle opere, l’immagine, il reddito e la sicurezza di chi crea contenuti per adulti legali, e anche la vita privata, la libertà di espressione, il diritto al lavoro e l’uguaglianza, qualunque siano orientamento e genere."],
       ["Rappresentanza, advocacy e lobbying", "Trattiamo e presentiamo reclami e istanze ufficiali a nome dei creator. La legge del Texas consente all’Associazione di agire per i membri anche in tribunale. Proponiamo emendamenti ai legislatori e spieghiamo in pubblico perché servono. Agiamo in modo aperto e nel rispetto della legge."],
-      ["Lotta alla criminalità e aiuto alle vittime", "Pirati, ricattatori e venditori di video intimi altrui operano in più paesi contemporaneamente. Raccogliamo prove, anche contro gruppi organizzati e transnazionali, e le trasmettiamo a polizia, FBI e ONU. Dopo una fuga di contenuti, un ricatto, la rivelazione dell’identità o una truffa spieghiamo che cosa fare, prepariamo le denunce e indichiamo chi aiuta gratis."],
+      ["Lotta alla criminalità e aiuto alle vittime", "Pirati e ricattatori operano in più paesi contemporaneamente. Raccogliamo prove, anche contro gruppi organizzati e transnazionali, e le trasmettiamo a polizia, FBI e ONU. Dopo una fuga di contenuti, un ricatto, la rivelazione dell’identità o una truffa spieghiamo che cosa fare, prepariamo le denunce e indichiamo chi aiuta gratis."],
       ["Democrazia e società civile", "Le persone devono partecipare alla scrittura delle leggi che le riguardano, e autorità e tribunali devono rispettarle a loro volta. Agiamo insieme ad altre organizzazioni senza scopo di lucro e tuteliamo la libertà di associazione."],
     ],
   },
@@ -954,7 +954,7 @@ const it: Dict = {
     menu: "Documenti",
     title: "Documenti dell’Associazione",
     lead: "Lo statuto e le politiche di Gay Creator Network. Il testo ufficiale è in inglese.",
-    seo: { title: "Documenti di Gay Creator Network: statuto e politiche", text: "Statuto di un’associazione senza scopo di lucro di creator di contenuti per adulti in Texas, riservatezza e pseudonimi, finanze, dati e cookie." },
+    seo: { title: "Documenti di Gay Creator Network: statuto e politiche", text: "Statuto di un’associazione di creator per adulti in Texas: scopi, advocacy, lobbying, membri. Politiche su riservatezza, finanze, dati personali e cookie." },
     names: ["Statuto", "Riservatezza e pseudonimi", "Finanze e conflitti di interesse", "Informativa sulla privacy", "Informativa sui cookie", "Condizioni d’uso"],
     about: [
       "Scopi, adesione, gestione, disciplina e ricorsi.",

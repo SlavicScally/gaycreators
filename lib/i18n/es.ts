@@ -104,9 +104,9 @@ const es: Dict = {
   notFound: { title: "Esta página no existe", text: "Puede que haya una errata en la dirección o que la página se haya retirado.", home: "Ir al inicio" },
 
   seo: {
-    home: { title: "Asociación internacional de creadores gais de contenido adulto", text: "Gay Creator Network es una asociación independiente sin ánimo de lucro de creadores LGBTQIA+ de contenido adulto. Texas, EE. UU. Defendemos sus derechos." },
+    home: { title: "Asociación en defensa de creadores gais de contenido adulto", text: "Gay Creator Network, asociación sin ánimo de lucro de Texas, defiende a creadores LGBTQIA+: incidencia y lobby, lucha contra la piratería, ayuda a víctimas." },
     position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Declaración de Gay Creator Network: trabajo, libertad de expresión, consentimiento, autoría, anonimato, bloqueos y bancos. Diez artículos con leyes y sentencias." },
-    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Qué hacer ante filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos: pasos, cartas listas, leyes de casi 80 países y ayuda gratuita." },
+    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Ayuda a víctimas de filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos: pasos, cartas listas, leyes de casi 80 países y denuncia policial." },
     laws: { title: "Leyes sobre pornovenganza, deepfakes y sextorsión por país", text: "Leyes de casi 80 países sobre difusión de imágenes íntimas sin consentimiento, deepfakes porno, chantaje, doxing, piratería y bloqueos. Penas y fuentes." },
     scam: { title: "Estafa en Telegram: denuncia a un estafador o perfil falso", text: "¿Un perfil falso vende vídeos íntimos ajenos o pagaste por un canal privado y no te dieron acceso? Avísanos y alertaremos a la gente en nuestros canales." },
     cases: [
@@ -126,8 +126,8 @@ const es: Dict = {
   },
 
   home: {
-    title: "Los derechos de los creadores de contenido adulto son\u00a0derechos humanos",
-    lead: "Gay Creator Network es una asociación internacional independiente y sin ánimo de lucro de creadores de contenido adulto gais y LGBTQIA+, y de sus aliados, que actúa conforme al derecho del estado de Texas, EE. UU. Protegemos la autoría y la imagen de los miembros, verificamos a los socios comerciales y representamos a los creadores ante plataformas, autoridades públicas y legisladores.",
+    title: "Defendemos a los creadores de contenido adulto y sus derechos",
+    lead: "Gay Creator Network es una asociación internacional independiente y sin ánimo de lucro de creadores de contenido adulto gais y LGBTQIA+, y de sus aliados. Representamos a los creadores ante plataformas, autoridades públicas y legisladores. Combatimos la piratería y la extorsión, y ayudamos a las víctimas de estos delitos. Defendemos los derechos humanos, la democracia y la sociedad civil.",
     how: "Cómo unirse",
     sos: "SOS: necesito ayuda",
     why: {
@@ -234,7 +234,7 @@ const es: Dict = {
     items: [
       ["Derechos de los creadores y derechos humanos", "Los derechos del creador son derechos humanos. Defendemos la autoría, la imagen, los ingresos y la seguridad de quienes crean contenido adulto legal, y también su vida privada, su libertad de expresión, su derecho al trabajo y su igualdad, sea cual sea su orientación o género."],
       ["Representación, incidencia y lobby", "Negociamos y presentamos reclamaciones y escritos oficiales en nombre de los creadores. La ley de Texas permite a la Asociación actuar por sus miembros también en los tribunales. Proponemos enmiendas a los legisladores y explicamos en público por qué hacen falta. Actuamos de forma abierta y dentro de la ley."],
-      ["Lucha contra el crimen y ayuda a las víctimas", "Piratas, extorsionadores y vendedores de vídeos íntimos ajenos operan en varios países a la vez. Reunimos pruebas, también contra grupos organizados y transnacionales, y las entregamos a la policía, al FBI y a la ONU. Tras una filtración, un chantaje, la exposición de la identidad o una estafa, explicamos qué hacer, preparamos denuncias e indicamos quién ayuda gratis."],
+      ["Lucha contra el crimen y ayuda a las víctimas", "Piratas y extorsionadores operan en varios países a la vez. Reunimos pruebas, también contra grupos organizados y transnacionales, y las entregamos a la policía, al FBI y a la ONU. Tras una filtración, un chantaje, la exposición de la identidad o una estafa, explicamos qué hacer, preparamos denuncias e indicamos quién ayuda gratis."],
       ["Democracia y sociedad civil", "Las personas deben participar en la elaboración de las leyes que las rigen, y autoridades y tribunales deben cumplirlas también. Actuamos junto a otras organizaciones sin ánimo de lucro y protegemos la libertad de asociación."],
     ],
   },
@@ -954,7 +954,7 @@ const es: Dict = {
     menu: "Documentos",
     title: "Documentos de la Asociación",
     lead: "Los estatutos y las políticas de Gay Creator Network. El texto oficial es el inglés.",
-    seo: { title: "Documentos de Gay Creator Network: estatutos y políticas", text: "Estatutos de una asociación sin ánimo de lucro de creadores de contenido adulto en Texas, confidencialidad y seudónimos, finanzas, datos y cookies." },
+    seo: { title: "Documentos de Gay Creator Network: estatutos y políticas", text: "Estatutos de una asociación de creadores de contenido adulto en Texas: fines, incidencia, lobby y miembros. Políticas de confidencialidad, finanzas y datos." },
     names: ["Estatutos", "Confidencialidad y seudónimos", "Finanzas y conflictos de intereses", "Política de privacidad", "Política de cookies", "Condiciones de uso"],
     about: [
       "Fines, membresía, gobierno, disciplina y recursos.",

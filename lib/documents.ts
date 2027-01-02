@@ -21,7 +21,7 @@ export const DOCUMENTS: Document[] = [
     slug: "bylaws",
     title: "Articles of Association and Bylaws",
     short: "Bylaws",
-    seo: "Articles of Association and Bylaws of Gay Creator Network, a Texas unincorporated nonprofit association: purposes, powers, Governing Council and membership.",
+    seo: "Articles of Association and Bylaws of Gay Creator Network, a Texas unincorporated nonprofit association: purposes, advocacy and lobbying, powers, membership.",
     articles: [
       ["Name, Status and Duration", [
         ["Name and Form", "The name of the organization is Gay Creator Network (the “Association” or “GCN”). The Association is an unincorporated nonprofit association under Chapter 252 of the Texas Business Organizations Code, formed by three or more members joined by mutual consent for a common, nonprofit purpose.", ["una", "unaDefinition"]],

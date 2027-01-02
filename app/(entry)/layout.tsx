@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { REDIRECT } from "@/lib/i18n/detect";
 import en from "@/lib/i18n/en";
-import { pageMeta, SITE } from "@/lib/seo";
+import { cover, pageMeta, SITE } from "@/lib/seo";
 import { Csp, fonts, verification } from "../shell";
 
 export { viewport } from "../shell";
@@ -11,7 +11,8 @@ const home = pageMeta("en", "/", en.seo.home);
 
 export const metadata: Metadata = {
   ...home,
-  openGraph: { ...home.openGraph, url: `${SITE}/` },
+  openGraph: { ...home.openGraph, url: `${SITE}/`, images: [cover("org")] },
+  twitter: { ...home.twitter, images: [cover("org")] },
   robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
   referrer: "no-referrer",
   verification,
