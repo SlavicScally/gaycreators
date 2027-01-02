@@ -168,7 +168,6 @@ const it: Dict = {
         ["Il video rubato non torna", "La Convenzione di Berna protegge i video senza registrazione. Negli USA l’hosting che non agisce in fretta dopo una segnalazione DMCA perde la protezione dalle cause.", "Basta un reclamo perché la copia sparisca e non ricompaia. Il pirata risarcisce tutto il danno."],
         ["Conti e pagamenti non si toccano", "Nell’UE ogni consumatore che vi risiede legalmente ha diritto a un conto bancario di base, ed è vietato discriminare chi lo apre.", "Banche e servizi di pagamento di ogni paese trattano il creator come qualsiasi imprenditore e non trattengono pagamenti per il suo mestiere."],
         ["Polizia e tribunali dalla parte della vittima", "I paesi dell’UE devono trattare le vittime con rispetto e senza discriminazioni.", "La denuncia di un creator viene accolta al primo tentativo e si indaga. Il mestiere non viene usato contro di lui."],
-        ["L’amore tra adulti non è reato", "Nel 1994 il Comitato ONU per i diritti umani ha stabilito che punire le relazioni tra uomini viola il diritto alla vita privata.", "Ogni paese che ha ancora questo divieto lo abroga."],
       ],
       position: "La nostra posizione giuridica completa",
     },
@@ -234,8 +233,7 @@ const it: Dict = {
     title: "Gli scopi dell’Associazione",
     items: [
       ["Diritti dei creator e diritti umani", "I diritti dei creator sono diritti umani. Difendiamo la paternità delle opere, l’immagine, il reddito e la sicurezza di chi crea contenuti per adulti legali, e anche la vita privata, la libertà di espressione, il diritto al lavoro e l’uguaglianza, qualunque siano orientamento e genere."],
-      ["Rappresentanza", "Trattiamo e presentiamo reclami e istanze ufficiali a nome dei creator. La legge del Texas consente all’Associazione di agire per i membri anche in tribunale."],
-      ["Advocacy e lobbying", "Proponiamo emendamenti ai legislatori e spieghiamo in pubblico perché servono. Agiamo in modo aperto e nel rispetto della legge."],
+      ["Rappresentanza, advocacy e lobbying", "Trattiamo e presentiamo reclami e istanze ufficiali a nome dei creator. La legge del Texas consente all’Associazione di agire per i membri anche in tribunale. Proponiamo emendamenti ai legislatori e spieghiamo in pubblico perché servono. Agiamo in modo aperto e nel rispetto della legge."],
       ["Lotta alla criminalità e aiuto alle vittime", "Pirati, ricattatori e venditori di video intimi altrui operano in più paesi contemporaneamente. Raccogliamo prove, anche contro gruppi organizzati e transnazionali, e le trasmettiamo a polizia, FBI e ONU. Dopo una fuga di contenuti, un ricatto, la rivelazione dell’identità o una truffa spieghiamo che cosa fare, prepariamo le denunce e indichiamo chi aiuta gratis."],
       ["Democrazia e società civile", "Le persone devono partecipare alla scrittura delle leggi che le riguardano, e autorità e tribunali devono rispettarle a loro volta. Agiamo insieme ad altre organizzazioni senza scopo di lucro e tuteliamo la libertà di associazione."],
     ],

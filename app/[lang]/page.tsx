@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Источники к пунктам. Порядок тот же, что в словарях, в разделе home
 const WHY: LawKey[][] = [["ilga"], ["uk242", "koap621", "kz"], ["fsc"], [], [], []];
-const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"], ["toonen", "ilga"]];
+const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"]];
 const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 
 export default async function Home() {

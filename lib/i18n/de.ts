@@ -168,7 +168,6 @@ const de: Dict = {
         ["Gestohlene Videos kommen nicht zurück", "Die Berner Übereinkunft schützt Videos ohne Registrierung. In den USA verliert ein Hoster, der auf eine DMCA-Meldung nicht zügig reagiert, seinen Schutz vor Klagen.", "Eine Beschwerde reicht, damit eine Kopie verschwindet und nicht wieder auftaucht. Piraten ersetzen den ganzen Schaden."],
         ["Konten und Auszahlungen bleiben unangetastet", "In der EU haben alle Verbraucher mit rechtmäßigem Aufenthalt das Recht auf ein Basiskonto. Diskriminierung bei der Eröffnung ist verboten.", "Banken und Zahlungsdienste aller Länder behandeln Creators wie jedes andere Unternehmen und halten kein Geld wegen des Berufs zurück."],
         ["Polizei und Gerichte stehen zu den Opfern", "EU-Staaten müssen Opfer respektvoll und ohne Diskriminierung behandeln.", "Anzeigen von Creators werden beim ersten Mal aufgenommen und verfolgt. Der Beruf wird nicht gegen sie verwendet."],
-        ["Liebe unter Erwachsenen ist kein Verbrechen", "1994 stellte der UN-Menschenrechtsausschuss fest: Beziehungen zwischen Männern unter Strafe zu stellen, verletzt das Recht auf Privatleben.", "Jedes Land, in dem ein solches Verbot noch gilt, schafft es ab."],
       ],
       position: "Unsere ganze Rechtsposition",
     },
@@ -234,8 +233,7 @@ const de: Dict = {
     title: "Ziele der Vereinigung",
     items: [
       ["Rechte der Creators und Menschenrechte", "Die Rechte der Creators sind Menschenrechte. Wir treten ein für Urheberschaft, Bild, Einkommen und Sicherheit von Menschen, die legale Adult-Inhalte drehen, und für ihre Privatsphäre, Meinungsfreiheit, ihr Recht auf Arbeit und ihre Gleichheit, unabhängig von Orientierung und Geschlecht."],
-      ["Interessenvertretung", "Wir verhandeln und reichen im Namen der Creators Beschwerden und offizielle Eingaben ein. Nach texanischem Recht darf die Vereinigung auch vor Gericht für ihre Mitglieder auftreten."],
-      ["Advocacy und Lobbyarbeit", "Wir schlagen Gesetzgebern Änderungen vor und erklären öffentlich, warum sie nötig sind. Wir handeln offen und im Rahmen des Gesetzes."],
+      ["Interessenvertretung, Advocacy und Lobbyarbeit", "Wir verhandeln und reichen im Namen der Creators Beschwerden und offizielle Eingaben ein. Nach texanischem Recht darf die Vereinigung auch vor Gericht für ihre Mitglieder auftreten. Wir schlagen Gesetzgebern Änderungen vor und erklären öffentlich, warum sie nötig sind. Wir handeln offen und im Rahmen des Gesetzes."],
       ["Kampf gegen Kriminalität und Hilfe für Opfer", "Piraten, Erpresser und Händler fremder Intimvideos arbeiten in mehreren Ländern zugleich. Wir sammeln Beweise, auch gegen organisierte und grenzüberschreitende Gruppen, und geben sie an Polizei, FBI und UN weiter. Nach einem Leak, Erpressung, Doxxing oder Betrug erklären wir, was zu tun ist, bereiten Anzeigen vor und nennen Stellen, die kostenlos unterstützen."],
       ["Demokratie und Zivilgesellschaft", "Menschen sollen an den Gesetzen mitwirken, nach denen sie leben, und Behörden und Gerichte sollen sich selbst daran halten. Wir handeln gemeinsam mit anderen nichtkommerziellen Organisationen und verteidigen die Vereinigungsfreiheit."],
     ],

@@ -168,7 +168,6 @@ const nl: Dict = {
         ["Een gestolen video komt niet terug", "De Berner Conventie beschermt video’s zonder registratie. In de VS verliest een host die niet snel reageert op een DMCA-melding zijn bescherming tegen rechtszaken.", "Eén klacht is genoeg om een kopie te laten verdwijnen en weg te houden. De piraat vergoedt alle schade."],
         ["Van rekeningen en uitbetalingen blijf je af", "In de EU heeft elke consument die er legaal verblijft recht op een basisbankrekening. Discriminatie bij het openen is verboden.", "Banken en betaaldiensten in elk land behandelen een creator als elke ondernemer en houden geen geld vast vanwege het beroep."],
         ["Politie en rechter staan achter het slachtoffer", "EU-landen moeten slachtoffers met respect en zonder discriminatie behandelen.", "De aangifte van een creator wordt de eerste keer opgenomen en onderzocht. Het beroep wordt niet tegen hen gebruikt."],
-        ["Liefde tussen volwassenen is geen misdaad", "In 1994 oordeelde het VN-Mensenrechtencomité dat het strafbaar stellen van relaties tussen mannen het recht op privéleven schendt.", "Elk land dat zo’n verbod nog heeft, schaft het af."],
       ],
       position: "Ons volledige juridische standpunt",
     },
@@ -234,8 +233,7 @@ const nl: Dict = {
     title: "Doelen van de Vereniging",
     items: [
       ["Rechten van creators en mensenrechten", "Rechten van creators zijn mensenrechten. We komen op voor het auteurschap, het beeld, het inkomen en de veiligheid van mensen die legale adult content maken, en voor hun privacy, vrijheid van meningsuiting, recht op werk en gelijkheid, ongeacht oriëntatie of gender."],
-      ["Vertegenwoordiging", "We onderhandelen en dienen namens creators klachten en officiële verzoeken in. Volgens de wet van Texas mag de Vereniging ook voor de rechter namens haar leden optreden."],
-      ["Belangenbehartiging en lobby", "We stellen wetgevers wijzigingen voor en leggen publiek uit waarom die nodig zijn. We werken openlijk en binnen de wet."],
+      ["Vertegenwoordiging, belangenbehartiging en lobby", "We onderhandelen en dienen namens creators klachten en officiële verzoeken in. Volgens de wet van Texas mag de Vereniging ook voor de rechter namens haar leden optreden. We stellen wetgevers wijzigingen voor en leggen publiek uit waarom die nodig zijn. We werken openlijk en binnen de wet."],
       ["Strijd tegen misdaad en hulp aan slachtoffers", "Piraten, afpersers en verkopers van andermans intieme video’s werken in meerdere landen tegelijk. We verzamelen bewijs, ook tegen georganiseerde en grensoverschrijdende groepen, en geven het door aan de politie, de FBI en de VN. Na een lek, chantage, doxing of oplichting leggen we uit wat je moet doen, bereiden we aangiftes voor en wijzen we op gratis hulp."],
       ["Democratie en maatschappelijk middenveld", "Mensen moeten kunnen meebeslissen over de wetten waaronder ze leven, en overheid en rechter moeten zich er zelf ook aan houden. We trekken op met andere organisaties zonder winstoogmerk en beschermen de vrijheid van vereniging."],
     ],

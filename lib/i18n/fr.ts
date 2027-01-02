@@ -168,7 +168,6 @@ const fr: Dict = {
         ["Une vidéo volée ne revient pas", "La Convention de Berne protège les vidéos sans enregistrement. Aux États-Unis, un hébergeur qui n’agit pas rapidement après une notification DMCA perd sa protection contre les poursuites.", "Une seule plainte suffit pour que la copie disparaisse et ne revienne plus. Le pirate répare tout le préjudice."],
         ["On ne touche ni aux comptes ni aux versements", "Dans l’UE, tout consommateur en séjour légal a droit à un compte bancaire de base, et toute discrimination à l’ouverture est interdite.", "Les banques et services de paiement de tous les pays traitent le créateur comme tout entrepreneur et ne retiennent aucun versement à cause de son métier."],
         ["La police et la justice du côté de la victime", "Les États de l’UE doivent traiter les victimes avec respect et sans discrimination.", "La plainte d’un créateur est reçue dès la première fois et fait l’objet d’une enquête. Son métier n’est pas retenu contre lui."],
-        ["L’amour entre adultes n’est pas un crime", "En 1994, le Comité des droits de l’homme de l’ONU a jugé que pénaliser les relations entre hommes viole le droit à la vie privée.", "Chaque pays qui maintient une telle interdiction l’abroge."],
       ],
       position: "Notre position juridique complète",
     },
@@ -234,8 +233,7 @@ const fr: Dict = {
     title: "Les buts de l’Association",
     items: [
       ["Droits des créateurs et droits humains", "Les droits des créateurs sont des droits humains. Nous défendons la qualité d’auteur, l’image, les revenus et la sécurité de celles et ceux qui créent du contenu adulte légal, ainsi que leur vie privée, leur liberté d’expression, leur droit au travail et leur égalité, quels que soient leur orientation et leur genre."],
-      ["La représentation", "Nous négocions et déposons des réclamations et des requêtes officielles au nom des créateurs. Le droit texan permet aussi à l’Association d’agir en justice pour ses membres."],
-      ["Le plaidoyer et le lobbying", "Nous proposons des amendements aux législateurs et expliquons publiquement pourquoi ils sont nécessaires. Nous agissons ouvertement et dans le respect de la loi."],
+      ["La représentation, le plaidoyer et le lobbying", "Nous négocions et déposons des réclamations et des requêtes officielles au nom des créateurs. Le droit texan permet aussi à l’Association d’agir en justice pour ses membres. Nous proposons des amendements aux législateurs et expliquons publiquement pourquoi ils sont nécessaires. Nous agissons ouvertement et dans le respect de la loi."],
       ["La lutte contre le crime et l’aide aux victimes", "Pirates, maîtres chanteurs et vendeurs de vidéos intimes volées opèrent dans plusieurs pays à la fois. Nous réunissons des preuves, y compris contre des groupes organisés et transnationaux, et les transmettons à la police, au FBI et à l’ONU. Après une fuite, un chantage, une révélation d’identité ou une escroquerie, nous expliquons quoi faire, préparons les plaintes et indiquons qui aide gratuitement."],
       ["La démocratie et la société civile", "Chacun doit pouvoir participer à l’élaboration des lois qui le régissent, et les autorités et les tribunaux doivent les respecter aussi. Nous agissons avec d’autres organisations à but non lucratif et protégeons la liberté d’association."],
     ],

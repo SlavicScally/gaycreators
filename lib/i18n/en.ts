@@ -168,7 +168,6 @@ const en: Dict = {
         ["Stolen videos don’t come back", "The Berne Convention protects videos without registration. In the US, a host that fails to act promptly on a DMCA notice loses its protection from lawsuits.", "One complaint is enough for a copy to disappear and stay gone. The pirate compensates the creator in full."],
         ["Accounts and payouts are left alone", "In the EU, every consumer legally resident there has the right to a basic bank account, and discrimination in opening one is banned.", "Banks and payment services in every country treat a creator like any other business and never hold payouts because of the profession."],
         ["Police and courts stand with the victim", "EU countries must treat victims with respect and without discrimination.", "A creator’s report is accepted the first time and investigated. The profession is never used against them."],
-        ["Love between adults is no crime", "In 1994 the UN Human Rights Committee found that criminalising relations between men violates the right to privacy.", "Every country that still has such a ban repeals it."],
       ],
       position: "Our full legal position",
     },
@@ -234,8 +233,7 @@ const en: Dict = {
     title: "Purposes of the Association",
     items: [
       ["Creators’ rights and human rights", "Creators’ rights are human rights. We stand up for the authorship, image, income and safety of people who make lawful adult content, and for their privacy, freedom of expression, right to work and equality, whatever their orientation or gender."],
-      ["Representation", "We negotiate and file complaints and official petitions on behalf of creators. Texas law also lets the Association act for its members in court."],
-      ["Advocacy and lobbying", "We propose amendments to lawmakers and explain in public why they are needed. We act openly and within the law."],
+      ["Representation, advocacy and lobbying", "We negotiate and file complaints and official petitions on behalf of creators. Texas law also lets the Association act for its members in court. We propose amendments to lawmakers and explain in public why they are needed. We act openly and within the law."],
       ["Fighting crime and helping victims", "Pirates, extortionists and sellers of other people’s intimate videos operate in several countries at once. We gather evidence, including against organized and transnational groups, and pass it to the police, the FBI and the UN. After a leak, blackmail, doxxing or fraud, we explain what to do, prepare reports and point to those who offer free support."],
       ["Democracy and civil society", "People should take part in making the laws they live by, and authorities and courts should obey those laws too. We act alongside other nonprofits and defend freedom of association."],
     ],
