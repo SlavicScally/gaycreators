@@ -27,6 +27,7 @@ export default async function ScamAlert() {
           <p className="lead">{s.lead}</p>
           <div className="actions">
             <a href="#report" className="btn btn--sos">{s.title}</a>
+            <a href="#genuine" className="btn btn--dark">{t.org.genuine.title}</a>
           </div>
         </div>
       </section>
@@ -34,6 +35,15 @@ export default async function ScamAlert() {
       <section className="solid">
         <Report t={s} send={{ sendTitle, sendText, letterLabel, send, ok, manual }} />
         <p><Link href={`/${lang}${docPath("privacy")}`}>{t.docs.policy}</Link></p>
+      </section>
+
+      <section className="flood flood--cyan">
+        <div className="limits limits--three">
+          <h2>{s.fair.title}</h2>
+          <ul>
+            {s.fair.items.map(([title, text]) => <li key={title}><b>{title}</b>{linked(text)}</li>)}
+          </ul>
+        </div>
       </section>
 
       <section className="flood flood--ultra">
@@ -50,4 +60,11 @@ export default async function ScamAlert() {
       </section>
     </>
   );
+}
+
+/** Почта Объединения и адрес NCMEC внутри текста становятся ссылками */
+function linked(text: string) {
+  return text.split(/(\w+@gaycreators\.org|report\.cybertip\.org)/).map((part, i) => (
+    i % 2 ? <a key={i} href={part.includes("@") ? `mailto:${part}` : `https://${part}`}>{part}</a> : part
+  ));
 }

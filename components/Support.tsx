@@ -11,7 +11,7 @@ import { useRate } from "./useRate";
 const SUMS = ["10", "50", "100", "1000"];
 
 /** Пожертвование в Monero: сумму выбирают в долларах, QR-код и ссылка пересчитываются по курсу */
-export default function Support({ lang, t, wallets, swap }: { lang: Locale; t: Dict["support"]; wallets: string; swap: string }) {
+export default function Support({ lang, t, genuine, wallets, swap }: { lang: Locale; t: Dict["support"]; genuine: string; wallets: string; swap: string }) {
   const [usd, setUsd] = useState("");
   const [what, setWhat] = useState<"address" | "sum">("address");
   const [burst, setBurst] = useState(0);
@@ -78,6 +78,7 @@ export default function Support({ lang, t, wallets, swap }: { lang: Locale; t: D
           <b>{MONERO.slice(0, 5)}</b>{MONERO.slice(5, -5)}<b>{MONERO.slice(-5)}</b>
         </button>
         <textarea ref={box} className="sr" readOnly tabIndex={-1} aria-hidden="true" value={what === "sum" ? xmr : MONERO} />
+        <p>{t.only} <a href="#genuine">{genuine}</a></p>
         <p className="xmr__links">
           <a href={wallets} target="_blank" rel="noreferrer noopener">{t.wallets}</a>
           <a href={swap} target="_blank" rel="noreferrer noopener">{t.swap}</a>

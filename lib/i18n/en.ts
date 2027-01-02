@@ -196,7 +196,7 @@ const en: Dict = {
         ["An exclusive page", "A private Telegram channel or a page on OnlyFans, Fansly or another adult platform. You will give us access to check it."],
       ],
       ways: [
-        ["By invitation", "A current member invites you personally. You don’t need a verified account."],
+        ["By invitation", "A current member invites you personally. You don’t need a verified account. Name your platform and your page."],
         ["By application", "You need a verified account on OnlyFans, Fansly or another adult platform. A verified X or Instagram account with at least 50,000 followers also works."],
         ["For managers", "The creator joins first, then invites their manager."],
       ],
@@ -267,6 +267,7 @@ const en: Dict = {
     manual: "Your browser blocked copying. Select the address and copy it yourself.",
     address: "Monero wallet address",
     qr: "QR code with the Monero wallet address",
+    only: "The address is valid only on gaycreators.org. If someone sent it to you in a message, check it against this page.",
     scan: "Scan it in your wallet app",
     wallets: "Download a Monero wallet",
     swap: "Swap Bitcoin for Monero with an atomic swap",
@@ -839,7 +840,7 @@ const en: Dict = {
       },
     },
     proofs: ["Another adult platform", "X with 50,000+ followers", "Instagram with 50,000+ followers"],
-    oath: "Under penalty of perjury, I declare that I am at least 18 years old, the information in this application is accurate, the accounts belong to me, and I am the author of my content, which is original and doesn’t infringe anyone’s rights. I accept the communication rules and the Association’s nondisclosure agreement (NDA), which has no time limit.",
+    oath: "Under penalty of perjury, I declare that I am at least 18 years old, the information in this application is accurate, the accounts belong to me, and I am the author of my content, which is original and doesn’t infringe anyone’s rights. I am not acting for pirates, extortionists, scammers or people who expose others’ identities. I accept the communication rules and the Association’s nondisclosure agreement (NDA), which has no time limit.",
     letter: {
       hello: "Hello! I’m an adult content creator. Please consider my application to join Gay Creator Network.",
       nick: "You can call me {}.",
@@ -850,7 +851,7 @@ const en: Dict = {
       page: "adult platform page",
       both: "private Telegram channel and adult platform page",
       accounts: "Verified accounts:",
-      myPage: "My page: {}",
+      myPage: "My platform and page: {}",
     },
     stopped: "Application stopped",
     ready: "Application ready",
@@ -869,7 +870,7 @@ const en: Dict = {
     whoInvited: "Who invited you?",
     giveLinks: "Add links to your pages",
     inviter: "Member’s username",
-    page: "Your page, optional",
+    page: "Your platform and a link to your page",
     nick: "What should we call you? Optional",
     sendTitle: "All that’s left is to send it",
     sendText: "Copy the letter, paste it into the chat and send it.",
@@ -988,6 +989,16 @@ const en: Dict = {
         ["Chair of the Governing Council", "Messages for the Chair in person."],
       ],
     },
+    genuine: {
+      title: "How to tell us from an impostor",
+      items: [
+        "We write officially only from @gaycreators.org addresses and from the channel",
+        "We don’t charge for joining, help or getting recordings removed.",
+        "We never ask for passwords, codes from messages, seed phrases or remote access to your device.",
+        "We publish our donation wallet address only on this site.",
+        "Not sure it’s us? Ask:",
+      ],
+    },
     coords: "Coordinates",
     site: "Website",
     rights: "All rights reserved",
@@ -1011,7 +1022,7 @@ const en: Dict = {
     ],
     print: "Print or save as PDF",
     policy: "How we handle your data",
-    agree: "I explicitly consent to the processing of the data in this application, including information about my sex life and sexual orientation, so that the Association can review it and manage my membership.",
+    agree: "I explicitly consent to the processing of the data in this application, including information about my sex life and sexual orientation. The Association uses it to review my application. While I am a candidate or a member, it keeps my nickname, contact account and links to my pages.",
     choice: { title: "Your choice", on: "Analytics is on.", off: "Analytics is off.", allow: "Turn on", deny: "Turn off" },
   },
 
@@ -1019,7 +1030,7 @@ const en: Dict = {
   scam: {
     button: "Scam alert",
     footer: "Report a scammer",
-    lead: "Scammers pose as creators, sell other people’s intimate videos and charge for empty channels. Let’s fight them together: report a scammer or a fake, and we will warn people in our channels.",
+    lead: "Scammers pose as creators, sell other people’s intimate videos and charge for empty channels. Let’s fight them together: report a scammer or a fake, and we will check the report and warn people in our channels.",
     title: "Report a scammer",
     who: {
       title: "Who is the account pretending to be?",
@@ -1071,6 +1082,14 @@ const en: Dict = {
     edit: "Change answers",
     shots: "You must send screenshots as evidence in the chat along with the report: the conversation, the payment and the channel profile.",
     attached: "I am attaching screenshots as evidence.",
+    fair: {
+      title: "How we check reports",
+      items: [
+        ["We check first", "We review the report and the evidence, and only then publish a warning."],
+        ["You were accused by mistake", "Write to compliance@gaycreators.org. We will review your response and correct or withdraw a mistaken warning."],
+        ["There is a minor in the recording", "Don’t send us the file or screenshots. Report it to the police or, in the US, to NCMEC: report.cybertip.org."],
+      ],
+    },
     next: {
       title: "What else to do",
       items: [

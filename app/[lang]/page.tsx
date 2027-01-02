@@ -193,7 +193,7 @@ export default async function Home() {
       </section>
 
       <section className="flood flood--xmr">
-        <Support lang={lang} t={t.support} wallets={URLS.monero} swap={URLS.swap} />
+        <Support lang={lang} t={t.support} genuine={t.org.genuine.title} wallets={URLS.monero} swap={URLS.swap} />
       </section>
     </>
   );

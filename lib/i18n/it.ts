@@ -196,7 +196,7 @@ const it: Dict = {
         ["Una pagina esclusiva", "Un canale Telegram privato o una pagina su OnlyFans, Fansly o un’altra piattaforma per adulti. Per la verifica ci darai accesso."],
       ],
       ways: [
-        ["Su invito", "Ti invita personalmente un membro attivo. Non serve un account verificato."],
+        ["Su invito", "Ti invita personalmente un membro attivo. Non serve un account verificato. Indica la tua piattaforma e la tua pagina."],
         ["Su richiesta", "Serve un account verificato su OnlyFans, Fansly o un’altra piattaforma per adulti. Va bene anche un account X o Instagram verificato con almeno 50.000 follower."],
         ["Per i manager", "Prima entra il creator, poi invita il suo manager."],
       ],
@@ -267,6 +267,7 @@ const it: Dict = {
     manual: "Il browser ha bloccato la copia. Seleziona l’indirizzo e copialo.",
     address: "Indirizzo del portafoglio Monero",
     qr: "Codice QR con l’indirizzo del portafoglio Monero",
+    only: "L’indirizzo è valido solo su gaycreators.org. Se te l’hanno mandato in un messaggio, confrontalo con questa pagina.",
     scan: "Scansionalo nell’app del portafoglio",
     wallets: "Scarica un portafoglio Monero",
     swap: "Scambia Bitcoin con Monero tramite atomic swap",
@@ -839,7 +840,7 @@ const it: Dict = {
       },
     },
     proofs: ["Altra piattaforma per adulti", "X con almeno 50.000 follower", "Instagram con almeno 50.000 follower"],
-    oath: "Dichiaro sotto pena di falsa testimonianza (under penalty of perjury) di avere almeno 18 anni, che i dati della richiesta sono veri, che gli account mi appartengono e che i miei contenuti sono opera mia, originali e non violano diritti altrui. Accetto le regole di comunicazione e l’accordo di riservatezza (NDA) dell’Associazione, senza scadenza.",
+    oath: "Dichiaro sotto pena di falsa testimonianza (under penalty of perjury) di avere almeno 18 anni, che i dati della richiesta sono veri, che gli account mi appartengono e che i miei contenuti sono opera mia, originali e non violano diritti altrui. Non agisco nell’interesse di pirati, estorsori, truffatori o di chi rivela l’identità altrui. Accetto le regole di comunicazione e l’accordo di riservatezza (NDA) dell’Associazione, senza scadenza.",
     letter: {
       hello: "Salve! Creo contenuti per adulti e chiedo di entrare in Gay Creator Network.",
       nick: "Potete chiamarmi {}.",
@@ -850,7 +851,7 @@ const it: Dict = {
       page: "pagina su una piattaforma per adulti",
       both: "canale Telegram privato e pagina su una piattaforma per adulti",
       accounts: "Account verificati:",
-      myPage: "La mia pagina: {}",
+      myPage: "La mia piattaforma e la mia pagina: {}",
     },
     stopped: "Richiesta interrotta",
     ready: "Richiesta pronta",
@@ -869,7 +870,7 @@ const it: Dict = {
     whoInvited: "Chi ti ha invitato?",
     giveLinks: "Aggiungi i link alle tue pagine",
     inviter: "Nickname del membro",
-    page: "La tua pagina, facoltativo",
+    page: "La tua piattaforma e il link alla tua pagina",
     nick: "Come vuoi farti chiamare, facoltativo",
     sendTitle: "Resta solo da inviare",
     sendText: "Copia la lettera, incollala nella chat e inviala.",
@@ -988,6 +989,16 @@ const it: Dict = {
         ["Presidenza del Consiglio direttivo", "Messaggi per la presidenza del Consiglio direttivo (Chair of the Governing Council)."],
       ],
     },
+    genuine: {
+      title: "Come distinguerci da un impostore",
+      items: [
+        "Ufficialmente scriviamo solo dagli indirizzi @gaycreators.org e dal canale",
+        "Non chiediamo soldi per l’adesione, l’aiuto o la rimozione delle registrazioni.",
+        "Non chiediamo mai password, codici ricevuti per messaggio, seed phrase o accesso remoto al tuo dispositivo.",
+        "Pubblichiamo l’indirizzo del wallet per le donazioni solo su questo sito.",
+        "Non sai se siamo davvero noi? Chiedi:",
+      ],
+    },
     coords: "Coordinate",
     site: "Sito web",
     rights: "Tutti i diritti riservati",
@@ -1011,7 +1022,7 @@ const it: Dict = {
     ],
     print: "Stampa o salva in PDF",
     policy: "Come trattiamo i tuoi dati",
-    agree: "Acconsento esplicitamente al trattamento dei dati di questa richiesta, comprese le informazioni sulla mia vita sessuale e sul mio orientamento, affinché l’Associazione la esamini e gestisca la mia adesione.",
+    agree: "Acconsento esplicitamente al trattamento dei dati di questa richiesta, comprese le informazioni sulla mia vita sessuale e sul mio orientamento sessuale. L’Associazione li usa per esaminare la richiesta. Finché sono candidato o membro, conserva il mio nickname, il mio contatto e i link alle mie pagine.",
     choice: { title: "La tua scelta", on: "Le statistiche sono attive.", off: "Le statistiche sono disattivate.", allow: "Attiva", deny: "Disattiva" },
   },
 
@@ -1019,7 +1030,7 @@ const it: Dict = {
   scam: {
     button: "Allarme truffa",
     footer: "Segnala un truffatore",
-    lead: "I truffatori si spacciano per creator, vendono video intimi altrui e si fanno pagare per canali vuoti. Combattiamoli insieme: segnala un truffatore o un fake e avviseremo le persone nei nostri canali.",
+    lead: "I truffatori si spacciano per creator, vendono video intimi altrui e si fanno pagare per canali vuoti. Combattiamoli insieme: segnala un truffatore o un fake e verificheremo la segnalazione e avviseremo le persone nei nostri canali.",
     title: "Segnala un truffatore",
     who: {
       title: "Per chi si spaccia l’account?",
@@ -1071,6 +1082,14 @@ const it: Dict = {
     edit: "Modifica le risposte",
     shots: "Insieme alla segnalazione invia obbligatoriamente nella chat gli screenshot come prove: la conversazione, il pagamento e il profilo del canale.",
     attached: "Allego gli screenshot come prove.",
+    fair: {
+      title: "Come verifichiamo le segnalazioni",
+      items: [
+        ["Prima verifichiamo", "Esaminiamo la segnalazione e le prove, e solo dopo pubblichiamo un avviso."],
+        ["Ti hanno accusato per errore", "Scrivi a compliance@gaycreators.org. Esamineremo la tua risposta e correggeremo o ritireremo un avviso sbagliato."],
+        ["Nella registrazione c’è un minore", "Non mandarci il file né screenshot. Segnalalo alla polizia o, negli Stati Uniti, al NCMEC: report.cybertip.org."],
+      ],
+    },
     next: {
       title: "Che cos’altro fare",
       items: [

@@ -55,7 +55,7 @@ export const DOCUMENTS: Document[] = [
         ["Authority and Decisions", "The Council has full authority over the Association and acts by a majority of the Council Members in office, unless these Bylaws provide otherwise. A Council Member with a conflict of interest does not vote on the matter, and a majority of the other Council Members decides it."],
         ["Online Governance", "The Council may work entirely online. Council Members may discuss, vote and sign by any email or messenger they choose. No meetings, minutes or formal reports are required. A saved message showing the decision is a sufficient record.", ["esign"]],
         ["Interpretation", "The Council interprets these Bylaws and all policies of the Association. Its good-faith interpretation is final to the fullest extent permitted by law.", ["barrash"]],
-        ["Authority to Bind", "Only the Chair or a person authorized in writing by the Council may act on behalf of the Association."],
+        ["Authority to Bind", "Only the Chair or a person authorized in writing by the Council may act or speak on behalf of the Association. A statement or act of any other person is not a statement or act of the Association."],
       ]],
       ["Membership", [
         ["Admission", "Membership is a privilege, not a right. The Chair may admit or decline any applicant aged 18 or older in the Chair’s sole discretion, for any lawful reason, and is not required to state the reasons.", ["dale"]],
@@ -67,6 +67,8 @@ export const DOCUMENTS: Document[] = [
         ["Rights of Members", "Each member may submit proposals, inspect the books and records of account as provided by law, report violations to the Compliance Officer, write to the Chair at chair@gaycreators.org, and resign at any time. Members have priority over other persons in receiving help and consultations from the Association.", ["unaRecords"]],
         ["Participation of Members", "Strategy and governance belong to the Council, and members other than Council Members do not vote. Members take part in the development of policy by submitting proposals, which the Council shall consider. The Council decides whether to adopt them.", ["unaDefinition"]],
         ["Duties of Members", "Each member shall give accurate information, keep the affairs of the Association confidential, treat others with respect, follow the decisions of the Council and the Chair, and publish only lawful content made with consenting adults."],
+        ["Disclosure of Hostile Interests", "An applicant, Candidate or member shall tell the Association, in the application or as soon as the circumstance arises, if that person acts for, or is paid by, anyone engaged in piracy, extortion, fraud, the exposure of identities or other unlawful acts against creators, or seeks access to the Association in order to pass its confidential information to others. Concealment is a ground for refusal or expulsion. This Section does not require anyone to disclose a communication with a public authority or an attorney."],
+        ["No Provocation", "No member or Candidate shall commit, propose or encourage a crime, threat, act of violence, unauthorized access to a computer or harassment in the name of the Association or through its channels. Such conduct is the personal act of the person responsible, is not authorized by the Association and does not express its position. The Association may remove such a message, preserve it as evidence and report it to the competent authorities."],
         ["Dues and Content", "No dues are mandatory. Membership does not transfer to the Association any right in a member’s content and gives a member no interest in the property of the Association."],
         ["Copyright Agent", "With a member’s consent, the Association may act as that member’s authorized agent and send notices of claimed infringement concerning that member’s content. Membership alone does not create this authority.", ["dmca"]],
         ["Resignation", "A member may resign at any time by written notice to members@gaycreators.org. The duty of confidentiality survives the end of membership."],
@@ -234,6 +236,10 @@ export const DOCUMENTS: Document[] = [
         ["Approval", "The Council approves expenditures by email or messenger. The Trustee may make routine payments within limits set by the Council."],
         ["Contracts", "Contracts are made in the name of the Association and may be concluded electronically."],
       ]],
+      ["Security of Funds and Accounts", [
+        ["Two-Person Confirmation", "A change of the published wallet address, or of control over the domain, the website, the email service or an official channel of the Association, requires confirmation by at least two Council Members. Each confirmation shall be given through a channel other than the one in which the change was requested."],
+        ["Unconfirmed Requests", "No one shall act on a message requesting such a change, or requesting a password, access code or transfer of funds, until it is confirmed in this way, whoever appears to have sent it."],
+      ]],
       ["Conflicts of Interest", [
         ["Definition", "A conflict of interest exists when a decision may personally benefit a Council Member or that person’s family member, partner or business."],
         ["Disclosure", "A Council Member shall disclose any conflict to the other Council Members by message before the matter is decided."],
@@ -325,11 +331,17 @@ export const DOCUMENTS: Document[] = [
         ["Changes to the Site", "The Association may change, suspend or close the Site, or any part of it, at any time and without notice."],
       ]],
       ["Prohibited Conduct", [
-        ["False Statements", "You may not use the Materials to submit a knowingly false report or to impersonate another person or the Association."],
+        ["False Statements", "You may not use the Site or the Materials to submit a knowingly false report, including a false report of fraud, or to impersonate another person."],
+        ["Impersonation of the Association", "You may not present yourself, an account, a website or a wallet as belonging to or authorized by the Association. The official channels of the Association are the addresses at gaycreators.org and the Telegram channel t.me/GayCreators.", ["texasImpersonation", "usFalseOrigin"]],
+        ["Sexual Material Depicting Minors", "You may not send the Association sexual material depicting a person under the age of 18 for any purpose, including as evidence. Report it directly to the police or, in the United States, to the National Center for Missing & Exploited Children at report.cybertip.org. The Association does not request, review or forward such material and reports attempts to send it to the competent authorities.", ["usMinors"]],
         ["Privacy of Members", "You may not attempt to uncover the identity of Founders, members or persons who seek help from the Association, collect information about them, or disclose it."],
-        ["Security of the Site", "You may not interfere with the operation of the Site, bypass its security, or use the Site to harass any person or to break the law."],
+        ["Security of the Site", "You may not interfere with the operation of the Site, bypass its security, or use the Site to harass any person or to break the law. You may not access, or attempt to access, without authorization the Site, the accounts, the email or the devices of the Association or its members, including by phishing or malicious software. A person injured by such access may have a claim for damages and attorney’s fees.", ["usHacking", "texasHacking", "texasHackingSuit"]],
         ["Measures", "The Association may restrict the access of any person who violates these Terms, preserve evidence, report the violation to the competent authorities, and seek damages and injunctive relief."],
         ["Protected Rights", "Nothing in these Terms prevents any person from reporting a crime, communicating with a public authority or an attorney, or giving testimony.", ["usRetaliation"]],
+      ]],
+      ["Warnings About Fraud", [
+        ["Review Before Publication", "The Association reviews a report of fraud and the evidence provided with it before it publishes a warning. A report does not oblige the Association to publish one."],
+        ["Response and Correction", "The holder of an account named in a warning may respond at compliance@gaycreators.org. The Association reviews the response and corrects or withdraws a warning that proves to be wrong."],
       ]],
       ["Intellectual Property", [
         ["Your Right to Use the Materials", "You may copy, adapt and translate the Materials to protect your own rights, and send the letters in your own name without crediting the Association."],

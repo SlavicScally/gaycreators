@@ -83,7 +83,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
     invited ? put(say.invited, inviter.trim() || "…") : picked.invite && say.notInvited,
     closed && put(say.closed, closed),
     !invited && proofs.length > 0 && [say.accounts, ...proofs.map((p) => `• ${p}: ${links[p]?.trim() || "…"}`)].join("\n"),
-    invited && page.trim() && put(say.myPage, page.trim()),
+    invited && put(say.myPage, page.trim() || "…"),
     at === "letter" && t.oath,
     at === "letter" && docs.agree,
   ].filter(Boolean).join("\n\n");
@@ -137,7 +137,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
 
   const q = isQuestion(at) ? t.questions[at] : null;
   const options = isQuestion(at) ? OPTIONS[at] : [];
-  const linksReady = invited ? inviter.trim() !== "" : proofs.every((p) => links[p]?.trim());
+  const linksReady = invited ? inviter.trim() !== "" && page.trim() !== "" : proofs.every((p) => links[p]?.trim());
   const halt = stop && t.stops[stop];
   const done = at === "letter";
   const stage = done ? 1 : 0;

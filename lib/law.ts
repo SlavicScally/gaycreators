@@ -145,6 +145,13 @@ const SOURCES = {
   texasSlapp: { name: "Texas Civil Practice & Remedies Code, § 27.003", url: "https://statutes.capitol.texas.gov/docs/CP/pdf/CP.27.pdf" },
   usRicoSuit: { name: "18 U.S.C. § 1964(c)", url: "https://www.law.cornell.edu/uscode/text/18/1964" },
   usRetaliation: { name: "18 U.S.C. § 1513(e)", url: "https://www.law.cornell.edu/uscode/text/18/1513" },
+  // Взлом, самозванцы и подброшенные материалы
+  usHacking: { name: "18 U.S.C. § 1030", url: "https://www.law.cornell.edu/uscode/text/18/1030" },
+  usMinors: { name: "18 U.S.C. § 2252A", url: "https://www.law.cornell.edu/uscode/text/18/2252A" },
+  usFalseOrigin: { name: "15 U.S.C. § 1125(a)", url: "https://www.law.cornell.edu/uscode/text/15/1125" },
+  texasHacking: { name: "Texas Penal Code, § 33.02", url: "https://texas.public.law/statutes/tex._penal_code_section_33.02" },
+  texasImpersonation: { name: "Texas Penal Code, § 33.07", url: "https://texas.public.law/statutes/tex._penal_code_section_33.07" },
+  texasHackingSuit: { name: "Texas Civil Practice & Remedies Code, §§ 143.001, 143.002", url: "https://tcss.legis.texas.gov/resources/CP/pdf/CP.143.pdf" },
   // Соглашение о неразглашении
   zep: { name: "Zep Manufacturing Co. v. Harthcock, 824 S.W.2d 654", url: "https://www.courtlistener.com/opinion/2430324/zep-mfg-co-v-harthcock/" },
   texasSecrets: { name: "Texas Civil Practice & Remedies Code, §§ 134A.003, 134A.004", url: "https://tcss.legis.texas.gov/resources/CP/pdf/CP.134A.pdf" },

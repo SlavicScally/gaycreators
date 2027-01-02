@@ -56,6 +56,20 @@ export default async function Legal() {
           })}
         </ul>
       </section>
+      <section className="legal__row" id="genuine" aria-labelledby="genuine-title">
+        <div className="legal__side">
+          <h2 id="genuine-title">{org.genuine.title}</h2>
+        </div>
+        <ul className="genuine">
+          {org.genuine.items.map((text, i) => (
+            <li key={text}>
+              {text}
+              {i === 0 && <> <a href={site.channel} target="_blank" rel="noreferrer noopener">{site.channel.replace("https://", "")}</a></>}
+              {i === org.genuine.items.length - 1 && <> <a href={`mailto:${MAIL[2]}`}>{MAIL[2]}</a></>}
+            </li>
+          ))}
+        </ul>
+      </section>
       <section className="legal__row" aria-labelledby="legal">
         <div className="legal__side">
           <h2 id="legal">{org.title}</h2>

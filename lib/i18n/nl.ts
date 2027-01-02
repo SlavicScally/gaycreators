@@ -196,7 +196,7 @@ const nl: Dict = {
         ["Een exclusieve pagina", "Een privékanaal op Telegram of een pagina op OnlyFans, Fansly of een ander adult platform. Voor de controle geef je ons toegang."],
       ],
       ways: [
-        ["Op uitnodiging", "Een actief lid nodigt je persoonlijk uit. Een geverifieerd account is niet nodig."],
+        ["Op uitnodiging", "Een actief lid nodigt je persoonlijk uit. Een geverifieerd account is niet nodig. Vermeld je platform en je pagina."],
         ["Met een aanmelding", "Je hebt een geverifieerd account nodig op OnlyFans, Fansly of een ander adult platform. Een geverifieerd account op X of Instagram met minstens 50.000 volgers mag ook."],
         ["Voor managers", "Eerst wordt de creator lid, daarna nodigt die de eigen manager uit."],
       ],
@@ -267,6 +267,7 @@ const nl: Dict = {
     manual: "De browser blokkeerde het kopiëren. Selecteer het adres en kopieer het zelf.",
     address: "Adres van de Monero-wallet",
     qr: "QR-code met het adres van de Monero-wallet",
+    only: "Het adres geldt alleen op gaycreators.org. Heeft iemand het je gestuurd, vergelijk het dan met deze pagina.",
     scan: "Scan hem in je wallet-app",
     wallets: "Monero-wallet downloaden",
     swap: "Bitcoin omwisselen voor Monero met een atomic swap",
@@ -839,7 +840,7 @@ const nl: Dict = {
       },
     },
     proofs: ["Ander adult platform", "X met 50.000+ volgers", "Instagram met 50.000+ volgers"],
-    oath: "Ik verklaar op straffe van meineed (under penalty of perjury) dat ik minstens 18 jaar ben, dat de gegevens in deze aanmelding kloppen, dat de accounts van mij zijn en dat ik mijn content zelf heb gemaakt, dat die origineel is en geen rechten van anderen schendt. Ik accepteer de omgangsregels en de geheimhoudingsovereenkomst (NDA) van de Vereniging, die voor onbeperkte tijd geldt.",
+    oath: "Ik verklaar op straffe van meineed (under penalty of perjury) dat ik minstens 18 jaar ben, dat de gegevens in deze aanmelding kloppen, dat de accounts van mij zijn en dat ik mijn content zelf heb gemaakt, dat die origineel is en geen rechten van anderen schendt. Ik handel niet in het belang van piraten, afpersers, oplichters of mensen die andermans identiteit onthullen. Ik accepteer de omgangsregels en de geheimhoudingsovereenkomst (NDA) van de Vereniging, die voor onbeperkte tijd geldt.",
     letter: {
       hello: "Hallo! Ik maak adult content en wil graag lid worden van Gay Creator Network. Willen jullie mijn aanmelding bekijken?",
       nick: "Jullie kunnen me {} noemen.",
@@ -850,7 +851,7 @@ const nl: Dict = {
       page: "pagina op een adult platform",
       both: "privékanaal op Telegram en pagina op een adult platform",
       accounts: "Geverifieerde accounts:",
-      myPage: "Mijn pagina: {}",
+      myPage: "Mijn platform en pagina: {}",
     },
     stopped: "Aanmelding gestopt",
     ready: "Aanmelding klaar",
@@ -869,7 +870,7 @@ const nl: Dict = {
     whoInvited: "Wie heeft je uitgenodigd?",
     giveLinks: "Geef de links naar je pagina’s",
     inviter: "Gebruikersnaam van het lid",
-    page: "Jouw pagina, optioneel",
+    page: "Je platform en de link naar je pagina",
     nick: "Hoe mogen we je noemen? Optioneel",
     sendTitle: "Nu alleen nog versturen",
     sendText: "Kopieer de brief, plak die in de chat en verstuur hem.",
@@ -988,6 +989,16 @@ const nl: Dict = {
         ["Voorzitter van de Bestuursraad", "Berichten voor de voorzitter van de Bestuursraad (Chair of the Governing Council)."],
       ],
     },
+    genuine: {
+      title: "Zo herken je een bedrieger",
+      items: [
+        "Officieel schrijven we alleen vanaf adressen met @gaycreators.org en via het kanaal",
+        "We vragen geen geld voor lidmaatschap, hulp of het verwijderen van opnames.",
+        "We vragen nooit om wachtwoorden, codes uit berichten, seed phrases of toegang op afstand tot je apparaat.",
+        "Het walletadres voor donaties publiceren we alleen op deze site.",
+        "Twijfel je of wij het zijn? Vraag het:",
+      ],
+    },
     coords: "Coördinaten",
     site: "Website",
     rights: "Alle rechten voorbehouden",
@@ -1011,7 +1022,7 @@ const nl: Dict = {
     ],
     print: "Afdrukken of opslaan als pdf",
     policy: "Hoe we met je gegevens omgaan",
-    agree: "Ik geef uitdrukkelijk toestemming voor de verwerking van de gegevens in deze aanmelding, ook over mijn seksleven en seksuele gerichtheid, zodat de Vereniging die kan beoordelen en mijn lidmaatschap kan beheren.",
+    agree: "Ik geef uitdrukkelijk toestemming voor de verwerking van de gegevens in deze aanmelding, ook over mijn seksleven en seksuele gerichtheid. De Vereniging gebruikt ze om mijn aanmelding te beoordelen. Zolang ik kandidaat of lid ben, bewaart ze mijn nickname, mijn contactaccount en de links naar mijn pagina’s.",
     choice: { title: "Jouw keuze", on: "Statistieken staan aan.", off: "Statistieken staan uit.", allow: "Aanzetten", deny: "Uitzetten" },
   },
 
@@ -1019,7 +1030,7 @@ const nl: Dict = {
   scam: {
     button: "Scam-alarm",
     footer: "Oplichter melden",
-    lead: "Oplichters doen zich voor als creators, verkopen andermans intieme video’s en vragen geld voor lege kanalen. Laten we ze samen aanpakken: meld een oplichter of nepaccount, dan waarschuwen wij mensen in onze kanalen.",
+    lead: "Oplichters doen zich voor als creators, verkopen andermans intieme video’s en vragen geld voor lege kanalen. Laten we ze samen aanpakken: meld een oplichter of nepaccount, dan controleren wij de melding en waarschuwen we mensen in onze kanalen.",
     title: "Meld een oplichter",
     who: {
       title: "Als wie doet het account zich voor?",
@@ -1071,6 +1082,14 @@ const nl: Dict = {
     edit: "Antwoorden wijzigen",
     shots: "Stuur samen met de melding verplicht screenshots als bewijs in de chat: het gesprek, de betaling en het profiel van het kanaal.",
     attached: "Ik voeg screenshots toe als bewijs.",
+    fair: {
+      title: "Zo controleren we meldingen",
+      items: [
+        ["Eerst controleren we", "We bekijken de melding en het bewijs en publiceren pas daarna een waarschuwing."],
+        ["Je bent ten onrechte beschuldigd", "Schrijf naar compliance@gaycreators.org. We bekijken je reactie en corrigeren een onjuiste waarschuwing of trekken die in."],
+        ["Er staat een minderjarige op de opname", "Stuur ons het bestand en screenshots niet. Meld het bij de politie of, in de VS, bij het NCMEC: report.cybertip.org."],
+      ],
+    },
     next: {
       title: "Wat je nog meer kunt doen",
       items: [
