@@ -39,6 +39,8 @@ export default async function Paper({ params }: Props) {
       <JsonLd graph={[crumbs(lang, [[docs.menu, DOCS_PATH], [title, docPath(slug)]])]} />
       <Trail to={[[docs.menu, DOCS_PATH], [short]]} sections={articles.map(([name], i) => [`${roman(i + 1)}. ${name}`, `article-${i + 1}`])} />
       <div className="desk">
+        {/* Над документом: отозвать согласие должно быть так же легко, как дать */}
+        {slug === "cookies" && <Choice t={docs.choice} />}
         <div className="desk__tools"><Print label={docs.print} /></div>
         <article className="paper" lang="en">
           <header>
@@ -97,7 +99,6 @@ export default async function Paper({ params }: Props) {
             <span>{new URL(site.url).host}</span>
           </footer>
         </article>
-        {slug === "cookies" && <Choice t={docs.choice} />}
         <nav className="desk__more" aria-label={docs.title}>
           {DOCUMENTS.filter((d) => d.slug !== slug).map((d) => <Link key={d.slug} href={`/${lang}${docPath(d.slug)}`} lang="en">{d.title}</Link>)}
         </nav>

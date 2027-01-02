@@ -15,7 +15,7 @@ const TEXTS: Record<Locale, [title: string, text: string, reload: string, home: 
   it: ["La pagina non si è caricata", "Controlla la connessione e ricarica la pagina.", "Ricarica", "Vai alla home"],
   nl: ["De pagina is niet geladen", "Controleer je verbinding en laad de pagina opnieuw.", "Opnieuw laden", "Naar de startpagina"],
   pt: ["A página não carregou", "Verifique sua conexão e recarregue a página.", "Recarregar", "Ir para o início"],
-  ru: ["Страница не загрузилась", "Проверь интернет и обнови страницу.", "Обновить", "На главную"],
+  ru: ["Страница не загрузилась", "Проверьте интернет и обновите страницу.", "Обновить", "На главную"],
 };
 
 /** Можно ли перезагрузить страницу самим. Второй раз подряд нельзя, иначе она будет перезагружаться без конца */
