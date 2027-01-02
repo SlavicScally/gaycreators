@@ -931,10 +931,23 @@ const de: Dict = {
     // Доклады в УВКПЧ ООН
     un: {
       title: "Berichte an die UN",
-      name: "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
-      text: "Gay Creator Network übermittelt dem UN-Menschenrechtsbüro regelmäßig Daten, Auswertungen und Berichte.",
+      text: "Gay Creator Network hat sich verpflichtet, der UN regelmäßig über Menschenrechte, organisierte Kriminalität, Cyberkriminalität und Geldwäsche zu berichten.",
       topics: "Wir berichten über Verletzungen der Rechte von Creators, Leaks intimer Aufnahmen, Piraterie, Betrug und organisierte Kriminalität.",
       role: "Über das Büro nehmen die UN-Ausschüsse Beschwerden über Menschenrechtsverletzungen in den Vertragsstaaten entgegen.",
+      bodies: [
+        ["Menschenrechte", [
+          "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
+          "Menschenrechtsrat der Vereinten Nationen",
+          "Menschenrechtsausschuss der Vereinten Nationen",
+          "Sonderverfahren des Menschenrechtsrats",
+        ]],
+        ["Kriminalität und Geldwäsche", [
+          "Büro der Vereinten Nationen für Drogen- und Verbrechensbekämpfung (UNODC)",
+          "UN-Kommission für Verbrechensverhütung und Strafrechtspflege (CCPCJ)",
+          "Globales UNODC-Programm gegen Cyberkriminalität",
+          "Globales UNODC-Programm gegen Geldwäsche",
+        ]],
+      ],
     },
     mail: {
       title: "Offizielle Kontakte",

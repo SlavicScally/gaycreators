@@ -931,10 +931,23 @@ const pt: Dict = {
     // Доклады в УВКПЧ ООН
     un: {
       title: "Relatórios à ONU",
-      name: "Escritório do Alto Comissariado das Nações Unidas para os Direitos Humanos (ACNUDH)",
-      text: "A Gay Creator Network envia regularmente dados, balanços e relatórios ao Escritório de Direitos Humanos da ONU.",
+      text: "A Gay Creator Network assumiu a obrigação de enviar regularmente à ONU relatórios sobre direitos humanos, crime organizado, crimes cibernéticos e lavagem de dinheiro.",
       topics: "Relatamos violações dos direitos dos criadores, vazamentos de gravações íntimas, pirataria, fraude e crime organizado.",
       role: "Por meio do Escritório, os comitês da ONU recebem denúncias de violações de direitos humanos nos Estados partes.",
+      bodies: [
+        ["Direitos humanos", [
+          "Escritório do Alto Comissariado das Nações Unidas para os Direitos Humanos (ACNUDH)",
+          "Conselho de Direitos Humanos das Nações Unidas",
+          "Comitê de Direitos Humanos das Nações Unidas",
+          "Procedimentos Especiais do Conselho de Direitos Humanos",
+        ]],
+        ["Crime e lavagem de dinheiro", [
+          "Escritório das Nações Unidas sobre Drogas e Crime (UNODC)",
+          "Comissão de Prevenção ao Crime e Justiça Criminal (CCPCJ)",
+          "Programa Global do UNODC contra o Crime Cibernético",
+          "Programa Global do UNODC contra a Lavagem de Dinheiro",
+        ]],
+      ],
     },
     mail: {
       title: "Contatos oficiais",

@@ -931,10 +931,23 @@ const nl: Dict = {
     // Доклады в УВКПЧ ООН
     un: {
       title: "Rapporten aan de VN",
-      name: "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
-      text: "Gay Creator Network stuurt het VN-Mensenrechtenbureau regelmatig gegevens, overzichten en rapporten.",
+      text: "Gay Creator Network heeft de plicht op zich genomen om de VN regelmatig te rapporteren over mensenrechten, georganiseerde misdaad, cybercriminaliteit en witwassen.",
       topics: "We rapporteren over schendingen van de rechten van creators, gelekte intieme opnamen, piraterij, fraude en georganiseerde misdaad.",
       role: "Via het Bureau ontvangen VN-comités klachten over mensenrechtenschendingen in de verdragsstaten.",
+      bodies: [
+        ["Mensenrechten", [
+          "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
+          "Mensenrechtenraad van de Verenigde Naties",
+          "Mensenrechtencomité van de Verenigde Naties",
+          "Speciale procedures van de Mensenrechtenraad",
+        ]],
+        ["Misdaad en witwassen", [
+          "Bureau van de Verenigde Naties voor Drugs en Misdaad (UNODC)",
+          "Commissie voor Misdaadpreventie en Strafrecht (CCPCJ)",
+          "Wereldwijd UNODC-programma tegen cybercriminaliteit",
+          "Wereldwijd UNODC-programma tegen witwassen",
+        ]],
+      ],
     },
     mail: {
       title: "Officiële contacten",

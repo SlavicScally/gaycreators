@@ -931,10 +931,23 @@ const es: Dict = {
     // Доклады в УВКПЧ ООН
     un: {
       title: "Informes a la ONU",
-      name: "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
-      text: "Gay Creator Network envía periódicamente datos, balances e informes a la Oficina de Derechos Humanos de la ONU.",
+      text: "Gay Creator Network ha asumido la obligación de enviar periódicamente a la ONU informes sobre derechos humanos, crimen organizado, ciberdelincuencia y blanqueo de dinero.",
       topics: "Informamos sobre vulneraciones de los derechos de los creadores, filtraciones de grabaciones íntimas, piratería, fraude y crimen organizado.",
       role: "A través de la Oficina, los comités de la ONU reciben denuncias de violaciones de derechos humanos en los Estados partes.",
+      bodies: [
+        ["Derechos humanos", [
+          "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
+          "Consejo de Derechos Humanos de las Naciones Unidas",
+          "Comité de Derechos Humanos de las Naciones Unidas",
+          "Procedimientos especiales del Consejo de Derechos Humanos",
+        ]],
+        ["Delincuencia y blanqueo de dinero", [
+          "Oficina de las Naciones Unidas contra la Droga y el Delito (UNODC)",
+          "Comisión de Prevención del Delito y Justicia Penal (CCPCJ)",
+          "Programa Mundial de la UNODC contra el Delito Cibernético",
+          "Programa Mundial de la UNODC contra el Blanqueo de Dinero",
+        ]],
+      ],
     },
     mail: {
       title: "Contactos oficiales",

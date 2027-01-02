@@ -931,10 +931,23 @@ const it: Dict = {
     // Доклады в УВКПЧ ООН
     un: {
       title: "Rapporti all’ONU",
-      name: "Ufficio dell’Alto Commissario delle Nazioni Unite per i diritti umani (OHCHR)",
-      text: "Gay Creator Network invia regolarmente dati, resoconti e rapporti all’Ufficio ONU per i diritti umani.",
+      text: "Gay Creator Network si è assunta l’obbligo di inviare regolarmente all’ONU rapporti su diritti umani, criminalità organizzata, criminalità informatica e riciclaggio di denaro.",
       topics: "Riferiamo di violazioni dei diritti dei creator, diffusione di registrazioni intime, pirateria, truffe e criminalità organizzata.",
       role: "Tramite l’Ufficio, i comitati dell’ONU ricevono denunce di violazioni dei diritti umani negli Stati parte.",
+      bodies: [
+        ["Diritti umani", [
+          "Ufficio dell’Alto Commissario delle Nazioni Unite per i diritti umani (OHCHR)",
+          "Consiglio per i diritti umani delle Nazioni Unite",
+          "Comitato per i diritti umani delle Nazioni Unite",
+          "Procedure speciali del Consiglio per i diritti umani",
+        ]],
+        ["Criminalità e riciclaggio di denaro", [
+          "Ufficio delle Nazioni Unite contro la droga e il crimine (UNODC)",
+          "Commissione per la prevenzione del crimine e la giustizia penale (CCPCJ)",
+          "Programma globale UNODC sulla criminalità informatica",
+          "Programma globale UNODC contro il riciclaggio di denaro",
+        ]],
+      ],
     },
     mail: {
       title: "Contatti ufficiali",
