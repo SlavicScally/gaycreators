@@ -54,10 +54,9 @@ export const services = (kind: Kind): Desk[] => [
 
 /** Бот, который продаёт доступ: на чём он работает и кто принимает оплату */
 export const bot = (kind: Kind): Desk[] => [{ label: "builder", letter: L.infrastructure("[name of the bot builder or payment service]", kind, "@username of the bot") }];
-export const telegramCopyright: Desk[] = [{ name: "Telegram", to: "dmca@telegram.org", letter: L.telegramDmca }];
-/** Если автор не хочет называть себя: жалобу подписывает агент со своими контактами */
-export const telegramAgent: Desk[] = [
-  { label: "agentNotice", to: "dmca@telegram.org", letter: L.telegramDmcaAgent },
+// Одно письмо и для автора, и для агента. Доверенность остаётся у агента и к жалобе не прикладывается
+export const telegramCopyright: Desk[] = [
+  { name: "Telegram", to: "dmca@telegram.org", letter: L.telegramDmca },
   { label: "agentLetter", letter: L.agentAuthorization },
 ];
 export const telegramIntimate = (kind: Kind): Desk[] => [{ name: "Telegram", to: "abuse@telegram.org", letter: L.intimate("Telegram", kind) }];
@@ -72,7 +71,6 @@ export const site: Desk[] = [
   { label: "google", letter: L.takedown("[name of the website and its host]") },
   { label: "googleIntimate", letter: L.intimate("[name of the website]", "leak") },
 ];
-export const again: Desk[] = [{ label: "platform", letter: L.takedown("[name of the website and its host]", true) }];
 export const fbi = (kind: Kind): Desk[] => [{ label: "ic3", form: "https://complaint.ic3.gov/", note: "ic3", letter: L.fbi(kind) }];
 export const police = (kind: Kind): Desk[] => [{ label: "police", letter: L.police(kind) }];
 /** Финансовая разведка США */

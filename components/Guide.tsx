@@ -68,7 +68,7 @@ const PLAN: Extra[][][] = [
   // Слили телеграм-канал. Только то, что есть в Telegram: каналы, аккаунты, боты оплаты. Сайты и поисковики — в следующей ситуации
   [
     [PROOF, {}],
-    [{ links: ["telegram"], desks: D.telegramCopyright }, { desks: D.telegramAgent }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, {}, { desks: D.bot("leak") }, { desks: D.hotlines("leak") }, refused("leak")],
+    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, {}, { desks: D.bot("leak") }, { desks: D.hotlines("leak") }, refused("leak")],
     money("leak"),
     crime("leak"),
     // Суда нет намеренно: пират неизвестен, а Telegram за границей, поэтому у автора нет ни ответчика, ни подсудности
@@ -77,7 +77,7 @@ const PLAN: Extra[][][] = [
   // Выложили на другом сайте
   [
     [PROOF],
-    [{ links: ["dmca", "dmcaAgents"], desks: D.site }, { desks: [...D.again, ...D.ftc] }, SCAM, services("leak"), SEARCH, { desks: D.hotlines("leak") }, refused("leak"), {}],
+    [{ links: ["dmca", "dmcaAgents"], desks: [...D.site, ...D.ftc] }, SCAM, services("leak"), SEARCH, { desks: D.hotlines("leak") }, refused("leak"), {}],
     money("leak"),
     crime("leak"),
     [{ desks: [D.klgates("leak")] }, WHO, ...court("leak")],

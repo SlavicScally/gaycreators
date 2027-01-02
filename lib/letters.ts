@@ -104,71 +104,46 @@ export const infrastructure = (to: string, kind: Kind, customer = "domain, bot o
 );
 
 // Строгая жалоба по шести пунктам 17 U.S.C. § 512(c)(3)(A). Только авторское право: об интиме без согласия есть отдельное письмо.
-// Закрытые каналы Telegram по авторским жалобам не рассматривает: telegram.org/faq, сверено 02.01.2027.
-const TELEGRAM = {
-  target: "[@username of the channel, group or bot]",
-  to: "Telegram, dmca@telegram.org",
-  material: `Public channel, group or bot: [https://t.me/username]
-Posts with copies: [https://t.me/username/123, one per line]
-[For a bot:] Where the copies appear: [command or button, attach a screenshot]`,
-  more: "",
-};
-const dmca = (who: string, contact: string, statement: string, sign: string, { target, to, material, more } = TELEGRAM) => text(
+// Подходит и автору, и агенту. Псевдоним назван псевдонимом, контакт — почта: телефон и адрес в § 512(c)(3)(A)(iv) даны как примеры.
+const dmca = (target: string, to: string, material: string, again = "") => text(
   `Subject: DMCA takedown notice, 17 U.S.C. § 512(c)(3): ${target}`,
   `To: ${to}`,
-  `${who} This is a notice of claimed infringement under 17 U.S.C. § 512(c)(3)(A).`,
+  "This is a notice of claimed infringement under 17 U.S.C. § 512(c)(3)(A). I am [the author and copyright owner / an agent authorized to act for the copyright owner] of the works listed below. The author publishes them under the professional name [stage name].",
   `1. COPYRIGHTED WORKS
 [Video or photo set: title or short description, length, date of first publication]
 Published by the author at: [link to the channel or page]
 Attached: [screenshot of the original post with its date]
 [If there are many works:] This is a representative list.`,
-  `2. INFRINGING MATERIAL
-${material}`,
+  `2. INFRINGING MATERIAL\n${material}`,
   `3. REQUEST
 Please remove the material listed above or disable access to it, and confirm by reply.
-[If this account was reported before:] This is a repeat infringer, reported on [dates]. Please terminate the account (17 U.S.C. § 512(i)).${more}`,
-  contact,
+[If this account was reported before:] This is a repeat infringer, reported on [dates]. Please terminate the account (17 U.S.C. § 512(i)).${again}`,
+  `4. CONTACT
+Email: [separate email without your legal name, or the agent’s email]
+[If an agent writes, add:] Agent’s name, address and phone: [details]
+I can be reached at this email, as 17 U.S.C. § 512(c)(3)(A)(iv) requires. The author uses a professional pseudonym for safety. Please do not share the contact details with the reported user. If you need anything else to process this notice, write to this email.`,
   `5. STATEMENTS
 I have a good faith belief that the use of the material described above is not authorized by the copyright owner, its agent, or the law.
-The information in this notice is accurate. Under penalty of perjury, ${statement}`,
-  sign,
+The information in this notice is accurate. Under penalty of perjury, I am [the owner / authorized to act on behalf of the owner] of the exclusive rights that are allegedly infringed.`,
+  `Electronic signature: /s/ [stage name, or the name of the agent]
+Date: [day, month, year]`,
 );
 
-/** От автора. Псевдоним назван псевдонимом, контакт — почта: телефон и адрес в § 512(c)(3)(A)(iv) даны как примеры */
-const AUTHOR = [
-  "I am the author and copyright owner of the works listed below. I publish them under my professional name.",
-  `4. CONTACT
-Email: [separate email without your legal name]
-I can be reached at this address, as 17 U.S.C. § 512(c)(3)(A)(iv) requires. I use a professional pseudonym for my safety. Please do not share my contact details with the reported user. If you need anything else to process this notice, write to this address.`,
-  "I am the owner of the exclusive rights that are allegedly infringed.",
-  `Electronic signature: /s/ [stage name]
-[stage name], professional pseudonym of the author
-Date: [day, month, year]`,
-] as const;
-export const telegramDmca = dmca(...AUTHOR);
+/** Закрытые каналы Telegram по авторским жалобам не рассматривает: telegram.org/faq, сверено 02.01.2027 */
+export const telegramDmca = dmca(
+  "[@username of the channel, group or bot]",
+  "Telegram, dmca@telegram.org",
+  `Public channel, group or bot: [https://t.me/username]
+Posts with copies: [https://t.me/username/123, one per line]
+[For a bot:] Where the copies appear: [command or button, attach a screenshot]`,
+);
 
-/** Сайту и его хостингу. again — второе письмо через 48 часов */
-export const takedown = (to: string, again = false) => dmca(...AUTHOR, {
-  target: `[name of the website]${again ? ", SECOND NOTICE" : ""}`,
+/** Сайту и его хостингу. Это же письмо отправляют повторно через 48 часов */
+export const takedown = (to: string) => dmca(
+  "[name of the website]",
   to,
-  material: "Website: [address]\nPages and files with copies: [direct links, one per line]",
-  more: again
-    ? "\nI sent the first notice on [date] and the material is still online. A service that does not act expeditiously after such a notice loses the protection of 17 U.S.C. § 512(c). If the material stays online for another 48 hours, I will report the website to its host, registrar, search engines and payment providers."
-    : "",
-});
-
-
-export const telegramDmcaAgent = dmca(
-  "I am authorized to act on behalf of the copyright owner of the works listed below, an author who publishes as [stage name].",
-  `4. CONTACT
-Agent: [name of the lawyer, company or organization]
-Address: [agent’s address]
-Phone: [agent’s phone]
-Email: [agent’s email]
-For safety reasons the author’s legal name is withheld. Please send all correspondence to the agent.`,
-  "I am authorized to act on behalf of the owner of the exclusive rights that are allegedly infringed.",
-  `Electronic signature: /s/ [name of the person signing for the agent]
-Date: [day, month, year]`,
+  "Website: [address]\nPages and files with copies: [direct links, one per line]",
+  "\n[If you write for the second time:] I sent the first notice on [date] and the material is still online. A service that does not act expeditiously after such a notice loses the protection of 17 U.S.C. § 512(c). If the material stays online for another 48 hours, I will report the website to its host, registrar, search engines and payment providers.",
 );
 
 /** Остаётся у агента и к жалобе не прикладывается */
