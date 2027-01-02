@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from "next/font/google";
+import { RATE_HOSTS } from "@/lib/rate";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -26,7 +27,7 @@ const CSP = [
   `script-src 'self' 'unsafe-inline'${ga}`,
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data:${ga}`,
-  `connect-src 'self' https://api.coingecko.com${ga}`,
+  `connect-src 'self' ${RATE_HOSTS}${ga}`,
   "font-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

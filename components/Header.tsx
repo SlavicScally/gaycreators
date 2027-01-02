@@ -29,7 +29,9 @@ export default async function Header() {
           { href: `/${lang}/#support`, label: t.support.button },
           { href: `/${lang}/manifest/`, label: t.nav.position },
           { href: `/${lang}${DOCS_PATH}`, label: t.docs.menu },
-        ]}
+        ].map((item, i) => ({ ...item, hint: t.nav.hints[i] }))}
+        heart={t.nav.heart}
+        apply={{ href: `/${lang}/#apply`, label: t.home.join.button }}
         links={[
           { href: URLS.protect, label: t.builder.program },
           { href: site.channel, label: t.nav.telegram },

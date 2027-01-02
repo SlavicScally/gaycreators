@@ -189,7 +189,7 @@ export const DOCUMENTS: Document[] = [
       ]],
       ["Google Analytics and Service Providers", [
         ["Google Analytics", "Google Analytics runs only if you agree. Google collects and processes that data automatically under its own terms. We see only general statistics, without names, and use no other analytics. You may turn it off at any time in the Cookie Policy."],
-        ["Service Providers", "GitHub hosts the Site and records IP addresses to protect its service. Messages pass through Telegram or Zoho, our email provider. If you choose a donation amount, your browser requests the Monero price from CoinGecko, which receives your IP address but not the amount. Each applies its own terms, and data may be processed in the United States and other countries with the safeguards provided by law."],
+        ["Service Providers", "GitHub hosts the Site and records IP addresses to protect its service. Messages pass through Telegram or Zoho, our email provider. If you choose a donation amount, your browser requests the Monero price from CoinGecko or, if it does not respond, from Kraken, CoinPaprika or CoinLore. These services receive your IP address but not the amount. Each applies its own terms, and data may be processed in the United States and other countries with the safeguards provided by law."],
         ["Other Disclosure", "We send information to platforms or public authorities when you ask us to or when the law requires it, as described in the Confidentiality and Pseudonym Policy. To warn the public, we may publish the username, ID and links of an account used for fraud."],
       ]],
       ["Retention", [

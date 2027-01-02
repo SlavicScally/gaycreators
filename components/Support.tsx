@@ -20,7 +20,7 @@ export default function Support({ lang, t, wallets, swap }: { lang: Locale; t: D
   const { box, sent, setSent, copy } = useCopy();
   const field = useRef<HTMLInputElement>(null);
   const value = Number(usd.replace(",", "."));
-  const { rate, failed } = useRate(value > 0);
+  const { rate, from, failed } = useRate(value > 0);
   const exact = value > 0 && rate ? (value / rate).toFixed(4) : "";
   const xmr = Number(exact) > 0 ? exact : "";
   const link = payLink(xmr);
@@ -57,7 +57,7 @@ export default function Support({ lang, t, wallets, swap }: { lang: Locale; t: D
             }} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
         </div>
         <div className="xmr__rate">
-          <p role="status">{value > 0 && (xmr ? <><b>{Number(xmr).toLocaleString(lang, { maximumFractionDigits: 4 })} XMR</b> {t.rate} {rate.toLocaleString(lang, { style: "currency", currency: "USD" })}</> : failed ? t.failed : t.loading)}</p>
+          <p role="status">{value > 0 && (xmr ? <><b>{Number(xmr).toLocaleString(lang, { maximumFractionDigits: 4 })} XMR</b> {t.rate.replace("{}", from)} {rate.toLocaleString(lang, { style: "currency", currency: "USD" })}</> : failed ? t.failed : t.loading)}</p>
           {xmr && <button type="button" onClick={() => take("sum")}>{sent === "ok" && what === "sum" ? t.sumCopied : t.copySum}</button>}
         </div>
         <div className="xmr__sums">
