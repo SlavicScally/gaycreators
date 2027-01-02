@@ -52,10 +52,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   const [back, setBack] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [stop, setStop] = useState<StopId | null>(null);
-  const [draft, setDraft] = useState("");
-  const [pledge, setPledge] = useState(false);
-  const [consent, setConsent] = useState(false);
-  const [edit, setEdit] = useState(false);
+  const [signed, setSigned] = useState<string[]>([]);
   const [way, setWay] = useState<"tg" | "mail">("tg");
   const { box, sent, setSent, copy } = useCopy();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -63,10 +60,11 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   const timer = useRef(0);
   const shown = useRef("age");
 
-  // Менеджер подаёт заявку и без автора: тогда он может стать только кандидатом
+  // У менеджера своя заявка: он называет автора или просится в кандидаты
   const manager = picked.role === "manager";
+  const led = manager && picked.invite === "yes";
   const invited = !manager && picked.invite === "yes";
-  const steps: StepId[] = manager ? ["age", "role", "links", "letter"] : [
+  const steps: StepId[] = manager ? ["age", "role", "invite", "links", "letter"] : [
     "age", "role", "closed", "invite", ...(invited ? [] : (["proof"] as const)), "links", "letter",
   ];
   const index = steps.indexOf(at);
@@ -86,15 +84,17 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   const say = t.letter;
   const closed = { tg: say.tg, page: say.page, both: say.both }[picked.closed ?? ""];
   const m = t.manager;
-  const oath = [t.oath.age, ...(manager ? [] : [t.oath.own]), t.oath.share, t.oath.clean, t.oath.rules];
-  const chosen = (id: keyof Text["questions"]) => t.questions[id].options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
+  const own = manager ? [led ? put(m.invited, author.trim()) : m.alone, m.lawful, led ? m.bound : m.waits] : [t.oath.own];
+  const oath = [t.oath.age, ...own, t.oath.share, t.oath.clean, t.oath.rules];
+  const ask = (id: keyof Text["questions"]) => manager && id === "invite" ? m.invite : t.questions[id];
+  const chosen = (id: keyof Text["questions"]) => ask(id).options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
   // Готовая заявка: те же строки видны на бланке и уходят в письмо
   const facts = ([
-    ["invite", manager || invited ? "links" : "invite", manager ? author.trim() || m.alone : invited ? inviter.trim() : chosen("invite")],
+    ["invite", led || invited ? "links" : "invite", led ? author.trim() : invited ? inviter.trim() : chosen("invite")],
     ["closed", "closed", !manager && closed && upper(put(say.closed, closed))],
     ["links", "links", manager ? work.trim() : invited ? page.trim() : proofs.map((p) => `${p}: ${links[p]?.trim() ?? ""}`).join("\n")],
     ["nick", "links", nick.trim()],
-  ] as [keyof Text["form"]["rows"], StepId, string | false | undefined][]).flatMap(([id, step, value]) => value ? [{ id, step, label: t.form.rows[id], value }] : []);
+  ] as [keyof Text["form"]["rows"], StepId, string | false | undefined][]).flatMap(([id, step, value]) => value ? [{ id, step, label: led && id === "invite" ? m.rows.author : manager && id === "links" ? m.rows.work : t.form.rows[id], value }] : []);
   const hello = manager ? m.hello : say.hello;
   const part = (title: string, ...lines: string[]) => [title.toLocaleUpperCase(lang), ...lines].join("\n");
   const letter = [
@@ -104,8 +104,15 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     part(t.form.consent, docs.agree),
   ].join("\n\n");
   // Браузер не дал скопировать: показываем текст, чтобы его выделили вручную
-  const raw = edit || sent === "manual";
-  const ready = pledge && consent;
+  const raw = sent === "manual";
+  // Отправить можно, только когда отмечен каждый пункт
+  const ready = [...oath, docs.agree].every((line) => signed.includes(line));
+  const sign = (line: string) => (
+    <label className="check check--oath" key={line}>
+      <input type="checkbox" checked={signed.includes(line)} onChange={(e) => setSigned(e.target.checked ? [...signed, line] : signed.filter((x) => x !== line))} />
+      <span>{line}</span>
+    </label>
+  );
 
   const go = (to: StepId, backwards = false) => {
     clearTimeout(timer.current);
@@ -113,7 +120,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     setLeaving(false);
     setStop(null);
     setSent("");
-    if (to === "letter") { setPledge(false); setConsent(false); setEdit(false); }
+    if (to === "letter") setSigned([]);
     if (!backwards) track("apply_step", { step: to });
     setAt(to);
   };
@@ -121,7 +128,8 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
 
   // Ответ подсвечивается, вопрос уходит, приходит следующий. Длительности записаны в globals.css у data-leave
   const answer = (o: Option) => {
-    setPicked({ ...picked, [at]: o.id });
+    // Автору и менеджеру про приглашение задают разные вопросы: со сменой роли ответ сбрасывается
+    setPicked({ ...picked, ...(at === "role" && o.id !== picked.role && { invite: undefined }), [at]: o.id });
     setLeaving(true);
     clearTimeout(timer.current);
     timer.current = window.setTimeout(() => {
@@ -135,11 +143,10 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
       }
       tap();
       // Ответ ещё не дошёл до steps, поэтому развилки считаем по нему
-      if (at === "role") go(o.id === "manager" ? "links" : "closed");
-      else go(at === "invite" ? (o.id === "yes" ? "links" : "proof") : steps[index + 1]);
+      if (at === "role") go(o.id === "manager" ? "invite" : "closed");
+      else go(at === "invite" ? (manager || o.id === "yes" ? "links" : "proof") : steps[index + 1]);
     }, 420);
   };
-  useEffect(() => { if (at === "letter") setDraft(letter); }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const chips = (all: string[], list: string[], set: (v: string[]) => void) => (
     <div className="chips">
@@ -156,9 +163,9 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     </div>
   );
 
-  const q = isQuestion(at) ? t.questions[at] : null;
+  const q = isQuestion(at) ? ask(at) : null;
   const options = isQuestion(at) ? OPTIONS[at] : [];
-  const linksReady = manager ? work.trim() !== "" : invited ? inviter.trim() !== "" && page.trim() !== "" : proofs.every((p) => links[p]?.trim());
+  const linksReady = manager ? work.trim() !== "" && (!led || author.trim() !== "") : invited ? inviter.trim() !== "" && page.trim() !== "" : proofs.every((p) => links[p]?.trim());
   const halt = stop && t.stops[stop];
   const done = at === "letter";
   const stage = done ? 1 : 0;
@@ -175,7 +182,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     closed: closed ?? chosen("closed"),
     invite: chosen("invite"),
     proof: proofs.join(", "),
-    links: (manager ? [author, work] : invited ? [inviter, page] : proofs.map((p) => links[p] ?? "")).map((v) => v.trim()).filter(Boolean).join("\n"),
+    links: (manager ? [led ? author : "", work] : invited ? [inviter, page] : proofs.map((p) => links[p] ?? "")).map((v) => v.trim()).filter(Boolean).join("\n"),
   };
   const rows = [
     ...steps.filter((s) => s !== "letter").map((s) => ({ id: s, step: s, label: s === "links" && invited ? t.inviter : t.form.rows[s], value: values[s] })),
@@ -250,7 +257,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
               {at === "links" && (
                 <form onSubmit={(e) => { e.preventDefault(); if (linksReady) next(); }}>
                   <h3 ref={heading} tabIndex={-1}>{manager ? m.title : invited ? t.whoInvited : t.giveLinks}</h3>
-                  {manager && input("author", m.author, author, setAuthor)}
+                  {led && input("author", m.author, author, setAuthor)}
                   {manager && input("work", m.work, work, setWork)}
                   {invited && input("inviter", t.inviter, inviter, setInviter)}
                   {invited && input("page", t.page, page, setPage)}
@@ -264,14 +271,14 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                 <h3 ref={heading} tabIndex={-1}>{t.sendTitle}</h3>
                 <p>{t.form.check}</p>
                 {!manager && <p><b>{t.real}</b></p>}
-                <label className="check check--oath">
-                  <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
-                  <span>{t.form.confirm}</span>
-                </label>
-                <label className="check check--oath">
-                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
-                  <span>{docs.agree}</span>
-                </label>
+                <fieldset className="signs">
+                  <legend>{t.oath.lead}</legend>
+                  {oath.map(sign)}
+                </fieldset>
+                <fieldset className="signs">
+                  <legend>{t.form.consent}</legend>
+                  {sign(docs.agree)}
+                </fieldset>
                 <p className="quiz__docs">
                   <Link href={`/${lang}/manifest/`} target="_blank">{position}</Link>
                   <Link href={`/${lang}${docPath("bylaws")}`} target="_blank">{bylaws}</Link>
@@ -280,8 +287,8 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                 </p>
                 <div className="actions">
                   {ready ? <>
-                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(draft); }}>{t.send}</a>
-                    <a className="btn btn--mail" href={mailto(t.form.subject, draft)} onClick={() => { setWay("mail"); copy(draft); }}>{t.form.mail}</a>
+                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(letter); }}>{t.send}</a>
+                    <a className="btn btn--mail" href={mailto(manager ? m.sheet : t.form.subject, letter)} onClick={() => { setWay("mail"); copy(letter); }}>{t.form.mail}</a>
                   </> : <>
                     <button type="button" className="btn btn--send" disabled>{t.send}</button>
                     <button type="button" className="btn btn--mail" disabled>{t.form.mail}</button>
@@ -302,7 +309,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
           <div className="sheet__head">
             <div>
               <p className="sheet__org">{site.name}</p>
-              <p className="sheet__title">{t.form.sheet}</p>
+              <p className="sheet__title">{manager ? m.sheet : t.form.sheet}</p>
             </div>
             <Heart progress={index / (steps.length - 1)} mood={stop ? "stop" : done ? "done" : "go"} />
           </div>
@@ -323,14 +330,13 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                 </ul>
                 <h4>{t.oath.title}</h4>
                 <p>{t.oath.lead}</p>
-                <ol>{oath.map((line) => <li key={line}>{line}</li>)}</ol>
+                <ol>{oath.map((line) => <li key={line} data-on={signed.includes(line) || undefined}>{line}</li>)}</ol>
                 <h4>{t.form.consent}</h4>
-                <p>{docs.agree}</p>
-                <button type="button" className="sheet__edit" onClick={() => setEdit(true)}>{t.form.edit}</button>
+                <ol><li data-on={signed.includes(docs.agree) || undefined}>{docs.agree}</li></ol>
               </div>
             )}
             {/* Поле всегда на странице: из него копирует useCopy, когда буфер обмена недоступен */}
-            <textarea ref={box} className={raw ? "sheet__letter" : "sr"} value={draft} onChange={(e) => setDraft(e.target.value)}
+            <textarea ref={box} className={raw ? "sheet__letter" : "sr"} value={letter} readOnly
               aria-label={t.letterLabel} aria-hidden={!raw} tabIndex={raw ? undefined : -1} rows={14} spellCheck={false} />
           </> : (
             <ul className="sheet__rows">
