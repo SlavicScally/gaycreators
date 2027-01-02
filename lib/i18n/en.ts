@@ -147,14 +147,14 @@ const en: Dict = {
     },
     gives: {
       title: "What you get",
-      lead: "You ask, and creators who have already been through it answer.",
+      lead: "You get people, knowledge and protection that no creator has alone. And you become protection for others.",
       items: [
-        ["Filming and promotion", "Light, sound and editing, choosing a platform, verification and bans, finding and keeping subscribers."],
-        ["Money", "Prices and discounts, earning beyond subscriptions, payouts with lower fees, and taxes."],
-        ["Networking", "Creators from different countries and platforms, partners for shoots and shout-outs."],
-        ["Your own DMCA agent", "With your consent, the Association can act as your DMCA agent: on your behalf, it demands that sites, hosts and search engines remove stolen content."],
-        ["A voice before platforms and authorities", "The Association represents creators before platforms, public authorities and lawmakers."],
-        ["You are not alone", "We gather evidence and write complaints together, and support each other through blackmail, outing and burnout."],
+        ["A network", "Meet vetted creators from different countries and platforms. Find partners for shoots, trade shout-outs and get recommendations from people who have already worked with someone or used a service."],
+        ["Knowledge and experience", "Ask, and creators who have been through it answer: how to film and edit, which platform to choose, what to charge, how to keep subscribers, get paid with lower fees and handle taxes."],
+        ["Safety", "We check every application and keep members’ names confidential. We warn you about scammers. If you face blackmail, doxxing or a leak, you are not alone: we work out together what to do in the first hours."],
+        ["Your own DMCA agent", "With your consent, the Association can act as your DMCA agent. It then demands in its own name that sites, hosts and search engines remove stolen content, and the pirate doesn’t see your contact details."],
+        ["Legal support", "We help you gather evidence, write a complaint or report, cite the law of your country and appeal a ban. The Association represents its members before platforms and authorities."],
+        ["A chance to help and change the world", "Your experience can save someone’s channel, money or peace of mind. Together we support victims, report crimes and push for laws that will make it easier for the creators who come after us."],
       ],
     },
     leak: {

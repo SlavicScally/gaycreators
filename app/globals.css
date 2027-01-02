@@ -242,6 +242,11 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .facts dt { font: 800 1.9rem / 1 var(--display), sans-serif; margin-bottom: 0.35rem; }
 .facts dd { color: var(--mist); max-width: 34em; }
 
+/* Что даёт участие: название выгоды крупно, пояснение белым */
+.facts--gives > div { padding: 1.5rem 0 1.6rem; }
+.facts--gives dt { font-size: clamp(2.1rem, 2.9vw, 3.2rem); margin-bottom: 0.6rem; }
+.facts--gives dd { color: var(--white); }
+
 .facts .facts__main { padding-top: 1.8rem; }
 .facts__main dt { font-size: clamp(2.4rem, 3.6vw, 4rem); margin-bottom: 0.8rem; }
 .facts__main dd { color: var(--white); font-size: 1.14em; }

@@ -147,14 +147,14 @@ const it: Dict = {
     },
     gives: {
       title: "Cosa ti offre",
-      lead: "Tu chiedi, e rispondono creator che ci sono già passati.",
+      lead: "Trovi persone, conoscenze e protezione che da solo non hai. E diventi a tua volta una protezione per gli altri.",
       items: [
-        ["Riprese e promozione", "Luci, audio e montaggio, scelta della piattaforma, verifica e blocchi, come trovare e tenere gli abbonati."],
-        ["Soldi", "Prezzi e sconti, guadagni oltre agli abbonamenti, incassi con commissioni più basse e tasse."],
-        ["Contatti", "Creator di paesi e piattaforme diverse, partner per riprese e promozione reciproca."],
-        ["Il tuo agente DMCA", "Con il tuo consenso, l’Associazione può essere il tuo agente DMCA: a tuo nome esige da siti, hosting e motori di ricerca la rimozione dei contenuti rubati."],
-        ["Una voce davanti a piattaforme e autorità", "L’Associazione rappresenta i creator davanti a piattaforme, autorità pubbliche e legislatori."],
-        ["Non sei solo", "Insieme raccogliamo prove, scriviamo reclami e ci sosteniamo in caso di ricatto, identità svelata e burnout."],
+        ["Una rete", "Conosci creator verificati di paesi e piattaforme diverse. Trovi partner per le riprese, scambi promozione e ricevi consigli da chi ha già lavorato con una persona o usato un servizio."],
+        ["Conoscenze ed esperienza", "Tu chiedi, e rispondono creator che ci sono già passati: come girare e montare, quale piattaforma scegliere, quanto chiedere, come tenere gli abbonati, incassare con meno commissioni e gestire le tasse."],
+        ["Sicurezza", "Verifichiamo ogni candidatura e non riveliamo i nomi dei membri. Ti avvisiamo dei truffatori. Davanti a un ricatto, una fuga di contenuti o all’identità svelata non sei solo: decidiamo insieme che cosa fare nelle prime ore."],
+        ["Il tuo agente DMCA", "Con il tuo consenso, l’Associazione può diventare il tuo agente DMCA. Allora chiede a proprio nome a siti, hosting e motori di ricerca di rimuovere i contenuti rubati, e il pirata non vede i tuoi contatti."],
+        ["Supporto legale", "Ti aiutiamo a raccogliere prove, scrivere un reclamo o una denuncia, richiamare la legge del tuo paese e contestare un blocco. L’Associazione rappresenta i membri davanti a piattaforme e autorità."],
+        ["La possibilità di aiutare e cambiare il mondo", "La tua esperienza può salvare il canale, i soldi o la serenità di qualcuno. Insieme sosteniamo le vittime, segnaliamo i reati e ci battiamo per leggi che rendano la vita più facile ai creator dopo di noi."],
       ],
     },
     leak: {

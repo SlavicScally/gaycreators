@@ -147,14 +147,14 @@ const nl: Dict = {
     },
     gives: {
       title: "Wat het je oplevert",
-      lead: "Jij vraagt, en creators die het al hebben meegemaakt geven antwoord.",
+      lead: "Je krijgt mensen, kennis en bescherming die je in je eentje niet hebt. En je wordt zelf een bescherming voor anderen.",
       items: [
-        ["Filmen en promotie", "Licht, geluid en montage, platformkeuze, verificatie en blokkades, abonnees werven en houden."],
-        ["Geld", "Prijzen en kortingen, inkomsten naast abonnementen, uitbetaling met lagere kosten en belasting."],
-        ["Netwerken", "Creators uit verschillende landen en van verschillende platforms, partners voor opnames en wederzijdse promotie."],
-        ["Je eigen DMCA-agent", "Met jouw toestemming kan de Vereniging je DMCA-agent zijn: namens jou eist ze dat sites, hosts en zoekmachines gestolen content verwijderen."],
-        ["Een stem bij platforms en overheden", "De Vereniging vertegenwoordigt creators bij platforms, overheden en wetgevers."],
-        ["Je staat er niet alleen voor", "Samen verzamelen we bewijs, schrijven we klachten en steunen we elkaar bij chantage, het onthullen van je identiteit en burn-out."],
+        ["Een netwerk", "Je leert gecontroleerde creators kennen uit verschillende landen en van verschillende platforms. Je vindt partners voor opnames, ruilt promotie en krijgt aanbevelingen van mensen die al met iemand of een dienst hebben gewerkt."],
+        ["Kennis en ervaring", "Jij vraagt, en creators die het al hebben meegemaakt geven antwoord: hoe je filmt en monteert, welk platform je kiest, wat je vraagt, hoe je abonnees houdt, goedkoper laat uitbetalen en je belasting regelt."],
+        ["Veiligheid", "We controleren elke aanmelding en houden de namen van leden vertrouwelijk. We waarschuwen voor oplichters. Bij chantage, doxing of een lek sta je er niet alleen voor: samen bepalen we wat je in de eerste uren doet."],
+        ["Je eigen DMCA-agent", "Met jouw toestemming kan de Vereniging je DMCA-agent worden. Dan eist zij in eigen naam dat sites, hosts en zoekmachines gestolen content verwijderen, en ziet de piraat jouw contactgegevens niet."],
+        ["Juridische steun", "We helpen je bewijs te verzamelen, een klacht of aangifte te schrijven, je op de wet van je land te beroepen en een blokkade aan te vechten. De Vereniging vertegenwoordigt haar leden bij platforms en overheden."],
+        ["De kans om te helpen en de wereld te veranderen", "Jouw ervaring kan iemands kanaal, geld of gemoedsrust redden. Samen steunen we slachtoffers, melden we misdrijven en strijden we voor wetten die het makkelijker maken voor de creators na ons."],
       ],
     },
     leak: {

@@ -147,14 +147,14 @@ const fr: Dict = {
     },
     gives: {
       title: "Ce que tu y gagnes",
-      lead: "Tu poses tes questions, et des créateurs déjà passés par là te répondent.",
+      lead: "Tu y trouves des personnes, des connaissances et une protection qu’on n’a pas seul. Et tu protèges les autres à ton tour.",
       items: [
-        ["Tournage et promotion", "Lumière, son et montage, choix de la plateforme, vérification et blocages, comment attirer et garder des abonnés."],
-        ["Argent", "Prix et remises, revenus en dehors des abonnements, versements avec moins de frais et impôts."],
-        ["Un réseau", "Des créateurs de différents pays et plateformes, des partenaires de tournage et de promotion croisée."],
-        ["Ton propre agent DMCA", "Avec ton accord, l’Association peut être ton agent DMCA : en ton nom, elle exige des sites, hébergeurs et moteurs de recherche le retrait des contenus volés."],
-        ["Une voix face aux plateformes et aux autorités", "L’Association représente les créateurs auprès des plateformes, des autorités publiques et des législateurs."],
-        ["Tu n’es pas seul", "Ensemble, nous réunissons les preuves, rédigeons les plaintes et nous soutenons face au chantage, à la révélation de l’identité et à l’épuisement."],
+        ["Un réseau", "Tu rencontres des créateurs vérifiés de différents pays et plateformes. Tu trouves des partenaires de tournage, échanges de la promotion et reçois les conseils de ceux qui ont déjà travaillé avec une personne ou un service."],
+        ["Des connaissances et de l’expérience", "Tu poses tes questions, et des créateurs déjà passés par là répondent : comment filmer et monter, quelle plateforme choisir, quels prix fixer, comment garder ses abonnés, payer moins de frais et gérer ses impôts."],
+        ["La sécurité", "Nous vérifions chaque candidature et gardons confidentiel le nom des membres. Nous alertons sur les escrocs. Face au chantage, à une fuite ou à la révélation de ton identité, tu n’es pas seul : nous décidons ensemble quoi faire dès les premières heures."],
+        ["Ton propre agent DMCA", "Avec ton accord, l’Association peut devenir ton agent DMCA. Elle exige alors en son propre nom que les sites, hébergeurs et moteurs de recherche retirent les contenus volés, et le pirate ne voit pas tes coordonnées."],
+        ["Un soutien juridique", "Nous t’aidons à réunir les preuves, à rédiger une réclamation ou une plainte, à invoquer la loi de ton pays et à contester un blocage. L’Association représente ses membres auprès des plateformes et des autorités."],
+        ["La possibilité d’aider et de changer le monde", "Ton expérience peut sauver la chaîne, l’argent ou la tranquillité de quelqu’un. Ensemble, nous soutenons les victimes, signalons les infractions et défendons des lois qui faciliteront la vie des créateurs après nous."],
       ],
     },
     leak: {

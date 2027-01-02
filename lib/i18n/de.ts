@@ -147,14 +147,14 @@ const de: Dict = {
     },
     gives: {
       title: "Was du davon hast",
-      lead: "Du fragst, und es antworten Creators, die das schon hinter sich haben.",
+      lead: "Du bekommst Menschen, Wissen und Schutz, die man allein nicht hat. Und du wirst selbst zum Schutz für andere.",
       items: [
-        ["Dreh und Werbung", "Licht, Ton und Schnitt, Wahl der Plattform, Verifizierung und Sperren, Abonnenten gewinnen und halten."],
-        ["Geld", "Preise und Rabatte, Einnahmen neben Abos, Auszahlung mit niedrigeren Gebühren und Steuern."],
-        ["Netzwerk", "Creators aus verschiedenen Ländern und von verschiedenen Plattformen, Partner für Drehs und gegenseitige Werbung."],
-        ["Dein eigener DMCA-Agent", "Mit deiner Zustimmung kann die Vereinigung dein DMCA-Agent sein: In deinem Namen verlangt sie von Websites, Hostern und Suchmaschinen, gestohlene Inhalte zu löschen."],
-        ["Eine Stimme gegenüber Plattformen und Behörden", "Die Vereinigung vertritt Creators gegenüber Plattformen, Behörden und Gesetzgebern."],
-        ["Du bist nicht allein", "Wir sammeln zusammen Beweise, schreiben Beschwerden und stehen uns bei Erpressung, Outing und Burnout bei."],
+        ["Ein Netzwerk", "Lerne geprüfte Creators aus verschiedenen Ländern und von verschiedenen Plattformen kennen. Finde Partner für Drehs, tauscht Werbung aus und hol dir Empfehlungen von Leuten, die mit jemandem oder einem Dienst schon gearbeitet haben."],
+        ["Wissen und Erfahrung", "Du fragst, und es antworten Creators, die das schon hinter sich haben: wie man dreht und schneidet, welche Plattform passt, was man verlangt, wie man Abonnenten hält, mit weniger Gebühren auszahlt und Steuern regelt."],
+        ["Sicherheit", "Wir prüfen jede Bewerbung und geben keine Namen von Mitgliedern preis. Wir warnen vor Betrügern. Bei Erpressung, Doxxing oder einem Leak bist du nicht allein: Gemeinsam klären wir, was in den ersten Stunden zu tun ist."],
+        ["Dein eigener DMCA-Agent", "Mit deiner Zustimmung kann die Vereinigung dein DMCA-Agent werden. Dann verlangt sie im eigenen Namen von Websites, Hostern und Suchmaschinen, Gestohlenes zu löschen, und Piraten sehen deine Kontaktdaten nicht."],
+        ["Rechtliche Unterstützung", "Wir helfen dir, Beweise zu sammeln, eine Beschwerde oder Anzeige zu schreiben, dich auf das Gesetz deines Landes zu berufen und eine Sperre anzufechten. Die Vereinigung vertritt ihre Mitglieder gegenüber Plattformen und Behörden."],
+        ["Anderen helfen und die Welt verändern", "Deine Erfahrung kann jemandem den Kanal, das Geld oder die Ruhe retten. Gemeinsam stehen wir Opfern bei, melden Straftaten und fordern Gesetze, mit denen es die Creators nach uns leichter haben."],
       ],
     },
     leak: {

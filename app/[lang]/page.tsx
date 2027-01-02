@@ -83,7 +83,7 @@ export default async function Home() {
         <div className="chapter__text">
           <h2>{h.gives.title}</h2>
           <p className="lead">{h.gives.lead}</p>
-          <dl className="facts">
+          <dl className="facts facts--gives">
             {h.gives.items.map(([title, text], i) => (
               <div key={title} className={i === h.gives.items.length - 1 ? "facts__main" : undefined}>
                 <dt>{title}</dt>
@@ -91,6 +91,7 @@ export default async function Home() {
               </div>
             ))}
           </dl>
+          <a href="#join" className="btn">{h.how}</a>
         </div>
       </section>
 

@@ -147,14 +147,14 @@ const pt: Dict = {
     },
     gives: {
       title: "O que você ganha",
-      lead: "Você pergunta, e criadores que já passaram por isso respondem.",
+      lead: "Você ganha pessoas, conhecimento e proteção que ninguém tem por conta própria. E também passa a proteger os outros.",
       items: [
-        ["Gravação e divulgação", "Luz, som e edição, escolha da plataforma, verificação e bloqueios, como atrair e manter assinantes."],
-        ["Dinheiro", "Preços e descontos, renda além das assinaturas, saques com taxas menores e impostos."],
-        ["Contatos", "Criadores de diferentes países e plataformas, parceiros para gravações e divulgação mútua."],
-        ["Sua própria agente DMCA", "Com o seu consentimento, a Associação pode ser sua agente DMCA: em seu nome, exige que sites, hospedagens e buscadores removam o conteúdo roubado."],
-        ["Uma voz diante de plataformas e autoridades", "A Associação representa os criadores diante de plataformas, autoridades públicas e legisladores."],
-        ["Você não está só", "Juntos reunimos provas, redigimos denúncias e nos apoiamos em casos de chantagem, exposição da identidade e esgotamento."],
+        ["Uma rede", "Você conhece criadores verificados de vários países e plataformas. Encontra parceiros para gravar, troca divulgação e recebe indicações de quem já trabalhou com uma pessoa ou usou um serviço."],
+        ["Conhecimento e experiência", "Você pergunta, e respondem criadores que já passaram por isso: como gravar e editar, qual plataforma escolher, quanto cobrar, como manter assinantes, sacar com taxas menores e cuidar dos impostos."],
+        ["Segurança", "Verificamos cada inscrição e não revelamos os nomes dos membros. Avisamos sobre golpistas. Diante de chantagem, vazamento ou exposição da identidade, você não está só: decidimos juntos o que fazer nas primeiras horas."],
+        ["Sua própria agente DMCA", "Com o seu consentimento, a Associação pode se tornar sua agente DMCA. Ela então exige em nome próprio que sites, hospedagens e buscadores removam o conteúdo roubado, e o pirata não vê seus contatos."],
+        ["Apoio jurídico", "Ajudamos você a reunir provas, redigir uma reclamação ou denúncia, citar a lei do seu país e contestar um bloqueio. A Associação representa os membros diante de plataformas e autoridades."],
+        ["A chance de ajudar e mudar o mundo", "Sua experiência pode salvar o canal, o dinheiro ou a tranquilidade de alguém. Juntos apoiamos vítimas, comunicamos crimes e lutamos por leis que facilitem a vida dos criadores que vierem depois de nós."],
       ],
     },
     leak: {
