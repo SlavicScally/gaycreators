@@ -78,7 +78,7 @@ export default async function Legal() {
           </dl>
           <div className="legal__body">
             {org.sections.map(({ title, items }, i) => (
-              <details key={title} open={i < 2}>
+              <details key={title}>
                 <summary><span>§&nbsp;{i + 1}</span><h3>{title}</h3></summary>
                 {items.map((text, n) => (
                   <Fragment key={text}>
