@@ -34,9 +34,11 @@ const mailto = (subject: string, text: string) => {
   return full.length < 2000 || !/Windows/.test(navigator.userAgent) ? full : head;
 };
 
+const upper = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
 const tap = () => navigator.vibrate?.(12);
 
-export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang: Locale; t: Text; program: string; exitUrl: string; docs: Dict["docs"]; nda: string }) {
+export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, position }: { lang: Locale; t: Text; program: string; exitUrl: string; docs: Dict["docs"]; nda: string; bylaws: string; position: string }) {
   const allProofs = ["OnlyFans", "Fansly", "JustFor.Fans", ...t.proofs];
   const [picked, setPicked] = useState<Partial<Record<StepId, string>>>({});
   const [proofs, setProofs] = useState<string[]>([]);
@@ -52,6 +54,8 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
   const [stop, setStop] = useState<StopId | null>(null);
   const [draft, setDraft] = useState("");
   const [pledge, setPledge] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const [edit, setEdit] = useState(false);
   const [way, setWay] = useState<"tg" | "mail">("tg");
   const { box, sent, setSent, copy } = useCopy();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -82,23 +86,26 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
   const say = t.letter;
   const closed = { tg: say.tg, page: say.page, both: say.both }[picked.closed ?? ""];
   const m = t.manager;
-  const oath = manager ? m.oath : t.oath;
-  const about = manager ? [
-    author.trim() ? put(m.invited, author.trim()) : m.alone,
-    put(m.page, work.trim() || "…"),
-  ] : [
-    invited ? put(say.invited, inviter.trim() || "…") : picked.invite && say.notInvited,
-    closed && put(say.closed, closed),
-    !invited && proofs.length > 0 && [say.accounts, ...proofs.map((p) => `• ${p}: ${links[p]?.trim() || "…"}`)].join("\n"),
-    invited && put(say.myPage, page.trim() || "…"),
-  ];
+  const oath = [t.oath.age, ...(manager ? [] : [t.oath.own]), t.oath.share, t.oath.clean, t.oath.rules];
+  const chosen = (id: keyof Text["questions"]) => t.questions[id].options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
+  // Готовая заявка: те же строки видны на бланке и уходят в письмо
+  const facts = ([
+    ["invite", manager || invited ? "links" : "invite", manager ? author.trim() || m.alone : invited ? inviter.trim() : chosen("invite")],
+    ["closed", "closed", !manager && closed && upper(put(say.closed, closed))],
+    ["links", "links", manager ? work.trim() : invited ? page.trim() : proofs.map((p) => `${p}: ${links[p]?.trim() ?? ""}`).join("\n")],
+    ["nick", "links", nick.trim()],
+  ] as [keyof Text["form"]["rows"], StepId, string | false | undefined][]).flatMap(([id, step, value]) => value ? [{ id, step, label: t.form.rows[id], value }] : []);
+  const hello = manager ? m.hello : say.hello;
+  const part = (title: string, ...lines: string[]) => [title.toLocaleUpperCase(lang), ...lines].join("\n");
   const letter = [
-    manager ? m.hello : say.hello,
-    nick.trim() && put(say.nick, nick.trim()),
-    ...about,
-    at === "letter" && oath,
-    at === "letter" && docs.agree,
-  ].filter(Boolean).join("\n\n");
+    hello,
+    part(t.form.about, ...facts.map(({ label, value }) => value.includes("\n") ? `${label}:\n${value.replace(/^/gm, "• ")}` : `${label}: ${value}`)),
+    part(t.oath.title, t.oath.lead, ...oath.map((line, i) => `${i + 1}. ${line}`)),
+    part(t.form.consent, docs.agree),
+  ].join("\n\n");
+  // Браузер не дал скопировать: показываем текст, чтобы его выделили вручную
+  const raw = edit || sent === "manual";
+  const ready = pledge && consent;
 
   const go = (to: StepId, backwards = false) => {
     clearTimeout(timer.current);
@@ -106,7 +113,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
     setLeaving(false);
     setStop(null);
     setSent("");
-    if (to === "letter") setPledge(false);
+    if (to === "letter") { setPledge(false); setConsent(false); setEdit(false); }
     if (!backwards) track("apply_step", { step: to });
     setAt(to);
   };
@@ -162,7 +169,6 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
     proof: proofs.length > 0, links: linksReady, letter: false,
   };
   const reach = steps.findIndex((s) => !passed[s]);
-  const chosen = (id: keyof Text["questions"]) => t.questions[id].options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
   const values: Record<Exclude<StepId, "letter">, string | undefined> = {
     age: picked.age === "yes" ? "18+" : chosen("age"),
     role: chosen("role"),
@@ -260,14 +266,20 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
                 {!manager && <p><b>{t.real}</b></p>}
                 <label className="check check--oath">
                   <input type="checkbox" checked={pledge} onChange={(e) => setPledge(e.target.checked)} />
-                  <span>{oath} {docs.agree}</span>
+                  <span>{t.form.confirm}</span>
+                </label>
+                <label className="check check--oath">
+                  <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+                  <span>{docs.agree}</span>
                 </label>
                 <p className="quiz__docs">
+                  <Link href={`/${lang}/manifest/`} target="_blank">{position}</Link>
+                  <Link href={`/${lang}${docPath("bylaws")}`} target="_blank">{bylaws}</Link>
                   <Link href={`/${lang}${docPath("nda")}`} target="_blank">{nda}</Link>
                   <Link href={`/${lang}${docPath("privacy")}`} target="_blank">{docs.policy}</Link>
                 </p>
                 <div className="actions">
-                  {pledge ? <>
+                  {ready ? <>
                     <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(draft); }}>{t.send}</a>
                     <a className="btn btn--mail" href={mailto(t.form.subject, draft)} onClick={() => { setWay("mail"); copy(draft); }}>{t.form.mail}</a>
                   </> : <>
@@ -294,11 +306,34 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda }: { lang
             </div>
             <Heart progress={index / (steps.length - 1)} mood={stop ? "stop" : done ? "done" : "go"} />
           </div>
-          {done ? (
-            <textarea ref={box} className="sheet__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
-              aria-label={t.letterLabel} rows={14} spellCheck={false} />
-          ) : (
-            <ul>
+          {done ? <>
+            {!raw && (
+              <div className="sheet__final">
+                <p>{hello}</p>
+                <h4>{t.form.about}</h4>
+                <ul>
+                  {facts.map(({ id, step, label, value }) => (
+                    <li key={id}>
+                      <button type="button" title={t.change} onClick={() => go(step, true)}>
+                        <span className="sheet__label">{label}</span>
+                        <span className="sheet__value"><b>{value}</b></span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                <h4>{t.oath.title}</h4>
+                <p>{t.oath.lead}</p>
+                <ol>{oath.map((line) => <li key={line}>{line}</li>)}</ol>
+                <h4>{t.form.consent}</h4>
+                <p>{docs.agree}</p>
+                <button type="button" className="sheet__edit" onClick={() => setEdit(true)}>{t.form.edit}</button>
+              </div>
+            )}
+            {/* Поле всегда на странице: из него копирует useCopy, когда буфер обмена недоступен */}
+            <textarea ref={box} className={raw ? "sheet__letter" : "sr"} value={draft} onChange={(e) => setDraft(e.target.value)}
+              aria-label={t.letterLabel} aria-hidden={!raw} tabIndex={raw ? undefined : -1} rows={14} spellCheck={false} />
+          </> : (
+            <ul className="sheet__rows">
               {rows.map(({ id, step, label, value }) => {
                 const open = stop !== "young" && steps.indexOf(step) <= reach;
                 const now = step === at;

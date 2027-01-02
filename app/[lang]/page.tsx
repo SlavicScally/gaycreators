@@ -180,7 +180,7 @@ export default async function Home() {
       </section>
 
       <section className="solid solid--quiz">
-        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} />
+        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} bylaws={terms.bylaws} position={t.nav.position} />
       </section>
 
       <section className="flood flood--xmr">

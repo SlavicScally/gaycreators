@@ -536,8 +536,18 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 .sheet__value { min-width: 0; overflow-wrap: anywhere; white-space: pre-line; }
 /* Ответ вписывается в строку слева направо */
 .sheet__value b { display: block; animation: write 0.8s var(--ease); }
-li:not(:nth-last-child(-n + 2)) > * > .sheet__value b::first-letter { text-transform: uppercase; }
+.sheet__rows li:not(:nth-last-child(-n + 2)) > * > .sheet__value b::first-letter { text-transform: uppercase; }
 @keyframes write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Готовая заявка: разделы с заголовками, заявления по пунктам */
+.sheet { position: relative; }
+.sheet__final { line-height: 1.4; animation: write 1.1s var(--ease); }
+.sheet__final h4 { margin: 1.9rem 0 0.7rem; padding-top: 0.9rem; border-top: 0.25rem solid var(--magenta); }
+.sheet__final ol { counter-reset: o; display: grid; gap: 0.8rem; margin-top: 0.9rem; }
+.sheet .sheet__final ol li { counter-increment: o; position: relative; padding-left: 2.9rem; border: 0; }
+.sheet__final ol li::before { content: counter(o); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 2rem; height: 2rem; padding-bottom: 0.1rem; background: var(--ultra); color: var(--white); font: 800 1.25rem / 1 var(--display), sans-serif; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.55rem), calc(100% - 0.55rem) 100%, 0 100%); }
+/* Пока читают длинную заявку, галочки и кнопки остаются на виду */
+@media (min-width: 901px) and (min-height: 800px) { .quiz__form[data-done] .quiz__ask { position: sticky; top: calc(var(--top) + 1.5rem); } }
+.sheet__edit { margin-top: 1.5rem; padding: 0.5rem 0; border: 0; background: none; color: #55487f; text-decoration: underline; text-underline-offset: 0.2em; }
 .sheet__letter { display: block; width: 100%; min-height: 24rem; padding: 1rem 0 0; border: 0; border-top: 1px solid #cfc7e6; border-radius: 0; background: none; line-height: 1.45; resize: none; field-sizing: content; animation: write 1.1s var(--ease); }
 .sheet__letter:focus-visible { outline-color: var(--violet); }
 
