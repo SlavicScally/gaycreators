@@ -1029,7 +1029,7 @@ const fr: Dict = {
     ],
     print: "Imprimer ou enregistrer en PDF",
     policy: "Comment nous traitons tes données",
-    agree: "Je consens explicitement au traitement des données de cette candidature, y compris celles sur ma vie sexuelle et mon orientation sexuelle. L’Association les utilise pour examiner ma candidature. Tant que je suis candidat ou membre, elle conserve mon pseudo, mon contact et les liens vers mes pages.",
+    agree: "Je consens explicitement au traitement des données de cette candidature. L’Association ne pose pas de questions sur ma vie sexuelle ni sur mon orientation sexuelle, mais la candidature elle-même et les liens vers mes pages peuvent les révéler, et mon consentement couvre aussi ce cas. Les données servent à examiner ma candidature. Tant que je suis candidat ou membre, l’Association conserve seulement mon pseudo, mon contact et les liens vers mes pages.",
     choice: { title: "Ton choix", on: "La mesure d’audience est activée.", off: "La mesure d’audience est désactivée.", allow: "Activer", deny: "Désactiver" },
   },
 

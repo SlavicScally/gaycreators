@@ -1029,7 +1029,7 @@ const de: Dict = {
     ],
     print: "Drucken oder als PDF speichern",
     policy: "Wie wir deine Daten verarbeiten",
-    agree: "Ich willige ausdrücklich in die Verarbeitung der Daten aus diesem Antrag ein, auch der Angaben zu meinem Sexualleben und meiner sexuellen Orientierung. Die Vereinigung nutzt sie, um den Antrag zu prüfen. Solange ich Kandidat oder Mitglied bin, speichert sie meinen Nicknamen, mein Kontaktkonto und die Links zu meinen Seiten.",
+    agree: "Ich willige ausdrücklich in die Verarbeitung der Daten aus diesem Antrag ein. Die Vereinigung fragt nicht nach meinem Sexualleben oder meiner sexuellen Orientierung, aber der Antrag selbst und die Links zu meinen Seiten können darauf schließen lassen. Auch dafür gilt meine Einwilligung. Die Daten dienen der Prüfung des Antrags. Solange ich Kandidat oder Mitglied bin, speichert die Vereinigung nur meinen Nicknamen, mein Kontaktkonto und die Links zu meinen Seiten.",
     choice: { title: "Deine Wahl", on: "Die Analyse ist eingeschaltet.", off: "Die Analyse ist ausgeschaltet.", allow: "Einschalten", deny: "Ausschalten" },
   },
 

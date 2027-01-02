@@ -1029,7 +1029,7 @@ const nl: Dict = {
     ],
     print: "Afdrukken of opslaan als pdf",
     policy: "Hoe we met je gegevens omgaan",
-    agree: "Ik geef uitdrukkelijk toestemming voor de verwerking van de gegevens in deze aanmelding, ook over mijn seksleven en seksuele gerichtheid. De Vereniging gebruikt ze om mijn aanmelding te beoordelen. Zolang ik kandidaat of lid ben, bewaart ze mijn nickname, mijn contactaccount en de links naar mijn pagina’s.",
+    agree: "Ik geef uitdrukkelijk toestemming voor de verwerking van de gegevens in deze aanmelding. De Vereniging vraagt niet naar mijn seksleven of seksuele gerichtheid, maar de aanmelding zelf en de links naar mijn pagina’s kunnen die onthullen. Ook daarvoor geldt mijn toestemming. De gegevens dienen om mijn aanmelding te beoordelen. Zolang ik kandidaat of lid ben, bewaart de Vereniging alleen mijn nickname, mijn contactaccount en de links naar mijn pagina’s.",
     choice: { title: "Jouw keuze", on: "Statistieken staan aan.", off: "Statistieken staan uit.", allow: "Aanzetten", deny: "Uitzetten" },
   },
 

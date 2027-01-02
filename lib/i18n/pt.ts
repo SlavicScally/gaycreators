@@ -1029,7 +1029,7 @@ const pt: Dict = {
     ],
     print: "Imprimir ou salvar em PDF",
     policy: "Como tratamos seus dados",
-    agree: "Dou meu consentimento explícito para o tratamento dos dados desta solicitação, inclusive sobre minha vida sexual e minha orientação sexual. A Associação usa esses dados para analisar a solicitação. Enquanto eu for candidato ou membro, ela guarda meu apelido, meu contato e os links das minhas páginas.",
+    agree: "Dou meu consentimento explícito para o tratamento dos dados desta solicitação. A Associação não pergunta sobre minha vida sexual nem minha orientação sexual, mas a própria solicitação e os links das minhas páginas podem revelá-las, e meu consentimento também vale para isso. Os dados servem para analisar a solicitação. Enquanto eu for candidato ou membro, a Associação guarda apenas meu apelido, meu contato e os links das minhas páginas.",
     choice: { title: "Sua escolha", on: "As estatísticas estão ativadas.", off: "As estatísticas estão desativadas.", allow: "Ativar", deny: "Desativar" },
   },
 

@@ -1029,7 +1029,7 @@ const en: Dict = {
     ],
     print: "Print or save as PDF",
     policy: "How we handle your data",
-    agree: "I explicitly consent to the processing of the data in this application, including information about my sex life and sexual orientation. The Association uses it to review my application. While I am a candidate or a member, it keeps my nickname, contact account and links to my pages.",
+    agree: "I explicitly consent to the processing of the data in this application. The Association doesn’t ask about my sex life or sexual orientation, but the application itself and the links to my pages may reveal them, and my consent covers this too. The data is used to review my application. While I am a candidate or a member, the Association keeps only my nickname, contact account and links to my pages.",
     choice: { title: "Your choice", on: "Analytics is on.", off: "Analytics is off.", allow: "Turn on", deny: "Turn off" },
   },
 
