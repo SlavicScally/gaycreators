@@ -209,22 +209,9 @@ const en: Dict = {
           ["Manager", "The same rights, but membership depends on the creator. If the creator leaves, is expelled or becomes a candidate, the manager loses membership the same day."],
           ["Candidate", "Awaiting a decision on admission, or moved from member status. There is no time limit, and candidates don’t have members’ rights."],
         ],
-        rightsTitle: "Your rights",
-        rights: [
-          ["Help", "Members get help and advice first."],
-          ["Content", "You keep all rights. The Association becomes your DMCA agent only with your consent."],
-          ["Equality", "Orientation, gender, citizenship, income and audience don’t affect a member’s rights."],
-          ["Proposals", "The Governing Council must consider them. The Council votes and decides."],
-          ["Contact", "Report violations to compliance, anonymously if you like: compliance@gaycreators.org. To reach the Chair in person: chair@gaycreators.org."],
-          ["Texas law", "You may inspect and copy the Association’s financial records. Membership alone doesn’t make you liable for its debts."],
-        ],
-        dutiesTitle: "Your duties",
-        duties: [
-          ["Confidentiality", "Keep the NDA: don’t reveal members or share messages, screenshots or contacts with outsiders."],
-          ["Respect", "No harassment and no insults."],
-          ["Honesty", "Give accurate information about yourself."],
-          ["Lawfulness", "Publish only lawful content made with consenting adults."],
-          ["Decisions", "Follow the decisions of the Chair and the Governing Council."],
+        complaints: [
+          ["Have a complaint?", "Write to the Chair: chair@gaycreators.org."],
+          ["A complaint about the Chair", "Write to compliance: compliance@gaycreators.org."],
         ],
         nda: {
           title: "The NDA is mandatory for everyone and lasts for life",

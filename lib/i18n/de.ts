@@ -209,22 +209,9 @@ const de: Dict = {
           ["Manager", "Gleiche Rechte, aber die Mitgliedschaft hängt am Creator. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, endet sie am selben Tag."],
           ["Kandidat", "Wartet auf die Entscheidung über die Aufnahme oder war vorher Mitglied. Zeitlich unbegrenzt, ohne Mitgliedsrechte."],
         ],
-        rightsTitle: "Deine Rechte",
-        rights: [
-          ["Hilfe", "Mitglieder bekommen Hilfe und Beratung zuerst."],
-          ["Inhalte", "Alle Rechte bleiben bei dir. Die Vereinigung wird nur mit deiner Zustimmung dein DMCA-Agent."],
-          ["Gleichheit", "Orientierung, Geschlecht, Staatsangehörigkeit, Einkommen und Reichweite ändern nichts an den Rechten eines Mitglieds."],
-          ["Vorschläge", "Der Leitungsrat muss sie prüfen. Er stimmt ab und entscheidet."],
-          ["Kontakt", "Verstöße meldest du der Compliance, auch anonym: compliance@gaycreators.org. Den Vorsitz erreichst du persönlich unter chair@gaycreators.org."],
-          ["Recht von Texas", "Du darfst die Finanzunterlagen der Vereinigung einsehen und kopieren. Die Mitgliedschaft allein macht dich nicht für ihre Schulden haftbar."],
-        ],
-        dutiesTitle: "Deine Pflichten",
-        duties: [
-          ["Vertraulichkeit", "Halte die NDA ein: Verrate keine Mitglieder und gib keine Nachrichten, Screenshots oder Kontakte an Außenstehende weiter."],
-          ["Respekt", "Keine Schikanen, keine Beleidigungen."],
-          ["Ehrlichkeit", "Mach richtige Angaben über dich."],
-          ["Legalität", "Veröffentliche nur legale Inhalte mit Erwachsenen und mit ihrer Einwilligung."],
-          ["Entscheidungen", "Halte dich an die Entscheidungen des Vorsitzes und des Leitungsrats."],
+        complaints: [
+          ["Du hast eine Beschwerde?", "Schreib an den Vorsitz: chair@gaycreators.org."],
+          ["Beschwerde über den Vorsitz", "Schreib an die Compliance: compliance@gaycreators.org."],
         ],
         nda: {
           title: "Die NDA ist Pflicht für alle und gilt ein Leben lang",

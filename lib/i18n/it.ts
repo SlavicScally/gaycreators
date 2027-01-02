@@ -209,22 +209,9 @@ const it: Dict = {
           ["Manager", "Gli stessi diritti, ma l’adesione dipende dal creator. Se il creator esce, viene espulso o diventa candidato, il manager la perde il giorno stesso."],
           ["Candidato", "Attende la decisione sull’ammissione o prima era membro. Nessun limite di tempo, nessun diritto da membro."],
         ],
-        rightsTitle: "I tuoi diritti",
-        rights: [
-          ["Aiuto", "I membri ricevono aiuto e consulenza con priorità."],
-          ["Contenuti", "Tutti i diritti restano a te. L’Associazione diventa il tuo agente DMCA solo con il tuo consenso."],
-          ["Uguaglianza", "Orientamento, genere, cittadinanza, reddito e pubblico non cambiano i diritti di un membro."],
-          ["Proposte", "Il Consiglio direttivo deve esaminarle. Il Consiglio vota e decide."],
-          ["Contatti", "Segnala le violazioni alla compliance, anche in forma anonima: compliance@gaycreators.org. Per scrivere alla presidenza: chair@gaycreators.org."],
-          ["Legge del Texas", "Puoi consultare e copiare i registri contabili dell’Associazione. La sola adesione non ti rende responsabile dei suoi debiti."],
-        ],
-        dutiesTitle: "I tuoi doveri",
-        duties: [
-          ["Riservatezza", "Rispetta l’NDA: non rivelare chi sono i membri e non passare a estranei messaggi, screenshot o contatti."],
-          ["Rispetto", "Niente molestie, niente insulti."],
-          ["Onestà", "Fornisci informazioni vere su di te."],
-          ["Legalità", "Pubblica solo contenuti legali, con persone adulte e consenzienti."],
-          ["Decisioni", "Segui le decisioni della presidenza e del Consiglio direttivo."],
+        complaints: [
+          ["Hai un reclamo?", "Scrivi alla presidenza: chair@gaycreators.org."],
+          ["Reclamo sulla presidenza", "Scrivi alla compliance: compliance@gaycreators.org."],
         ],
         nda: {
           title: "L’NDA è obbligatorio per tutti e vale per tutta la vita",

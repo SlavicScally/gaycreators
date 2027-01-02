@@ -153,24 +153,6 @@ export default async function Home() {
           <ul className="member__who">
             {terms.statuses.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
           </ul>
-          <div className="member__deal">
-            {[[terms.rightsTitle, terms.rights] as const, [terms.dutiesTitle, terms.duties] as const].map(([title, items]) => (
-              <div key={title}>
-                <h3>{title}</h3>
-                <dl>
-                  {items.map(([name, text], i) => (
-                    <div key={name}>
-                      <dt>{name}</dt>
-                      <dd>
-                        {mails(text)}
-                        {items === terms.rights && i === items.length - 1 && <Ref to={["unaRecords", "unaEntity"]} />}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            ))}
-          </div>
           <div className="member__nda">
             <h3>{terms.nda.title}</h3>
             <div>
@@ -184,6 +166,9 @@ export default async function Home() {
               {terms.decisions.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{mails(text)}</p></li>)}
             </ol>
           </div>
+          <ul className="member__mail">
+            {terms.complaints.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
+          </ul>
           <Link href={`/${lang}${docPath("bylaws")}`} className="btn">{terms.bylaws}</Link>
         </div>
       </section>

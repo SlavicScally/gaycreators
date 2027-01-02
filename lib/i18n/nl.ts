@@ -209,22 +209,9 @@ const nl: Dict = {
           ["Manager", "Dezelfde rechten, maar het lidmaatschap hangt aan de creator. Vertrekt die, of wordt die geroyeerd of kandidaat gemaakt, dan vervalt het dezelfde dag."],
           ["Kandidaat", "Wacht op een besluit over toelating of was eerder lid. Geen tijdslimiet, geen rechten van een lid."],
         ],
-        rightsTitle: "Je rechten",
-        rights: [
-          ["Hulp", "Leden krijgen als eersten hulp en advies."],
-          ["Content", "Alle rechten blijven van jou. De Vereniging wordt alleen met jouw toestemming je DMCA-agent."],
-          ["Gelijkheid", "Oriëntatie, gender, nationaliteit, inkomen en bereik veranderen niets aan de rechten van een lid."],
-          ["Voorstellen", "De Bestuursraad moet ze behandelen. De Bestuursraad stemt en beslist."],
-          ["Contact", "Meld overtredingen bij compliance, anoniem mag ook: compliance@gaycreators.org. De voorzitter bereik je persoonlijk via chair@gaycreators.org."],
-          ["Recht van Texas", "Je mag de financiële administratie van de Vereniging inzien en kopiëren. Lidmaatschap alleen maakt je niet aansprakelijk voor haar schulden."],
-        ],
-        dutiesTitle: "Je plichten",
-        duties: [
-          ["Geheimhouding", "Houd je aan de NDA: onthul niet wie lid is en deel geen berichten, screenshots of contacten met buitenstaanders."],
-          ["Respect", "Geen pesterijen, geen beledigingen."],
-          ["Eerlijkheid", "Geef juiste informatie over jezelf."],
-          ["Wettigheid", "Publiceer alleen legale content met volwassenen die toestemming geven."],
-          ["Besluiten", "Volg de besluiten van de voorzitter en de Bestuursraad."],
+        complaints: [
+          ["Heb je een klacht?", "Schrijf naar de voorzitter: chair@gaycreators.org."],
+          ["Klacht over de voorzitter", "Schrijf naar compliance: compliance@gaycreators.org."],
         ],
         nda: {
           title: "De NDA is verplicht voor iedereen en geldt levenslang",

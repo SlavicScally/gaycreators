@@ -209,22 +209,9 @@ const fr: Dict = {
           ["Manager", "Les mêmes droits, mais son adhésion dépend du créateur. Si celui-ci part, est exclu ou redevient candidat, le manager la perd le jour même."],
           ["Candidat", "Il attend la décision d’admission ou était membre auparavant. Aucune limite de durée, pas de droits de membre."],
         ],
-        rightsTitle: "Tes droits",
-        rights: [
-          ["Aide", "Les membres reçoivent aide et conseils en priorité."],
-          ["Contenu", "Tu gardes tous les droits. L’Association ne devient ton agent DMCA qu’avec ton accord."],
-          ["Égalité", "L’orientation, le genre, la nationalité, les revenus et l’audience ne changent rien aux droits d’un membre."],
-          ["Propositions", "Le Conseil de direction doit les examiner. Le Conseil vote et décide."],
-          ["Contact", "Signale les manquements à la conformité, même anonymement : compliance@gaycreators.org. Pour écrire à la présidence : chair@gaycreators.org."],
-          ["Loi du Texas", "Tu peux consulter et copier les documents comptables de l’Association. L’adhésion seule ne te rend pas responsable de ses dettes."],
-        ],
-        dutiesTitle: "Tes devoirs",
-        duties: [
-          ["Confidentialité", "Respecte le NDA : ne révèle pas qui sont les membres et ne transmets ni messages, ni captures, ni contacts à des tiers."],
-          ["Respect", "Ni harcèlement, ni insultes."],
-          ["Honnêteté", "Donne des informations exactes sur toi."],
-          ["Légalité", "Ne publie que du contenu légal, avec des adultes et leur consentement."],
-          ["Décisions", "Suis les décisions de la présidence et du Conseil de direction."],
+        complaints: [
+          ["Une plainte ?", "Écris à la présidence : chair@gaycreators.org."],
+          ["Une plainte contre la présidence", "Écris à la conformité : compliance@gaycreators.org."],
         ],
         nda: {
           title: "Le NDA est obligatoire pour tous et vaut à vie",
