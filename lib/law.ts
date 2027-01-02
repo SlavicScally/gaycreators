@@ -23,6 +23,9 @@ const udhr: Source = {
   },
 };
 const ccpr = "instruments-mechanisms/instruments/international-covenant-civil-and-political-rights";
+const victims = "instruments-mechanisms/instruments/declaration-basic-principles-justice-victims-crime-and-abuse";
+const TOC = "https://www.unodc.org/documents/treaties/UNTOC/Publications/TOC%20Convention/TOCebook";
+const untoc: Source = { url: `${TOC}-e.pdf`, by: { ru: `${UN}/ru/documents/decl_conv/conventions/orgcrime.shtml` } };
 const eurLex = (id: string): Source => {
   const url = `https://eur-lex.europa.eu/eli/${id}/oj`;
   return {
@@ -66,6 +69,22 @@ const SOURCES = {
   yogyakarta: { url: "https://yogyakartaprinciples.org/principle-36-yp10/" },
   gdpr: eurLex("reg/2016/679"),
   violence: eurLex("dir/2024/1385"),
+  payAccounts: { ...eurLex("dir/2014/92"), name: "Directive 2014/92/EU, Art. 15, 16" },
+  victims: { ...eurLex("dir/2012/29"), name: "Directive 2012/29/EU, Art. 1" },
+  // Цели Объединения
+  untoc,
+  untocVictims: untoc,
+  cyberUn: { url: "https://www.unodc.org/unodc/en/cybercrime/convention/text/convention-full-text.html" },
+  victimsUn: {
+    url: `${OHCHR}/en/${victims}`,
+    by: { ru: `${UN}/ru/documents/decl_conv/declarations/power.shtml`, es: `${OHCHR}/es/${victims}`, fr: `${OHCHR}/fr/${victims}` },
+  },
+  udhrDemocracy: udhr,
+  iccprEquality: { name: "International Covenant on Civil and Political Rights, Art. 26", url: `${OHCHR}/en/${ccpr}` },
+  iccprDemocracy: {
+    url: `${OHCHR}/en/${ccpr}`,
+    by: { ru: `${UN}/ru/documents/decl_conv/conventions/pactpol.shtml`, es: `${OHCHR}/es/${ccpr}`, fr: `${OHCHR}/fr/${ccpr}` },
+  },
   // Блокировка аккаунтов
   dsaBan: { ...eurLex("reg/2022/2065"), name: "(EU) 2022/2065 (DSA), Art. 14, 17, 20, 21, 53" },
   p2b: { ...eurLex("reg/2019/1150"), name: "(EU) 2019/1150, Art. 4, 11, 14" },

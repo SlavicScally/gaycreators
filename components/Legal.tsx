@@ -4,20 +4,20 @@ import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
 import Seal from "@/components/Seal";
 import { LAWS_PATH } from "@/lib/cases";
-import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE } from "@/lib/documents";
+import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE_LONG } from "@/lib/documents";
 import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
-  [["una", "unaDefinition"], ["defenders"], ["unaEntity"], ["federalRule17"], []],
+  [["una", "unaDefinition"], ["defenders", "untoc", "victimsUn"], ["unaEntity"], ["federalRule17"], []],
   [
     ["unaSue"], ["unaMembers", "hunt"], ["unaProperty"], ["unaEntity"], ["usRicoSuit"],
     ["firstAmendment", "texasPetition", "usRetaliation"], ["firstAmendment", "usNgo"], ["firstAmendment", "naacp"], ["texasSlapp"],
   ],
   [["udhrAssociation", "iccprAssociation"], ["roberts"], [], ["barrash"], [], ["naacp", "bates"], []],
-  [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], ["dmca"], []],
+  [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], ["dmca"], [], ["untoc", "cyberUn"], ["victimsUn", "texasVictims"]],
   [
     ["una"], ["treatyGermany", "treatyNetherlands"], [], [],
     ["hrcComplaint", "echrApplication", "romeStatute", "magnitsky"], ["echrAssociation", "gorzelik", "animalDefenders", "usNgo"],
@@ -113,7 +113,7 @@ export default async function Legal() {
             <b>{site.name}</b>
             <span>State of Texas, United States of America</span>
             <strong>{DOCUMENTS[0].title}</strong>
-            <span>Effective {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(EFFECTIVE))}</span>
+            <span>Effective {EFFECTIVE_LONG}</span>
           </Link>
         </div>
         <ul className="shelf">

@@ -278,6 +278,11 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .limits li { max-width: 30em; }
 .limits b { display: block; font: 800 clamp(1.9rem, 2.8vw, 3rem) / 1 var(--display), sans-serif; margin-bottom: 0.5rem; }
 .limits > p { max-width: 36em; }
+/* Беда и под ней чёрная плашка: что делаем вместе. Плашки в ряду стоят на одной линии */
+.limits .pairs { row-gap: 3.2rem; }
+.pairs li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.pairs p { --c: 1.9rem; margin-top: 1.2rem; background: var(--black); color: var(--white); padding: 1.1rem 1.3rem calc(var(--c) + 0.1rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.pairs strong { display: block; margin-bottom: 0.3rem; font: 800 1.6rem / 1 var(--display), sans-serif; color: var(--cyan); }
 .countries { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 .countries button { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 0.9rem; font: inherit; font-weight: 600; color: var(--white); background: none; border: 2px solid #ffffff47; cursor: pointer; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
 .countries button[hidden], .countries__none:empty { display: none; }
@@ -315,6 +320,20 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 .demands p { font-size: 1.16em; max-width: 38em; }
 .demands h3, .codex h2 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); line-height: 0.92; }
 .codex ul { display: grid; gap: 1.5rem; }
+
+/* Закон, который уже есть, и рядом то, чего требуем. Первая строка, про площадки, главная: во всю ширину */
+.claims { margin-bottom: clamp(2.5rem, 4vw, 4rem); }
+.claims article { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.6rem 3vw; align-items: start; padding: 2.6rem 0; }
+.claims h3 { font-size: clamp(2rem, 2.9vw, 3.3rem); }
+.claims h4 { margin-bottom: 0.7rem; }
+.claims p { font-size: 1em; }
+.claims__now { color: var(--mist); }
+.claims__now h4 { color: var(--white); }
+.claims__must { --c: 2.6rem; background: var(--magenta); color: var(--black); padding: 1.5rem 1.6rem calc(var(--c) + 0.4rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.claims__must p { font-weight: 600; }
+.claims article:first-child { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+.claims article:first-child h3 { grid-column: 1 / -1; max-width: 14em; margin-bottom: 0.8rem; font-size: clamp(2.6rem, 5vw, 5.8rem); }
+.claims article:first-child p { font-size: 1.16em; }
 .codex li > b, .codex li > span:not(.refs) { display: block; }
 .codex li > b { font-size: 1.16em; }
 .codex ul + p { margin-top: 1.5rem; }
@@ -795,7 +814,9 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   .quiz__form[data-done] .sheet { order: -1; padding-bottom: 1.8rem; }
   .quiz__ask { --from: 1.8rem; }
   .quiz__ask[data-back] { --from: -1.8rem; }
-  .demands article, .answer, .xmr { grid-template-columns: minmax(0, 1fr); }
+  .demands article, .claims article:first-child, .answer, .xmr { grid-template-columns: minmax(0, 1fr); }
+  .limits .pairs { row-gap: 2.6rem; }
+  .pairs li { grid-row: auto; grid-template-rows: none; max-width: none; }
 }
 @media (max-width: 600px) { .sos__more { display: none; } }
 /* На узком телефоне кнопки одной ширины, а не лесенкой */

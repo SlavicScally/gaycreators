@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import Print from "@/components/Print";
 import Seal from "@/components/Seal";
 import Trail from "@/components/Trail";
-import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE, roman, SIGNED_IN, signers } from "@/lib/documents";
+import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE, EFFECTIVE_LONG, roman, SIGNED_IN, signers } from "@/lib/documents";
 import { getText } from "@/lib/i18n";
 import { LAW } from "@/lib/law";
 import { MARKS } from "@/lib/marks";
@@ -34,7 +34,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Paper({ params }: Props) {
   const { slug, title, short, articles } = await find(params);
   const { lang, t: { docs } } = await getText();
-  const date = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(EFFECTIVE));
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[docs.menu, DOCS_PATH], [title, docPath(slug)]])]} />
@@ -47,7 +46,7 @@ export default async function Paper({ params }: Props) {
             <p className="paper__org">{site.name}</p>
             <p>An Unincorporated Nonprofit Association<br />State of Texas, United States of America</p>
             <h1>{title}</h1>
-            <p>Effective <time dateTime={EFFECTIVE}>{date}</time></p>
+            <p>Effective <time dateTime={EFFECTIVE}>{EFFECTIVE_LONG}</time></p>
           </header>
           <nav className="paper__contents" aria-labelledby="contents">
             <h2 id="contents">Contents</h2>
@@ -77,8 +76,8 @@ export default async function Paper({ params }: Props) {
             <h2 id="signed">{slug === "bylaws" ? "Adoption" : "Order of Adoption"}</h2>
             <p>
               {slug === "bylaws"
-                ? `Adopted and signed by the three Founders in ${SIGNED_IN}, on ${date}.`
-                : `Adopted and signed by the Chair of the Governing Council in ${SIGNED_IN}, on ${date}, under the authority granted by the Bylaws.`}
+                ? `Adopted and signed by the three Founders in ${SIGNED_IN}, on ${EFFECTIVE_LONG}.`
+                : `Adopted and signed by the Chair of the Governing Council in ${SIGNED_IN}, on ${EFFECTIVE_LONG}, under the authority granted by the Bylaws.`}
               {slug === "bylaws" ? " The signatures below are those adopted by the signatories under their pseudonyms." : " The signature below is the one adopted by the signatory under a pseudonym."} The Association keeps the signed original and does not disclose the identity of {slug === "bylaws" ? "the signatories" : "the signatory"}, except as required by law.
             </p>
             <ul>
@@ -87,7 +86,7 @@ export default async function Paper({ params }: Props) {
                   <svg viewBox="0 0 310 120" role="img" aria-label={`Pseudonymous signature of the ${office}`}><path fill="currentColor" d={MARKS[mark]} /></svg>
                   <b>{office}</b>
                   <span>Signed under a pseudonym</span>
-                  <span>{date}</span>
+                  <span>{EFFECTIVE_LONG}</span>
                 </li>
               ))}
             </ul>
@@ -111,4 +110,12 @@ export default async function Paper({ params }: Props) {
 const LONG: Record<string, string> = {
   udhr: "Universal Declaration of Human Rights",
   defenders: "UN Declaration on Human Rights Defenders",
+  untoc: "UN Convention against Transnational Organized Crime, Art. 1",
+  untocVictims: "UN Convention against Transnational Organized Crime, Art. 25",
+  cyberUn: "UN Convention against Cybercrime, Art. 16",
+  udhrWork: "Universal Declaration of Human Rights, Arts. 7, 23",
+  udhrAssociation: "Universal Declaration of Human Rights, Art. 20",
+  iccprAssociation: "International Covenant on Civil and Political Rights, Art. 22",
+  iccprDemocracy: "International Covenant on Civil and Political Rights, Art. 25",
+  victimsUn: "UN Declaration of Basic Principles of Justice for Victims of Crime and Abuse of Power, 1985",
 };

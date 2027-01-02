@@ -3,10 +3,10 @@ import Link from "next/link";
 import Builder from "@/components/Builder";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import JsonLd from "@/components/JsonLd";
+import Mission from "@/components/Mission";
 import Ref from "@/components/Ref";
 import Support from "@/components/Support";
-import Xmr from "@/components/Xmr";
-import { SCAM_PATH } from "@/lib/cases";
+import { LAWS_PATH, SCAM_PATH } from "@/lib/cases";
 import { docPath, DOCS_PATH } from "@/lib/documents";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 // Источники к пунктам. Порядок тот же, что в словарях, в разделе home
 const WHY: LawKey[][] = [["ilga"], ["uk242", "koap621", "kz"], ["fsc"], [], [], []];
 const LEAK: LawKey[][] = [["berne"], [], ["takeItDown", "violence"]];
+const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"], ["toonen", "ilga"]];
 const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 
 export default async function Home() {
@@ -36,7 +37,7 @@ export default async function Home() {
           image: cover(lang).url, address: { "@type": "PostalAddress", addressRegion: "TX", addressCountry: "US" }, areaServed: "Worldwide",
           email: MAIL[0], publishingPrinciples: `${SITE}/en${DOCS_PATH}`, ethicsPolicy: `${SITE}/en${docPath("finance")}`,
           contactPoint: MAIL.map((email, i) => ({ "@type": "ContactPoint", email, contactType: t.org.mail.items[i][0] })),
-          slogan: h.title.replace("\u00a0", " "), knowsAbout: [t.seo.position, t.seo.protection, t.seo.laws, ...t.seo.cases].map((s) => s.title),
+          slogan: h.title.replace("\u00a0", " "), knowsAbout: [...t.mission.items.map(([title]) => title), ...[t.seo.position, t.seo.protection, t.seo.laws, ...t.seo.cases].map((s) => s.title)],
         },
         {
           "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
@@ -52,7 +53,6 @@ export default async function Home() {
             <a href="#join" className="btn">{h.how}</a>
             <Link href={`/${lang}/protection/`} className="btn btn--sos">{h.sos}</Link>
             <Link href={`/${lang}${SCAM_PATH}`} className="btn btn--alert">{t.scam.button}</Link>
-            <a href="#support" className="btn btn--xmr"><Xmr />{t.support.button}</a>
           </div>
         </div>
       </section>
@@ -61,13 +61,23 @@ export default async function Home() {
         <div className="limits limits--three">
           <h2 id="about">{h.why.title}</h2>
           <p className="lead">{h.why.lead}</p>
-          <Items items={h.why.items} refs={WHY} />
+          <ul className="pairs">
+            {h.why.items.map(([title, text, together], i) => (
+              <li key={title}>
+                <b>{title}</b>
+                <div>{text}{WHY[i].length > 0 && <Ref to={WHY[i]} />}</div>
+                <p><strong>{h.why.together}</strong>{together}</p>
+              </li>
+            ))}
+          </ul>
           <div className="answer">
             <h3>{h.why.answer}</h3>
             <p>{h.why.answerText}</p>
           </div>
         </div>
       </section>
+
+      <Mission />
 
       <section className="chapter" data-shape="links">
         <div className="chapter__text">
@@ -101,14 +111,37 @@ export default async function Home() {
           <h2 id="goals">{h.goals.title}</h2>
           <p className="lead">{h.goals.lead}</p>
           <dl className="facts">
-            {h.goals.items.map(([title, text]) => (
-              <div key={title}>
+            {h.goals.items.map(([title, text], i) => (
+              <div key={title} className={i === h.goals.items.length - 1 ? "facts__main" : undefined}>
                 <dt>{title}</dt>
                 <dd>{text}</dd>
               </div>
             ))}
           </dl>
-          <Link href={`/${lang}/manifest/`} className="btn btn--dark">{h.goals.laws}</Link>
+        </div>
+      </section>
+
+      <section className="solid">
+        <h2 className="wide">{h.goals.rowsTitle}</h2>
+        <div className="demands claims">
+          {h.goals.rows.map(([title, now, must], i) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <div className="claims__now">
+                <h4>{h.goals.now}</h4>
+                <p>{now}</p>
+                <Ref to={RIGHTS[i]} />
+              </div>
+              <div className="claims__must">
+                <h4>{h.goals.must}</h4>
+                <p>{must}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+        <div className="actions">
+          <Link href={`/${lang}/manifest/`} className="btn">{h.goals.position}</Link>
+          <Link href={`/${lang}${LAWS_PATH}`} className="btn btn--dark">{t.laws.menu}</Link>
         </div>
       </section>
 

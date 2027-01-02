@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
+import Mission from "@/components/Mission";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
 import Xmr from "@/components/Xmr";
@@ -30,6 +31,8 @@ export default async function Manifest() {
           <p className="lead">{p.lead}</p>
         </div>
       </section>
+
+      <Mission />
 
       <section className="flood flood--magenta">
         <div className="limits">

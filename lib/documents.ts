@@ -4,9 +4,10 @@ import type { MARKS } from "./marks";
 type Section = [caption: string, text: string, laws?: LawKey[]];
 type Document = { slug: string; title: string; short: string; seo: string; articles: [title: string, sections: Section[]][] };
 
-/** День и место подписания, со слов учредителей. Меняешь текст — документ подписывают заново, здесь ставят новую дату */
-export const EFFECTIVE = "2027-01-01";
+/** День и место подписания, одни на все документы, со слов учредителей. Меняешь текст — документы подписывают заново, здесь ставят новую дату */
+export const EFFECTIVE = "2027-01-02";
 export const SIGNED_IN = "Austin, Texas";
+export const EFFECTIVE_LONG = new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(EFFECTIVE));
 /** Кто подписал: устав — три учредителя, политики — председатель в пределах своих полномочий (раздел 4.3 устава) */
 export const signers = (slug: string): [office: string, mark: keyof typeof MARKS][] => {
   const chair: [string, keyof typeof MARKS] = ["Chair of the Governing Council", "chair"];
@@ -27,16 +28,20 @@ export const DOCUMENTS: Document[] = [
         ["Separate Legal Entity", "The Association is a legal entity separate from its members. It acts, holds property, and sues and defends in its own name.", ["unaEntity", "unaSue"]],
         ["Duration", "The Association exists in perpetuity until dissolved under these Bylaws. The Council shall keep the number of members at three or more.", ["unaDefinition"]],
         ["Notices", "The official website is gaycreators.org. Official correspondence shall be sent to legal@gaycreators.org. The Association gives its notices by email or messenger."],
-        ["Effect", "These Articles of Association and Bylaws (the “Bylaws”) take effect when signed by the three founders (the “Founders”). They bind every member and authorized person and control over any other document of the Association."],
+        ["Effect", "These Articles of Association and Bylaws (the “Bylaws”) take effect when signed by the three founders (the “Founders”). They replace every earlier version, bind every member and authorized person, and control over any other document of the Association. Lawful acts done under an earlier version remain valid."],
       ]],
       ["Purposes", [
         ["Protection of Creators", "The Association exists to protect the rights of creators of lawful adult content and to represent their interests before courts, public authorities, international organizations, platforms and the public."],
-        ["Freedom and Civil Society", "The Association promotes human rights, democracy, civil society, freedom of expression and association, creativity and the arts.", ["firstAmendment", "defenders", "udhr"]],
+        ["Equal Application of the Law", "The Association seeks the prompt and equal application of existing legal protections to creators in every country, including by platforms and financial institutions, and the adoption of fair laws where protection is lacking.", ["udhrWork", "iccprEquality"]],
+        ["Human Rights and Democracy", "The Association defends human rights and democracy. It promotes privacy, equality before the law, freedom of expression, public participation in lawmaking, creativity and the arts.", ["udhr", "iccprDemocracy", "firstAmendment"]],
+        ["Civil Society", "The Association strengthens civil society, defends freedom of association, and cooperates with other nonprofit organizations.", ["udhrAssociation", "iccprAssociation", "defenders"]],
+        ["Combating Crime", "The Association combats crime, including organized and transnational crime. It gathers and preserves evidence by lawful means, reports crimes to law enforcement, and informs international organizations.", ["untoc", "cyberUn", "usRicoSuit"]],
+        ["Assistance to Victims", "The Association assists victims of crime. It explains their rights, helps them prepare reports and complaints, and helps them seek protection, restitution and compensation.", ["victimsUn", "untocVictims", "texasVictims"]],
         ["Nonprofit Operation", "The Association operates exclusively for nonprofit purposes. No part of its net earnings shall inure to the benefit of any Founder, member or other private person, except as reasonable payment for services actually rendered and reimbursement of documented expenses."],
       ]],
       ["Powers", [
         ["General Powers", "The Association may take any lawful action that advances its purposes and has every power that the law allows to an unincorporated nonprofit association."],
-        ["Specific Powers", "These powers include bringing and defending claims through licensed attorneys where the law requires, asserting claims on behalf of members as permitted by law, acting as an authorized agent, entering into contracts, owning property, raising funds, publishing, petitioning any authority, and joining with other organizations.", ["unaMembers", "unaProperty", "texasPetition"]],
+        ["Specific Powers", "These powers include bringing and defending claims through licensed attorneys where the law requires, asserting claims on behalf of members as permitted by law, acting as an authorized agent, entering into contracts, owning property, raising funds, publishing, reporting crimes, petitioning any authority, submitting information to international organizations, and joining with other organizations.", ["unaMembers", "unaProperty", "texasPetition"]],
         ["Limits", "The Association does not act as a corporation, does not engage in unlawful activity, does not support or oppose candidates for public office and makes no election contributions. No person has authority to commit an unlawful act on behalf of the Association."],
       ]],
       ["Governing Council", [
@@ -47,7 +52,7 @@ export const DOCUMENTS: Document[] = [
         ["Trustee", "The Trustee safeguards the property of the Association and keeps a simple record of its income and expenses."],
         ["Elections", "Every five years the Council elects the Chair, the Secretary and the Trustee from among the Council Members. They may be reelected without limit, hold office until their successors are elected, and may exchange offices at any time by decision of the Council."],
         ["Succession", "A Council Member serves until death, resignation or removal. Removal requires the unanimous vote of the other Council Members. The remaining Council Members shall promptly appoint a successor, who has all the rights of a Founder. A vacancy does not affect the existence of the Association. If no Council Member remains in office, the members shall promptly elect a new Council, notwithstanding any other provision of these Bylaws."],
-        ["Authority and Decisions", "The Council has full authority over the Association and acts by a majority of the Council Members in office, unless these Bylaws provide otherwise."],
+        ["Authority and Decisions", "The Council has full authority over the Association and acts by a majority of the Council Members in office, unless these Bylaws provide otherwise. A Council Member with a conflict of interest does not vote on the matter, and a majority of the other Council Members decides it."],
         ["Online Governance", "The Council may work entirely online. Council Members may discuss, vote and sign by any email or messenger they choose. No meetings, minutes or formal reports are required. A saved message showing the decision is a sufficient record.", ["esign"]],
         ["Interpretation", "The Council interprets these Bylaws and all policies of the Association. Its good-faith interpretation is final to the fullest extent permitted by law.", ["barrash"]],
         ["Authority to Bind", "Only the Chair or a person authorized in writing by the Council may act on behalf of the Association."],
@@ -68,7 +73,7 @@ export const DOCUMENTS: Document[] = [
         ["Review", "The member may request review within fourteen (14) days of the decision by writing to members@gaycreators.org. The Council decides the request. Its decision is final to the fullest extent permitted by law.", ["barrash"]],
       ]],
       ["Confidentiality, Pseudonyms and Records", [
-        ["Confidential Affairs", "The identities of Founders and members, and the deliberations, votes and internal documents of the Association, are confidential. The Association discloses only what the law requires.", ["naacp", "bates", "afp"]],
+        ["Confidential Affairs", "The identities of Founders, members and persons who seek help from the Association, and the deliberations, votes and internal documents of the Association, are confidential. The Association discloses only what the law requires.", ["naacp", "bates", "afp"]],
         ["Pseudonyms", "Founders and authorized persons may act and sign under pseudonyms. A pseudonym adopted with the intent to sign is that person’s signature, and electronic signatures and records have the same effect as those on paper.", ["mcintyre", "esign"]],
         ["Identity Register", "The identity of each person who manages the Association under a pseudonym shall be recorded in a closed register. The register and the membership roll are known only to the Chair, the Secretary and the Trustee. Where the law requires a legal name, it is provided only to the recipient entitled to receive it. A pseudonym shall not be used to mislead a court, a public authority or a financial institution."],
         ["Books of Account", "Members may inspect and copy the books and records of account as provided by law, under reasonable conditions that protect the identities of others.", ["unaRecords"]],
@@ -102,6 +107,7 @@ export const DOCUMENTS: Document[] = [
     articles: [
       ["Principles", [
         ["Confidential Information", "The identities of Founders and members are confidential. The Association does not publish them and does not confirm or deny that any particular person is a member."],
+        ["Persons Who Seek Help", "The identity of a victim of crime or any other person who asks the Association for help is confidential, and so are the materials that person provides. The Association gives them to others only with that person’s consent or when the law requires it.", ["victimsUn"]],
         ["Constitutional Basis", "This Policy rests on the freedom of association and the right to speak anonymously, both protected by the First Amendment to the Constitution of the United States.", ["naacp", "bates", "afp", "mcintyre"]],
         ["Data Minimization", "The Association does not require members to provide a legal name or a copy of an identity document. Creators are verified through their pages and verified accounts."],
       ]],
@@ -116,7 +122,7 @@ export const DOCUMENTS: Document[] = [
         ["Retention", "An entry shall be deleted three years after the person’s authority ends, unless the law requires longer retention."],
       ]],
       ["Requests for Disclosure", [
-        ["When Disclosure Is Permitted", "The Association discloses identity information only when required by law or by the decision of a competent authority. It does not provide such information to private persons, platforms or the press."],
+        ["When Disclosure Is Permitted", "The Association discloses identity information only with the consent of the person concerned or when required by law or by the decision of a competent authority. Without that person’s consent, it does not provide such information to private persons, platforms or the press."],
         ["Review and Objection", "The Council shall verify the requester’s authority, the legal basis and the scope of each request, and shall object to any request that is excessive or unlawful.", ["naacp", "afp"]],
         ["Minimum Disclosure", "In response to a lawful request, the Association shall provide only what is mandatory, within the time set by law, and shall ask that it be kept confidential."],
         ["Requests of the Attorney General of Texas", "On request, the Association shall provide the Attorney General of Texas with the names, current addresses and telephone numbers of its managers and agents no later than the tenth day after the date of the request.", ["unaManagers"]],
@@ -141,7 +147,7 @@ export const DOCUMENTS: Document[] = [
     seo: "How Gay Creator Network keeps books and records, accepts donations, approves expenditures and prevents conflicts of interest under Texas law.",
     articles: [
       ["Principles", [
-        ["Use of Funds", "The Association’s funds and property shall be used only for the purposes stated in the Bylaws."],
+        ["Use of Funds", "The Association’s funds and property shall be used only for the purposes stated in the Bylaws, including the protection of creators, the combating of crime and assistance to victims."],
         ["No Distribution of Profits", "The Association shall not distribute profits. The Council may approve reimbursement of documented expenses and reasonable payment for services actually rendered."],
         ["No Loans", "The Association shall not make loans to Council Members, their family members or their business partners."],
       ]],
@@ -168,7 +174,7 @@ export const DOCUMENTS: Document[] = [
       ["Conflicts of Interest", [
         ["Definition", "A conflict of interest exists when a decision may personally benefit a Council Member or that person’s family member, partner or business."],
         ["Disclosure", "A Council Member shall disclose any conflict to the other Council Members by message before the matter is decided."],
-        ["Voting", "An interested Council Member shall not vote. The other Council Members may approve the transaction only if it is fair and beneficial to the Association."],
+        ["Voting", "An interested Council Member shall not vote. A majority of the other Council Members may approve the transaction only if it is fair and beneficial to the Association. A transaction in which all Council Members are interested is prohibited."],
         ["Undisclosed Conflicts", "If a conflict was concealed, the Council may rescind the decision, recover the benefit and begin removal of the Council Member."],
       ]],
     ],
@@ -188,17 +194,18 @@ export const DOCUMENTS: Document[] = [
       ["What We Receive", [
         ["Applications", "An application contains your answers about age and occupation, links to your pages, a nickname if you choose to give one, and the nickname of the member who invited you. It may reveal your sex life or sexual orientation, so we use it only with the explicit consent you give in the application.", ["gdprSpecial"]],
         ["Messages and Reports", "When you write to us or report a scam, we receive your message and the account or address you write from. We use them to answer you, to protect creators and the public from fraud, which is our legitimate interest, and to defend legal claims."],
+        ["Requests for Help and Evidence", "If you ask for help with a leak, blackmail, doxing, fraud or another violation, we receive what you choose to send, including evidence. It may reveal your sex life or sexual orientation. We use it with your explicit consent to help you, and where necessary to establish, exercise or defend legal claims.", ["gdprSpecial"]],
         ["Donations", "We accept donations in Monero so that we do not have to collect donors’ personal data. We see only the amount and the time of a donation, not who sent it."],
         ["Help at Your Request", "If you ask us to act for you and the law requires more information, we ask for it separately and use it only for that purpose."],
       ]],
       ["Google Analytics and Service Providers", [
         ["Google Analytics", "Google Analytics runs only if you agree. Google collects and processes that data automatically under its own terms. We see only general statistics, without names, and use no other analytics. You may turn it off at any time in the Cookie Policy."],
         ["Service Providers", "GitHub hosts the Site and records IP addresses to protect its service. Messages pass through Telegram or Zoho, our email provider. If you choose a donation amount, your browser requests the Monero price from CoinGecko or, if it does not respond, from Kraken, CoinPaprika or CoinLore. These services receive your IP address but not the amount. Each applies its own terms, and data may be processed in the United States and other countries with the safeguards provided by law."],
-        ["Other Disclosure", "We send information to platforms or public authorities when you ask us to or when the law requires it, as described in the Confidentiality and Pseudonym Policy. To warn the public, we may publish the username, ID and links of an account used for fraud."],
+        ["Other Disclosure", "We send information to platforms or public authorities when you ask us to or when the law requires it, as described in the Confidentiality and Pseudonym Policy. Our reports to the United Nations and other international organizations do not identify you without your consent. To warn the public, we may publish the username, ID and links of an account used for fraud."],
       ]],
       ["Retention", [
         ["Applications and Membership", "We delete an application once it is decided. While you are a member, we keep only your nickname, your contact account and links to your pages, and we delete them when you leave."],
-        ["Messages and Reports", "We delete messages and reports when the matter is closed."],
+        ["Messages and Reports", "We delete messages, reports and evidence when the matter is closed."],
         ["Exceptions", "We keep data longer only if the law requires it or if a dispute or investigation is pending or expected. Financial records are kept for at least three years after the end of the fiscal year.", ["unaRecords"]],
       ]],
       ["Your Rights", [
