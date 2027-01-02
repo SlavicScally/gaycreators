@@ -52,6 +52,8 @@ export const services = (kind: Kind): Desk[] => [
   { label: "host", form: URLS.icann, note: "host", letter: L.infrastructure("[name of the registrar, host or service]", kind) },
 ];
 
+/** Бот, который продаёт доступ: на чём он работает и кто принимает оплату */
+export const bot = (kind: Kind): Desk[] => [{ label: "builder", letter: L.infrastructure("[name of the bot builder or payment service]", kind, "@username of the bot") }];
 export const telegramCopyright: Desk[] = [{ name: "Telegram", to: "dmca@telegram.org", letter: L.takedown("Telegram") }];
 export const telegramIntimate = (kind: Kind): Desk[] => [{ name: "Telegram", to: "abuse@telegram.org", letter: L.intimate("Telegram", kind) }];
 export const telegramScam: Desk[] = [{ name: "Telegram", to: "abuse@telegram.org", letter: L.scam }];

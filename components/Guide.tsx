@@ -64,13 +64,14 @@ const WHO: Extra = { desks: D.subpoena };
 const court = (kind: Kind): Extra[] => [{ desks: D.demand(kind) }, { links: ["moneyClaim"], desks: D.action(kind) }];
 // Ситуация → блок (сначала, распространение, деньги, преступление, суд) → шаг
 const PLAN: Extra[][][] = [
-  // Слили телеграм-канал
+  // Слили телеграм-канал. Только то, что есть в Telegram: каналы, аккаунты, боты оплаты. Сайты и поисковики — в следующей ситуации
   [
     [PROOF, {}],
-    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, { desks: D.x("leak") }, services("leak"), SEARCH, { desks: D.hotlines("leak") }, refused("leak")],
+    [{ links: ["telegram"], desks: D.telegramCopyright }, { links: ["telegramDsa"], desks: D.telegramIntimate("leak") }, SCAM, {}, { desks: D.bot("leak") }, refused("leak")],
     money("leak"),
     crime("leak"),
-    [WHO, ...court("leak")],
+    // Суда нет намеренно: пират неизвестен, а Telegram за границей, поэтому у автора нет ни ответчика, ни подсудности
+    [],
   ],
   // Выложили на другом сайте
   [

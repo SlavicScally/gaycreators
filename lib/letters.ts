@@ -87,11 +87,11 @@ Police report: [number and country, or “not filed yet”]`,
 );
 
 /** Регистратору, хостингу, конструктору бота */
-export const infrastructure = (to: string, kind: Kind) => text(
+export const infrastructure = (to: string, kind: Kind, customer = "domain, bot or account") => text(
   "Subject: Report of a crime: illegal pornography on your service",
   `To: ${to}`,
   `I report a crime. Your customer uses your service to distribute ${WHAT[kind]}. I am the person shown.`,
-  `Customer: [domain, bot or account]\nLinks: [one per line]${kind === "leak" ? "\nOriginal: [link or title]" : ""}`,
+  `Customer: [${customer}]\nLinks: [one per line]${kind === "leak" ? "\nOriginal: [link or title]" : ""}`,
   `${CRIME[kind]} Under the Take It Down Act, platforms must remove such content within 48 hours.`,
   `From this letter you know about this customer. Serving them further ${LAUNDERING(kind)}. Illegal content breaks your terms as well.`,
   "I demand that you suspend the customer, remove the content, keep all records for the police and confirm by reply. Do not share my details with the customer.",
