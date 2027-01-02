@@ -35,7 +35,7 @@ export default async function Header() {
         links={[
           { href: URLS.protect, label: t.builder.program },
           { href: site.channel, label: t.nav.telegram },
-          { href: site.direct, label: t.nav.write },
+          { href: "#contacts", label: t.nav.write },
         ]}
       />
     </header>

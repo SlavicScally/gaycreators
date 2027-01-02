@@ -139,7 +139,7 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
         <div className="menu__foot">
           <ul>
             {links.map(({ href, label }) => (
-              <li key={href}><a href={href} target="_blank" rel="noreferrer noopener" onClick={close}>{label}</a></li>
+              <li key={href}><a href={href} {...(!href.startsWith("#") && { target: "_blank", rel: "noreferrer noopener" })} onClick={close}>{label}</a></li>
             ))}
           </ul>
           <LanguageLinks current={lang} label={languages} onChoose={close} />

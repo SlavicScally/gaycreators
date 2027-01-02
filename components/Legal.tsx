@@ -36,10 +36,10 @@ export default async function Legal() {
   const { un } = org;
   return (
     <div className="legal">
-      <section className="legal__row" aria-labelledby="contacts">
+      <section className="legal__row" id="contacts" aria-labelledby="contacts-title">
         <div className="legal__side">
           <Seal />
-          <h2 id="contacts">{org.mail.title}</h2>
+          <h2 id="contacts-title">{org.mail.title}</h2>
         </div>
         <ul className="mail">
           {org.mail.items.map(([name, text], i) => {
