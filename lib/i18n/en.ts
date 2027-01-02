@@ -220,9 +220,9 @@ const en: Dict = {
         nda: {
           title: "The NDA is mandatory for everyone and lasts for life",
           text: [
-            "We are a non-profit. We defend human rights, fight cybercrime, work with victims of crime and stand up for democracy. One disclosed name can cost a person their safety and a case its evidence.",
-            "Everyone accepts the NDA: candidates, members, managers and leadership. It applies in every country and doesn’t end if you are declined, leave or are expelled. Where the law doesn’t allow an unlimited NDA, the longest permitted term applies.",
-            "Each disclosure of people, evidence or messages costs the person responsible $150,000, payable to the Association. Only the Association can claim it, and it decides whether to do so. We also expel the person and go to court for an injunction. The NDA doesn’t stop you from going to the police, a lawyer or a court.",
+            "One disclosed name can cost a person their safety and a case its evidence.",
+            "The NDA applies in every country, even after you are declined, leave or are expelled. Where the law limits the term, the longest one applies.",
+            "Each disclosure of people, evidence or messages costs the person responsible $150,000, payable to the Association. We expel them and go to court for an injunction.",
           ],
           link: "Read the NDA",
         },

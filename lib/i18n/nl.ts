@@ -220,9 +220,9 @@ const nl: Dict = {
         nda: {
           title: "De NDA is verplicht voor iedereen en geldt levenslang",
           text: [
-            "We zijn een ngo. We verdedigen mensenrechten, bestrijden cybercriminaliteit, werken met slachtoffers van misdrijven en komen op voor democratie. Eén onthulde naam kan iemand de veiligheid kosten en een zaak het bewijs.",
-            "Iedereen aanvaardt de NDA: kandidaten, leden, managers en de leiding. Die geldt in elk land en eindigt niet na een afwijzing, vertrek of royement. Waar de wet geen onbeperkte NDA toestaat, geldt de langst toegestane termijn.",
-            "Elke onthulling van personen, bewijs of berichten kost de verantwoordelijke 150.000 dollar, te betalen aan de Vereniging. Alleen de Vereniging kan dat bedrag eisen en beslist zelf of ze dat doet. Ook royeren we en eisen we bij de rechter een verbod. De NDA belet je niet om naar de politie, een advocaat of de rechter te gaan.",
+            "Eén onthulde naam kan iemand de veiligheid kosten en een zaak het bewijs.",
+            "De NDA geldt in elk land, ook na een afwijzing, vertrek of royement. Waar de wet de duur beperkt, geldt de langst toegestane termijn.",
+            "Elke onthulling van personen, bewijs of berichten kost de verantwoordelijke 150.000 dollar, te betalen aan de Vereniging. We royeren die persoon en eisen bij de rechter een verbod.",
           ],
           link: "Lees de NDA",
         },

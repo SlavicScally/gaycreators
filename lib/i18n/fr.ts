@@ -220,9 +220,9 @@ const fr: Dict = {
         nda: {
           title: "Le NDA est obligatoire pour tous et vaut à vie",
           text: [
-            "Nous sommes une ONG. Nous défendons les droits humains, luttons contre la cybercriminalité, travaillons avec des victimes et défendons la démocratie. Un seul nom révélé peut coûter à quelqu’un sa sécurité et à un dossier ses preuves.",
-            "Tout le monde accepte le NDA : candidats, membres, managers et direction. Il s’applique dans tous les pays et ne prend fin ni avec un refus, ni avec un départ, ni avec une exclusion. Là où la loi n’admet pas un NDA illimité, la durée maximale autorisée s’applique.",
-            "Chaque divulgation de personnes, de preuves ou de messages oblige son auteur à payer 150 000 dollars à l’Association. Elle seule peut les réclamer et décide si elle le fait. Nous excluons aussi l’auteur et demandons en justice une interdiction. Le NDA n’empêche pas de s’adresser à la police, à un avocat ou à la justice.",
+            "Un seul nom révélé peut coûter à quelqu’un sa sécurité et à un dossier ses preuves.",
+            "Le NDA s’applique dans tous les pays, même après un refus, un départ ou une exclusion. Là où la loi limite la durée, la durée maximale s’applique.",
+            "Chaque divulgation de personnes, de preuves ou de messages oblige son auteur à payer 150 000 dollars à l’Association. Nous l’excluons et demandons en justice une interdiction.",
           ],
           link: "Lire le NDA",
         },

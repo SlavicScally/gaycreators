@@ -220,9 +220,9 @@ const de: Dict = {
         nda: {
           title: "Die NDA ist Pflicht für alle und gilt ein Leben lang",
           text: [
-            "Wir sind eine NGO. Wir verteidigen Menschenrechte, bekämpfen Cyberkriminalität, arbeiten mit Opfern von Straftaten und treten für Demokratie ein. Ein einziger verratener Name kann einen Menschen die Sicherheit und einen Fall die Beweise kosten.",
-            "Alle nehmen die NDA an: Kandidaten, Mitglieder, Manager und die Leitung. Sie gilt in jedem Land und endet weder durch Ablehnung noch durch Austritt oder Ausschluss. Wo das Gesetz keine unbefristete NDA erlaubt, gilt die längste zulässige Dauer.",
-            "Jede Preisgabe von Personen, Beweisen oder Nachrichten kostet die verantwortliche Person 150.000 US-Dollar, zahlbar an die Vereinigung. Nur die Vereinigung kann sie fordern und entscheidet selbst, ob sie es tut. Außerdem schließen wir aus und fordern vor Gericht Unterlassung. Polizei, Anwalt und Gericht stehen dir trotz NDA offen.",
+            "Ein einziger verratener Name kann einen Menschen die Sicherheit und einen Fall die Beweise kosten.",
+            "Die NDA gilt in jedem Land, auch nach Ablehnung, Austritt oder Ausschluss. Wo das Gesetz die Dauer begrenzt, gilt die längste zulässige.",
+            "Jede Preisgabe von Personen, Beweisen oder Nachrichten kostet die verantwortliche Person 150.000 US-Dollar, zahlbar an die Vereinigung. Wir schließen sie aus und fordern vor Gericht Unterlassung.",
           ],
           link: "NDA lesen",
         },
