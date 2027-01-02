@@ -156,17 +156,5 @@ export const AUTHORITIES: [name: string, url: string, laws: LawKey[], icon: stri
   ],
 ];
 
-/** Ведомства ООН, куда Объединение направляет доклады: права человека, затем преступность. Названия лежат в словарях, org.un.bodies */
-export const UN_BODIES = [
-  [
-    "https://www.ohchr.org/en",
-  ],
-  [
-    "https://www.unodc.org/unodc/en/commissions/CCPCJ/index.html",
-    "https://www.unodc.org/unodc/en/cybercrime/home.html",
-    "https://www.unodc.org/unodc/en/money-laundering/global-programme-against-money-laundering/.html",
-  ],
-];
-
 export type LawKey = keyof typeof SOURCES;
 export const LAW: Record<LawKey, Source> = SOURCES;

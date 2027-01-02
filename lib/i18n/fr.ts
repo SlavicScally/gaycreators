@@ -934,16 +934,7 @@ const fr: Dict = {
       text: "Gay Creator Network s’est engagé à transmettre régulièrement à l’ONU des rapports sur les droits de l’homme, le crime organisé, la cybercriminalité et le blanchiment d’argent.",
       topics: "Nous signalons les atteintes aux droits des créateurs, les fuites d’enregistrements intimes, le piratage, l’escroquerie et le crime organisé.",
       role: "Par l’intermédiaire du Haut-Commissariat, les comités de l’ONU reçoivent les plaintes pour violation des droits de l’homme dans les États parties.",
-      bodies: [
-        ["Droits de l’homme", [
-          "Haut-Commissariat des Nations Unies aux droits de l’homme (HCDH)",
-        ]],
-        ["Criminalité et blanchiment d’argent", [
-          "Commission pour la prévention du crime et la justice pénale (CCPCJ)",
-          "Programme mondial de l’ONUDC contre la cybercriminalité",
-          "Programme mondial de l’ONUDC contre le blanchiment d’argent",
-        ]],
-      ],
+      name: "Haut-Commissariat des Nations Unies aux droits de l’homme (HCDH)",
     },
     mail: {
       title: "Contacts officiels",

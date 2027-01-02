@@ -934,16 +934,7 @@ const es: Dict = {
       text: "Gay Creator Network ha asumido la obligación de enviar periódicamente a la ONU informes sobre derechos humanos, crimen organizado, ciberdelincuencia y blanqueo de dinero.",
       topics: "Informamos sobre vulneraciones de los derechos de los creadores, filtraciones de grabaciones íntimas, piratería, fraude y crimen organizado.",
       role: "A través de la Oficina, los comités de la ONU reciben denuncias de violaciones de derechos humanos en los Estados partes.",
-      bodies: [
-        ["Derechos humanos", [
-          "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
-        ]],
-        ["Delincuencia y blanqueo de dinero", [
-          "Comisión de Prevención del Delito y Justicia Penal (CCPCJ)",
-          "Programa Mundial de la UNODC contra el Delito Cibernético",
-          "Programa Mundial de la UNODC contra el Blanqueo de Dinero",
-        ]],
-      ],
+      name: "Oficina del Alto Comisionado de las Naciones Unidas para los Derechos Humanos (ACNUDH)",
     },
     mail: {
       title: "Contactos oficiales",

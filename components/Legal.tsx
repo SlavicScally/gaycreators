@@ -5,7 +5,7 @@ import Ref from "@/components/Ref";
 import Seal from "@/components/Seal";
 import { LAWS_PATH } from "@/lib/cases";
 import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE } from "@/lib/documents";
-import { AUTHORITIES, FORMS, LAW, UN_BODIES, type LawKey } from "@/lib/law";
+import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
 
@@ -137,15 +137,8 @@ export default async function Legal() {
           <img src="/icon-globe.svg" alt="" loading="lazy" />
           <h3 id="un">{un.title}</h3>
           <p>{un.text} {un.topics}</p>
-          {un.bodies.map(([topic, names], i) => (
-            <Fragment key={topic}>
-              <h4>{topic}</h4>
-              <ul>
-                {names.map((name, k) => <li key={name}><a href={UN_BODIES[i][k]} target="_blank" rel="noreferrer noopener">{name}</a></li>)}
-              </ul>
-              {i === 0 && <p>{un.role}</p>}
-            </Fragment>
-          ))}
+          <h4><a href="https://www.ohchr.org/en" target="_blank" rel="noreferrer noopener">{un.name}</a></h4>
+          <p>{un.role}</p>
         </section>
         {/* Иконки свои. Печати ведомств и их копии можно ставить только с письменного разрешения, см. justice.gov/legalpolicies */}
         <div className="legal__offices">

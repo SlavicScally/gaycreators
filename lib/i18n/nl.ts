@@ -934,16 +934,7 @@ const nl: Dict = {
       text: "Gay Creator Network heeft de plicht op zich genomen om de VN regelmatig te rapporteren over mensenrechten, georganiseerde misdaad, cybercriminaliteit en witwassen.",
       topics: "We rapporteren over schendingen van de rechten van creators, gelekte intieme opnamen, piraterij, fraude en georganiseerde misdaad.",
       role: "Via het Bureau ontvangen VN-comités klachten over mensenrechtenschendingen in de verdragsstaten.",
-      bodies: [
-        ["Mensenrechten", [
-          "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
-        ]],
-        ["Misdaad en witwassen", [
-          "Commissie voor Misdaadpreventie en Strafrecht (CCPCJ)",
-          "Wereldwijd UNODC-programma tegen cybercriminaliteit",
-          "Wereldwijd UNODC-programma tegen witwassen",
-        ]],
-      ],
+      name: "Bureau van de Hoge Commissaris voor de Mensenrechten van de Verenigde Naties (OHCHR)",
     },
     mail: {
       title: "Officiële contacten",

@@ -934,16 +934,7 @@ const de: Dict = {
       text: "Gay Creator Network hat sich verpflichtet, der UN regelmäßig über Menschenrechte, organisierte Kriminalität, Cyberkriminalität und Geldwäsche zu berichten.",
       topics: "Wir berichten über Verletzungen der Rechte von Creators, Leaks intimer Aufnahmen, Piraterie, Betrug und organisierte Kriminalität.",
       role: "Über das Büro nehmen die UN-Ausschüsse Beschwerden über Menschenrechtsverletzungen in den Vertragsstaaten entgegen.",
-      bodies: [
-        ["Menschenrechte", [
-          "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
-        ]],
-        ["Kriminalität und Geldwäsche", [
-          "UN-Kommission für Verbrechensverhütung und Strafrechtspflege (CCPCJ)",
-          "Globales UNODC-Programm gegen Cyberkriminalität",
-          "Globales UNODC-Programm gegen Geldwäsche",
-        ]],
-      ],
+      name: "Büro des Hohen Kommissars der Vereinten Nationen für Menschenrechte (OHCHR)",
     },
     mail: {
       title: "Offizielle Kontakte",
