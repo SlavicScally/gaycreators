@@ -24,9 +24,11 @@ export const LAWS: LawKey[][] = [
 
 /** Жалоба на скамера или фейк */
 export const SCAM_PATH = "/scam-alert/";
+/** Заявка на вступление. Без языка в адресе (/apply/) это короткая ссылка для отправки людям */
+export const APPLY_PATH = "/apply/";
 
 /** Законы всех стран */
 export const LAWS_PATH = "/laws/";
 
 /** Все страницы одного языка */
-export const PATHS = ["/", "/manifest/", "/protection/", LAWS_PATH, SCAM_PATH, ...CASES.map((_, i) => casePath(i))];
+export const PATHS = ["/", "/manifest/", "/protection/", LAWS_PATH, SCAM_PATH, APPLY_PATH, ...CASES.map((_, i) => casePath(i))];

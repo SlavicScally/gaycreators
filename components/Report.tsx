@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Dict } from "@/lib/i18n/ru";
 import { site } from "@/lib/site";
 import { useCopy } from "./useCopy";
+import Badge from "@/components/Badge";
 
 type Text = Dict["scam"];
 type Field = keyof Text["fields"];
@@ -78,7 +79,7 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
       <p className="guide__warn">{t.shots}</p>
       <textarea ref={box} className="quiz__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
         aria-label={send.letterLabel} rows={14} spellCheck={false} />
-      <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}>{send.send}</a>
+      <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}><Badge of="telegram" />{send.send}</a>
       <p role="status" className="quiz__hint">
         {sent === "ok" && send.ok}
         {sent === "manual" && send.manual}

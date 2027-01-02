@@ -86,11 +86,11 @@ const en: Dict = {
     write: "Message us",
     hints: [
       "Leaks, blackmail, deepfakes, bans",
-      "Why we exist and what you get",
-      "Who can join and how to apply",
-      "Donate in Monero",
+      "Why we exist and our goals",
+      "What you get and how to apply",
       "Laws we rely on, changes we want",
       "Charter, policies and rules",
+      "Donate in Monero",
     ],
     heart: { title: "Build the heart", text: "Open the sections: each one adds a piece", done: "The heart is complete", doneText: "You know the essentials. Join us!" },
   },
@@ -109,6 +109,7 @@ const en: Dict = {
     position: { title: "Adult content creators’ rights: our legal position", text: "The Gay Creator Network Declaration: work, free expression, consent, copyright, anonymity, account bans and banks. Ten articles with laws and court rulings." },
     protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Help for victims of leaks, stolen videos, deepfakes, sextortion, doxxing and bans: steps, ready-made letters, laws of almost 80 countries, police and FBI reports." },
     laws: { title: "Revenge porn, deepfake and sextortion laws by country", text: "Laws of almost 80 countries on non-consensual intimate images, deepfake porn, blackmail, doxxing, piracy and account bans. Penalties and links to sources." },
+    apply: { title: "Apply to join the adult content creators’ association", text: "Answer a few questions and send your application by Telegram or email. For creators and managers, 18+. We don’t ask for your legal name or ID." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
     cases: [
       { title: "Private Telegram channel leaked: what to do", text: "How to remove leaked content from Telegram, even if the channel with copies is private. Ready-made complaints, cutting off the pirate’s payments, police and FBI." },
@@ -147,14 +148,14 @@ const en: Dict = {
     },
     gives: {
       title: "What you get",
-      lead: "You get people, knowledge and protection that no creator has alone.",
+      lead: "Members are first in line for the Association’s help and advice, and they meet people who have already solved the same problems.",
       items: [
         ["A network", "Meet vetted creators from different countries and platforms. Find partners for shoots, trade shout-outs and get recommendations from people who have already worked with someone or used a service."],
         ["Knowledge and experience", "Ask, and creators who have been through it answer: how to film and edit, which platform to choose, what to charge, how to keep subscribers, get paid with lower fees and handle taxes."],
         ["Safety", "We warn you about scammers and unreliable partners. If you face blackmail, doxxing or a leak, you are not alone: we work out together what to do in the first hours."],
         ["Your own DMCA agent", "With your consent, the Association can act as your DMCA agent. It then demands in its own name that sites, hosts and search engines remove stolen content, and the pirate doesn’t see your contact details."],
         ["Legal support", "We help you write a complaint or report, cite the law of your country and prepare documents for a lawyer or a court."],
-        ["A chance to help and change the world", "Your experience can save someone’s channel, money or peace of mind. The more creators help each other, the safer the profession becomes for those who come after us."],
+        ["A chance to help and change the world", "Your experience can save someone’s channel, money or peace of mind. Propose what the Association should do next: the Governing Council will consider it."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const en: Dict = {
       ],
     },
     join: {
+      call: { title: "Want to join?", text: "Answer a few questions and send your application. The requirements and membership terms are on the same page." },
       title: "Who can join",
       lead: "We accept creators who already publish exclusive adult content. We check every application, because everyone’s safety depends on each newcomer.",
       needs: [
@@ -212,8 +214,9 @@ const en: Dict = {
         rolesTitle: "Creators and managers",
         roles: [
           ["Creator", "Makes adult content. A creator’s membership doesn’t depend on their manager."],
-          ["Manager", "A member only while their creator is a member. If the creator leaves, is expelled or becomes a candidate, the manager loses membership the same day."],
+          ["Manager", "A member only while their creator is a member. If the creator leaves, is expelled or becomes a candidate, the manager becomes a candidate the same day."],
         ],
+        complaintsTitle: "Where to complain",
         complaints: [
           ["Have a complaint?", "Write to the Chair: chair@gaycreators.org."],
           ["A complaint about the Chair", "Write to compliance: compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const en: Dict = {
   builder: {
     form: {
       title: "Membership application",
-      lead: "This is how you become a member of Gay Creator Network. We check everyone to keep outsiders away from our members.",
+      lead: "Creators and managers aged 18 or older can apply. We check everyone to keep outsiders away from our members.",
       stages: ["Answer the questions", "Send your application by Telegram or email", "We check it"],
       sheet: "Your application",
       rows: { age: "Age", role: "Work", closed: "Exclusive content", invite: "Invitation", proof: "Verification", links: "Pages", nick: "Name" },
@@ -856,7 +859,7 @@ const en: Dict = {
       invited: "I am the manager of {}, a creator and member of the Association. The creator knows about this application and invites me.",
       alone: "I manage adult content creators. My creator is not among the members, and I ask to be accepted as a candidate.",
       lawful: "I work with creators lawfully and with their consent. All of them are 18 or older. I use their accounts and content only with their permission.",
-      bound: "My membership depends on my creator’s membership. If the creator leaves, is expelled or becomes a candidate, it ends the same day.",
+      bound: "My membership depends on my creator’s membership. If the creator leaves, is expelled or becomes a candidate, I become a candidate the same day.",
       waits: "A candidate doesn’t have a member’s rights. I can become a member only at the invitation of my creator, once that creator is a member.",
     },
     stopped: "Application stopped",

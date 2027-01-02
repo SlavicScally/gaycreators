@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 // Появление блоков при прокрутке. Документы (.paper) не трогаем: их печатают, не долистав до конца. Прячем только то, что ниже экрана, и только если скрипт работает.
 const TARGETS =
-  "main h2:not(.quiz h2, .guide h2, .paper h2), section:not(.chapter--hero, .chapter--page) .lead:not(.quiz *), .facts > div, .formula li, .limits li, .rules li, .demands:not(.todos) article, .answer, .footer__name";
+  "main h2:not(.quiz h2, .guide h2, .paper h2), section:not(.chapter--hero, .chapter--page) .lead:not(.quiz *), .facts > div, .formula li, .limits li, .rules li, .demands:not(.todos) article, .answer, .ways li, .member__who li, .member__roles li, .member__nda, .member__judge, .member__mail li, .footer__name";
 
 export default function Motion() {
   const pathname = usePathname();

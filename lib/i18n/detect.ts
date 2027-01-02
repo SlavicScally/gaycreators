@@ -27,11 +27,11 @@ function pick(){
   return"en";
 }`;
 
-/** Стартовая страница: сразу уводит на нужный язык, сохраняя метки и якорь */
+/** Адреса без языка, «/» и «/apply/»: сразу уводят на ту же страницу на нужном языке, сохраняя метки и якорь */
 export const REDIRECT = `(function(){${PICK}
 document.documentElement.style.visibility="hidden";
 try{if(document.referrer)sessionStorage.setItem(${JSON.stringify(FROM_KEY)},new URL(document.referrer).origin+"/")}catch(e){}
-location.replace("/"+pick()+"/"+location.search+location.hash);
+location.replace("/"+pick()+location.pathname+location.search+location.hash);
 })()`;
 
 /** Страница 404: язык берём из адреса, а старые адреса без языка переводим на новые */

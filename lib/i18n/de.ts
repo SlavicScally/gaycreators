@@ -86,11 +86,11 @@ const de: Dict = {
     write: "Schreib uns",
     hints: [
       "Leak, Erpressung, Deepfake, Sperre",
-      "Warum es uns gibt, was du bekommst",
-      "Wer beitreten kann und wie",
-      "In Monero spenden",
+      "Warum es uns gibt und unsere Ziele",
+      "Was du davon hast und wie du beitrittst",
       "Unsere Gesetze und Forderungen",
       "Satzung, Richtlinien und Regeln",
+      "In Monero spenden",
     ],
     heart: { title: "Setz das Herz zusammen", text: "Öffne die Bereiche: Jeder bringt ein Teil", done: "Das Herz ist komplett", doneText: "Du kennst das Wichtigste. Mach mit!" },
   },
@@ -109,6 +109,7 @@ const de: Dict = {
     position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Erklärung von Gay Creator Network: Arbeit, Meinungsfreiheit, Einwilligung, Urheberrecht, Anonymität, Sperren und Banken. Zehn Artikel mit Gesetzen und Urteilen." },
     protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Hilfe für Opfer von Leaks, Videodiebstahl, Deepfakes, Sextortion, Doxing und Sperren: Schritte, fertige Schreiben, Gesetze aus fast 80 Ländern und Anzeige." },
     laws: { title: "Rachepornos, Deepfakes, Sextortion: Gesetze nach Ländern", text: "Gesetze aus fast 80 Ländern: intime Aufnahmen ohne Einwilligung, Deepfake-Pornos, Erpressung, Doxing, Piraterie, Kontosperren. Strafen und Quellen." },
+    apply: { title: "Aufnahmeantrag: Vereinigung von Adult-Creators", text: "Beantworte ein paar Fragen und schick deinen Antrag per Telegram oder E-Mail. Für Creators und Manager ab 18. Nach Klarnamen und Ausweis fragen wir nicht." },
     scam: { title: "Telegram-Scam: Betrüger oder Fake-Account melden", text: "Ein Fake verkauft fremde intime Videos, oder du hast für einen privaten Kanal bezahlt und keinen Zugang bekommen? Melde ihn, wir warnen in unseren Kanälen." },
     cases: [
       { title: "Privater Telegram-Kanal geleakt: was tun?", text: "Geleakte Inhalte auf Telegram löschen lassen, auch wenn der Kanal mit den Kopien privat ist. Fertige Beschwerden, Zahlungswege sperren, Anzeige erstatten." },
@@ -147,14 +148,14 @@ const de: Dict = {
     },
     gives: {
       title: "Was du davon hast",
-      lead: "Du bekommst Menschen, Wissen und Schutz, die man allein nicht hat.",
+      lead: "Mitglieder bekommen Hilfe und Beratung der Vereinigung zuerst und lernen Leute kennen, die dieselben Probleme schon gelöst haben.",
       items: [
         ["Ein Netzwerk", "Lerne geprüfte Creators aus verschiedenen Ländern und von verschiedenen Plattformen kennen. Finde Partner für Drehs, tauscht Werbung aus und hol dir Empfehlungen von Leuten, die mit jemandem oder einem Dienst schon gearbeitet haben."],
         ["Wissen und Erfahrung", "Du fragst, und es antworten Creators, die das schon hinter sich haben: wie man dreht und schneidet, welche Plattform passt, was man verlangt, wie man Abonnenten hält, mit weniger Gebühren auszahlt und Steuern regelt."],
         ["Sicherheit", "Wir warnen vor Betrügern und unzuverlässigen Partnern. Bei Erpressung, Doxxing oder einem Leak bist du nicht allein: Gemeinsam klären wir, was in den ersten Stunden zu tun ist."],
         ["Dein eigener DMCA-Agent", "Mit deiner Zustimmung kann die Vereinigung dein DMCA-Agent werden. Dann verlangt sie im eigenen Namen von Websites, Hostern und Suchmaschinen, Gestohlenes zu löschen, und Piraten sehen deine Kontaktdaten nicht."],
         ["Rechtliche Unterstützung", "Wir helfen dir, eine Beschwerde oder Anzeige zu schreiben, dich auf das Gesetz deines Landes zu berufen und Unterlagen für Anwalt oder Gericht vorzubereiten."],
-        ["Anderen helfen und die Welt verändern", "Deine Erfahrung kann jemandem den Kanal, das Geld oder die Ruhe retten. Je mehr Creators einander helfen, desto sicherer wird der Beruf für alle, die nach uns kommen."],
+        ["Anderen helfen und die Welt verändern", "Deine Erfahrung kann jemandem den Kanal, das Geld oder die Ruhe retten. Schlag vor, was die Vereinigung tun soll: Der Governing Council prüft deinen Vorschlag."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const de: Dict = {
       ],
     },
     join: {
+      call: { title: "Willst du beitreten?", text: "Beantworte ein paar Fragen und schick deinen Antrag ab. Die Voraussetzungen und Bedingungen der Mitgliedschaft stehen auf derselben Seite." },
       title: "Wer beitreten kann",
       lead: "Wir nehmen Creators auf, die schon exklusiven Adult Content veröffentlichen. Wir prüfen jeden Antrag, denn von jedem neuen Mitglied hängt die Sicherheit aller ab.",
       needs: [
@@ -212,8 +214,9 @@ const de: Dict = {
         rolesTitle: "Creator und Manager",
         roles: [
           ["Creator", "Erstellt selbst Adult-Content. Die Mitgliedschaft hängt nicht vom Manager ab."],
-          ["Manager", "Nur Mitglied, solange der eigene Creator Mitglied ist. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, endet die Mitgliedschaft des Managers am selben Tag."],
+          ["Manager", "Mitglied nur, solange sein Creator Mitglied ist. Tritt der Creator aus, wird er ausgeschlossen oder zum Kandidaten, wird auch der Manager am selben Tag zum Kandidaten."],
         ],
+        complaintsTitle: "Wohin mit Beschwerden",
         complaints: [
           ["Du hast eine Beschwerde?", "Schreib an den Vorsitz: chair@gaycreators.org."],
           ["Beschwerde über den Vorsitz", "Schreib an die Compliance: compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const de: Dict = {
   builder: {
     form: {
       title: "Aufnahmeantrag",
-      lead: "So wirst du Mitglied im Gay Creator Network. Wir prüfen alle, damit keine Fremden unter die Mitglieder geraten.",
+      lead: "Bewerben können sich Creators und Manager ab 18. Wir prüfen alle, damit keine Fremden unter die Mitglieder geraten.",
       stages: ["Beantworte die Fragen", "Schick den Antrag per Telegram oder E-Mail", "Wir prüfen ihn"],
       sheet: "Dein Antrag",
       rows: { age: "Alter", role: "Tätigkeit", closed: "Exklusive Inhalte", invite: "Einladung", proof: "Verifizierung", links: "Seiten", nick: "Name" },
@@ -856,7 +859,7 @@ const de: Dict = {
       invited: "Ich manage {}, Creator und Mitglied der Vereinigung. Der Creator weiß von diesem Antrag und lädt mich ein.",
       alone: "Ich manage Creator von Adult-Content. Mein Creator ist kein Mitglied, und ich bitte um Aufnahme als Kandidat.",
       lawful: "Ich arbeite mit Creators legal und mit ihrer Einwilligung. Alle sind mindestens 18. Ihre Konten und Inhalte nutze ich nur mit ihrer Erlaubnis.",
-      bound: "Meine Mitgliedschaft hängt von der meines Creators ab. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, endet sie am selben Tag.",
+      bound: "Meine Mitgliedschaft hängt von der meines Creators ab. Tritt er aus, wird er ausgeschlossen oder zum Kandidaten, werde auch ich am selben Tag zum Kandidaten.",
       waits: "Ein Kandidat hat keine Mitgliedsrechte. Mitglied kann ich nur auf Einladung meines Creators werden, wenn er selbst Mitglied ist.",
     },
     stopped: "Antrag gestoppt",

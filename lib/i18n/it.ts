@@ -86,11 +86,11 @@ const it: Dict = {
     write: "Scrivici",
     hints: [
       "Leak, ricatto, deepfake, blocco",
-      "Perché fare squadra e cosa ottieni",
-      "Chi può entrare e come fare richiesta",
-      "Dona in Monero",
+      "Perché fare squadra e i nostri obiettivi",
+      "Cosa ti offre e come fare richiesta",
       "Le nostre basi e le nostre richieste",
       "Statuto, politiche e regole",
+      "Dona in Monero",
     ],
     heart: { title: "Componi il cuore", text: "Apri le sezioni: ognuna aggiunge un pezzo", done: "Il cuore è completo", doneText: "Ora sai l’essenziale. Entra!" },
   },
@@ -109,6 +109,7 @@ const it: Dict = {
     position: { title: "Diritti dei creator per adulti: la nostra posizione giuridica", text: "Dichiarazione di Gay Creator Network: lavoro, espressione, consenso, diritto d’autore, anonimato, blocchi e banche. Dieci articoli con leggi e sentenze." },
     protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Aiuto alle vittime di leak, furto di video, deepfake, sextortion, doxing e blocchi: passi, lettere pronte, leggi di quasi 80 paesi e denuncia alla polizia." },
     laws: { title: "Revenge porn, deepfake e sextortion: le leggi per paese", text: "Leggi di quasi 80 paesi: immagini intime diffuse senza consenso, deepfake porno, ricatto, doxing, pirateria, blocco dell’account. Pene e fonti." },
+    apply: { title: "Richiesta di adesione per creator di contenuti per adulti", text: "Rispondi ad alcune domande e invia la richiesta via Telegram o email. Per creator e manager, 18+. Non chiediamo il nome vero né documenti." },
     scam: { title: "Truffa su Telegram: segnala un truffatore o un fake", text: "Un fake vende video intimi altrui o hai pagato un canale privato senza ricevere l’accesso? Segnalalo e avviseremo le persone nei nostri canali." },
     cases: [
       { title: "Canale Telegram privato diffuso: cosa fare", text: "Come rimuovere contenuti rubati da Telegram, anche se il canale con le copie è privato. Reclami pronti, blocco dei pagamenti al pirata, denuncia alla polizia." },
@@ -147,14 +148,14 @@ const it: Dict = {
     },
     gives: {
       title: "Cosa ti offre",
-      lead: "Trovi persone, conoscenze e protezione che da solo non hai.",
+      lead: "I membri ricevono per primi l’aiuto e la consulenza dell’Associazione e conoscono chi ha già risolto gli stessi problemi.",
       items: [
         ["Una rete", "Conosci creator verificati di paesi e piattaforme diverse. Trovi partner per le riprese, scambi promozione e ricevi consigli da chi ha già lavorato con una persona o usato un servizio."],
         ["Conoscenze ed esperienza", "Tu chiedi, e rispondono creator che ci sono già passati: come girare e montare, quale piattaforma scegliere, quanto chiedere, come tenere gli abbonati, incassare con meno commissioni e gestire le tasse."],
         ["Sicurezza", "Ti avvisiamo dei truffatori e dei partner inaffidabili. Davanti a un ricatto, una fuga di contenuti o all’identità svelata non sei solo: decidiamo insieme che cosa fare nelle prime ore."],
         ["Il tuo agente DMCA", "Con il tuo consenso, l’Associazione può diventare il tuo agente DMCA. Allora chiede a proprio nome a siti, hosting e motori di ricerca di rimuovere i contenuti rubati, e il pirata non vede i tuoi contatti."],
         ["Supporto legale", "Ti aiutiamo a scrivere un reclamo o una denuncia, richiamare la legge del tuo paese e preparare i documenti per un avvocato o un tribunale."],
-        ["La possibilità di aiutare e cambiare il mondo", "La tua esperienza può salvare il canale, i soldi o la serenità di qualcuno. Più i creator si aiutano, più il mestiere diventa sicuro per chi verrà dopo di noi."],
+        ["La possibilità di aiutare e cambiare il mondo", "La tua esperienza può salvare il canale, i soldi o la serenità di qualcuno. Proponi che cosa dovrebbe fare l’Associazione: il Consiglio direttivo esaminerà la tua proposta."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const it: Dict = {
       ],
     },
     join: {
+      call: { title: "Vuoi entrare?", text: "Rispondi ad alcune domande e invia la richiesta. Requisiti e condizioni sono nella stessa pagina." },
       title: "Chi può entrare",
       lead: "Accettiamo creator che pubblicano già contenuti esclusivi per adulti. Verifichiamo ogni richiesta, perché la sicurezza di tutti dipende da ogni nuovo ingresso.",
       needs: [
@@ -212,8 +214,9 @@ const it: Dict = {
         rolesTitle: "Creator e manager",
         roles: [
           ["Creator", "Crea contenuti per adulti. La sua adesione non dipende dal manager."],
-          ["Manager", "È membro solo finché lo è il suo creator. Se il creator esce, viene espulso o diventa candidato, il manager perde l’adesione il giorno stesso."],
+          ["Manager", "È membro solo finché lo è il suo creator. Se il creator esce, viene espulso o diventa candidato, anche il manager diventa candidato lo stesso giorno."],
         ],
+        complaintsTitle: "Dove presentare un reclamo",
         complaints: [
           ["Hai un reclamo?", "Scrivi alla presidenza: chair@gaycreators.org."],
           ["Reclamo sulla presidenza", "Scrivi alla compliance: compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const it: Dict = {
   builder: {
     form: {
       title: "Richiesta di adesione",
-      lead: "Così si entra in Gay Creator Network. Verifichiamo ogni persona per tenere gli estranei lontani dai membri.",
+      lead: "Possono fare richiesta creator e manager dai 18 anni in su. Verifichiamo ogni persona per tenere gli estranei lontani dai membri.",
       stages: ["Rispondi alle domande", "Invia la richiesta via Telegram o email", "La verifichiamo"],
       sheet: "La tua richiesta",
       rows: { age: "Età", role: "Attività", closed: "Contenuti esclusivi", invite: "Invito", proof: "Verifica", links: "Pagine", nick: "Nome" },
@@ -856,7 +859,7 @@ const it: Dict = {
       invited: "Sono manager di {}, creator e membro dell’Associazione. Il creator è al corrente di questa richiesta e mi invita.",
       alone: "Sono manager di creator di contenuti per adulti. Il mio creator non è tra i membri e chiedo di essere accettato come candidato.",
       lawful: "Lavoro con i creator legalmente e con il loro consenso. Hanno tutti almeno 18 anni. Uso i loro account e contenuti solo con il loro permesso.",
-      bound: "La mia adesione dipende da quella del mio creator. Se esce, viene espulso o diventa candidato, termina lo stesso giorno.",
+      bound: "La mia adesione dipende da quella del mio creator. Se esce, viene espulso o diventa candidato, anch’io divento candidato lo stesso giorno.",
       waits: "Un candidato non ha i diritti di un membro. Posso diventare membro solo su invito del mio creator, quando lui stesso è membro.",
     },
     stopped: "Richiesta interrotta",

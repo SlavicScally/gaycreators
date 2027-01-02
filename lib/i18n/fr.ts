@@ -86,11 +86,11 @@ const fr: Dict = {
     write: "Nous écrire",
     hints: [
       "Fuite, chantage, deepfake, blocage",
-      "Pourquoi se regrouper et ce que tu y gagnes",
-      "Qui peut adhérer et comment postuler",
-      "Faire un don en Monero",
+      "Pourquoi se regrouper et nos buts",
+      "Ce que tu y gagnes et comment postuler",
       "Nos appuis juridiques et nos demandes",
       "Statuts, politiques et règles",
+      "Faire un don en Monero",
     ],
     heart: { title: "Assemble le cœur", text: "Ouvre les sections : chacune ajoute une pièce", done: "Le cœur est complet", doneText: "Tu connais l’essentiel. Rejoins-nous !" },
   },
@@ -109,6 +109,7 @@ const fr: Dict = {
     position: { title: "Droits des créateurs de contenu adulte : notre position", text: "Déclaration de Gay Creator Network : travail, expression, consentement, droit d’auteur, anonymat, blocages et banques. Dix articles, lois et jurisprudence." },
     protection: { title: "Leak, chantage, compte bloqué : que faire quand on est créateur", text: "Aide aux victimes de leak, vol de vidéos, deepfake, sextorsion, doxing ou blocage : étapes, lettres prêtes, lois de près de 80 pays et plainte à la police." },
     laws: { title: "Revenge porn, deepfake, sextorsion : les lois par pays", text: "Lois de près de 80 pays : images intimes diffusées sans consentement, deepfake porno, chantage, doxing, piratage, blocage de compte. Peines et sources." },
+    apply: { title: "Candidature : association de créateurs de contenu adulte", text: "Réponds à quelques questions et envoie ta candidature par Telegram ou e-mail. Créateurs et managers, 18+. Ni vrai nom ni pièce d’identité demandés." },
     scam: { title: "Arnaque Telegram : signaler un arnaqueur ou un faux compte", text: "Un faux compte vend les vidéos intimes d’un autre, ou tu as payé un canal privé sans obtenir l’accès ? Signale-le : nous préviendrons les gens sur nos canaux." },
     cases: [
       { title: "Canal Telegram privé leaké : que faire", text: "Comment supprimer un leak sur Telegram, même si le canal qui diffuse les copies est privé. Signalements prêts, paiements du pirate coupés, plainte à la police." },
@@ -147,14 +148,14 @@ const fr: Dict = {
     },
     gives: {
       title: "Ce que tu y gagnes",
-      lead: "Tu y trouves des personnes, des connaissances et une protection qu’on n’a pas seul.",
+      lead: "Les membres reçoivent en priorité l’aide et les conseils de l’Association et rencontrent des personnes qui ont déjà résolu les mêmes problèmes.",
       items: [
         ["Un réseau", "Tu rencontres des créateurs vérifiés de différents pays et plateformes. Tu trouves des partenaires de tournage, échanges de la promotion et reçois les conseils de ceux qui ont déjà travaillé avec une personne ou un service."],
         ["Des connaissances et de l’expérience", "Tu poses tes questions, et des créateurs déjà passés par là répondent : comment filmer et monter, quelle plateforme choisir, quels prix fixer, comment garder ses abonnés, payer moins de frais et gérer ses impôts."],
         ["La sécurité", "Nous alertons sur les escrocs et les partenaires peu fiables. Face au chantage, à une fuite ou à la révélation de ton identité, tu n’es pas seul : nous décidons ensemble quoi faire dès les premières heures."],
         ["Ton propre agent DMCA", "Avec ton accord, l’Association peut devenir ton agent DMCA. Elle exige alors en son propre nom que les sites, hébergeurs et moteurs de recherche retirent les contenus volés, et le pirate ne voit pas tes coordonnées."],
         ["Un soutien juridique", "Nous t’aidons à rédiger une réclamation ou une plainte, à invoquer la loi de ton pays et à préparer les documents pour un avocat ou un tribunal."],
-        ["La possibilité d’aider et de changer le monde", "Ton expérience peut sauver la chaîne, l’argent ou la tranquillité de quelqu’un. Plus les créateurs s’entraident, plus le métier devient sûr pour ceux qui viendront après nous."],
+        ["La possibilité d’aider et de changer le monde", "Ton expérience peut sauver la chaîne, l’argent ou la tranquillité de quelqu’un. Propose ce que l’Association devrait faire : le Conseil de direction examinera ta proposition."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const fr: Dict = {
       ],
     },
     join: {
+      call: { title: "Tu veux nous rejoindre ?", text: "Réponds à quelques questions et envoie ta candidature. Les conditions d’adhésion sont sur la même page." },
       title: "Conditions d’adhésion",
       lead: "Nous acceptons les créateurs qui publient déjà du contenu adulte exclusif. Nous vérifions chaque candidature, car la sécurité de tous dépend de chaque nouveau membre.",
       needs: [
@@ -212,8 +214,9 @@ const fr: Dict = {
         rolesTitle: "Créateurs et managers",
         roles: [
           ["Créateur", "Crée lui-même du contenu adulte. Son adhésion ne dépend pas de son manager."],
-          ["Manager", "Membre seulement tant que son créateur l’est. Si celui-ci part, est exclu ou redevient candidat, le manager perd son adhésion le jour même."],
+          ["Manager", "Membre seulement tant que son créateur l’est. Si le créateur part, est exclu ou devient candidat, le manager devient candidat le jour même."],
         ],
+        complaintsTitle: "Où se plaindre",
         complaints: [
           ["Une plainte ?", "Écris à la présidence : chair@gaycreators.org."],
           ["Une plainte contre la présidence", "Écris à la conformité : compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const fr: Dict = {
   builder: {
     form: {
       title: "Dossier de candidature",
-      lead: "C’est ainsi qu’on devient membre de Gay Creator Network. Nous vérifions chaque personne pour tenir les inconnus à l’écart des membres.",
+      lead: "Les créateurs et les managers de 18 ans ou plus peuvent postuler. Nous vérifions chaque personne pour tenir les inconnus à l’écart des membres.",
       stages: ["Réponds aux questions", "Envoie ta candidature par Telegram ou e-mail", "Nous la vérifions"],
       sheet: "Ta candidature",
       rows: { age: "Âge", role: "Activité", closed: "Contenu exclusif", invite: "Invitation", proof: "Vérification", links: "Pages", nick: "Nom" },
@@ -856,7 +859,7 @@ const fr: Dict = {
       invited: "Je suis manager de {}, créateur et membre de l’Association. Le créateur est au courant de cette candidature et m’invite.",
       alone: "Je suis manager de créateurs de contenu adulte. Mon créateur n’est pas membre et je demande le statut de candidat.",
       lawful: "Je travaille avec les créateurs légalement et avec leur accord. Tous ont 18 ans ou plus. Je n’utilise leurs comptes et leurs contenus qu’avec leur autorisation.",
-      bound: "Mon adhésion dépend de celle de mon créateur. S’il part, est exclu ou devient candidat, elle prend fin le jour même.",
+      bound: "Mon adhésion dépend de celle de mon créateur. S’il part, est exclu ou devient candidat, je deviens candidat le jour même.",
       waits: "Un candidat n’a pas les droits d’un membre. Je ne peux devenir membre que sur invitation de mon créateur, lorsqu’il est lui-même membre.",
     },
     stopped: "Candidature interrompue",

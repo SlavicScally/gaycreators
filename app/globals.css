@@ -73,9 +73,9 @@ li[id] { scroll-margin-top: 1.5rem; }
 .menu__bar a:hover::after, .menu__bar a[aria-current]::after { scale: 1; }
 @media (min-width: 1180px) {
   .menu__bar { display: flex; }
-  .menu__bar a:nth-child(n + 4) { display: none; }
+  .menu__bar a:is(:nth-child(3), :nth-child(4)) { display: none; }
 }
-@media (min-width: 1560px) { .menu__bar a:nth-child(n + 4) { display: flex; } }
+@media (min-width: 1560px) { .menu__bar a:is(:nth-child(3), :nth-child(4)) { display: flex; } }
 
 .menu__toggle { position: relative; display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 0.3rem; background: none; border: 0; cursor: pointer; font-weight: 700; }
 .menu__toggle::before { content: ""; width: 1.25rem; height: 0.7rem; background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat, linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat; transition: rotate 0.35s var(--ease); }
@@ -88,58 +88,74 @@ li[id] { scroll-margin-top: 1.5rem; }
 @keyframes pop { from { scale: 1 5; background: var(--white); } }
 
 html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; }
-/* Плоскость раскрывается из угла с кнопкой под 45°, как срез ленты */
+/* Шесть разделов — шесть полос флага. Правые края складываются в один срез под 45°, поэтому каждая полоса короче верхней на свою высоту */
 .menu__panel {
-  --far: calc(100vw + 100vh);
-  position: absolute; top: 100%; left: 0; width: 100%; height: calc(100dvh - var(--head)); visibility: hidden;
-  display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.2rem clamp(2rem, 6vw, 7rem);
-  overflow-y: auto; overscroll-behavior: contain; padding: clamp(1rem, 3.5vh, 2.5rem) var(--pad) 1rem; background: #120630;
-  clip-path: polygon(100% 0, 100% 0, 100% 0); transition: clip-path 0.55s cubic-bezier(0.5, 0, 0.2, 1), visibility 0s 0.55s;
+  --row: round(down, clamp(3.4rem, calc((100dvh - var(--head) - 9.4rem) / 6), min(9rem, 8.6vw)), 1px);
+  position: absolute; top: 100%; left: 0; width: 100%; height: calc(100dvh - var(--head)); visibility: hidden; opacity: 0;
+  display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 1fr); gap: 0.8rem;
+  overflow: hidden auto; overscroll-behavior: contain; padding: 0 var(--pad) 0.8rem; background: var(--black);
+  transition: opacity 0.25s 0.15s, visibility 0s 0.4s;
 }
-.menu__panel[data-open] { visibility: visible; clip-path: polygon(100% 0, calc(100% - var(--far)) 0, 100% var(--far)); transition: clip-path 0.8s cubic-bezier(0.3, 0, 0.1, 1), visibility 0s; }
+.menu__panel[data-open] { visibility: visible; opacity: 1; transition: opacity 0.15s, visibility 0s; }
 
-/* Плашка выбора одна на весь список и переезжает между строками */
-.menu__list { position: relative; align-self: center; margin-left: -1.2rem; }
-.menu__list ul { display: grid; grid-auto-rows: 1fr; }
-.menu__plate {
-  --c: 1.4rem;
-  position: absolute; inset: 0 0 auto; height: calc(100% / var(--count)); background: var(--hue);
-  translate: 0 calc(var(--at) * 100%); scale: 0 1; transform-origin: 0 50%;
-  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
-  transition: translate 0.4s cubic-bezier(0.3, 1.5, 0.5, 1), scale 0.4s var(--ease), background-color 0.3s;
+.menu__list { grid-area: 1 / 1; margin-inline: calc(-1 * var(--pad)); pointer-events: none; }
+.menu__list li { --w: calc(83vw - var(--n) * var(--row)); height: var(--row); translate: -101%; transition: translate 0.3s cubic-bezier(0.5, 0, 0.8, 0.4); }
+[data-open] .menu__list li { translate: 0; transition: translate 0.85s calc(var(--n) * 55ms) var(--ease); }
+.menu__list a {
+  display: flex; flex-direction: column; justify-content: center; gap: calc(var(--row) * 0.05); width: var(--w); height: calc(100% + 1px); padding: 0 var(--row) 0.2rem var(--pad);
+  background: var(--hue); color: var(--black); text-decoration: none; pointer-events: auto; clip-path: polygon(0 0, 100% 0, calc(100% - var(--row)) 100%, 0 100%);
+  transition: width 0.5s var(--ease), padding 0.5s var(--ease), background-color 0.2s;
 }
-.menu__list[data-on] .menu__plate { scale: 1; }
-.menu__list li { opacity: 0; translate: -2.5rem; transition: opacity 0.2s, translate 0.2s; }
-[data-open] .menu__list li { opacity: 1; translate: 0; transition: opacity 0.4s, translate 0.7s var(--ease); transition-delay: calc(0.15s + var(--n) * 45ms); }
-.menu__list a { position: relative; display: flex; flex-direction: column; justify-content: center; height: 100%; padding: clamp(0.35rem, 1.1vh, 0.8rem) 2rem clamp(0.45rem, 1.2vh, 0.9rem) 1.2rem; text-decoration: none; transition: color 0.15s, padding 0.4s var(--ease); }
-.menu__list b { font: 800 clamp(1.8rem, min(4.2vw, 5.8vh), 3.6rem) / 1 var(--display), sans-serif; }
-.menu__list a span { color: var(--mist); font-size: 1rem; line-height: 1.3; transition: color 0.15s; }
-.menu__list a[data-active] { padding-left: 1.9rem; }
-.menu__list a[data-active], .menu__list a[data-active] span { color: var(--black); }
-.menu__list a:focus-visible { outline-color: var(--black); outline-offset: -7px; }
+.menu__list b { font: 900 calc(var(--row) * 0.46) / 0.95 var(--display), sans-serif; letter-spacing: -0.01em; white-space: nowrap; }
+.menu__list a span { font-size: clamp(0.94rem, calc(var(--row) * 0.16), 1.1rem); font-weight: 600; line-height: 1.2; }
+/* Выбранная полоса белеет и выдвигается */
+.menu__list a[data-active] { width: calc(var(--w) + 2rem); padding-left: calc(var(--pad) + 1rem); background: var(--white); }
+.menu__list a:focus-visible { outline: 3px solid var(--black); outline-offset: -8px; }
 
 /* Сердце логотипа из шести частей. Открытый раздел закрашивает свою */
-.menu__heart { align-self: center; justify-self: center; width: min(100%, 31rem, 62vh); display: grid; gap: 1.2rem; }
+.menu__heart { grid-area: 1 / 1; align-self: end; justify-self: end; width: min(27vw, 27rem, 46vh); display: grid; gap: 1.2rem; }
 .menu__heart svg { display: block; width: 100%; }
-.menu__gap { fill: none; stroke: #120630; stroke-width: 84; pointer-events: none; }
+.menu__gap { fill: none; stroke: var(--black); stroke-width: 84; pointer-events: none; }
 .menu__part { cursor: pointer; }
-.menu__part path { fill: none; stroke: #452c94; stroke-width: 66; stroke-dasharray: 98 400; stroke-dashoffset: var(--from); pointer-events: stroke; transition: stroke 0.3s, stroke-width 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.menu__part path { fill: none; stroke: #34217a; stroke-width: 66; stroke-dasharray: 98 400; stroke-dashoffset: var(--from); pointer-events: stroke; transition: stroke 0.3s, stroke-width 0.45s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .menu__part .menu__fill { stroke: var(--hue); stroke-dasharray: 0 400; visibility: hidden; transition: stroke-dasharray 0.3s, stroke-width 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), visibility 0s 0.3s; }
 [data-open] .menu__part[data-on] .menu__fill { visibility: visible; stroke-dasharray: 98 400; transition: stroke-dasharray 0.55s calc(0.3s + var(--n) * 60ms) var(--ease), stroke-width 0.45s cubic-bezier(0.3, 1.6, 0.5, 1), visibility 0s calc(0.3s + var(--n) * 60ms); }
 .menu__part[data-active] path { stroke-width: 84; }
-.menu__part[data-active]:not([data-on]) path:first-child { stroke: color-mix(in srgb, var(--hue) 55%, #452c94); }
+.menu__part[data-active]:not([data-on]) path:first-child { stroke: var(--white); }
 [data-open] .menu__heart[data-done] svg { animation: beat 0.9s 1.3s var(--ease) 2; }
 @keyframes beat { 0%, 60%, 100% { scale: 1; } 20% { scale: 1.07; } 40% { scale: 0.98; } }
 .menu__score p:first-child { display: flex; justify-content: space-between; gap: 1rem; font: 800 clamp(1.6rem, 2.2vw, 2.2rem) / 1 var(--display), sans-serif; }
 .menu__score p + p { margin-top: 0.35rem; color: var(--mist); font-size: 1rem; }
 .menu__score .btn { margin-top: 1rem; }
 
-.menu__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3rem; font-size: 1rem; }
+.menu__foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 3rem; font-size: 1rem; }
 .menu__foot ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .menu__foot a { display: flex; align-items: center; min-height: 2.75rem; color: var(--mist); text-decoration: none; transition: color 0.2s; }
+/* Круглый значок стоит перед подписью */
+.badge { flex: none; width: 1.35em; height: 1.35em; margin-right: 0.5em; vertical-align: -0.32em; }
+.btn .badge { width: 1.25em; height: 1.25em; }
 .menu__foot a:hover { color: var(--cyan); }
 .menu__foot ul:first-child a { color: var(--white); font-weight: 700; }
-.menu__foot a[aria-current] { color: var(--white); font-weight: 700; box-shadow: inset 0 -3px var(--magenta); }
+/* Языки: флаг и название, выбранный язык на белой плашке */
+.menu__foot .langs { gap: 0.3rem; margin-inline: -0.7rem; }
+.langs a { --c: 0.7rem; gap: 0.6rem; padding: 0 1rem 0 0.7rem; color: var(--white); font-weight: 600; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); transition: background-color 0.2s, color 0.2s; }
+.langs a:hover { background: #34217a; color: var(--white); }
+.langs a[aria-current] { background: var(--white); color: var(--black); }
+.langs a:focus-visible { outline-offset: -4px; }
+.langs .flag { width: 1.65rem; box-shadow: 0 0 0 1px #0003; }
+
+/* Уже 1280 срез съел бы подписи нижних полос: полосы во всю ширину, срезан только конец флага, сердце строкой под ним */
+@media (max-width: 1279px) {
+  .menu__panel { --row: round(down, clamp(3.4rem, calc((100dvh - var(--head) - 21.5rem) / 6), 6.4rem), 1px); grid-template: auto auto 1fr / minmax(0, 1fr); gap: 0.8rem; }
+  .menu__list li { --w: 100%; }
+  .menu__list a, .menu__list a[data-active] { width: 100%; padding-right: var(--pad); clip-path: none; }
+  .menu__list li:last-child a { clip-path: polygon(0 0, 100% 0, 100% 45%, calc(100% - var(--row) * 0.55) 100%, 0 100%); padding-right: calc(var(--row) * 0.6); }
+  .menu__heart { grid-area: auto; justify-self: stretch; width: 100%; grid-template-columns: 5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; }
+  .menu__score p:first-child { justify-content: flex-start; }
+  .menu__score .btn { min-height: 2.75rem; margin-top: 0.6rem; font-size: 1.3rem; }
+  .menu__foot { align-content: end; }
+}
+@media (max-width: 700px) { .menu__panel { --row: round(down, clamp(3.3rem, calc((100dvh - var(--head) - 22.5rem) / 6), 6.4rem), 1px); } .menu__foot .langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: calc(100% + 1.4rem); gap: 0 0.3rem; } .langs a { min-height: 2.5rem; } }
 
 .sos { --c: 0.85rem; display: flex; align-items: center; min-height: 2.75rem; padding: 0 1.3rem 0.1rem 1.1rem; background: var(--magenta); color: var(--black); font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color 0.3s; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .sos--scam { background: var(--cyan); }
@@ -267,6 +283,7 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .formula li { --c: 2.6rem; background: var(--black); color: var(--white); padding: 1.7rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .formula blockquote { margin-top: 1.6rem; font-weight: 600; font-size: 1.1em; line-height: 1.35; }
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 4vw; margin-top: clamp(2.5rem, 4vw, 4rem); }
+.speech > .actions { margin-top: clamp(2.5rem, 4vw, 4rem); }
 .rules b { display: block; font: 800 clamp(1.8rem, 2.4vw, 2.6rem) / 1 var(--display), sans-serif; margin-bottom: 0.5rem; }
 
 /* Вступление: три плашки — как попасть в Объединение */
@@ -290,9 +307,11 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .member__roles ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5vw; }
 .member__roles li { border-top: 2px solid #ffffff38; padding-top: 1rem; }
 .member__roles p { margin-top: 0.5rem; }
-.member__mail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5vw; }
-.member__mail h3 { font-size: clamp(1.9rem, 2.6vw, 2.9rem); margin-bottom: 0.7rem; }
-.member__roles > h3, .member__judge > h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); margin-bottom: 1.3rem; }
+.member__mail { scroll-margin-top: 1.5rem; }
+.member__mail ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5vw; }
+.member__mail li { border-top: 2px solid #ffffff38; padding-top: 1rem; }
+.member__mail p { margin-top: 0.5rem; }
+.member__roles > h3, .member__judge > h3, .member__mail > h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); margin-bottom: 1.3rem; }
 /* НДА: самая жёсткая плашка раздела */
 .member__nda { --c: 3.4rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.6rem 4vw; background: var(--magenta); color: var(--black); padding: clamp(1.7rem, 3vw, 3rem); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .member__nda h3 { font-size: clamp(2.3rem, 4vw, 4.6rem); line-height: 0.92; }
@@ -305,7 +324,7 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .member__judge li:last-child { border-color: var(--cyan); }
 .member__judge p { margin-top: 0.5rem; color: var(--mist); }
 @media (max-width: 860px) {
-  .ways, .member__who, .member__roles ul, .member__mail, .member__nda, .member__judge ol { grid-template-columns: minmax(0, 1fr); }
+  .ways, .member__who, .member__roles ul, .member__mail ul, .member__nda, .member__judge ol { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Ссылки на источники */
@@ -367,6 +386,7 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 
 .whole { white-space: nowrap; }
 /* Вступление к таблице законов: короткий текст, знак и сразу строки */
+.chapter--call { min-height: 92svh; padding-block: 5rem; }
 .chapter--intro { min-height: 100svh; padding-block: 6rem 3rem; }
 .solid--claims { padding-block: 1rem clamp(3rem, 5vw, 5rem); }
 /* Закон, который уже есть, и рядом то, чего требуем. Первая строка, про площадки, главная: во всю ширину */
@@ -497,8 +517,9 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 .report--done > * + * { margin-top: 1.5rem; }
 
 /* Заявка: один бланк. Слева вопросы, справа лист, который заполняется ответами и в конце становится письмом */
-.solid--quiz { overflow-x: clip; padding-block: clamp(7rem, 9vw, 9rem) 7rem; }
-.quiz__head { scroll-margin-top: 1.8rem; display: grid; grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; align-items: end; gap: 1rem 5vw; }
+.solid--quiz { overflow-x: clip; padding-block: clamp(2.5rem, 4vw, 4rem) 3rem; }
+.quiz__head { display: grid; grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; align-items: end; gap: 1rem 5vw; }
+.quiz__head h1 { font-size: clamp(2.9rem, 5.6vw, 6.6rem); }
 .quiz__head .lead { font-size: 1.05em; }
 .stages { counter-reset: g; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(1.4rem, 2.4vw, 2.2rem); }
 .stages li { counter-increment: g; display: flex; align-items: center; gap: 0.7rem; color: var(--mist); line-height: 1.2; transition: color 0.4s; }
@@ -817,19 +838,19 @@ h2[data-m] { transition: clip-path 1.2s var(--t) var(--ease); clip-path: polygon
 h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1.6em 125%); }
 .facts > [data-m]::before, .demands [data-m]::before { transition: transform 1.2s var(--t) var(--ease); }
 .facts > [data-m="wait"]::before, .demands [data-m="wait"]::before { transform: scaleX(0); }
-.facts > [data-m] > *, .demands [data-m] > *, .lead[data-m], .limits li[data-m], .rules li[data-m] {
+.facts > [data-m] > *, .demands [data-m] > *, .lead[data-m], .limits li[data-m], .rules li[data-m], .member__who li:last-child[data-m], .member__roles li[data-m], .member__mail li[data-m] {
   transition: opacity 0.7s calc(var(--t) + var(--w, 0ms)) ease-out, transform 1.1s calc(var(--t) + var(--w, 0ms)) var(--ease);
 }
 .facts > [data-m] > *, .demands [data-m] > * { --w: 120ms; }
 .demands [data-m] > * + * { --w: 220ms; }
-.facts > [data-m="wait"] > *, .demands [data-m="wait"] > *, .lead[data-m="wait"], .limits li[data-m="wait"], .rules li[data-m="wait"] { opacity: 0; transform: translateY(1.6rem); }
+.facts > [data-m="wait"] > *, .demands [data-m="wait"] > *, .lead[data-m="wait"], .limits li[data-m="wait"], .rules li[data-m="wait"], .member__who li:last-child[data-m="wait"], .member__roles li[data-m="wait"], .member__mail li[data-m="wait"] { opacity: 0; transform: translateY(1.6rem); }
 /* Плашка раскрывается по диагонали, текст на ней проявляется следом */
 .demands [data-m] > .claims__must { transition: clip-path 1s calc(var(--t) + 260ms) var(--ease); }
 .demands [data-m="wait"] > .claims__must { opacity: 1; transform: none; clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
-.formula li[data-m], .answer[data-m] { transition: clip-path 1s var(--t) var(--ease); }
-.formula li[data-m="wait"], .answer[data-m="wait"] { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
-.formula li[data-m] > *, .answer[data-m] > * { transition: opacity 0.6s calc(var(--t) + 320ms) ease-out, transform 0.9s calc(var(--t) + 320ms) var(--ease); }
-.formula li[data-m="wait"] > *, .answer[data-m="wait"] > * { opacity: 0; transform: translateY(1rem); }
+.formula li[data-m], .answer[data-m], .ways li[data-m], .member__who li:first-child[data-m], .member__nda[data-m], .member__judge[data-m] { transition: clip-path 1s var(--t) var(--ease); }
+.formula li[data-m="wait"], .answer[data-m="wait"], .ways li[data-m="wait"], .member__who li:first-child[data-m="wait"], .member__nda[data-m="wait"], .member__judge[data-m="wait"] { clip-path: polygon(0 0, 0 0, 0 0, 0 0, 0 0); }
+.formula li[data-m] > *, .answer[data-m] > *, .ways li[data-m] > *, .member__who li:first-child[data-m] > *, .member__nda[data-m] > *, .member__judge[data-m] > * { transition: opacity 0.6s calc(var(--t) + 320ms) ease-out, transform 0.9s calc(var(--t) + 320ms) var(--ease); }
+.formula li[data-m="wait"] > *, .answer[data-m="wait"] > *, .ways li[data-m="wait"] > *, .member__who li:first-child[data-m="wait"] > *, .member__nda[data-m="wait"] > *, .member__judge[data-m="wait"] > * { opacity: 0; transform: translateY(1rem); }
 .footer__name[data-m] { transition: clip-path 1.8s var(--ease); clip-path: polygon(0 -10%, 120% -10%, 110% 110%, 0 110%); }
 .footer__name[data-m="wait"] { clip-path: polygon(0 -10%, 0 -10%, -10% 110%, 0 110%); }
 
@@ -863,7 +884,7 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
 }
 @keyframes open { from { --open: 3.4; } to { --open: 1; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
-@media print { [data-m] { clip-path: none !important; } }
+@media print { [data-m], [data-m] > * { clip-path: none !important; opacity: 1 !important; transform: none !important; } }
 
 @media (max-width: 860px) {
   :root { --head: 3.9rem; }
@@ -874,16 +895,6 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
   /* На узком экране хватает «Назад», раздела, в котором лежит страница, и списка «Разделы» */
   .trail ol > li:not(:nth-last-child(2)) { display: none; }
   .trail ol > li:nth-last-child(2)::before { display: none; }
-  /* Сердце небольшой строкой над списком, остальное одной колонкой */
-  .menu__panel { grid-template: auto auto 1fr / minmax(0, 1fr); gap: 0.9rem; padding-block: 1rem; }
-  .menu__heart { order: -1; width: 100%; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1.1rem; align-items: center; }
-  .menu__score .btn { min-height: 2.75rem; margin-top: 0.6rem; font-size: 1.3rem; }
-  .menu__list { align-self: start; margin-inline: calc(-1 * var(--pad)) 0; }
-  .menu__list a { padding: 0.45rem 1.6rem 0.55rem var(--pad); }
-  .menu__list a[data-active] { padding-left: calc(var(--pad) + 0.4rem); }
-  .menu__list b { font-size: 1.75rem; }
-  .menu__list a span { font-size: 0.94rem; line-height: 1.2; }
-  .menu__foot { align-content: end; }
   .seal { width: 11rem; }
   /* Короткие реквизиты парами, длинные во всю ширину */
   .legal__row { grid-template-columns: minmax(0, 1fr); padding-bottom: 3.5rem; }

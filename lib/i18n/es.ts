@@ -86,11 +86,11 @@ const es: Dict = {
     write: "Escríbenos",
     hints: [
       "Filtración, chantaje, deepfake, bloqueo",
-      "Por qué existimos y qué ofrecemos",
-      "Quién puede unirse y cómo solicitarlo",
-      "Donar en Monero",
+      "Por qué existimos y qué buscamos",
+      "Qué te aporta y cómo solicitarlo",
       "En qué leyes nos apoyamos",
       "Estatutos, políticas y normas",
+      "Donar en Monero",
     ],
     heart: { title: "Completa el corazón", text: "Abre las secciones: cada una añade una pieza", done: "Corazón completo", doneText: "Ya conoces lo esencial. ¡Únete!" },
   },
@@ -109,6 +109,7 @@ const es: Dict = {
     position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Declaración de Gay Creator Network: trabajo, libertad de expresión, consentimiento, autoría, anonimato, bloqueos y bancos. Diez artículos con leyes y sentencias." },
     protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Ayuda a víctimas de filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos: pasos, cartas listas, leyes de casi 80 países y denuncia policial." },
     laws: { title: "Leyes sobre pornovenganza, deepfakes y sextorsión por país", text: "Leyes de casi 80 países sobre difusión de imágenes íntimas sin consentimiento, deepfakes porno, chantaje, doxing, piratería y bloqueos. Penas y fuentes." },
+    apply: { title: "Solicitud de ingreso para creadores de contenido adulto", text: "Responde a unas preguntas y envía tu solicitud por Telegram o correo. Para creadores y mánagers, 18+. No pedimos tu nombre real ni documentos." },
     scam: { title: "Estafa en Telegram: denuncia a un estafador o perfil falso", text: "¿Un perfil falso vende vídeos íntimos ajenos o pagaste por un canal privado y no te dieron acceso? Avísanos y alertaremos a la gente en nuestros canales." },
     cases: [
       { title: "Han filtrado mi canal privado de Telegram: qué hacer", text: "Cómo eliminar contenido filtrado de Telegram, aunque el canal con las copias sea privado. Reclamaciones listas, corte de pagos al pirata y denuncia policial." },
@@ -147,14 +148,14 @@ const es: Dict = {
     },
     gives: {
       title: "Qué te aporta",
-      lead: "Ganas personas, conocimientos y protección que nadie tiene por su cuenta.",
+      lead: "Los miembros reciben primero la ayuda y el asesoramiento de la Asociación y conocen a personas que ya resolvieron los mismos problemas.",
       items: [
         ["Una red", "Conoces a creadores verificados de distintos países y plataformas. Encuentras con quién grabar, intercambias promoción y recibes recomendaciones de quienes ya trabajaron con esa persona o servicio."],
         ["Conocimientos y experiencia", "Preguntas y responden creadores que ya pasaron por ello: cómo grabar y editar, qué plataforma elegir, cuánto cobrar, cómo conservar suscriptores, cobrar con menos comisión y ordenar los impuestos."],
         ["Seguridad", "Avisamos sobre estafadores y socios poco fiables. Ante un chantaje, una filtración o la exposición de tu identidad no estás solo: decidimos juntos qué hacer en las primeras horas."],
         ["Tu propio agente DMCA", "Con tu consentimiento, la Asociación puede ser tu agente DMCA. Entonces exige en su propio nombre a webs, alojamientos y buscadores que retiren lo robado, y el pirata no ve tus datos de contacto."],
         ["Apoyo jurídico", "Te ayudamos a redactar una reclamación o denuncia, citar la ley de tu país y preparar documentos para un abogado o un tribunal."],
-        ["La oportunidad de ayudar y cambiar el mundo", "Tu experiencia puede salvar el canal, el dinero o la tranquilidad de alguien. Cuantos más creadores se ayudan, más segura es la profesión para quienes vengan después."],
+        ["La oportunidad de ayudar y cambiar el mundo", "Tu experiencia puede salvar el canal, el dinero o la tranquilidad de alguien. Propón qué debe hacer la Asociación: el Consejo de Gobierno estudiará tu propuesta."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const es: Dict = {
       ],
     },
     join: {
+      call: { title: "¿Quieres unirte?", text: "Responde a unas preguntas y envía tu solicitud. Los requisitos y las condiciones están en la misma página." },
       title: "Condiciones para unirse",
       lead: "Aceptamos a creadores que ya publican contenido exclusivo para adultos. Comprobamos cada solicitud, porque la seguridad de todos depende de cada persona que entra.",
       needs: [
@@ -212,8 +214,9 @@ const es: Dict = {
         rolesTitle: "Creadores y mánagers",
         roles: [
           ["Creador", "Crea contenido para adultos. Su membresía no depende de su mánager."],
-          ["Mánager", "Es miembro solo mientras lo sea su creador. Si el creador se va, es expulsado o pasa a candidato, el mánager pierde la membresía ese mismo día."],
+          ["Mánager", "Es miembro solo mientras lo sea su creador. Si el creador se va, es expulsado o pasa a ser candidato, el mánager pasa a ser candidato ese mismo día."],
         ],
+        complaintsTitle: "Dónde presentar una queja",
         complaints: [
           ["¿Tienes una queja?", "Escribe a la presidencia: chair@gaycreators.org."],
           ["Queja sobre la presidencia", "Escribe a cumplimiento: compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const es: Dict = {
   builder: {
     form: {
       title: "Solicitud de ingreso",
-      lead: "Así se entra en Gay Creator Network. Verificamos a cada persona para que no haya extraños entre los miembros.",
+      lead: "Pueden solicitarlo creadores y mánagers mayores de 18 años. Verificamos a cada persona para que no haya extraños entre los miembros.",
       stages: ["Responde a las preguntas", "Envía la solicitud por Telegram o correo", "La verificamos"],
       sheet: "Tu solicitud",
       rows: { age: "Edad", role: "Actividad", closed: "Contenido exclusivo", invite: "Invitación", proof: "Verificación", links: "Páginas", nick: "Nombre" },
@@ -856,7 +859,7 @@ const es: Dict = {
       invited: "Soy mánager de {}, creador y miembro de la Asociación. El creador conoce esta solicitud y me invita.",
       alone: "Soy mánager de creadores de contenido para adultos. Mi creador no está entre los miembros y solicito que se me acepte como candidato.",
       lawful: "Trabajo con los creadores de forma legal y con su consentimiento. Todos tienen 18 años o más. Uso sus cuentas y su contenido solo con su permiso.",
-      bound: "Mi condición de miembro depende de la de mi creador. Si se va, es expulsado o pasa a ser candidato, termina ese mismo día.",
+      bound: "Mi condición de miembro depende de la de mi creador. Si se va, es expulsado o pasa a ser candidato, yo también paso a ser candidato ese mismo día.",
       waits: "Un candidato no tiene los derechos de un miembro. Solo puedo ser miembro por invitación de mi creador, cuando él mismo lo sea.",
     },
     stopped: "Solicitud detenida",

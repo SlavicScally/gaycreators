@@ -10,6 +10,7 @@ import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
+import Badge from "@/components/Badge";
 
 // Нормы к пунктам разделов. Порядок тот же, что в словарях, в org.sections
 const NORMS: LawKey[][][] = [
@@ -74,7 +75,7 @@ export default async function Legal() {
           {org.genuine.items.map((text, i) => {
             const url = GENUINE[i];
             const out = url?.startsWith("https") ? { target: "_blank", rel: "noreferrer noopener" } : {};
-            return <li key={text}>{text}{url && <> <a href={url} {...out}>{url.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, "")}</a></>}{i === 0 && <> <span className="whole">(ID {site.channelId})</span></>}</li>;
+            return <li key={text}>{text}{url && <> <a href={url} {...out}>{i === 0 && <Badge of="telegram" />}{url.replace(/^(mailto:|https:\/\/(www\.)?)|\/$/g, "")}</a></>}{i === 0 && <> <span className="whole">(ID {site.channelId})</span></>}</li>;
           })}
         </ul>
       </section>

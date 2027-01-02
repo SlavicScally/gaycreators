@@ -10,6 +10,7 @@ import { track } from "@/lib/track";
 import { leave } from "./Exit";
 import Heart from "./Heart";
 import { useCopy } from "./useCopy";
+import Badge from "@/components/Badge";
 
 type StepId = "age" | "role" | "closed" | "invite" | "proof" | "links" | "letter";
 type StopId = "young" | "fan" | "draft" | "noClosed" | "noProof";
@@ -191,8 +192,8 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
 
   return (
     <div className="quiz">
-      <header className="quiz__head" id="apply">
-        <h2>{t.form.title}</h2>
+      <header className="quiz__head">
+        <h1>{t.form.title}</h1>
         <p className="lead">{t.form.lead}</p>
       </header>
       <ol className="stages">
@@ -228,7 +229,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                 <div className="actions">
                   <Link className="btn" href={`/${lang}/protection/`}>{t.guides}</Link>
                   <a className="btn btn--sos" href={program} target="_blank" rel="noreferrer noopener">{t.program}</a>
-                  {stop === "fan" && <a className="btn btn--dark" href={site.channel} target="_blank" rel="noreferrer noopener">{t.openChannel}</a>}
+                  {stop === "fan" && <a className="btn btn--dark" href={site.channel} target="_blank" rel="noreferrer noopener"><Badge of="telegram" />{t.openChannel}</a>}
                 </div>
                 <button type="button" className="back" onClick={() => go(at, true)}>{t.change}</button>
               </>}
@@ -287,7 +288,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                 </p>
                 <div className="actions">
                   {ready ? <>
-                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(letter); }}>{t.send}</a>
+                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(letter); }}><Badge of="telegram" />{t.send}</a>
                     <a className="btn btn--mail" href={mailto(manager ? m.sheet : t.form.subject, letter)} onClick={() => { setWay("mail"); copy(letter); }}>{t.form.mail}</a>
                   </> : <>
                     <button type="button" className="btn btn--send" disabled>{t.send}</button>

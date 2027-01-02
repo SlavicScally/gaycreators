@@ -86,11 +86,11 @@ const nl: Dict = {
     write: "Schrijf ons",
     hints: [
       "Gelekt, gechanteerd, geblokkeerd",
-      "Waarom we er zijn, wat je krijgt",
-      "Wie mee kan doen en hoe je je aanmeldt",
-      "Doneer in Monero",
+      "Waarom we er zijn en onze doelen",
+      "Wat het oplevert en hoe je je aanmeldt",
       "Onze wetten en onze eisen",
       "Statuten, beleid en regels",
+      "Doneer in Monero",
     ],
     heart: { title: "Maak het hart compleet", text: "Open de onderdelen: elk voegt een stuk toe", done: "Het hart is compleet", doneText: "Je kent de hoofdzaken. Doe mee!" },
   },
@@ -109,6 +109,7 @@ const nl: Dict = {
     position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Verklaring van Gay Creator Network: werk, expressie, toestemming, auteursrecht, anonimiteit, blokkades en banken. Tien artikelen met wetten en uitspraken." },
     protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Hulp aan slachtoffers van lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades: stappen, brieven, wetten van bijna 80 landen en aangifte." },
     laws: { title: "Wraakporno, deepfakes en sextortion: wetten per land", text: "Wetten van bijna 80 landen: intieme beelden zonder toestemming, deepfakeporno, chantage, doxing, piraterij en geblokkeerde accounts. Straffen en bronnen." },
+    apply: { title: "Aanmelden bij de vereniging van adult creators", text: "Beantwoord een paar vragen en stuur je aanmelding via Telegram of e-mail. Voor creators en managers, 18+. We vragen niet naar je echte naam of ID." },
     scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
     cases: [
       { title: "Privékanaal op Telegram gelekt: wat te doen?", text: "Gelekte content van Telegram laten verwijderen, ook als het kanaal met kopieën besloten is. Kant-en-klare klachten, betalingen afsnijden en aangifte doen." },
@@ -147,14 +148,14 @@ const nl: Dict = {
     },
     gives: {
       title: "Wat het je oplevert",
-      lead: "Je krijgt mensen, kennis en bescherming die je in je eentje niet hebt.",
+      lead: "Leden krijgen als eersten hulp en advies van de Vereniging en leren mensen kennen die dezelfde problemen al hebben opgelost.",
       items: [
         ["Een netwerk", "Je leert gecontroleerde creators kennen uit verschillende landen en van verschillende platforms. Je vindt partners voor opnames, ruilt promotie en krijgt aanbevelingen van mensen die al met iemand of een dienst hebben gewerkt."],
         ["Kennis en ervaring", "Jij vraagt, en creators die het al hebben meegemaakt geven antwoord: hoe je filmt en monteert, welk platform je kiest, wat je vraagt, hoe je abonnees houdt, goedkoper laat uitbetalen en je belasting regelt."],
         ["Veiligheid", "We waarschuwen voor oplichters en onbetrouwbare partners. Bij chantage, doxing of een lek sta je er niet alleen voor: samen bepalen we wat je in de eerste uren doet."],
         ["Je eigen DMCA-agent", "Met jouw toestemming kan de Vereniging je DMCA-agent worden. Dan eist zij in eigen naam dat sites, hosts en zoekmachines gestolen content verwijderen, en ziet de piraat jouw contactgegevens niet."],
         ["Juridische steun", "We helpen je een klacht of aangifte te schrijven, je op de wet van je land te beroepen en documenten voor een advocaat of rechter voor te bereiden."],
-        ["De kans om te helpen en de wereld te veranderen", "Jouw ervaring kan iemands kanaal, geld of gemoedsrust redden. Hoe meer creators elkaar helpen, hoe veiliger het beroep wordt voor wie na ons komt."],
+        ["De kans om te helpen en de wereld te veranderen", "Jouw ervaring kan iemands kanaal, geld of gemoedsrust redden. Stel voor wat de Vereniging moet doen: het bestuur bekijkt je voorstel."],
       ],
     },
     goals: {
@@ -188,6 +189,7 @@ const nl: Dict = {
       ],
     },
     join: {
+      call: { title: "Wil je lid worden?", text: "Beantwoord een paar vragen en verstuur je aanmelding. De voorwaarden staan op dezelfde pagina." },
       title: "Wie kan meedoen",
       lead: "We nemen creators aan die al exclusieve adult content publiceren. We controleren elke aanmelding, want ieders veiligheid hangt af van elk nieuw lid.",
       needs: [
@@ -212,8 +214,9 @@ const nl: Dict = {
         rolesTitle: "Creators en managers",
         roles: [
           ["Creator", "Maakt zelf adult content. Het lidmaatschap hangt niet van de manager af."],
-          ["Manager", "Alleen lid zolang de eigen creator lid is. Vertrekt die, of wordt die geroyeerd of kandidaat gemaakt, dan vervalt het lidmaatschap van de manager dezelfde dag."],
+          ["Manager", "Alleen lid zolang de creator lid is. Als de creator vertrekt, wordt geroyeerd of kandidaat wordt, wordt de manager dezelfde dag ook kandidaat."],
         ],
+        complaintsTitle: "Waar je terechtkunt met een klacht",
         complaints: [
           ["Heb je een klacht?", "Schrijf naar de voorzitter: chair@gaycreators.org."],
           ["Klacht over de voorzitter", "Schrijf naar compliance: compliance@gaycreators.org."],
@@ -769,7 +772,7 @@ const nl: Dict = {
   builder: {
     form: {
       title: "Lid worden",
-      lead: "Zo word je lid van Gay Creator Network. We controleren iedereen, zodat er geen vreemden tussen de leden komen.",
+      lead: "Creators en managers van 18 jaar en ouder kunnen zich aanmelden. We controleren iedereen, zodat er geen vreemden tussen de leden komen.",
       stages: ["Beantwoord de vragen", "Stuur je aanmelding via Telegram of e-mail", "Wij controleren die"],
       sheet: "Jouw aanmelding",
       rows: { age: "Leeftijd", role: "Werk", closed: "Exclusieve content", invite: "Uitnodiging", proof: "Verificatie", links: "Pagina’s", nick: "Naam" },
@@ -856,7 +859,7 @@ const nl: Dict = {
       invited: "Ik ben manager van {}, creator en lid van de Vereniging. De creator weet van deze aanmelding en nodigt me uit.",
       alone: "Ik ben manager van creators van adult content. Mijn creator is geen lid en ik vraag om toelating als kandidaat.",
       lawful: "Ik werk legaal en met toestemming van de creators. Ze zijn allemaal 18 jaar of ouder. Hun accounts en content gebruik ik alleen met hun toestemming.",
-      bound: "Mijn lidmaatschap hangt af van dat van mijn creator. Als de creator vertrekt, wordt geroyeerd of kandidaat wordt, eindigt het dezelfde dag.",
+      bound: "Mijn lidmaatschap hangt af van dat van mijn creator. Als de creator vertrekt, wordt geroyeerd of kandidaat wordt, word ik dezelfde dag ook kandidaat.",
       waits: "Een kandidaat heeft geen ledenrechten. Ik kan alleen lid worden op uitnodiging van mijn creator, als die zelf lid is.",
     },
     stopped: "Aanmelding gestopt",

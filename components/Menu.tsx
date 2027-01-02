@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n/locales";
 import { LanguageLinks } from "./Languages";
 import { useDismiss } from "./useDismiss";
 import { useSection } from "./useSection";
 
-type Item = { href: string; label: string };
+type Item = { href: string; label: string; icon?: ReactNode };
 type Section = Item & { hint: string };
 type Heart = { title: string; text: string; done: string; doneText: string };
 
@@ -24,9 +24,9 @@ const seen = new Set<number>();
 
 const vars = (v: Record<string, string | number>) => v as CSSProperties;
 
-/** SOS, скам-алерт и «Меню» видны всегда, на широком экране рядом стоят и главные разделы. Меню раскрывается на весь экран: слева разделы, справа сердце, которое собирается по мере чтения */
-export default function Menu({ lang, label, toggle, languages, sos, scam, items, links, heart, apply }: {
-  lang: Locale; label: string; toggle: string; languages: string; sos: Item; scam: Item; items: Section[]; links: Item[]; heart: Heart; apply: Item;
+/** SOS, скам-алерт и «Меню» видны всегда, на широком экране рядом стоят и главные разделы. Меню раскрывается на весь экран: шесть разделов — шесть полос флага, рядом сердце, которое собирается по мере чтения */
+export default function Menu({ lang, label, toggle, languages, flags, sos, scam, items, links, heart, apply }: {
+  lang: Locale; label: string; toggle: string; languages: string; flags: Record<Locale, ReactNode>; sos: Item; scam: Item; items: Section[]; links: Item[]; heart: Heart; apply: Item;
 }) {
   const box = useRef<HTMLElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -34,7 +34,7 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
   const [over, setOver] = useState(-1);
   const [found, setFound] = useState(() => [...seen]);
   const pathname = usePathname();
-  const section = useSection(["about", "goals", "talk", "join", "support"]);
+  const section = useSection(["about", "goals", "support"]);
   const close = () => { setOpen(false); setOver(-1); };
   useDismiss(box, () => open, close, ".menu__toggle");
 
@@ -88,12 +88,10 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
       </button>
 
       <div className="menu__panel" id="menu" data-open={open || undefined}>
-        <div className="menu__list" data-on={active >= 0 || undefined} onPointerLeave={() => setOver(-1)}
-          style={vars({ "--at": Math.max(active, 0), "--hue": HUES[Math.max(active, 0)], "--count": items.length })}>
-          <span className="menu__plate" aria-hidden="true" />
+        <div className="menu__list" onPointerLeave={() => setOver(-1)}>
           <ul ref={list}>
             {items.map(({ href, label, hint }, i) => (
-              <li key={href} style={vars({ "--n": i })}>
+              <li key={href} style={vars({ "--n": i, "--hue": HUES[i] })}>
                 <Link href={href} aria-current={current(href)} data-active={i === active || undefined} onClick={close}
                   onPointerEnter={() => setOver(i)} onFocus={() => setOver(i)} onBlur={() => setOver(-1)}>
                   <b>{label}</b>
@@ -138,11 +136,11 @@ export default function Menu({ lang, label, toggle, languages, sos, scam, items,
 
         <div className="menu__foot">
           <ul>
-            {links.map(({ href, label }) => (
-              <li key={href}><a href={href} {...(!href.startsWith("#") && { target: "_blank", rel: "noreferrer noopener" })} onClick={close}>{label}</a></li>
+            {links.map(({ href, label, icon }) => (
+              <li key={href}><a href={href} {...(!href.startsWith("#") && { target: "_blank", rel: "noreferrer noopener" })} onClick={close}>{icon}{label}</a></li>
             ))}
           </ul>
-          <LanguageLinks current={lang} label={languages} onChoose={close} />
+          <LanguageLinks current={lang} label={languages} flags={flags} onChoose={close} />
         </div>
       </div>
     </nav>

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Builder from "@/components/Builder";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import JsonLd from "@/components/JsonLd";
 import Mission from "@/components/Mission";
 import Ref from "@/components/Ref";
 import Support from "@/components/Support";
-import { LAWS_PATH, SCAM_PATH } from "@/lib/cases";
-import { docPath } from "@/lib/documents";
+import { APPLY_PATH, LAWS_PATH, SCAM_PATH } from "@/lib/cases";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { organization, pageMeta } from "@/lib/seo";
+
+const MOVED = `var to={"#apply":"","#membership":"#membership","#talk":"#talk"}[location.hash];if(to!==undefined)location.replace(location.pathname+"${APPLY_PATH.slice(1)}"+location.search+to)`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -21,14 +21,14 @@ export async function generateMetadata(): Promise<Metadata> {
 // Источники к пунктам. Порядок тот же, что в словарях, в разделе home
 const WHY: LawKey[][] = [["uk242"], ["fsc"], [], [], [], []];
 const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"]];
-const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 
 export default async function Home() {
   const { lang, t } = await getText();
   const h = t.home;
-  const { terms } = h.join;
   return (
     <>
+      {/* Заявка и условия раньше были на главной: старые ссылки с якорем открывают их на новой странице */}
+      <script dangerouslySetInnerHTML={{ __html: MOVED }} />
       <JsonLd graph={organization(lang, t)} />
       <section className="chapter chapter--hero" data-shape="heart">
         <div className="chapter__text">
@@ -36,7 +36,7 @@ export default async function Home() {
           <h1>{whole(h.title)}</h1>
           <p className="lead">{h.lead}</p>
           <div className="actions">
-            <a href="#join" className="btn">{h.how}</a>
+            <Link href={`/${lang}${APPLY_PATH}`} className="btn">{h.how}</Link>
             <Link href={`/${lang}/protection/`} className="btn btn--sos">{h.sos}</Link>
             <Link href={`/${lang}${SCAM_PATH}`} className="btn btn--alert">{t.scam.button}</Link>
           </div>
@@ -95,92 +95,12 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="chapter" data-shape="links">
+      <section className="chapter chapter--call" data-shape="door">
         <div className="chapter__text">
-          <h2>{h.gives.title}</h2>
-          <p className="lead">{h.gives.lead}</p>
-          <dl className="facts facts--gives">
-            {h.gives.items.map(([title, text], i) => (
-              <div key={title} className={i === h.gives.items.length - 1 ? "facts__main" : undefined}>
-                <dt>{title}</dt>
-                <dd>{text}</dd>
-              </div>
-            ))}
-          </dl>
-          <a href="#join" className="btn">{h.how}</a>
+          <h2 id="join">{h.join.call.title}</h2>
+          <p className="lead">{h.join.call.text}</p>
+          <Link href={`/${lang}${APPLY_PATH}`} className="btn">{h.join.button}</Link>
         </div>
-      </section>
-
-      <section className="flood flood--cyan">
-        <div className="speech">
-          <h2 id="talk">{h.talk.title}</h2>
-          <p className="lead">{h.talk.lead}</p>
-          <ol className="formula">
-            {h.talk.formula.map(([step, example]) => (
-              <li key={step}>
-                <h3>{step}</h3>
-                <blockquote>{example}</blockquote>
-              </li>
-            ))}
-          </ol>
-          <Items className="rules" items={h.talk.rules} refs={RULES} />
-        </div>
-      </section>
-
-      <section className="chapter" data-shape="door">
-        <div className="chapter__text">
-          <h2 id="join">{h.join.title}</h2>
-          <p className="lead">{h.join.lead}</p>
-          <dl className="facts facts--gives">
-            {h.join.needs.map(([title, text]) => <div key={title}><dt>{title}</dt><dd>{text}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-
-      <section className="solid solid--ways">
-        <ul className="ways">
-          {h.join.ways.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
-        </ul>
-        <div className="actions">
-          <a href="#apply" className="btn">{h.join.button}</a>
-        </div>
-      </section>
-
-      <section className="flood flood--ultra">
-        <div className="member">
-          <h2 id="membership">{terms.title}</h2>
-          <p className="lead">{terms.lead}</p>
-          <ul className="member__who">
-            {terms.statuses.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
-          </ul>
-          <div className="member__roles">
-            <h3>{terms.rolesTitle}</h3>
-            <ul>
-              {terms.roles.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{text}</p></li>)}
-            </ul>
-          </div>
-          <div className="member__nda">
-            <h3>{terms.nda.title}</h3>
-            <div>
-              {terms.nda.text.map((text) => <p key={text}>{text}</p>)}
-              <Link href={`/${lang}${docPath("nda")}`} className="btn btn--dark">{terms.nda.link}</Link>
-            </div>
-          </div>
-          <div className="member__judge">
-            <h3>{terms.decisionsTitle}</h3>
-            <ol>
-              {terms.decisions.map(([title, text]) => <li key={title}><h4>{title}</h4><p>{mails(text)}</p></li>)}
-            </ol>
-          </div>
-          <ul className="member__mail">
-            {terms.complaints.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{mails(text)}</p></li>)}
-          </ul>
-          <Link href={`/${lang}${docPath("bylaws")}`} className="btn">{terms.bylaws}</Link>
-        </div>
-      </section>
-
-      <section className="solid solid--quiz">
-        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} bylaws={terms.bylaws} position={t.nav.position} />
       </section>
 
       <section className="flood flood--xmr">
@@ -193,23 +113,4 @@ export default async function Home() {
 /** Слова с дефисом не рвутся на две строки */
 function whole(title: string) {
   return title.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span key={i} className="whole">{part}</span> : part));
-}
-
-/** Почта Объединения внутри текста становится ссылкой */
-function mails(text: string) {
-  return text.split(/(\w+@gaycreators\.org)/).map((part, i) => (i % 2 ? <a key={i} href={`mailto:${part}`}>{part}</a> : part));
-}
-
-function Items({ items, refs, className }: { items: string[][]; refs: LawKey[][]; className?: string }) {
-  return (
-    <ul className={className}>
-      {items.map(([title, text], i) => (
-        <li key={title}>
-          <b>{title}</b>
-          {text}
-          {refs[i].length > 0 && <Ref to={refs[i]} />}
-        </li>
-      ))}
-    </ul>
-  );
 }
