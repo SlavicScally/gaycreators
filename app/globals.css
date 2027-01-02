@@ -283,12 +283,11 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .formula li { --c: 2.6rem; background: var(--black); color: var(--white); padding: 1.7rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .formula blockquote { margin-top: 1.6rem; font-weight: 600; font-size: 1.1em; line-height: 1.35; }
 .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4rem 4vw; margin-top: clamp(2.5rem, 4vw, 4rem); }
-.speech > .actions { margin-top: clamp(2.5rem, 4vw, 4rem); }
 .rules b { display: block; font: 800 clamp(1.8rem, 2.4vw, 2.6rem) / 1 var(--display), sans-serif; margin-bottom: 0.5rem; }
 
 /* Вступление: три плашки — как попасть в Объединение */
 .solid--ways { padding-block: 2rem clamp(4rem, 7vw, 7rem); }
-.ways { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 0.5rem; margin-bottom: 2rem; }
+.ways { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 0.5rem; }
 .ways li, .member__who li { --c: 2.6rem; padding: 1.7rem 1.7rem 2.6rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .ways li { background: var(--magenta); color: var(--black); }
 .ways li:nth-child(2) { background: var(--cyan); }
@@ -518,8 +517,9 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 
 /* Заявка: один бланк. Слева вопросы, справа лист, который заполняется ответами и в конце становится письмом */
 .solid--quiz { overflow-x: clip; padding-block: clamp(2.5rem, 4vw, 4rem) 3rem; }
+.flood + .solid--quiz { padding-top: clamp(3.5rem, 5.5vw, 6rem); }
 .quiz__head { display: grid; grid-template-columns: auto minmax(0, 34rem); justify-content: space-between; align-items: end; gap: 1rem 5vw; }
-.quiz__head h1 { font-size: clamp(2.9rem, 5.6vw, 6.6rem); }
+.quiz__head :is(h1, h2) { font-size: clamp(2.9rem, 5.6vw, 6.6rem); }
 .quiz__head .lead { font-size: 1.05em; }
 .stages { counter-reset: g; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0.5rem 2rem; margin-top: clamp(1.4rem, 2.4vw, 2.2rem); }
 .stages li { counter-increment: g; display: flex; align-items: center; gap: 0.7rem; color: var(--mist); line-height: 1.2; transition: color 0.4s; }
@@ -633,7 +633,12 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 
 
 .btn:disabled { background: #352a55; transform: none; color: #a79dc6; cursor: not-allowed; }
-a.btn--send { --a: var(--magenta); --b: var(--white); }
+.btn--send:not(:disabled) { --a: var(--magenta); --b: var(--white); }
+/* Адрес для тех, кто пишет из своей почты */
+.quiz__mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 1.2rem; }
+.quiz__mail b { font-size: 1.1em; overflow-wrap: anywhere; user-select: all; }
+.quiz__mail button { min-height: 2.75rem; padding: 0; border: 0; background: none; cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.quiz__mail button:hover { color: var(--cyan); }
 .btn--send, .btn--mail { min-height: 4.2rem; --c: 1.4rem; font-size: clamp(1.6rem, 1.9vw, 2rem); }
 a.btn--mail { --b: var(--cyan); }
 /* Выход для тех, кому нет 18: цвета сердца, стрелка уходит в дверь */

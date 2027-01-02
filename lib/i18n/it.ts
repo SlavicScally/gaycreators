@@ -189,7 +189,7 @@ const it: Dict = {
       ],
     },
     join: {
-      call: { title: "Vuoi entrare?", text: "Rispondi ad alcune domande e invia la richiesta. Requisiti e condizioni sono nella stessa pagina." },
+      call: { title: "Vuoi entrare?", text: "Leggi che cosa ti offre l’adesione e che cosa chiediamo. La richiesta è in fondo alla pagina." },
       title: "Chi può entrare",
       lead: "Accettiamo creator che pubblicano già contenuti esclusivi per adulti. Verifichiamo ogni richiesta, perché la sicurezza di tutti dipende da ogni nuovo ingresso.",
       needs: [
@@ -885,8 +885,12 @@ const it: Dict = {
     sendText: "Copia la lettera, incollala nella chat e inviala.",
     letterLabel: "Testo della lettera",
     real: "Accettiamo solo creator autentici.",
-    send: "Copia e apri Telegram",
-    ok: "Lettera copiata. Ora incollala nella chat.",
+    send: "Scrivi su Telegram",
+    copyText: "Copia il testo",
+    copied: "Testo copiato.",
+    copiedNext: "Incollalo in un messaggio al nostro canale Telegram o in un’e-mail a {}.",
+    copyMail: "Copia l’indirizzo",
+    copiedMail: "Indirizzo copiato.",
     manual: "Il browser ha bloccato la copia. Seleziona la lettera e copiala a mano.",
   },
 

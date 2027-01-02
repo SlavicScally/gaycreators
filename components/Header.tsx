@@ -37,7 +37,7 @@ export default async function Header() {
           { href: `/${lang}/#support`, label: t.support.button },
         ].map((item, i) => ({ ...item, hint: t.nav.hints[i] }))}
         heart={t.nav.heart}
-        apply={{ href: `/${lang}${APPLY_PATH}`, label: t.home.join.button }}
+        apply={{ href: `/${lang}${APPLY_PATH}#form`, label: t.home.join.button }}
         links={[
           { href: URLS.protect, label: t.builder.program, icon: <Badge of="shield" /> },
           { href: site.channel, label: t.nav.telegram, icon: <Badge of="telegram" /> },

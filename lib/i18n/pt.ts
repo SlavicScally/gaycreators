@@ -189,7 +189,7 @@ const pt: Dict = {
       ],
     },
     join: {
-      call: { title: "Quer participar?", text: "Responda a algumas perguntas e envie a solicitação. Os requisitos e as condições estão na mesma página." },
+      call: { title: "Quer participar?", text: "Leia o que a participação oferece e o que pedimos. A solicitação está no fim da página." },
       title: "Quem pode participar",
       lead: "Aceitamos criadores que já publicam conteúdo adulto exclusivo. Verificamos cada solicitação, porque a segurança de todos depende de cada pessoa que entra.",
       needs: [
@@ -885,8 +885,12 @@ const pt: Dict = {
     sendText: "Copie a carta, cole no chat e envie.",
     letterLabel: "Texto da carta",
     real: "Só aceitamos criadores de verdade.",
-    send: "Copiar e abrir o Telegram",
-    ok: "Carta copiada. Agora cole no chat.",
+    send: "Escrever no Telegram",
+    copyText: "Copiar o texto",
+    copied: "Texto copiado.",
+    copiedNext: "Cole em uma mensagem ao nosso canal no Telegram ou em um e-mail para {}.",
+    copyMail: "Copiar o endereço",
+    copiedMail: "Endereço copiado.",
     manual: "O navegador não permitiu copiar. Selecione a carta e copie manualmente.",
   },
 

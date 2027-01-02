@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ScamAlert() {
   const { lang, t } = await getText();
   const s = t.scam;
-  const { sendTitle, sendText, letterLabel, send, ok, manual } = t.builder;
+  const { sendTitle, sendText, letterLabel, send, copyText, copied, manual } = t.builder;
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[s.button, SCAM_PATH]]), webPage("WebPage", lang, SCAM_PATH, t.seo.scam)]} />
@@ -33,7 +33,7 @@ export default async function ScamAlert() {
       </section>
 
       <section className="solid">
-        <Report t={s} send={{ sendTitle, sendText, letterLabel, send, ok, manual }} />
+        <Report t={s} send={{ sendTitle, sendText, letterLabel, send, copyText, copied, manual }} />
         <p><Link href={`/${lang}${docPath("privacy")}`}>{t.docs.policy}</Link></p>
       </section>
 

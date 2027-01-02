@@ -189,7 +189,7 @@ const nl: Dict = {
       ],
     },
     join: {
-      call: { title: "Wil je lid worden?", text: "Beantwoord een paar vragen en verstuur je aanmelding. De voorwaarden staan op dezelfde pagina." },
+      call: { title: "Wil je lid worden?", text: "Lees wat het lidmaatschap je oplevert en wat we vragen. Het aanmeldformulier staat onderaan de pagina." },
       title: "Wie kan meedoen",
       lead: "We nemen creators aan die al exclusieve adult content publiceren. We controleren elke aanmelding, want ieders veiligheid hangt af van elk nieuw lid.",
       needs: [
@@ -885,8 +885,12 @@ const nl: Dict = {
     sendText: "Kopieer de brief, plak die in de chat en verstuur hem.",
     letterLabel: "Tekst van de brief",
     real: "We nemen alleen echte creators aan.",
-    send: "Kopiëren en Telegram openen",
-    ok: "Brief gekopieerd. Plak hem nu in de chat.",
+    send: "Stuur een bericht via Telegram",
+    copyText: "Tekst kopiëren",
+    copied: "Tekst gekopieerd.",
+    copiedNext: "Plak die in een bericht aan ons Telegram-kanaal of in een e-mail aan {}.",
+    copyMail: "Adres kopiëren",
+    copiedMail: "Adres gekopieerd.",
     manual: "Je browser blokkeerde het kopiëren. Selecteer de brief en kopieer die zelf.",
   },
 

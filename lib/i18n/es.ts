@@ -189,7 +189,7 @@ const es: Dict = {
       ],
     },
     join: {
-      call: { title: "¿Quieres unirte?", text: "Responde a unas preguntas y envía tu solicitud. Los requisitos y las condiciones están en la misma página." },
+      call: { title: "¿Quieres unirte?", text: "Lee qué te aporta ser miembro y qué pedimos. La solicitud está al final de la página." },
       title: "Condiciones para unirse",
       lead: "Aceptamos a creadores que ya publican contenido exclusivo para adultos. Comprobamos cada solicitud, porque la seguridad de todos depende de cada persona que entra.",
       needs: [
@@ -885,8 +885,12 @@ const es: Dict = {
     sendText: "Copia la carta, pégala en el chat y envíala.",
     letterLabel: "Texto de la carta",
     real: "Solo aceptamos a creadores auténticos.",
-    send: "Copiar y abrir Telegram",
-    ok: "Carta copiada. Ahora pégala en el chat.",
+    send: "Escribir por Telegram",
+    copyText: "Copiar el texto",
+    copied: "Texto copiado.",
+    copiedNext: "Pégalo en un mensaje a nuestro canal de Telegram o en un correo a {}.",
+    copyMail: "Copiar la dirección",
+    copiedMail: "Dirección copiada.",
     manual: "El navegador no ha permitido copiar. Selecciona la carta y cópiala a mano.",
   },
 

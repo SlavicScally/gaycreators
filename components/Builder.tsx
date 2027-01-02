@@ -54,8 +54,10 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   const [leaving, setLeaving] = useState(false);
   const [stop, setStop] = useState<StopId | null>(null);
   const [signed, setSigned] = useState<string[]>([]);
-  const [way, setWay] = useState<"tg" | "mail">("tg");
+  const [way, setWay] = useState<"mail" | "copy">("copy");
   const { box, sent, setSent, copy } = useCopy();
+  const [mailed, setMailed] = useState(false);
+  const mail = useRef<HTMLElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const form = useRef<HTMLDivElement>(null);
   const timer = useRef(0);
@@ -89,7 +91,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   const oath = [t.oath.age, ...own, t.oath.share, t.oath.clean, t.oath.rules];
   const ask = (id: keyof Text["questions"]) => manager && id === "invite" ? m.invite : t.questions[id];
   const chosen = (id: keyof Text["questions"]) => ask(id).options[OPTIONS[id].findIndex((o) => o.id === picked[id])];
-  // Готовая заявка: те же строки видны на бланке и уходят в письмо
+  // Готовая заявка: те же строки видны на бланке и уходят в письмо. Значки держат строй в чате и почте, где разметки нет
   const facts = ([
     ["invite", led || invited ? "links" : "invite", led ? author.trim() : invited ? inviter.trim() : chosen("invite")],
     ["closed", "closed", !manager && closed && upper(put(say.closed, closed))],
@@ -97,12 +99,15 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     ["nick", "links", nick.trim()],
   ] as [keyof Text["form"]["rows"], StepId, string | false | undefined][]).flatMap(([id, step, value]) => value ? [{ id, step, label: led && id === "invite" ? m.rows.author : manager && id === "links" ? m.rows.work : t.form.rows[id], value }] : []);
   const hello = manager ? m.hello : say.hello;
-  const part = (title: string, ...lines: string[]) => [title.toLocaleUpperCase(lang), ...lines].join("\n");
+  const part = (sign: string, title: string, ...lines: string[]) => [`${sign} ${title.toLocaleUpperCase(lang)}`, ...lines].join("\n");
+  const rule = "━".repeat(16);
   const letter = [
+    part("💜", site.name, `📝 ${manager ? m.sheet : t.form.subject}`, rule),
     hello,
-    part(t.form.about, ...facts.map(({ label, value }) => value.includes("\n") ? `${label}:\n${value.replace(/^/gm, "• ")}` : `${label}: ${value}`)),
-    part(t.oath.title, t.oath.lead, ...oath.map((line, i) => `${i + 1}. ${line}`)),
-    part(t.form.consent, docs.agree),
+    part("👤", t.form.about, ...facts.map(({ label, value }) => value.includes("\n") ? `▸ ${label}:\n${value.replace(/^/gm, "   • ")}` : `▸ ${label}: ${value}`)),
+    part("⚖️", t.oath.title, t.oath.lead, "", ...oath.map((line) => `✅ ${line}`)),
+    part("🔐", t.form.consent, `✅ ${docs.agree}`),
+    rule,
   ].join("\n\n");
   // Браузер не дал скопировать: показываем текст, чтобы его выделили вручную
   const raw = sent === "manual";
@@ -115,12 +120,22 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
     </label>
   );
 
+  // Адрес остаётся выделенным: если браузер запретил копировать, человек скопирует его сам
+  const copyMail = () => {
+    if (mail.current) getSelection()?.selectAllChildren(mail.current);
+    const done = () => { setSent(""); setMailed(true); };
+    const fallback = () => { if (document.execCommand("copy")) done(); };
+    if (!navigator.clipboard) return fallback();
+    navigator.clipboard.writeText(APPLY_MAIL).then(done, fallback);
+  };
+
   const go = (to: StepId, backwards = false) => {
     clearTimeout(timer.current);
     setBack(backwards);
     setLeaving(false);
     setStop(null);
     setSent("");
+    setMailed(false);
     if (to === "letter") setSigned([]);
     if (!backwards) track("apply_step", { step: to });
     setAt(to);
@@ -193,7 +208,7 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
   return (
     <div className="quiz">
       <header className="quiz__head">
-        <h1>{t.form.title}</h1>
+        <h2>{t.form.title}</h2>
         <p className="lead">{t.form.lead}</p>
       </header>
       <ol className="stages">
@@ -287,16 +302,22 @@ export default function Builder({ lang, t, program, exitUrl, docs, nda, bylaws, 
                   <Link href={`/${lang}${docPath("privacy")}`} target="_blank">{docs.policy}</Link>
                 </p>
                 <div className="actions">
+                  <button type="button" className="btn btn--send" disabled={!ready} onClick={() => { setMailed(false); setWay("copy"); copy(letter); }}><Badge of="copy" />{t.copyText}</button>
                   {ready ? <>
-                    <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => { setWay("tg"); copy(letter); }}><Badge of="telegram" />{t.send}</a>
-                    <a className="btn btn--mail" href={mailto(manager ? m.sheet : t.form.subject, letter)} onClick={() => { setWay("mail"); copy(letter); }}>{t.form.mail}</a>
+                    <a className="btn btn--mail" href={site.direct} target="_blank" rel="noreferrer noopener"><Badge of="telegram" />{t.send}</a>
+                    <a className="btn btn--mail" href={mailto(manager ? m.sheet : t.form.subject, letter)} onClick={() => { setWay("mail"); copy(letter); }}><Badge of="mail" />{t.form.mail}</a>
                   </> : <>
-                    <button type="button" className="btn btn--send" disabled>{t.send}</button>
-                    <button type="button" className="btn btn--mail" disabled>{t.form.mail}</button>
+                    <button type="button" className="btn btn--mail" disabled><Badge of="telegram" />{t.send}</button>
+                    <button type="button" className="btn btn--mail" disabled><Badge of="mail" />{t.form.mail}</button>
                   </>}
                 </div>
+                <p className="quiz__mail">
+                  <b ref={mail}>{APPLY_MAIL}</b>
+                  <button type="button" onClick={copyMail}>{t.copyMail}</button>
+                  <span role="status">{mailed && t.copiedMail}</span>
+                </p>
                 <p role="status" className="quiz__hint">
-                  {sent === "ok" && (way === "mail" ? put(t.form.mailOk, APPLY_MAIL) : t.ok)}
+                  {sent === "ok" && (way === "mail" ? put(t.form.mailOk, APPLY_MAIL) : `${t.copied} ${put(t.copiedNext, APPLY_MAIL)}`)}
                   {sent === "manual" && (way === "mail" ? `${t.manual} ${APPLY_MAIL}` : t.manual)}
                 </p>
               </>}

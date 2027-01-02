@@ -189,7 +189,7 @@ const en: Dict = {
       ],
     },
     join: {
-      call: { title: "Want to join?", text: "Answer a few questions and send your application. The requirements and membership terms are on the same page." },
+      call: { title: "Want to join?", text: "Read what membership gives you and what we require. The application is at the end of the page." },
       title: "Who can join",
       lead: "We accept creators who already publish exclusive adult content. We check every application, because everyone’s safety depends on each newcomer.",
       needs: [
@@ -885,8 +885,12 @@ const en: Dict = {
     sendText: "Copy the letter, paste it into the chat and send it.",
     letterLabel: "Letter text",
     real: "We only accept genuine creators.",
-    send: "Copy and open Telegram",
-    ok: "Letter copied. Now paste it into the chat.",
+    send: "Message us on Telegram",
+    copyText: "Copy the text",
+    copied: "Text copied.",
+    copiedNext: "Paste it into a message to our Telegram channel or an email to {}.",
+    copyMail: "Copy the address",
+    copiedMail: "Address copied.",
     manual: "Your browser blocked copying. Select the letter and copy it manually.",
   },
 

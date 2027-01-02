@@ -11,7 +11,7 @@ import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { organization, pageMeta } from "@/lib/seo";
 
-const MOVED = `var to={"#apply":"","#membership":"#membership","#talk":"#talk"}[location.hash];if(to!==undefined)location.replace(location.pathname+"${APPLY_PATH.slice(1)}"+location.search+to)`;
+const MOVED = `var to={"#apply":"#form","#membership":"#membership","#talk":"#talk"}[location.hash];if(to!==undefined)location.replace(location.pathname+"${APPLY_PATH.slice(1)}"+location.search+to)`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -99,7 +99,7 @@ export default async function Home() {
         <div className="chapter__text">
           <h2 id="join">{h.join.call.title}</h2>
           <p className="lead">{h.join.call.text}</p>
-          <Link href={`/${lang}${APPLY_PATH}`} className="btn">{h.join.button}</Link>
+          <Link href={`/${lang}${APPLY_PATH}`} className="btn">{h.how}</Link>
         </div>
       </section>
 

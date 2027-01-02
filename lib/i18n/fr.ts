@@ -189,7 +189,7 @@ const fr: Dict = {
       ],
     },
     join: {
-      call: { title: "Tu veux nous rejoindre ?", text: "Réponds à quelques questions et envoie ta candidature. Les conditions d’adhésion sont sur la même page." },
+      call: { title: "Tu veux nous rejoindre ?", text: "Découvre ce que l’adhésion t’apporte et ce que nous demandons. La candidature se trouve en bas de page." },
       title: "Conditions d’adhésion",
       lead: "Nous acceptons les créateurs qui publient déjà du contenu adulte exclusif. Nous vérifions chaque candidature, car la sécurité de tous dépend de chaque nouveau membre.",
       needs: [
@@ -885,8 +885,12 @@ const fr: Dict = {
     sendText: "Copie la lettre, colle-la dans la discussion et envoie-la.",
     letterLabel: "Texte de la lettre",
     real: "Nous n’acceptons que de vrais créateurs.",
-    send: "Copier et ouvrir Telegram",
-    ok: "Lettre copiée. Colle-la maintenant dans la discussion.",
+    send: "Écrire sur Telegram",
+    copyText: "Copier le texte",
+    copied: "Texte copié.",
+    copiedNext: "Colle-le dans un message à notre canal Telegram ou dans un e-mail à {}.",
+    copyMail: "Copier l’adresse",
+    copiedMail: "Adresse copiée.",
     manual: "Le navigateur a bloqué la copie. Sélectionne la lettre et copie-la à la main.",
   },
 

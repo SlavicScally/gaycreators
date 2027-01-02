@@ -23,18 +23,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Apply() {
   const { lang, t } = await getText();
   const { join, gives, talk } = t.home;
-  const { button, terms } = join;
+  const { terms } = join;
   return (
     <>
       <JsonLd graph={[crumbs(lang, [[t.nav.join, APPLY_PATH]]), webPage("WebPage", lang, APPLY_PATH, t.seo.apply)]} />
-      <Trail to={[[t.nav.join]]} sections={[[t.builder.form.title, "form"], [gives.title, "gives"], [join.title, "conditions"], [terms.title, "membership"], [terms.complaintsTitle, "complaints"], [talk.title, "talk"]]} />
-      <section className="solid solid--quiz" id="form">
-        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} bylaws={terms.bylaws} position={t.nav.position} />
-      </section>
-
-      <section className="chapter" data-shape="links">
+      <Trail to={[[t.nav.join]]} sections={[[gives.title, "gives"], [join.title, "conditions"], [terms.title, "membership"], [terms.complaintsTitle, "complaints"], [talk.title, "talk"], [t.builder.form.title, "form"]]} />
+      <section className="chapter chapter--page" data-shape="links">
         <div className="chapter__text">
-          <h2 id="gives">{gives.title}</h2>
+          <h1 id="gives">{gives.title}</h1>
           <p className="lead">{gives.lead}</p>
           <dl className="facts facts--gives">
             {gives.items.map(([title, text], i) => (
@@ -61,9 +57,6 @@ export default async function Apply() {
         <ul className="ways">
           {join.ways.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}
         </ul>
-        <div className="actions">
-          <a href="#form" className="btn">{button}</a>
-        </div>
       </section>
 
       <section className="flood flood--ultra">
@@ -115,10 +108,12 @@ export default async function Apply() {
             ))}
           </ol>
           <Items className="rules" items={talk.rules} refs={RULES} />
-          <div className="actions">
-            <a href="#form" className="btn">{button}</a>
-          </div>
         </div>
+      </section>
+
+      {/* Заявка в конце: сначала человек читает, что даёт участие и на каких условиях */}
+      <section className="solid solid--quiz" id="form">
+        <Builder lang={lang} t={t.builder} program={URLS.protect} exitUrl={t.exitUrl} docs={t.docs} nda={terms.nda.link} bylaws={terms.bylaws} position={t.nav.position} />
       </section>
     </>
   );

@@ -189,7 +189,7 @@ const de: Dict = {
       ],
     },
     join: {
-      call: { title: "Willst du beitreten?", text: "Beantworte ein paar Fragen und schick deinen Antrag ab. Die Voraussetzungen und Bedingungen der Mitgliedschaft stehen auf derselben Seite." },
+      call: { title: "Willst du beitreten?", text: "Lies, was dir die Mitgliedschaft bringt und was wir voraussetzen. Der Antrag steht am Ende der Seite." },
       title: "Wer beitreten kann",
       lead: "Wir nehmen Creators auf, die schon exklusiven Adult Content veröffentlichen. Wir prüfen jeden Antrag, denn von jedem neuen Mitglied hängt die Sicherheit aller ab.",
       needs: [
@@ -885,8 +885,12 @@ const de: Dict = {
     sendText: "Kopier den Brief, füg ihn in den Chat ein und schick ihn ab.",
     letterLabel: "Text des Briefs",
     real: "Wir nehmen nur echte Creators auf.",
-    send: "Kopieren und Telegram öffnen",
-    ok: "Brief kopiert. Füg ihn jetzt in den Chat ein.",
+    send: "Auf Telegram schreiben",
+    copyText: "Text kopieren",
+    copied: "Text kopiert.",
+    copiedNext: "Füg ihn in eine Nachricht an unseren Telegram-Kanal oder in eine E-Mail an {} ein.",
+    copyMail: "Adresse kopieren",
+    copiedMail: "Adresse kopiert.",
     manual: "Der Browser hat das Kopieren blockiert. Markier den Brief und kopier ihn von Hand.",
   },
 

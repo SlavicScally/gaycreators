@@ -8,7 +8,7 @@ import Badge from "@/components/Badge";
 
 type Text = Dict["scam"];
 type Field = keyof Text["fields"];
-type Send = Pick<Dict["builder"], "sendTitle" | "sendText" | "letterLabel" | "send" | "ok" | "manual">;
+type Send = Pick<Dict["builder"], "sendTitle" | "sendText" | "letterLabel" | "send" | "copyText" | "copied" | "manual">;
 
 // Обязательны канал, его ID, вид обмана и рассказ (details). Остальное человек добавляет по желанию
 const MAIN: Field[] = ["channel", "id"];
@@ -79,9 +79,12 @@ export default function Report({ t, send }: { t: Text; send: Send }) {
       <p className="guide__warn">{t.shots}</p>
       <textarea ref={box} className="quiz__letter" value={draft} onChange={(e) => setDraft(e.target.value)}
         aria-label={send.letterLabel} rows={14} spellCheck={false} />
-      <a className="btn btn--send" href={site.direct} target="_blank" rel="noreferrer noopener" onClick={() => copy(draft)}><Badge of="telegram" />{send.send}</a>
+      <div className="actions">
+        <button type="button" className="btn btn--send" onClick={() => copy(draft)}><Badge of="copy" />{send.copyText}</button>
+        <a className="btn btn--mail" href={site.direct} target="_blank" rel="noreferrer noopener"><Badge of="telegram" />{send.send}</a>
+      </div>
       <p role="status" className="quiz__hint">
-        {sent === "ok" && send.ok}
+        {sent === "ok" && send.copied}
         {sent === "manual" && send.manual}
       </p>
       <button type="button" className="back" onClick={() => { setSent(""); setDraft(null); }}>{t.edit}</button>
