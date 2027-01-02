@@ -105,17 +105,24 @@ const fr: Dict = {
 
   seo: {
     home: { title: "Association internationale des créateurs gays de contenu adulte", text: "Gay Creator Network, association indépendante à but non lucratif de créateurs LGBTQIA+ de contenu adulte. Texas, États-Unis. Nous défendons leurs droits." },
-    position: { title: "Droits des créateurs de contenu adulte : notre position", text: "Travail, droit d’auteur, vie privée et anonymat : les règles internationales qui protègent les créateurs de contenu adulte et les changements que nous demandons." },
-    protection: { title: "Leak, chantage, compte bloqué : que faire quand on est créateur", text: "Guides pour les créateurs de toutes les plateformes adultes : leak, vol de vidéos, deepfake, sextorsion, doxing, blocage. Et qui peut aider gratuitement." },
+    position: { title: "Droits des créateurs de contenu adulte : notre position", text: "Nous demandons l’interdiction des blocages de pages et de comptes bancaires pour contenu adulte légal. Travail, droit d’auteur, vie privée, anonymat : nos bases." },
+    protection: { title: "Leak, chantage, compte bloqué : que faire quand on est créateur", text: "Que faire en cas de leak, vol de vidéos, deepfake, sextorsion, doxing ou blocage : étapes, lettres prêtes, lois de près de 80 pays et aide gratuite." },
+    laws: { title: "Revenge porn, deepfake, sextorsion : les lois par pays", text: "Lois de près de 80 pays : images intimes diffusées sans consentement, deepfake porno, chantage, doxing, piratage, blocage de compte. Peines et sources." },
     scam: { title: "Arnaque Telegram : signaler un arnaqueur ou un faux compte", text: "Un faux compte vend les vidéos intimes d’un autre, ou tu as payé un canal privé sans obtenir l’accès ? Signale-le : nous préviendrons les gens sur nos canaux." },
     cases: [
-      { title: "Canal Telegram privé leaké : que faire", text: "Comment supprimer un leak sur Telegram : quelles preuves garder, où envoyer la plainte pour droit d’auteur et que faire si le canal qui diffuse les copies est privé." },
-      { title: "Leak OnlyFans ou MYM : comment le supprimer d’un site", text: "Comment envoyer une demande DMCA au site et à son hébergeur, retirer la copie de Google et qui aide gratuitement si personne ne répond." },
-      { title: "Deepfake porno avec mon visage : comment le supprimer", text: "Où signaler une fausse vidéo intime, comment invoquer la règle des 48 heures, bloquer les nouvelles mises en ligne et retirer le deepfake de Google." },
-      { title: "Sextorsion : que faire face au chantage aux photos intimes", text: "Ne paie pas et ne supprime pas la conversation. Comment protéger tes comptes, devancer la publication avec StopNCII et où déposer un signalement." },
+      { title: "Canal Telegram privé leaké : que faire", text: "Comment supprimer un leak sur Telegram, même si le canal qui diffuse les copies est privé. Signalements prêts, paiements du pirate coupés, plainte à la police." },
+      { title: "Leak OnlyFans ou MYM : comment le supprimer d’un site", text: "Demande DMCA prête pour le site et son hébergeur, retrait de Google et Bing, signalement aux services de paiement du pirate et que faire si personne ne répond." },
+      { title: "Deepfake porno avec mon visage : comment le supprimer", text: "Où signaler une fausse vidéo intime, comment invoquer la règle des 48 heures, bloquer les nouvelles mises en ligne, nettoyer Google et porter plainte." },
+      { title: "Sextorsion : que faire face au chantage aux photos intimes", text: "Ne paie pas et ne supprime pas la conversation. Comment protéger tes comptes, devancer la publication avec StopNCII, rappeler un virement et porter plainte." },
       { title: "Doxing d’un créateur OnlyFans : que faire", text: "Par où commencer si ton nom, ton adresse ou ton numéro a été publié : évaluer le danger, signaler les données exposées et séparer tes comptes." },
       { title: "OnlyFans ou canal Telegram bloqué : où porter plainte", text: "Comment contester un blocage sur OnlyFans, MYM, Fansly, MintStars ou Telegram, récupérer ton argent, saisir les autorités, mobiliser des ONG et aller en justice." },
     ],
+  },
+  laws: {
+    menu: "Lois par pays",
+    lead: "Trouve le pays où tu vis, où se trouve l’auteur des faits ou où le site exerce son activité. Tu peux citer ces lois dans un signalement, une plainte et devant un tribunal.",
+    all: "Les lois de tous les pays sur une page",
+    eu: "Les règles de l’UE s’appliquent aussi ici",
   },
 
   home: {
@@ -894,8 +901,7 @@ const fr: Dict = {
           "L’Association exige des juridictions et autorités compétentes des autres États qu’elles lui appliquent les règles de leur droit national relatives aux formes analogues d’association, à savoir :",
           "L’Association a le droit de lutter pour les droits humains et la démocratie dans tout pays. Ce droit est inscrit dans des instruments internationaux, et les États doivent respecter les traités auxquels ils sont parties :",
           "L’Association a le droit de demander des comptes au niveau international : déposer devant le Conseil des droits de l’homme de l’ONU une plainte contre n’importe lequel des 193 États membres, saisir la Cour européenne des droits de l’homme si les droits de l’Association sont violés, transmettre des informations au procureur de la Cour pénale internationale. Lorsque le président des États-Unis décide de sanctions pour violations des droits humains, la loi l’oblige à prendre en compte les informations crédibles des ONG de défense des droits humains.",
-          "La démocratie ne fonctionne pas sans les associations de citoyens : la Cour européenne des droits de l’homme l’a reconnu. À l’ONG qui soulève une question d’intérêt public, elle attribue le même rôle de « chien de garde » qu’à la presse. La loi américaine charge le département d’État de travailler avec les ONG qui promeuvent pacifiquement la démocratie et les droits humains.",
-          "Un État doit exécuter ses traités de bonne foi (pacta sunt servanda) et ne peut justifier une violation par son droit interne. Les droits humains valent pour tous, sans discrimination.",
+          "Seules des raisons convaincantes et impératives peuvent justifier des restrictions à la liberté d’association. L’ONG qui soulève des questions d’intérêt public est un « chien de garde » public d’une importance comparable à celle de la presse. La loi américaine oblige le département d’État à consulter et à aider les ONG qui promeuvent pacifiquement la démocratie et les droits fondamentaux.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const fr: Dict = {
     defenders: "Déclaration de l’ONU sur les défenseurs des droits de l’homme",
     hrcComplaint: "Conseil des droits de l’homme de l’ONU : procédure de plainte",
     echrApplication: "Convention européenne des droits de l’homme, art. 34",
+    echrAssociation: "Convention européenne des droits de l’homme, art. 11",
     romeStatute: "Statut de Rome, art. 15",
     vienna: "Convention de Vienne sur le droit des traités, art. 26 et 27",
     takeItDown: "Take It Down Act, 2025",

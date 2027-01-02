@@ -105,17 +105,24 @@ const de: Dict = {
 
   seo: {
     home: { title: "Internationale Vereinigung schwuler Adult-Creators", text: "Gay Creator Network ist eine unabhängige nichtkommerzielle Vereinigung von LGBTQIA+ Adult-Creators. Texas, USA. Wir schützen Inhalte und Rechte weltweit." },
-    position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Arbeit, Urheberrecht, Privatsphäre und Anonymität: welche internationalen Regeln Adult-Creators schützen und welche Änderungen wir fordern." },
-    protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Anleitungen für Creators auf allen Adult-Plattformen und Websites: Leaks, geklaute Videos, Deepfakes, Sextortion, Doxing, Sperren. Und wer kostenlos hilft." },
+    position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Wir fordern ein Verbot von Konto- und Seitensperren wegen legaler Adult-Inhalte. Die Regeln zu Arbeit, Urheberrecht, Privatsphäre und Anonymität dahinter." },
+    protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Was tun bei Leaks, geklauten Videos, Deepfakes, Sextortion, Doxing und Sperren: Schritte, fertige Schreiben, Gesetze aus fast 80 Ländern und kostenlose Hilfe." },
+    laws: { title: "Rachepornos, Deepfakes, Sextortion: Gesetze nach Ländern", text: "Gesetze aus fast 80 Ländern: intime Aufnahmen ohne Einwilligung, Deepfake-Pornos, Erpressung, Doxing, Piraterie, Kontosperren. Strafen und Quellen." },
     scam: { title: "Telegram-Scam: Betrüger oder Fake-Account melden", text: "Ein Fake verkauft fremde intime Videos, oder du hast für einen privaten Kanal bezahlt und keinen Zugang bekommen? Melde ihn, wir warnen in unseren Kanälen." },
     cases: [
-      { title: "Privater Telegram-Kanal geleakt: was tun?", text: "So lässt du geleakte Inhalte auf Telegram löschen: welche Beweise du sicherst, wohin die Urheberrechtsbeschwerde geht und was bei privaten Kanälen hilft." },
-      { title: "OnlyFans-Content geleakt: von fremden Websites löschen lassen", text: "So schickst du eine DMCA-Meldung an Website und Hoster, entfernst die Kopie aus der Google-Suche und bekommst kostenlos Hilfe, wenn niemand antwortet." },
-      { title: "Deepfake-Porno mit meinem Gesicht: so lässt du ihn löschen", text: "Wo du ein gefälschtes intimes Video meldest, wie du die 48-Stunden-Regel nutzt, neue Uploads stoppst und den Deepfake aus der Google-Suche entfernst." },
-      { title: "Sextortion: was tun bei Erpressung mit Nacktbildern?", text: "Zahl nicht und lösch den Chat nicht. So sicherst du deine Konten, kommst der Veröffentlichung mit StopNCII zuvor und erstattest eine Meldung." },
+      { title: "Privater Telegram-Kanal geleakt: was tun?", text: "Geleakte Inhalte auf Telegram löschen lassen, auch wenn der Kanal mit den Kopien privat ist. Fertige Beschwerden, Zahlungswege sperren, Anzeige erstatten." },
+      { title: "OnlyFans-Content geleakt: von fremden Websites löschen lassen", text: "Fertige DMCA-Meldung für Website und Hoster, Kopie aus Google und Bing entfernen, Zahlungsdienste des Piraten informieren und was hilft, wenn niemand antwortet." },
+      { title: "Deepfake-Porno mit meinem Gesicht: so lässt du ihn löschen", text: "Wo du ein gefälschtes intimes Video meldest, die 48-Stunden-Regel nutzt, neue Uploads stoppst, den Deepfake aus Google entfernst und Anzeige erstattest." },
+      { title: "Sextortion: was tun bei Erpressung mit Nacktbildern?", text: "Zahl nicht und lösch den Chat nicht. So sicherst du deine Konten, kommst der Veröffentlichung mit StopNCII zuvor, rufst Geld zurück und erstattest Anzeige." },
       { title: "Doxing bei OnlyFans-Creators: was tun?", text: "Womit du anfängst, wenn Name, Adresse oder Telefonnummer veröffentlicht wurden: Gefahr einschätzen, Daten melden und die Verbindung zwischen Konten trennen." },
       { title: "OnlyFans oder Telegram-Kanal gesperrt: wo du dich beschwerst", text: "So gehst du gegen eine Sperre bei OnlyFans, Fansly, MintStars oder Telegram vor, holst dein Geld, schaltest Behörden und Menschenrechtler ein und klagst." },
     ],
+  },
+  laws: {
+    menu: "Gesetze nach Ländern",
+    lead: "Such das Land, in dem du lebst, in dem der Täter sitzt oder in dem die Website arbeitet. Die Gesetze kannst du in der Beschwerde, in der Anzeige und vor Gericht nennen.",
+    all: "Gesetze aller Länder auf einer Seite",
+    eu: "Hier gelten auch die Regeln der EU",
   },
 
   home: {
@@ -894,8 +901,7 @@ const de: Dict = {
           "Die Vereinigung verlangt von Gerichten und zuständigen Behörden anderer Staaten, auf sie die Vorschriften ihres nationalen Rechts über vergleichbare Vereinigungsformen anzuwenden, namentlich:",
           "Die Vereinigung hat das Recht, in jedem Land für Menschenrechte und Demokratie zu kämpfen. Dieses Recht ist in internationalen Dokumenten verankert, und Staaten müssen die Verträge einhalten, deren Vertragsparteien sie sind:",
           "Die Vereinigung hat das Recht, Verantwortliche auf internationaler Ebene zur Rechenschaft ziehen zu lassen: Sie kann beim UN-Menschenrechtsrat Beschwerde gegen jeden der 193 UN-Mitgliedstaaten einlegen, den Europäischen Gerichtshof für Menschenrechte anrufen, wenn ihre Rechte verletzt werden, und der Anklagebehörde des Internationalen Strafgerichtshofs Informationen übermitteln. Entscheidet der US-Präsident über Sanktionen wegen Menschenrechtsverletzungen, muss er nach dem Gesetz glaubwürdige Informationen von Menschenrechts-NGOs berücksichtigen.",
-          "Ohne Vereinigungen der Bürger funktioniert Demokratie nicht: Das hat der Europäische Gerichtshof für Menschenrechte anerkannt. Einer NGO, die ein Thema von öffentlichem Interesse aufgreift, misst er dieselbe Wächterrolle zu wie der Presse. US-Recht beauftragt das Außenministerium, mit NGOs zusammenzuarbeiten, die friedlich Demokratie und Menschenrechte fördern.",
-          "Ein Staat muss seine Verträge nach Treu und Glauben erfüllen (pacta sunt servanda) und darf einen Verstoß nicht mit innerstaatlichem Recht rechtfertigen. Menschenrechte gelten für alle ohne Diskriminierung.",
+          "Nur überzeugende und zwingende Gründe können Einschränkungen der Vereinigungsfreiheit rechtfertigen. Eine NGO, die Fragen von öffentlichem Interesse aufgreift, ist ein öffentlicher Wächter von ähnlicher Bedeutung wie die Presse. US-Recht verpflichtet das Außenministerium, NGOs, die friedlich Demokratie und Grundrechte fördern, zu konsultieren und zu unterstützen.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const de: Dict = {
     defenders: "UN-Erklärung über Menschenrechtsverteidiger",
     hrcComplaint: "UN-Menschenrechtsrat: Beschwerdeverfahren",
     echrApplication: "Europäische Menschenrechtskonvention, Art. 34",
+    echrAssociation: "Europäische Menschenrechtskonvention, Art. 11",
     romeStatute: "Römisches Statut, Art. 15",
     vienna: "Wiener Übereinkommen über das Recht der Verträge, Art. 26, 27",
     takeItDown: "Take It Down Act, 2025",

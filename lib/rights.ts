@@ -748,8 +748,11 @@ export const RIGHTS = {
 export type Country = keyof typeof RIGHTS;
 export const COUNTRIES = Object.keys(RIGHTS) as Country[];
 
+/** Собственные законы страны, без общих норм ЕС */
+export const own = (country: Country): Article[] => RIGHTS[country];
+
 /** Страны Евросоюза: к их законам добавляем общие нормы */
-const MEMBERS: Country[] = ["DE", "FR", "ES", "IT", "NL", "PT", "PL", "AT", "IE", "BE", "LU", "SE", "DK", "FI", "EE", "LV", "LT", "CZ", "SK", "HU", "RO", "BG", "GR", "CY", "MT", "SI", "HR"];
+export const MEMBERS: Country[] = ["DE", "FR", "ES", "IT", "NL", "PT", "PL", "AT", "IE", "BE", "LU", "SE", "DK", "FI", "EE", "LV", "LT", "CZ", "SK", "HU", "RO", "BG", "GR", "CY", "MT", "SI", "HR"];
 
 /** Какие права относятся к ситуации. Ключи — slug из lib/cases.ts */
 const RECORDS: Right[] = ["intimate", "intimateEu", "piracy", "private", "remove", "removeBr", "notice", "image", "moral", "damages", "identify", "erase"];

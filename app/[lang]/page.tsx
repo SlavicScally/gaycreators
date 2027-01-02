@@ -7,11 +7,12 @@ import Ref from "@/components/Ref";
 import Support from "@/components/Support";
 import Xmr from "@/components/Xmr";
 import { SCAM_PATH } from "@/lib/cases";
+import { docPath, DOCS_PATH } from "@/lib/documents";
 import { URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import type { LawKey } from "@/lib/law";
 import { cover, pageMeta, SITE } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { MAIL, site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { lang, t } = await getText();
@@ -33,7 +34,9 @@ export default async function Home() {
           "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, alternateName: "GCN", url: `${SITE}/`,
           logo: `${SITE}/logo.png`, sameAs: [site.channel], description: t.seo.home.text,
           image: cover(lang).url, address: { "@type": "PostalAddress", addressRegion: "TX", addressCountry: "US" }, areaServed: "Worldwide",
-          slogan: h.title.replace("\u00a0", " "), knowsAbout: [t.seo.position, t.seo.protection, ...t.seo.cases].map((s) => s.title),
+          email: MAIL[0], publishingPrinciples: `${SITE}/en${DOCS_PATH}`, ethicsPolicy: `${SITE}/en${docPath("finance")}`,
+          contactPoint: MAIL.map((email, i) => ({ "@type": "ContactPoint", email, contactType: t.org.mail.items[i][0] })),
+          slogan: h.title.replace("\u00a0", " "), knowsAbout: [t.seo.position, t.seo.protection, t.seo.laws, ...t.seo.cases].map((s) => s.title),
         },
         {
           "@type": "WebSite", "@id": `${SITE}/#site`, name: site.name, alternateName: "GCN", url: `${SITE}/`,

@@ -105,17 +105,24 @@ const en: Dict = {
 
   seo: {
     home: { title: "International Association of Gay Adult Content Creators", text: "Gay Creator Network is an independent nonprofit association of LGBTQIA+ adult content creators. Texas, USA. We defend creators’ content and rights worldwide." },
-    position: { title: "Adult content creators’ rights: our legal position", text: "Work, copyright, privacy and anonymity: the international law that protects adult content creators, and the changes we are pushing for." },
-    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "Step-by-step guides for creators on any adult platform or site: leaks, stolen videos, deepfakes, sextortion, doxxing and bans. Plus who can help for free." },
+    position: { title: "Adult content creators’ rights: our legal position", text: "We demand an end to account bans and bank closures over legal adult content. The international law on work, copyright, privacy and anonymity behind our position." },
+    protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "What to do about leaks, stolen videos, deepfakes, sextortion, doxxing and bans: steps, ready-made letters, laws of almost 80 countries and free help." },
+    laws: { title: "Revenge porn, deepfake and sextortion laws by country", text: "Laws of almost 80 countries on non-consensual intimate images, deepfake porn, blackmail, doxxing, piracy and account bans. Penalties and links to sources." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
     cases: [
-      { title: "Private Telegram channel leaked: what to do", text: "How to remove leaked content from Telegram: what evidence to save, where to send a copyright complaint, and what to do if the channel with copies is private." },
-      { title: "OnlyFans content leaked: how to remove it from other sites", text: "How to send a DMCA takedown notice to a site and its host, remove the copy from Google Search, and get free help if nobody replies." },
-      { title: "Deepfake porn of me: how to get it removed", text: "Where to report a fake intimate video, how to use the 48-hour rule of the Take It Down Act, stop repeat uploads and remove the deepfake from Google." },
-      { title: "Sextortion: what to do if you’re blackmailed with nudes", text: "Don’t pay, and don’t delete the chat. How to lock down your accounts, get ahead of publication with StopNCII, and where to file a report." },
+      { title: "Private Telegram channel leaked: what to do", text: "How to remove leaked content from Telegram, even if the channel with copies is private. Ready-made complaints, cutting off the pirate’s payments, police and FBI." },
+      { title: "OnlyFans content leaked: how to remove it from other sites", text: "A ready-made DMCA takedown notice for the site and its host, removal from Google and Bing, complaints to payment services, and what to do if nobody replies." },
+      { title: "Deepfake porn of me: how to get it removed", text: "Where to report a fake intimate video, how to use the 48-hour rule of the Take It Down Act, stop repeat uploads, clear Google Search and go to the police." },
+      { title: "Sextortion: what to do if you’re blackmailed with nudes", text: "Don’t pay, and don’t delete the chat. How to lock down your accounts, get ahead of publication with StopNCII, recall a payment and report it to the police." },
       { title: "Doxxed as an OnlyFans creator: what to do", text: "Where to start if your name, address or phone number was posted: assess the danger, report the exposed data and break the link between your accounts." },
       { title: "OnlyFans or Telegram channel banned: where to complain", text: "How to appeal a ban on OnlyFans, Fansly, MintStars or Telegram, get your money, complain to regulators, bring in human rights groups and go to court." },
     ],
+  },
+  laws: {
+    menu: "Laws by country",
+    lead: "Find the country where you live, where the offender is or where the site operates. You can cite these laws in a complaint, a police report and in court.",
+    all: "Laws of all countries on one page",
+    eu: "EU rules apply here too",
   },
 
   home: {
@@ -894,8 +901,7 @@ const en: Dict = {
           "The Association requires the courts and competent authorities of other states to apply to it the rules of their national law on equivalent forms of association, namely:",
           "The Association has the right to fight for human rights and democracy in any country. This right is set out in international instruments, and states must honor the treaties to which they are parties:",
           "The Association has the right to seek accountability at the international level: to file a complaint with the UN Human Rights Council against any of the 193 UN member states, to apply to the European Court of Human Rights if the Association’s rights are violated, and to submit information to the Prosecutor of the International Criminal Court. When the U.S. President decides whether to impose sanctions for human rights violations, the law requires the President to consider credible information from human rights NGOs.",
-          "Democracy does not work without citizens’ associations, as the European Court of Human Rights has recognized. It gives an NGO that raises a matter of public interest the same public watchdog role as the press. U.S. law directs the State Department to work with NGOs that peacefully promote democracy and human rights.",
-          "A state must perform its treaties in good faith (pacta sunt servanda) and may not use its internal law to justify a breach. Human rights apply to everyone without discrimination.",
+          "Only convincing and compelling reasons can justify restrictions on freedom of association. An NGO that raises matters of public interest is a public watchdog similar in importance to the press. U.S. law requires the State Department to consult with and assist NGOs that peacefully promote democracy and fundamental rights.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const en: Dict = {
     defenders: "UN Declaration on Human Rights Defenders",
     hrcComplaint: "UN Human Rights Council: complaint procedure",
     echrApplication: "European Convention on Human Rights, Art. 34",
+    echrAssociation: "European Convention on Human Rights, Art. 11",
     romeStatute: "Rome Statute, Art. 15",
     vienna: "Vienna Convention on the Law of Treaties, Arts. 26, 27",
     takeItDown: "Take It Down Act, 2025",

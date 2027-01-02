@@ -287,6 +287,8 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .countries__find input { width: 100%; min-height: 3.25rem; padding: 0.6rem 1rem; color: var(--white); background: var(--black); border: 2px solid #ffffff47; border-radius: 0; }
 .countries__find input::placeholder { color: #ffffffb3; }
 .countries__find input:focus { outline: 0; border-color: var(--cyan); }
+.countries a { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 0.9rem; font-weight: 600; color: var(--white); text-decoration: none; border: 2px solid #ffffff47; transition: border-color 0.25s; }
+.countries a:hover { border-color: var(--white); }
 .countries button:hover { border-color: var(--white); }
 .countries button[aria-pressed="true"] { background: var(--white); border-color: var(--white); color: var(--black); }
 .countries .flag { box-shadow: 0 0 0 1px #0003; }
@@ -311,7 +313,11 @@ main:has(> .solid:last-child) + .footer { margin-top: -3px; }
 
 .demands article { display: grid; grid-template-columns: 1fr 1.25fr; gap: 1rem 4vw; padding: 2.2rem 0; }
 .demands p { font-size: 1.16em; max-width: 38em; }
-.demands h3 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); line-height: 0.92; }
+.demands h3, .codex h2 { font-size: clamp(2.1rem, 3.4vw, 3.8rem); line-height: 0.92; }
+.codex ul { display: grid; gap: 1.5rem; }
+.codex li > b, .codex li > span:not(.refs) { display: block; }
+.codex li > b { font-size: 1.16em; }
+.codex ul + p { margin-top: 1.5rem; }
 
 .guide li::before {
   content: counter(s); display: block;

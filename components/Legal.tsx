@@ -3,6 +3,7 @@ import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
 import Seal from "@/components/Seal";
+import { LAWS_PATH } from "@/lib/cases";
 import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE } from "@/lib/documents";
 import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
@@ -19,7 +20,7 @@ const NORMS: LawKey[][][] = [
   [["button"], ["firstAmendment", "texasPetition"], ["defenders"], ["sable", "olesen"], ["mitchell"], ["dmca"], []],
   [
     ["una"], ["treatyGermany", "treatyNetherlands"], [], [],
-    ["hrcComplaint", "echrApplication", "romeStatute", "magnitsky"], ["gorzelik", "animalDefenders", "usNgo"], ["vienna"],
+    ["hrcComplaint", "echrApplication", "romeStatute", "magnitsky"], ["echrAssociation", "gorzelik", "animalDefenders", "usNgo"],
   ],
 ];
 
@@ -31,7 +32,7 @@ const BOTTOM = ["privacy", "cookies", "terms"];
 
 /** Официальные контакты, правовой статус, документы и органы. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
-  const { lang, t: { org, docs } } = await getText();
+  const { lang, t: { org, docs, laws } } = await getText();
   const { un } = org;
   return (
     <div className="legal">
@@ -163,6 +164,7 @@ export default async function Legal() {
       <div className="legal__rights">
         <p>© {site.name}. {org.rights}.</p>
         <nav aria-label={docs.menu}>
+          <Link href={`/${lang}${LAWS_PATH}`}>{laws.menu}</Link>
           <Link href={`/${lang}${DOCS_PATH}`}>{docs.menu}</Link>
           {DOCUMENTS.filter(({ slug }) => BOTTOM.includes(slug)).map(({ slug, short }) => <Link key={slug} href={`/${lang}${docPath(slug)}`} lang="en">{short}</Link>)}
         </nav>

@@ -105,17 +105,24 @@ const pt: Dict = {
 
   seo: {
     home: { title: "Associação internacional de criadores gays de conteúdo adulto", text: "A Gay Creator Network é uma associação independente sem fins lucrativos de criadores LGBTQIA+ de conteúdo adulto. Texas, EUA. Defendemos seus direitos." },
-    position: { title: "Direitos de criadores de conteúdo adulto: nossa posição", text: "Trabalho, direito autoral, privacidade e anonimato: quais normas internacionais protegem criadores de conteúdo adulto e que mudanças defendemos." },
-    protection: { title: "Vazamento, chantagem ou bloqueio: o que o criador deve fazer", text: "Guias para criadores de qualquer plataforma ou site adulto: vazamento, roubo de vídeos, deepfake, sextorsão, doxxing e bloqueio. E quem ajuda de graça." },
+    position: { title: "Direitos de criadores de conteúdo adulto: nossa posição", text: "Exigimos o fim do bloqueio de páginas e contas bancárias por conteúdo adulto legal. As normas sobre trabalho, autoria, privacidade e anonimato que nos amparam." },
+    protection: { title: "Vazamento, chantagem ou bloqueio: o que o criador deve fazer", text: "O que fazer em caso de vazamento, roubo de vídeos, deepfake, sextorsão, doxxing e bloqueio: passos, cartas prontas, leis de quase 80 países e ajuda gratuita." },
+    laws: { title: "Pornografia de vingança, deepfake e sextorsão: leis por país", text: "Leis de quase 80 países sobre imagens íntimas sem consentimento, deepfake pornô, chantagem, doxxing, pirataria e bloqueio de contas. Penas e fontes." },
     scam: { title: "Golpe no Telegram: denuncie um golpista ou perfil falso", text: "Um perfil falso vende vídeos íntimos de outra pessoa ou você pagou por um canal privado e não recebeu acesso? Denuncie e avisaremos as pessoas nos nossos canais." },
     cases: [
-      { title: "Vazaram meu canal privado no Telegram: o que fazer", text: "Como remover conteúdo vazado do Telegram: quais provas guardar, para onde enviar a denúncia de direitos autorais e o que fazer se o canal com as cópias for privado." },
-      { title: "Conteúdo do OnlyFans ou Privacy vazado: como remover", text: "Como enviar um pedido DMCA ao site e à hospedagem, tirar a cópia do Google e quem ajuda de graça se ninguém responder." },
-      { title: "Deepfake pornô com meu rosto: como remover", text: "Onde denunciar um vídeo íntimo falso, como usar a regra das 48 horas, impedir novos envios e tirar o deepfake do Google." },
-      { title: "Sextorsão: o que fazer se chantageiam você com nudes", text: "Não pague nem apague a conversa. Como proteger suas contas, se antecipar à publicação com o StopNCII e onde registrar uma denúncia." },
+      { title: "Vazaram meu canal privado no Telegram: o que fazer", text: "Como remover conteúdo vazado do Telegram, mesmo que o canal com as cópias seja privado. Denúncias prontas, bloqueio dos pagamentos do pirata e polícia." },
+      { title: "Conteúdo do OnlyFans ou Privacy vazado: como remover", text: "Pedido DMCA pronto para o site e a hospedagem, remoção do Google e do Bing, denúncia aos serviços de pagamento do pirata e o que fazer se ninguém responder." },
+      { title: "Deepfake pornô com meu rosto: como remover", text: "Onde denunciar um vídeo íntimo falso, como usar a regra das 48 horas, impedir novos envios, tirar o deepfake do Google e registrar a denúncia na polícia." },
+      { title: "Sextorsão: o que fazer se chantageiam você com nudes", text: "Não pague nem apague a conversa. Como proteger suas contas, se antecipar à publicação com o StopNCII, contestar um pagamento e denunciar à polícia." },
       { title: "Doxxing de criador do OnlyFans: o que fazer", text: "Por onde começar se publicaram seu nome, endereço ou telefone: avaliar o perigo, denunciar os dados expostos e separar suas contas." },
       { title: "OnlyFans ou canal do Telegram bloqueado: onde reclamar", text: "Como contestar um bloqueio no OnlyFans, Privacy, Fansly, MintStars ou Telegram, receber seu dinheiro, acionar autoridades e ONGs e ir à Justiça." },
     ],
+  },
+  laws: {
+    menu: "Leis por país",
+    lead: "Encontre o país onde você mora, onde está quem te prejudicou ou onde o site funciona. Você pode citar estas leis na reclamação, no boletim de ocorrência e na Justiça.",
+    all: "Leis de todos os países em uma página",
+    eu: "Aqui também valem as normas da UE",
   },
 
   home: {
@@ -894,8 +901,7 @@ const pt: Dict = {
           "A Associação exige dos tribunais e autoridades competentes de outros Estados a aplicação das normas de seu direito nacional sobre formas análogas de associação, a saber:",
           "A Associação tem o direito de lutar pelos direitos humanos e pela democracia em qualquer país. Esse direito está previsto em instrumentos internacionais, e os Estados devem cumprir os tratados de que são partes:",
           "A Associação tem o direito de buscar a responsabilização no plano internacional: apresentar ao Conselho de Direitos Humanos da ONU uma denúncia contra qualquer um dos 193 Estados-membros, recorrer ao Tribunal Europeu dos Direitos Humanos se os direitos da Associação forem violados e enviar informações à Promotoria do Tribunal Penal Internacional. Quando o presidente dos EUA decide se impõe sanções por violações de direitos humanos, a lei o obriga a considerar informações confiáveis de ONGs de direitos humanos.",
-          "A democracia não funciona sem as associações de cidadãos: foi o que reconheceu o Tribunal Europeu dos Direitos Humanos. À ONG que levanta uma questão de interesse público ele atribui o mesmo papel de vigilância pública da imprensa. A lei dos EUA encarrega o Departamento de Estado de trabalhar com ONGs que promovem pacificamente a democracia e os direitos humanos.",
-          "Um Estado deve cumprir seus tratados de boa-fé (pacta sunt servanda) e não pode justificar uma violação com seu direito interno. Os direitos humanos valem para todos, sem discriminação.",
+          "Somente razões convincentes e imperiosas podem justificar restrições à liberdade de associação. A ONG que levanta questões de interesse público exerce uma vigilância pública de importância semelhante à da imprensa. A lei dos EUA obriga o Departamento de Estado a consultar e auxiliar ONGs que promovem pacificamente a democracia e os direitos fundamentais.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const pt: Dict = {
     defenders: "Declaração da ONU sobre os Defensores dos Direitos Humanos",
     hrcComplaint: "Conselho de Direitos Humanos da ONU: procedimento de denúncia",
     echrApplication: "Convenção Europeia dos Direitos Humanos, art. 34",
+    echrAssociation: "Convenção Europeia dos Direitos Humanos, art. 11",
     romeStatute: "Estatuto de Roma, art. 15",
     vienna: "Convenção de Viena sobre o Direito dos Tratados, arts. 26 e 27",
     takeItDown: "Take It Down Act, 2025",

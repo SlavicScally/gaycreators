@@ -6,7 +6,7 @@ import Letter from "@/components/Letter";
 import Prepare from "@/components/Prepare";
 import Ref from "@/components/Ref";
 import Trail from "@/components/Trail";
-import { CASES, casePath, LAWS } from "@/lib/cases";
+import { CASES, casePath, LAWS, LAWS_PATH } from "@/lib/cases";
 import { EVIDENCE, HELP_URLS, NGO_URLS, SAFETY_URLS } from "@/lib/help";
 import { getText } from "@/lib/i18n";
 import { ngo } from "@/lib/letters";
@@ -160,6 +160,7 @@ export default async function Protection() {
             ))}
           </ul>
           <p>{p.law.note}</p>
+          <Link href={`/${lang}${LAWS_PATH}`} className="btn">{t.laws.all}</Link>
         </div>
       </section>
     </>

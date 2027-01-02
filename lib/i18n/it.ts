@@ -105,17 +105,24 @@ const it: Dict = {
 
   seo: {
     home: { title: "Associazione internazionale di creator gay per adulti", text: "Gay Creator Network è un’associazione indipendente senza scopo di lucro di creator LGBTQIA+ per adulti. Texas, USA. Difendiamo contenuti e diritti nel mondo." },
-    position: { title: "Diritti dei creator per adulti: la nostra posizione giuridica", text: "Lavoro, diritto d’autore, privacy e anonimato: quali norme internazionali tutelano i creator di contenuti per adulti e quali cambiamenti chiediamo." },
-    protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Guide per creator di qualsiasi piattaforma o sito per adulti: leak, video rubati, deepfake, sextortion, doxing e blocchi. E chi può aiutare gratis." },
+    position: { title: "Diritti dei creator per adulti: la nostra posizione giuridica", text: "Chiediamo di vietare il blocco di pagine e conti bancari per contenuti adulti legali. Le norme su lavoro, diritto d’autore, privacy e anonimato che ci sostengono." },
+    protection: { title: "Leak, ricatto, account bloccato: cosa fare se sei un creator", text: "Cosa fare in caso di leak, video rubati, deepfake, sextortion, doxing e blocchi: passi, lettere pronte, leggi di quasi 80 paesi e aiuto gratuito." },
+    laws: { title: "Revenge porn, deepfake e sextortion: le leggi per paese", text: "Leggi di quasi 80 paesi: immagini intime diffuse senza consenso, deepfake porno, ricatto, doxing, pirateria, blocco dell’account. Pene e fonti." },
     scam: { title: "Truffa su Telegram: segnala un truffatore o un fake", text: "Un fake vende video intimi altrui o hai pagato un canale privato senza ricevere l’accesso? Segnalalo e avviseremo le persone nei nostri canali." },
     cases: [
-      { title: "Canale Telegram privato diffuso: cosa fare", text: "Come rimuovere contenuti rubati da Telegram: quali prove salvare, dove inviare il reclamo per copyright e cosa fare se il canale con le copie è privato." },
-      { title: "Contenuti OnlyFans rubati: come rimuoverli da altri siti", text: "Come inviare una richiesta DMCA al sito e al suo hosting, togliere la copia da Google e chi aiuta gratis se nessuno risponde." },
-      { title: "Deepfake porno con il mio viso: come farlo rimuovere", text: "Dove segnalare un falso video intimo, come usare la regola delle 48 ore, fermare i nuovi caricamenti e togliere il deepfake da Google." },
-      { title: "Sextortion: cosa fare se ti ricattano con foto intime", text: "Non pagare e non cancellare la chat. Come proteggere i tuoi account, anticipare la pubblicazione con StopNCII e dove presentare una segnalazione." },
+      { title: "Canale Telegram privato diffuso: cosa fare", text: "Come rimuovere contenuti rubati da Telegram, anche se il canale con le copie è privato. Reclami pronti, blocco dei pagamenti al pirata, denuncia alla polizia." },
+      { title: "Contenuti OnlyFans rubati: come rimuoverli da altri siti", text: "Richiesta DMCA pronta per il sito e il suo hosting, rimozione da Google e Bing, reclami ai servizi di pagamento del pirata e cosa fare se nessuno risponde." },
+      { title: "Deepfake porno con il mio viso: come farlo rimuovere", text: "Dove segnalare un falso video intimo, come usare la regola delle 48 ore, fermare i nuovi caricamenti, togliere il deepfake da Google e sporgere denuncia." },
+      { title: "Sextortion: cosa fare se ti ricattano con foto intime", text: "Non pagare e non cancellare la chat. Come proteggere gli account, anticipare la pubblicazione con StopNCII, richiamare un pagamento e sporgere denuncia." },
       { title: "Doxing di un creator OnlyFans: cosa fare", text: "Da dove iniziare se hanno pubblicato il tuo nome, indirizzo o numero: valutare il pericolo, segnalare i dati esposti e separare i tuoi account." },
       { title: "OnlyFans o canale Telegram bloccato: a chi fare reclamo", text: "Come contestare un blocco su OnlyFans, Fansly, MintStars o Telegram, avere i tuoi soldi, rivolgerti alle autorità, coinvolgere le ONG e andare in tribunale." },
     ],
+  },
+  laws: {
+    menu: "Leggi per paese",
+    lead: "Trova il paese in cui vivi, in cui si trova chi ti danneggia o in cui opera il sito. Puoi citare queste leggi nel reclamo, nella denuncia e in tribunale.",
+    all: "Le leggi di tutti i paesi in una pagina",
+    eu: "Qui valgono anche le norme dell’UE",
   },
 
   home: {
@@ -894,8 +901,7 @@ const it: Dict = {
           "L’Associazione esige che i tribunali e le autorità competenti di altri Stati le applichino le norme del proprio diritto nazionale sulle forme analoghe di associazione, ossia:",
           "L’Associazione ha il diritto di battersi per i diritti umani e la democrazia in qualsiasi paese. Questo diritto è sancito da atti internazionali, e gli Stati devono rispettare i trattati di cui sono parti:",
           "L’Associazione ha il diritto di chiedere conto ai responsabili a livello internazionale: presentare al Consiglio dei diritti umani dell’ONU una denuncia contro uno qualsiasi dei 193 Stati membri, rivolgersi alla Corte europea dei diritti dell’uomo se sono violati i diritti dell’Associazione, trasmettere informazioni al Procuratore della Corte penale internazionale. Quando il presidente degli USA decide se imporre sanzioni per violazioni dei diritti umani, la legge lo obbliga a considerare le informazioni attendibili delle ONG per i diritti umani.",
-          "La democrazia non funziona senza le associazioni dei cittadini: lo ha riconosciuto la Corte europea dei diritti dell’uomo. Alla ONG che solleva una questione di interesse pubblico attribuisce lo stesso ruolo di controllo della stampa. La legge degli USA incarica il Dipartimento di Stato di collaborare con le ONG che promuovono pacificamente la democrazia e i diritti umani.",
-          "Uno Stato deve eseguire i trattati in buona fede (pacta sunt servanda) e non può giustificare una violazione con il proprio diritto interno. I diritti umani valgono per tutti, senza discriminazioni.",
+          "Solo ragioni convincenti e imperative possono giustificare restrizioni alla libertà di associazione. La ONG che solleva questioni di interesse pubblico esercita un controllo pubblico di importanza simile a quello della stampa. La legge degli USA obbliga il Dipartimento di Stato a consultare e assistere le ONG che promuovono pacificamente la democrazia e i diritti fondamentali.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const it: Dict = {
     defenders: "Dichiarazione ONU sui difensori dei diritti umani",
     hrcComplaint: "Consiglio dei diritti umani dell’ONU: procedura di denuncia",
     echrApplication: "Convenzione europea dei diritti dell’uomo, art. 34",
+    echrAssociation: "Convenzione europea dei diritti dell’uomo, art. 11",
     romeStatute: "Statuto di Roma, art. 15",
     vienna: "Convenzione di Vienna sul diritto dei trattati, artt. 26 e 27",
     takeItDown: "Take It Down Act, 2025",

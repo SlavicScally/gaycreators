@@ -105,17 +105,24 @@ const es: Dict = {
 
   seo: {
     home: { title: "Asociación internacional de creadores gais de contenido adulto", text: "Gay Creator Network es una asociación independiente sin ánimo de lucro de creadores LGBTQIA+ de contenido adulto. Texas, EE. UU. Defendemos sus derechos." },
-    position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Trabajo, derechos de autor, privacidad y anonimato: qué normas internacionales protegen a los creadores de contenido adulto y qué cambios pedimos." },
-    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Guías para creadores de cualquier plataforma o web para adultos: filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos. Y quién ayuda gratis." },
+    position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Exigimos prohibir el bloqueo de páginas y cuentas bancarias por contenido adulto legal. Las normas sobre trabajo, autoría, privacidad y anonimato que nos respaldan." },
+    protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Qué hacer ante filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos: pasos, cartas listas, leyes de casi 80 países y ayuda gratuita." },
+    laws: { title: "Leyes sobre pornovenganza, deepfakes y sextorsión por país", text: "Leyes de casi 80 países sobre difusión de imágenes íntimas sin consentimiento, deepfakes porno, chantaje, doxing, piratería y bloqueos. Penas y fuentes." },
     scam: { title: "Estafa en Telegram: denuncia a un estafador o perfil falso", text: "¿Un perfil falso vende vídeos íntimos ajenos o pagaste por un canal privado y no te dieron acceso? Avísanos y alertaremos a la gente en nuestros canales." },
     cases: [
-      { title: "Han filtrado mi canal privado de Telegram: qué hacer", text: "Cómo eliminar contenido filtrado de Telegram: qué pruebas guardar, dónde enviar la reclamación por derechos de autor y qué hacer si el canal con las copias es privado." },
-      { title: "Contenido de OnlyFans filtrado: cómo eliminarlo de otras webs", text: "Cómo enviar un aviso DMCA a la web y a su alojamiento, quitar la copia de Google y quién ayuda gratis si nadie responde." },
-      { title: "Deepfake porno con mi cara: cómo eliminarlo", text: "Dónde denunciar un vídeo íntimo falso, cómo usar la regla de las 48 horas, frenar nuevas subidas y quitar el deepfake de Google." },
-      { title: "Sextorsión: qué hacer si te chantajean con fotos íntimas", text: "No pagues ni borres el chat. Cómo cerrar el acceso a tus cuentas, adelantarte a la publicación con StopNCII y dónde presentar una denuncia." },
+      { title: "Han filtrado mi canal privado de Telegram: qué hacer", text: "Cómo eliminar contenido filtrado de Telegram, aunque el canal con las copias sea privado. Reclamaciones listas, corte de pagos al pirata y denuncia policial." },
+      { title: "Contenido de OnlyFans filtrado: cómo eliminarlo de otras webs", text: "Aviso DMCA listo para la web y su alojamiento, retirada de Google y Bing, quejas a los servicios de pago del pirata y qué hacer si nadie responde." },
+      { title: "Deepfake porno con mi cara: cómo eliminarlo", text: "Dónde denunciar un vídeo íntimo falso, cómo usar la regla de las 48 horas, frenar nuevas subidas, quitar el deepfake de Google y acudir a la policía." },
+      { title: "Sextorsión: qué hacer si te chantajean con fotos íntimas", text: "No pagues ni borres el chat. Cómo proteger tus cuentas, adelantarte a la publicación con StopNCII, intentar anular un pago ya hecho y presentar una denuncia." },
       { title: "Doxing a un creador de OnlyFans: qué hacer", text: "Por dónde empezar si han publicado tu nombre, dirección o teléfono: valorar el peligro, denunciar los datos expuestos y separar tus cuentas." },
       { title: "OnlyFans o canal de Telegram bloqueado: dónde reclamar", text: "Cómo recurrir un bloqueo en OnlyFans, Fansly, MintStars o Telegram, cobrar tu dinero, reclamar ante las autoridades, sumar a ONG e ir a juicio." },
     ],
+  },
+  laws: {
+    menu: "Leyes por país",
+    lead: "Busca el país donde vives, donde está quien te perjudica o donde opera el sitio. Puedes citar estas leyes en la queja, en la denuncia y ante un juez.",
+    all: "Leyes de todos los países en una página",
+    eu: "Aquí también se aplican las normas de la UE",
   },
 
   home: {
@@ -894,8 +901,7 @@ const es: Dict = {
           "La Asociación exige a los tribunales y autoridades competentes de otros Estados que le apliquen las normas de su derecho nacional sobre formas análogas de asociación, a saber:",
           "La Asociación tiene derecho a luchar por los derechos humanos y la democracia en cualquier país. Este derecho está recogido en instrumentos internacionales, y los Estados deben cumplir los tratados en los que son parte:",
           "La Asociación tiene derecho a exigir responsabilidades en el ámbito internacional: presentar ante el Consejo de Derechos Humanos de la ONU una denuncia contra cualquiera de los 193 Estados miembros, acudir al Tribunal Europeo de Derechos Humanos si se vulneran los derechos de la Asociación y remitir información a la Fiscalía de la Corte Penal Internacional. Cuando el presidente de EE. UU. decide si impone sanciones por violaciones de derechos humanos, la ley le obliga a tener en cuenta la información creíble de las ONG de derechos humanos.",
-          "La democracia no funciona sin las asociaciones de ciudadanos: así lo ha reconocido el Tribunal Europeo de Derechos Humanos. A la ONG que plantea un asunto de interés público le atribuye el mismo papel de vigilancia pública que a la prensa. La ley de EE. UU. encarga al Departamento de Estado colaborar con las ONG que promueven pacíficamente la democracia y los derechos humanos.",
-          "Un Estado debe cumplir sus tratados de buena fe (pacta sunt servanda) y no puede justificar su incumplimiento con su derecho interno. Los derechos humanos amparan a todas las personas sin discriminación.",
+          "Solo razones convincentes e imperiosas pueden justificar restricciones a la libertad de asociación. La ONG que plantea asuntos de interés público ejerce una vigilancia pública de importancia similar a la de la prensa. La ley de EE. UU. obliga al Departamento de Estado a consultar y prestar asistencia a las ONG que promueven pacíficamente la democracia y los derechos fundamentales.",
         ],
       },
     ],
@@ -1047,6 +1053,7 @@ const es: Dict = {
     defenders: "Declaración de la ONU sobre los defensores de los derechos humanos",
     hrcComplaint: "Consejo de Derechos Humanos de la ONU: procedimiento de denuncia",
     echrApplication: "Convenio Europeo de Derechos Humanos, art. 34",
+    echrAssociation: "Convenio Europeo de Derechos Humanos, art. 11",
     romeStatute: "Estatuto de Roma, art. 15",
     vienna: "Convención de Viena sobre el Derecho de los Tratados, arts. 26 y 27",
     takeItDown: "Take It Down Act, 2025",

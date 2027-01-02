@@ -8,7 +8,8 @@ import { pressSteps } from "@/components/Press";
 import Ref from "@/components/Ref";
 import Rights from "@/components/Rights";
 import Trail from "@/components/Trail";
-import { CASES, casePath, LAWS } from "@/lib/cases";
+import { CASES, casePath, LAWS, LAWS_PATH } from "@/lib/cases";
+import { namer } from "@/lib/countries";
 import { getText } from "@/lib/i18n";
 import { locales } from "@/lib/i18n/locales";
 import { RIGHTS_TEXT } from "@/lib/i18n/rights";
@@ -34,20 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMeta(lang, casePath(i), t.seo.cases[i]);
 }
 
-// По-русски Intl даёт только официальные названия
-const SHORT_RU: Record<string, string> = { KR: "Южная Корея", ZA: "ЮАР" };
-
-function namer(lang: string) {
-  const names = new Intl.DisplayNames([lang], { type: "region", style: "short" });
-  return (code: string) => (lang === "ru" && SHORT_RU[code]) || (names.of(code) ?? code);
-}
-
 /** Как ещё ищут страну, кроме названий на языках сайта */
 const ALIAS: Partial<Record<Country, string>> = {
   GB: "Англия Британия England Britain UK", US: "Америка America USA", NL: "Голландия Holland", CZ: "Чешская Республика Czech Republic",
   KR: "Корея Korea", ZA: "Южная Африка Южно-Африканская Республика", BY: "Белоруссия", KG: "Киргизстан Кыргызстан", MD: "Молдавия Moldavia", EU: "ЕС EC European Union",
 };
-const NAMERS = locales.map(namer);
+const NAMERS = locales.map((l) => namer(l));
 /** Слова для поиска: название на всех языках сайта, код и запасные варианты */
 const words = (code: Country) => [...new Set([...NAMERS.map((n) => n(code)), code, ALIAS[code] ?? ""])].join(" ").trim();
 
@@ -69,7 +62,7 @@ export default async function Case({ params }: Props) {
         {
           "@type": "HowTo", name: title, description: text, url, inLanguage: lang, image: cover(lang).url,
           publisher: { "@type": "NGO", "@id": `${SITE}/#org`, name: site.name, url: `${SITE}/` },
-          step: [...t.guide.cases[i].steps, ...pressSteps(lang, slug)].map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how })),
+          step: [...t.guide.cases[i].steps, ...pressSteps(lang, slug)].map(([name, how], n) => ({ "@type": "HowToStep", position: n + 1, name, text: how, url: `${url}#step-${n + 1}` })),
         },
       ]} />
       <Trail to={[[t.nav.sos, "/protection/"], [t.guide.cases[i].title]]} sections={[
@@ -104,6 +97,7 @@ export default async function Case({ params }: Props) {
               })}
             </ul>
           } />
+          <Link href={`/${lang}${LAWS_PATH}`} className="btn">{t.laws.all}</Link>
           {crime && <p>{t.crimes.lead}</p>}
           {crime && <p>{t.crimes[crime]}</p>}
         </div>
