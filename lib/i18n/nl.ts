@@ -222,7 +222,7 @@ const nl: Dict = {
           text: [
             "Eén onthulde naam kan iemand de veiligheid kosten en een zaak het bewijs.",
             "De NDA geldt in elk land, ook na een afwijzing, vertrek of royement. Waar de wet de duur beperkt, geldt de langst toegestane termijn.",
-            "Elke onthulling van personen, bewijs of berichten kost de verantwoordelijke 150.000 dollar, te betalen aan de Vereniging. We royeren die persoon en eisen bij de rechter een verbod.",
+            "Elke onthulling van personen, bewijs of berichten kost de verantwoordelijke 150.000 dollar, te betalen aan de Vereniging. We royeren die persoon en vragen de rechter om elke verdere onthulling te verbieden.",
           ],
           link: "Lees de NDA",
         },

@@ -222,7 +222,7 @@ const es: Dict = {
           text: [
             "Un solo nombre revelado puede costarle a alguien su seguridad y a un caso sus pruebas.",
             "El NDA se aplica en cualquier país, también tras el rechazo, la salida o la expulsión. Donde la ley limita el plazo, rige el máximo.",
-            "Cada revelación de personas, pruebas o mensajes obliga al responsable a pagar 150 000 dólares a la Asociación. Lo expulsamos y pedimos en los tribunales una orden de prohibición.",
+            "Cada revelación de personas, pruebas o mensajes obliga al responsable a pagar 150 000 dólares a la Asociación. Lo expulsamos y pedimos a los tribunales que le prohíban revelar nada más.",
           ],
           link: "Leer el NDA",
         },

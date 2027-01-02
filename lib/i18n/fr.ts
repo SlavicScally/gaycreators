@@ -222,7 +222,7 @@ const fr: Dict = {
           text: [
             "Un seul nom révélé peut coûter à quelqu’un sa sécurité et à un dossier ses preuves.",
             "Le NDA s’applique dans tous les pays, même après un refus, un départ ou une exclusion. Là où la loi limite la durée, la durée maximale s’applique.",
-            "Chaque divulgation de personnes, de preuves ou de messages oblige son auteur à payer 150 000 dollars à l’Association. Nous l’excluons et demandons en justice une interdiction.",
+            "Chaque divulgation de personnes, de preuves ou de messages oblige son auteur à payer 150 000 dollars à l’Association. Nous l’excluons et demandons à la justice de lui interdire toute nouvelle divulgation.",
           ],
           link: "Lire le NDA",
         },

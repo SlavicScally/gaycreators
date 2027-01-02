@@ -222,7 +222,7 @@ const de: Dict = {
           text: [
             "Ein einziger verratener Name kann einen Menschen die Sicherheit und einen Fall die Beweise kosten.",
             "Die NDA gilt in jedem Land, auch nach Ablehnung, Austritt oder Ausschluss. Wo das Gesetz die Dauer begrenzt, gilt die längste zulässige.",
-            "Jede Preisgabe von Personen, Beweisen oder Nachrichten kostet die verantwortliche Person 150.000 US-Dollar, zahlbar an die Vereinigung. Wir schließen sie aus und fordern vor Gericht Unterlassung.",
+            "Jede Preisgabe von Personen, Beweisen oder Nachrichten kostet die verantwortliche Person 150.000 US-Dollar, zahlbar an die Vereinigung. Wir schließen sie aus und lassen ihr gerichtlich verbieten, noch etwas preiszugeben.",
           ],
           link: "NDA lesen",
         },

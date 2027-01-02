@@ -222,7 +222,7 @@ const it: Dict = {
           text: [
             "Un solo nome rivelato può costare a una persona la sicurezza e a un caso le prove.",
             "L’NDA vale in ogni Paese, anche dopo il rifiuto, l’uscita o l’espulsione. Dove la legge limita la durata, vale quella massima.",
-            "Ogni divulgazione di persone, prove o messaggi obbliga il responsabile a pagare 150.000 dollari all’Associazione. Lo espelliamo e chiediamo in tribunale un’inibitoria.",
+            "Ogni divulgazione di persone, prove o messaggi obbliga il responsabile a pagare 150.000 dollari all’Associazione. Lo espelliamo e chiediamo al tribunale di vietargli ogni ulteriore divulgazione.",
           ],
           link: "Leggi l’NDA",
         },

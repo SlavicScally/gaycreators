@@ -222,7 +222,7 @@ const en: Dict = {
           text: [
             "One disclosed name can cost a person their safety and a case its evidence.",
             "The NDA applies in every country, even after you are declined, leave or are expelled. Where the law limits the term, the longest one applies.",
-            "Each disclosure of people, evidence or messages costs the person responsible $150,000, payable to the Association. We expel them and go to court for an injunction.",
+            "Each disclosure of people, evidence or messages costs the person responsible $150,000, payable to the Association. We expel them and ask a court to bar them from disclosing anything further.",
           ],
           link: "Read the NDA",
         },

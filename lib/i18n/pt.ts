@@ -222,7 +222,7 @@ const pt: Dict = {
           text: [
             "Um único nome revelado pode custar a segurança de alguém e as provas de um caso.",
             "O NDA vale em qualquer país, mesmo após a recusa, a saída ou a expulsão. Onde a lei limita o prazo, vale o máximo.",
-            "Cada revelação de pessoas, provas ou mensagens obriga o responsável a pagar 150 mil dólares à Associação. Nós o expulsamos e pedimos na Justiça uma ordem de proibição.",
+            "Cada revelação de pessoas, provas ou mensagens obriga o responsável a pagar 150 mil dólares à Associação. Nós o expulsamos e pedimos à Justiça que o proíba de revelar qualquer outra coisa.",
           ],
           link: "Ler o NDA",
         },
