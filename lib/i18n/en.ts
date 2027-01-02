@@ -923,6 +923,7 @@ const en: Dict = {
     title: "Governing documents",
     lead: "The bylaws and policies that Gay Creator Network works by.",
     seo: { title: "Gay Creator Network documents: bylaws and policies", text: "Bylaws of a Texas nonprofit association of adult content creators, confidentiality and pseudonym rules, finances, personal data and cookies." },
+    names: [],
     about: [
       "Purposes, membership, governance, discipline and appeals.",
       "Why names are not published, who keeps them and when they may be disclosed.",

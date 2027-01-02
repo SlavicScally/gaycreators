@@ -25,7 +25,7 @@ export default async function Documents() {
             <li key={slug}>
               <Link href={`/${lang}${docPath(slug)}`}>
                 <h2 lang="en">{title}</h2>
-                <p>{docs.about[i]}</p>
+                <p>{docs.names[i] && <b>{docs.names[i]}</b>}{docs.about[i]}</p>
               </Link>
             </li>
           ))}

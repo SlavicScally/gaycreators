@@ -923,6 +923,7 @@ const de: Dict = {
     title: "Dokumente der Vereinigung",
     lead: "Satzung und Richtlinien von Gay Creator Network. Der offizielle Text ist englisch.",
     seo: { title: "Dokumente von Gay Creator Network: Satzung, Richtlinien", text: "Satzung einer nichtkommerziellen Vereinigung von Adult-Creators in Texas, Vertraulichkeit und Pseudonyme, Finanzen, Datenschutz und Cookies." },
+    names: ["Satzung", "Vertraulichkeit und Pseudonyme", "Finanzen und Interessenkonflikte", "Datenschutzerklärung", "Cookie-Richtlinie", "Nutzungsbedingungen"],
     about: [
       "Zwecke, Mitgliedschaft, Leitung, Disziplin und Beschwerde.",
       "Warum Namen nicht veröffentlicht werden, wer sie verwahrt und wem sie offengelegt werden dürfen.",

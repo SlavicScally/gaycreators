@@ -923,6 +923,7 @@ const fr: Dict = {
     title: "Documents de l’Association",
     lead: "Les statuts et les politiques de Gay Creator Network. Le texte officiel est en anglais.",
     seo: { title: "Documents de Gay Creator Network : statuts et politiques", text: "Statuts d’une association à but non lucratif de créateurs de contenu adulte au Texas, confidentialité et pseudonymes, finances, données et cookies." },
+    names: ["Statuts", "Confidentialité et pseudonymes", "Finances et conflits d’intérêts", "Politique de confidentialité", "Politique relative aux cookies", "Conditions d’utilisation"],
     about: [
       "Buts, adhésion, gouvernance, discipline et recours.",
       "Pourquoi les noms ne sont pas publiés, qui les garde et à qui ils peuvent être révélés.",

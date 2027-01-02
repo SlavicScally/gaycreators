@@ -923,6 +923,7 @@ const nl: Dict = {
     title: "Documenten van de Vereniging",
     lead: "De statuten en het beleid van Gay Creator Network. De officiële tekst is Engels.",
     seo: { title: "Documenten van Gay Creator Network: statuten en beleid", text: "Statuten van een vereniging zonder winstoogmerk van makers van adult content in Texas, vertrouwelijkheid en pseudoniemen, financiën, gegevens en cookies." },
+    names: ["Statuten", "Vertrouwelijkheid en pseudoniemen", "Financiën en belangenconflicten", "Privacybeleid", "Cookiebeleid", "Gebruiksvoorwaarden"],
     about: [
       "Doelen, lidmaatschap, bestuur, discipline en beroep.",
       "Waarom namen niet worden gepubliceerd, wie ze bewaart en aan wie ze bekend mogen worden.",

@@ -3,7 +3,7 @@ import { Fragment } from "react";
 import { Pride, Texas, Usa } from "@/components/Flags";
 import Ref from "@/components/Ref";
 import Seal from "@/components/Seal";
-import { docPath, DOCUMENTS } from "@/lib/documents";
+import { docPath, DOCS_PATH, DOCUMENTS, EFFECTIVE } from "@/lib/documents";
 import { AUTHORITIES, FORMS, LAW, type LawKey } from "@/lib/law";
 import { getText } from "@/lib/i18n";
 import { MAIL, site } from "@/lib/site";
@@ -26,7 +26,10 @@ const NORMS: LawKey[][][] = [
 // Международные акты к пункту 5.4. Порядок тот же, что в словарях, в org.acts
 const ACTS: LawKey[] = ["udhrAssociation", "iccprAssociation", "echr", "defenders", "copenhagen", "vienna"];
 
-/** Официальные контакты и правовой статус. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
+// Три документа, которые по обычаю ищут в самой нижней строке сайта
+const BOTTOM = ["privacy", "cookies", "terms"];
+
+/** Официальные контакты, правовой статус, документы и органы. Слева — о чём раздел, справа — почты, реквизиты, статьи и органы */
 export default async function Legal() {
   const { lang, t: { org, guide, docs } } = await getText();
   const { un } = org;
@@ -99,6 +102,30 @@ export default async function Legal() {
           </div>
         </div>
       </section>
+      <section className="legal__row legal__row--docs" aria-labelledby="documents">
+        <div className="legal__side">
+          <h2 id="documents">{docs.title}</h2>
+          <p>{docs.lead}</p>
+          {/* Титульный лист устава. Та же ссылка есть в списке, поэтому от чтения с экрана лист скрыт */}
+          <Link className="cover" href={`/${lang}${docPath(DOCUMENTS[0].slug)}`} tabIndex={-1} aria-hidden="true" lang="en">
+            <Seal id="cover" />
+            <b>{site.name}</b>
+            <span>State of Texas, United States of America</span>
+            <strong>{DOCUMENTS[0].title}</strong>
+            <span>Effective {new Intl.DateTimeFormat("en-US", { dateStyle: "long", timeZone: "UTC" }).format(new Date(EFFECTIVE))}</span>
+          </Link>
+        </div>
+        <ul className="shelf">
+          {DOCUMENTS.map(({ slug, title }, i) => (
+            <li key={slug}>
+              <Link href={`/${lang}${docPath(slug)}`}>
+                <h3 lang="en">{title}</h3>
+                <p>{docs.names[i] && <b>{docs.names[i]}</b>}{docs.about[i]}</p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <div className="legal__row legal__row--offices">
         <div className="legal__side">
           <h3>{org.authorities}</h3>
@@ -133,11 +160,12 @@ export default async function Legal() {
           })}
         </div>
       </div>
-      <nav className="legal__docs" aria-label={docs.title}>
-        {DOCUMENTS.map(({ slug, title }) => <Link key={slug} href={`/${lang}${docPath(slug)}`} lang="en">{title}</Link>)}
-      </nav>
       <div className="legal__rights">
         <p>© {site.name}. {org.rights}.</p>
+        <nav aria-label={docs.menu}>
+          <Link href={`/${lang}${DOCS_PATH}`}>{docs.menu}</Link>
+          {DOCUMENTS.filter(({ slug }) => BOTTOM.includes(slug)).map(({ slug, short }) => <Link key={slug} href={`/${lang}${docPath(slug)}`} lang="en">{short}</Link>)}
+        </nav>
         <p className="legal__place"><Usa /><Texas />{org.state[1]}, {org.country[1]}</p>
       </div>
     </div>

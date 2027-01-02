@@ -553,7 +553,7 @@ a.btn--mail { --b: var(--cyan); }
   .legal__offices article { grid-template-columns: 5rem minmax(0, 1fr); }
   .legal__offices article > div + div { grid-column: 2; }
 }
-.legal__rights { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--hair); color: var(--mist); }
+.legal__rights { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 2rem; padding: 1.5rem 0; border-top: 1px solid var(--hair); color: var(--mist); }
 .footer__name {
   font: 900 13.6vw / 0.95 var(--display), sans-serif; letter-spacing: -0.02em; white-space: nowrap;
   margin: 3rem 0 0; padding-bottom: 0.06em; text-align: center;
@@ -702,8 +702,24 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
 .shelf h2 { font-size: clamp(1.9rem, 3vw, 3.2rem); line-height: 1; letter-spacing: 0; }
 .shelf p { color: var(--mist); }
 .shelf a:hover { color: var(--cyan); }
-.legal__docs { display: flex; flex-wrap: wrap; gap: 0.2rem 2rem; padding: 1.2rem 0; border-top: 1px solid var(--hair); }
-.legal__docs a { display: flex; align-items: center; min-height: 2.75rem; }
+.legal .shelf { border-top: 0; border-bottom: 1px solid var(--hair); }
+.legal .shelf a { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.5rem clamp(1.5rem, 3vw, 3rem); padding: 1.7rem 0 1.9rem; border-bottom: 0; border-top: 1px solid var(--hair); }
+.shelf h3 { text-wrap: balance; }
+.shelf b { display: block; color: var(--white, #fff); font-weight: 700; }
+.legal .shelf h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+/* На страницах документов этот список уже есть выше */
+body:has(.paper, main .shelf) .legal__row--docs { display: none; }
+.legal .shelf p { line-height: 1.5; }
+/* Титульный лист устава: те же шрифт, печать и рамка, что у самого документа */
+.cover { display: flex; flex-direction: column; align-items: center; width: 17rem; aspect-ratio: 8.5 / 11; margin-top: 2.4rem; padding: 2.4rem 1.7rem 2rem; background: #fff; color: #111; outline: 1px solid #111; outline-offset: -0.6rem; font: 400 0.8rem/1.45 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; text-align: center; text-decoration: none; transition: translate 0.35s var(--ease); }
+.legal .cover:hover { color: #111; translate: 0 -0.4rem; }
+.cover .seal { width: 5.4rem; margin-bottom: 1rem; }
+.cover .seal__gap { stroke: #fff; }
+.cover b { font-size: 0.86rem; letter-spacing: 0.1em; text-transform: uppercase; }
+.cover span { text-wrap: balance; }
+.cover strong { margin: auto 0; font-size: 1.35rem; line-height: 1.2; text-wrap: balance; }
+.legal__rights nav { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.legal__rights nav a { display: flex; align-items: center; min-height: 2.75rem; }
 .desk { background: var(--black); padding: 2rem var(--pad) 5rem; }
 .desk > * { width: min(100%, 56rem); margin-inline: auto; }
 .desk__tools { display: flex; justify-content: flex-end; margin-bottom: 1rem; }
@@ -740,7 +756,7 @@ h2[data-m="wait"] { clip-path: polygon(-0.2em -25%, -0.2em -25%, -1.6em 125%, -1
 .desk__more a { display: flex; align-items: center; min-height: 3rem; border-bottom: 1px solid var(--line); text-decoration: none; }
 .desk__more a:hover { color: var(--cyan); }
 @media (max-width: 760px) {
-  .shelf a { grid-template-columns: minmax(0, 1fr); }
+  .shelf a, .legal .shelf a { grid-template-columns: minmax(0, 1fr); }
   .paper { margin-inline: calc(var(--pad) * -1); width: auto; }
 }
 @media print {
