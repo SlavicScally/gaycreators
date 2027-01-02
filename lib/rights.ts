@@ -121,7 +121,7 @@ const EU: Article[] = [
 export const RIGHTS = {
   RU: [
     a("private", "УК РФ, ст. 137", ru("uk/137"), { years: 4 }),
-    a("private", "УК РФ, ст. 272.1", ru("uk/272.1"), { years: 4 }),
+    a("stolenData", "УК РФ, ст. 272.1", ru("uk/272.1"), { years: 4 }),
     a("blackmail", "УК РФ, ст. 163", ru("uk/163"), { years: 4 }),
     a("threats", "УК РФ, ст. 119", ru("uk/119"), { years: 2 }),
     a("piracy", "УК РФ, ст. 146, ч. 2", ru("uk/146"), { years: 2 }),
@@ -185,7 +185,7 @@ export const RIGHTS = {
   ],
   DE: [
     a("intimate", "StGB § 201a", de("stgb/__201a"), { years: 2 }),
-    a("intimate", "StGB § 184k", de("stgb/__184k"), { years: 2 }),
+    a("voyeur", "StGB § 184k", de("stgb/__184k"), { years: 2 }),
     a("blackmail", "StGB § 253", de("stgb/__253"), { years: 5 }),
     a("stalking", "StGB § 238", de("stgb/__238"), { years: 3 }),
     a("doxing", "StGB § 126a", de("stgb/__126a"), { years: 3 }),
@@ -755,13 +755,13 @@ export const own = (country: Country): Article[] => RIGHTS[country];
 export const MEMBERS: Country[] = ["DE", "FR", "ES", "IT", "NL", "PT", "PL", "AT", "IE", "BE", "LU", "SE", "DK", "FI", "EE", "LV", "LT", "CZ", "SK", "HU", "RO", "BG", "GR", "CY", "MT", "SI", "HR"];
 
 /** Какие права относятся к ситуации. Ключи — slug из lib/cases.ts */
-const RECORDS: Right[] = ["intimate", "intimateEu", "piracy", "private", "remove", "removeBr", "notice", "image", "moral", "damages", "identify", "erase"];
+const RECORDS: Right[] = ["intimate", "voyeur", "intimateEu", "piracy", "private", "stolenData", "remove", "removeBr", "notice", "image", "moral", "damages", "identify", "erase"];
 const BY_CASE: Record<string, Right[]> = {
   "telegram-leak": RECORDS,
   "stolen-content": RECORDS,
   deepfake: ["deepfake", "intimateEu", "intimate", "remove", "removeBr", "notice", "image", "moral", "erase"],
-  blackmail: ["blackmail", "threatPublish", "threats", "stalking", "intimate", "intimateEu", "private", "moral"],
-  doxxing: ["doxing", "private", "stalking", "threats", "blackmail", "moral", "image", "notice", "erase"],
+  blackmail: ["blackmail", "threatPublish", "threats", "stalking", "intimate", "voyeur", "intimateEu", "private", "stolenData", "moral"],
+  doxxing: ["doxing", "private", "stolenData", "stalking", "threats", "blackmail", "moral", "image", "notice", "erase"],
   "account-banned": ["reasons", "p2b", "complaint", "fair", "equal", "review", "work"],
 };
 
