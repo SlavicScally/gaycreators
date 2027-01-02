@@ -25,7 +25,7 @@ export const DOCUMENTS: Document[] = [
       ["Name, Status and Duration", [
         ["Name and Form", "The name of the organization is Gay Creator Network (the “Association” or “GCN”). The Association is an unincorporated nonprofit association under Chapter 252 of the Texas Business Organizations Code, formed by three or more members joined by mutual consent for a common, nonprofit purpose.", ["una", "unaDefinition"]],
         ["Separate Legal Entity", "The Association is a legal entity separate from its members. It acts, holds property, and sues and defends in its own name.", ["unaEntity", "unaSue"]],
-        ["Duration", "The Association exists in perpetuity until dissolved under these Bylaws."],
+        ["Duration", "The Association exists in perpetuity until dissolved under these Bylaws. The Council shall keep the number of members at three or more.", ["unaDefinition"]],
         ["Notices", "The official website is gaycreators.org. Official correspondence shall be sent to legal@gaycreators.org. The Association gives its notices by email or messenger."],
         ["Effect", "These Articles of Association and Bylaws (the “Bylaws”) take effect when signed by the three founders (the “Founders”). They bind every member and authorized person and control over any other document of the Association."],
       ]],
@@ -37,6 +37,7 @@ export const DOCUMENTS: Document[] = [
       ["Powers", [
         ["General Powers", "The Association may take any lawful action that advances its purposes and has every power that the law allows to an unincorporated nonprofit association."],
         ["Specific Powers", "These powers include bringing and defending claims through licensed attorneys where the law requires, asserting claims on behalf of members as permitted by law, acting as an authorized agent, entering into contracts, owning property, raising funds, publishing, petitioning any authority, and joining with other organizations.", ["unaMembers", "unaProperty", "texasPetition"]],
+        ["Limits", "The Association does not act as a corporation, does not engage in unlawful activity, does not support or oppose candidates for public office and makes no election contributions. No person has authority to commit an unlawful act on behalf of the Association."],
       ]],
       ["Governing Council", [
         ["Council", "The Governing Council (the “Council”) leads the Association, sets its strategy and manages its affairs. It consists of the three Founders (each, a “Council Member”). All voting power in the Association belongs exclusively to the Council Members, each of whom has one vote."],
@@ -45,7 +46,7 @@ export const DOCUMENTS: Document[] = [
         ["Secretary", "The Secretary keeps the Council’s decisions and the membership roll and sends the notices required by these Bylaws."],
         ["Trustee", "The Trustee safeguards the property of the Association and keeps a simple record of its income and expenses."],
         ["Elections", "Every five years the Council elects the Chair, the Secretary and the Trustee from among the Council Members. They may be reelected without limit, hold office until their successors are elected, and may exchange offices at any time by decision of the Council."],
-        ["Succession", "A Council Member serves until death, resignation or removal. Removal requires the unanimous vote of the other Council Members. The remaining Council Members shall promptly appoint a successor, who has all the rights of a Founder."],
+        ["Succession", "A Council Member serves until death, resignation or removal. Removal requires the unanimous vote of the other Council Members. The remaining Council Members shall promptly appoint a successor, who has all the rights of a Founder. A vacancy does not affect the existence of the Association. If no Council Member remains in office, the members shall promptly elect a new Council, notwithstanding any other provision of these Bylaws."],
         ["Authority and Decisions", "The Council has full authority over the Association and acts by a majority of the Council Members in office, unless these Bylaws provide otherwise."],
         ["Online Governance", "The Council may work entirely online. Council Members may discuss, vote and sign by any email or messenger they choose. No meetings, minutes or formal reports are required. A saved message showing the decision is a sufficient record.", ["esign"]],
         ["Interpretation", "The Council interprets these Bylaws and all policies of the Association. Its good-faith interpretation is final to the fullest extent permitted by law.", ["barrash"]],
@@ -71,6 +72,7 @@ export const DOCUMENTS: Document[] = [
         ["Pseudonyms", "Founders and authorized persons may act and sign under pseudonyms. A pseudonym adopted with the intent to sign is that person’s signature, and electronic signatures and records have the same effect as those on paper.", ["mcintyre", "esign"]],
         ["Identity Register", "The identity of each person who manages the Association under a pseudonym shall be recorded in a closed register. The register and the membership roll are known only to the Chair, the Secretary and the Trustee. Where the law requires a legal name, it is provided only to the recipient entitled to receive it. A pseudonym shall not be used to mislead a court, a public authority or a financial institution."],
         ["Books of Account", "Members may inspect and copy the books and records of account as provided by law, under reasonable conditions that protect the identities of others.", ["unaRecords"]],
+        ["Preservation of Records", "Records relevant to a pending or expected investigation or court proceeding shall not be altered or deleted, whatever any policy of the Association provides."],
       ]],
       ["Compliance", [
         ["Compliance Officer", "The Chair appoints a Compliance Officer, who oversees compliance with the law, these Bylaws and the policies of the Association. A Council Member may serve as Compliance Officer."],
@@ -87,7 +89,7 @@ export const DOCUMENTS: Document[] = [
       ["General Provisions", [
         ["Amendment", "The Council may amend these Bylaws at any time by a vote of at least two of its three members. Amendments take effect when adopted, unless stated otherwise."],
         ["Internal Remedies", "To the extent permitted by law, a member shall use the review procedure in these Bylaws before bringing a claim about the internal affairs of the Association."],
-        ["Dissolution", "The Council may dissolve the Association by unanimous vote, and its affairs shall be wound up as required by law. After liabilities are paid or provided for, the remaining property shall be transferred to a nonprofit organization with similar purposes. The same rule applies if the Association has been inactive for three years.", ["unaInactive"]],
+        ["Dissolution", "The Council may dissolve the Association by unanimous vote, and its affairs shall be wound up as required by law. After liabilities are paid or provided for, the remaining property shall be transferred to a nonprofit organization with similar purposes. If the Association has been inactive for three years, its property may be transferred under the same rule. Inactivity alone does not dissolve the Association.", ["unaInactive"]],
         ["Governing Law; Severability", "These Bylaws are governed by the laws of the State of Texas, and disputes shall be heard by the courts of Texas. If any provision is held invalid, the remaining provisions continue in effect."],
       ]],
     ],
@@ -116,8 +118,9 @@ export const DOCUMENTS: Document[] = [
       ["Requests for Disclosure", [
         ["When Disclosure Is Permitted", "The Association discloses identity information only when required by law or by the decision of a competent authority. It does not provide such information to private persons, platforms or the press."],
         ["Review and Objection", "The Council shall verify the requester’s authority, the legal basis and the scope of each request, and shall object to any request that is excessive or unlawful.", ["naacp", "afp"]],
-        ["Minimum Disclosure", "In response to a lawful request, the Association shall provide only what is mandatory and shall ask that it be kept confidential."],
-        ["Notice to the Person Concerned", "The Association shall notify the person concerned before responding, unless the law prohibits such notice."],
+        ["Minimum Disclosure", "In response to a lawful request, the Association shall provide only what is mandatory, within the time set by law, and shall ask that it be kept confidential."],
+        ["Requests of the Attorney General of Texas", "On request, the Association shall provide the Attorney General of Texas with the names, current addresses and telephone numbers of its managers and agents no later than the tenth day after the date of the request.", ["unaManagers"]],
+        ["Notice to the Person Concerned", "The Association shall notify the person concerned before responding, unless the law prohibits such notice. The notice shall not delay the response beyond the time set by law."],
         ["Foreign Requests", "Requests from foreign authorities are handled under the laws of the United States and applicable international treaties. All requests shall be sent to legal@gaycreators.org."],
       ]],
       ["Duties of Members", [
@@ -147,14 +150,15 @@ export const DOCUMENTS: Document[] = [
         ["Retention", "Books and records shall be kept for at least three years after the end of each fiscal year.", ["unaRecords"]],
         ["Inspection by Members", "A member may inspect and copy the books and records on request to members@gaycreators.org. Access shall be given within a reasonable time and under conditions that protect the identities of others.", ["unaRecords"]],
         ["Protection of Names", "Individuals are identified in the books by pseudonym or code. The key is kept separately and disclosed only under the Confidentiality and Pseudonym Policy."],
-        ["Inspection by the Attorney General", "The Attorney General of Texas may inspect the books and records as provided by law.", ["unaRecords"]],
+        ["Inspection by the Attorney General", "The Attorney General of Texas may inspect, examine and copy the books, records and other documents of the Association as provided by law.", ["unaRecords"]],
         ["No Other Reports", "The Association prepares no other financial reports unless the law requires them."],
+        ["Tax Filings", "The Trustee ensures that the Association files on time every tax return and notice that the law requires."],
       ]],
       ["Donations", [
         ["Voluntary Support", "Donations are voluntary and give the donor no privilege and no influence over the Association’s decisions."],
         ["Donations in Monero", "The Association accepts donations in the cryptocurrency Monero (XMR) to protect the safety of donors and to avoid collecting their personal data. The donor is not asked for a name, address or contact details. The only valid wallet address is the one published on gaycreators.org."],
         ["Records of Donations", "Each donation is recorded by date, amount and value in U.S. dollars on the day it is received. The Trustee safeguards access to the wallet.", ["unaRecords"]],
-        ["Refusal and Return", "The Association shall not accept funds that the law prohibits it from accepting or that it has reason to believe come from a crime. Such funds shall be returned where lawful and possible. A donation is not refused merely because the donor is anonymous."],
+        ["Refusal and Return", "The Association shall not accept funds that the law, including the sanctions laws of the United States, prohibits it from accepting or that it has reason to believe come from a crime. Such funds shall be returned where lawful and possible. A donation is not refused merely because the donor is anonymous."],
         ["Tax Statements", "The Association shall not state that a donation is tax-deductible unless the donor is legally entitled to the deduction."],
       ]],
       ["Expenditures", [
@@ -195,7 +199,7 @@ export const DOCUMENTS: Document[] = [
       ["Retention", [
         ["Applications and Membership", "We delete an application once it is decided. While you are a member, we keep only your nickname, your contact account and links to your pages, and we delete them when you leave."],
         ["Messages and Reports", "We delete messages and reports when the matter is closed."],
-        ["Exceptions", "We keep data longer only if the law requires it or a dispute is pending. Financial records are kept for three years.", ["unaRecords"]],
+        ["Exceptions", "We keep data longer only if the law requires it or if a dispute or investigation is pending or expected. Financial records are kept for at least three years after the end of the fiscal year.", ["unaRecords"]],
       ]],
       ["Your Rights", [
         ["Your Choices", "You may obtain, correct, transfer or delete your data, restrict or object to its use, and withdraw your consent at any time. Withdrawal does not affect what was done before it.", ["gdprRights"]],
