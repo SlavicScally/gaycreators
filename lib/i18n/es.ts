@@ -105,7 +105,7 @@ const es: Dict = {
 
   seo: {
     home: { title: "Asociación internacional de creadores gais de contenido adulto", text: "Gay Creator Network es una asociación independiente sin ánimo de lucro de creadores LGBTQIA+ de contenido adulto. Texas, EE. UU. Defendemos sus derechos." },
-    position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Exigimos prohibir el bloqueo de páginas y cuentas bancarias por contenido adulto legal. Las normas sobre trabajo, autoría, privacidad y anonimato que nos respaldan." },
+    position: { title: "Derechos de los creadores de contenido adulto: nuestra posición", text: "Declaración de Gay Creator Network: trabajo, libertad de expresión, consentimiento, autoría, anonimato, bloqueos y bancos. Diez artículos con leyes y sentencias." },
     protection: { title: "Filtraciones, chantaje o bloqueo: qué hacer si eres creador", text: "Qué hacer ante filtraciones, robo de vídeos, deepfakes, sextorsión, doxing y bloqueos: pasos, cartas listas, leyes de casi 80 países y ayuda gratuita." },
     laws: { title: "Leyes sobre pornovenganza, deepfakes y sextorsión por país", text: "Leyes de casi 80 países sobre difusión de imágenes íntimas sin consentimiento, deepfakes porno, chantaje, doxing, piratería y bloqueos. Penas y fuentes." },
     scam: { title: "Estafa en Telegram: denuncia a un estafador o perfil falso", text: "¿Un perfil falso vende vídeos íntimos ajenos o pagaste por un canal privado y no te dieron acceso? Avísanos y alertaremos a la gente en nuestros canales." },
@@ -134,8 +134,7 @@ const es: Dict = {
       title: "Por qué hace falta la Asociación",
       lead: "A un creador LGBTQIA+ se le juzga dos veces: por quién es y por cómo se gana la vida. Una plataforma, un banco o un funcionario pueden ignorar a un solo creador. Ignorar a una asociación es mucho más difícil.",
       items: [
-        ["Leyes contra las relaciones", "En más de 60 países, el sexo consentido entre hombres sigue siendo delito.", "No revelamos los nombres de los miembros: en muchos países de ello depende la libertad de una persona."],
-        ["Leyes contra la profesión", "En unos sitios grabar porno es un negocio normal; en otros, un delito. Rusia y Kazajistán prohíben además la «propaganda» LGBT.", "Luchamos para que grabar a adultos con su consentimiento no sea delito en ningún país y para que el creador tenga los derechos laborales de cualquier trabajador."],
+        ["Leyes contra la profesión", "En unos sitios grabar porno es un negocio normal; en otros, un delito.", "Luchamos para que grabar a adultos con su consentimiento no sea delito en ningún país y para que el creador tenga los derechos laborales de cualquier trabajador."],
         ["Bloqueos", "Una plataforma borra tu página, un banco te cierra la cuenta. En una encuesta de la industria adulta de EE. UU., el 63 % había perdido una cuenta bancaria o un servicio de pago.", "Ayudamos a recurrir los bloqueos, con cartas listas y contactos de autoridades y organizaciones de derechos humanos."],
         ["Juicios ajenos", "Incluso donde todo es legal, cuesta hablar de este trabajo con la familia, los amigos o el médico.", "Aquí no tienes que explicar tu trabajo: los demás se dedican a lo mismo."],
         ["Robo", "El contenido se copia y se revende, y cada creador tiene que demostrar sus derechos por su cuenta.", "Encontramos pruebas y conseguimos que se retiren las copias."],
@@ -236,25 +235,6 @@ const es: Dict = {
       ["Representación, incidencia y lobby", "Negociamos y presentamos reclamaciones y escritos oficiales en nombre de los creadores. La ley de Texas permite a la Asociación actuar por sus miembros también en los tribunales. Proponemos enmiendas a los legisladores y explicamos en público por qué hacen falta. Actuamos de forma abierta y dentro de la ley."],
       ["Lucha contra el crimen y ayuda a las víctimas", "Piratas, extorsionadores y vendedores de vídeos íntimos ajenos operan en varios países a la vez. Reunimos pruebas, también contra grupos organizados y transnacionales, y las entregamos a la policía, al FBI y a la ONU. Tras una filtración, un chantaje, la exposición de la identidad o una estafa, explicamos qué hacer, preparamos denuncias e indicamos quién ayuda gratis."],
       ["Democracia y sociedad civil", "Las personas deben participar en la elaboración de las leyes que las rigen, y autoridades y tribunales deben cumplirlas también. Actuamos junto a otras organizaciones sin ánimo de lucro y protegemos la libertad de asociación."],
-    ],
-  },
-  position: {
-    lead: "Gay Creator Network defiende los derechos de los creadores con base en el derecho internacional. Las normas necesarias ya existen en tratados internacionales y sentencias. Queremos que se apliquen también a quienes crean contenido para adultos.",
-    basisTitle: "En qué nos apoyamos",
-    basis: [
-      ["Trabajo", "El artículo 23 de la Declaración reconoce el derecho a elegir libremente un trabajo y a unirse con colegas para defender los propios intereses."],
-      ["Vida privada", "En 1994, el Comité de Derechos Humanos de la ONU concluyó que penalizar las relaciones consentidas entre hombres adultos vulnera el artículo 17 del Pacto Internacional de Derechos Civiles y Políticos."],
-      ["Autoría", "El artículo 27 de la Declaración protege los intereses morales y materiales del autor. El Convenio de Berna, con 182 miembros, protege las obras sin necesidad de registro."],
-      ["Imagen", "El Tribunal Europeo de Derechos Humanos distingue entre consentir la grabación y consentir la publicación. Permitir que te graben no es permitir que lo publiquen."],
-      ["Datos de la vida íntima", "En la UE, los datos sobre la vida sexual y la orientación no se pueden tratar sin una base especial. En 2022, el Tribunal de Justicia de la UE lo extendió a los datos que revelan la orientación de forma indirecta."],
-      ["Anonimato", "Los Principios de Yogyakarta consideran el anonimato y los seudónimos necesarios para los derechos humanos en internet. No son un tratado, sino un conjunto de principios redactado por expertos en derecho internacional."],
-    ],
-    demandsTitle: "Qué queremos conseguir",
-    demands: [
-      ["Protección absoluta del contenido", "Sin consentimiento del autor, su contenido no se puede copiar, publicar ni vender. Las fotos y los vídeos íntimos están protegidos sin condiciones: ni la profesión ni las publicaciones anteriores sustituyen al consentimiento."],
-      ["Prohibir el bloqueo de creadores", "Para un creador, su página es su lugar de trabajo. Bloquearla por contenido adulto legal es discriminación y vulnera el derecho al trabajo. La ley debe prohibirlo."],
-      ["Prohibir el bloqueo financiero", "Los bancos y sistemas de pago no tienen derecho a cerrar cuentas, retener pagos ni negar servicios por la profesión. Es la misma discriminación."],
-      ["Protección de la ley y los tribunales", "Un creador puede acudir a la policía y a los tribunales como cualquier víctima: sin miedo a que usen su profesión en su contra y con derecho a una reparación completa."],
     ],
   },
 
@@ -1057,6 +1037,21 @@ const es: Dict = {
   },
 
   law: {
+    udhrAuthor: "Declaración Universal de Derechos Humanos, art. 27",
+    iccprExpression: "Pacto Internacional de la ONU, art. 19",
+    iccprEquality: "Pacto Internacional de la ONU, art. 26",
+    icescrWork: "Pacto de Derechos Económicos, Sociales y Culturales, art. 6",
+    icescrAuthor: "Pacto de Derechos Económicos, Sociales y Culturales, art. 15",
+    comment17: "Comité de la ONU, Observación general n.º 17",
+    comment18: "Comité de la ONU, Observación general n.º 18",
+    comment34: "Comité de la ONU, Observación general n.º 34",
+    siracusa: "Principios de Siracusa, 1984",
+    anonymityUn: "Informe del Relator Especial de la ONU A/HRC/29/32, 2015",
+    businessUn: "Principios Rectores de la ONU sobre empresas y derechos humanos, 2011",
+    childrenUn: "Protocolo facultativo de la Convención sobre los Derechos del Niño, 2000",
+    berneWork: "Convenio de Berna, art. 2",
+    berneMoral: "Convenio de Berna, art. 6 bis",
+    bernePseudonym: "Convenio de Berna, art. 15.3",
     udhr: "Declaración Universal de Derechos Humanos",
     udhrWork: "Declaración Universal de Derechos Humanos, arts. 7 y 23",
     udhrCourt: "Declaración Universal de Derechos Humanos, art. 8",
@@ -1086,10 +1081,7 @@ const es: Dict = {
     yogyakarta: "Principios de Yogyakarta, principio 36",
     gdpr: "Reglamento General de Protección de Datos de la UE, art. 9",
     violence: "Directiva (UE) 2024/1385, art. 5",
-    ilga: "Base de datos de ILGA World",
     uk242: "Código Penal de Rusia, art. 242",
-    koap621: "Código de Infracciones Administrativas de Rusia, art. 6.21",
-    kz: "Ley de Kazajistán, 2025",
   },
 };
 export default es;

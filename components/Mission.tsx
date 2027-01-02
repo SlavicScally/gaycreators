@@ -10,7 +10,7 @@ const SOURCES: LawKey[][] = [
   ["udhrDemocracy", "iccprDemocracy", "iccprAssociation", "defenders", "copenhagen", "usDemocracy"],
 ];
 
-/** Цели Объединения: на главной и на странице правовой позиции */
+/** Цели Объединения, на главной */
 export default async function Mission() {
   const { t: { mission } } = await getText();
   return (

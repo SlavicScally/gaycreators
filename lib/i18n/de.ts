@@ -105,7 +105,7 @@ const de: Dict = {
 
   seo: {
     home: { title: "Internationale Vereinigung schwuler Adult-Creators", text: "Gay Creator Network ist eine unabhängige nichtkommerzielle Vereinigung von LGBTQIA+ Adult-Creators. Texas, USA. Wir schützen Inhalte und Rechte weltweit." },
-    position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Wir fordern ein Verbot von Konto- und Seitensperren wegen legaler Adult-Inhalte. Die Regeln zu Arbeit, Urheberrecht, Privatsphäre und Anonymität dahinter." },
+    position: { title: "Rechte von Adult-Creators: unsere rechtliche Position", text: "Erklärung von Gay Creator Network: Arbeit, Meinungsfreiheit, Einwilligung, Urheberrecht, Anonymität, Sperren und Banken. Zehn Artikel mit Gesetzen und Urteilen." },
     protection: { title: "Leak, Erpressung, Sperre: Hilfe für Adult-Creators", text: "Was tun bei Leaks, geklauten Videos, Deepfakes, Sextortion, Doxing und Sperren: Schritte, fertige Schreiben, Gesetze aus fast 80 Ländern und kostenlose Hilfe." },
     laws: { title: "Rachepornos, Deepfakes, Sextortion: Gesetze nach Ländern", text: "Gesetze aus fast 80 Ländern: intime Aufnahmen ohne Einwilligung, Deepfake-Pornos, Erpressung, Doxing, Piraterie, Kontosperren. Strafen und Quellen." },
     scam: { title: "Telegram-Scam: Betrüger oder Fake-Account melden", text: "Ein Fake verkauft fremde intime Videos, oder du hast für einen privaten Kanal bezahlt und keinen Zugang bekommen? Melde ihn, wir warnen in unseren Kanälen." },
@@ -134,8 +134,7 @@ const de: Dict = {
       title: "Warum es die Vereinigung braucht",
       lead: "LGBTQIA+ Creators werden doppelt verurteilt: dafür, wer sie sind, und dafür, womit sie Geld verdienen. Einzelne können Plattformen, Banken und Behörden ignorieren. Eine Vereinigung lässt sich viel schwerer übergehen.",
       items: [
-        ["Gesetze gegen Beziehungen", "In mehr als 60 Ländern ist einvernehmlicher Sex zwischen Männern noch immer strafbar.", "Wir behandeln die Namen der Mitglieder vertraulich: In vielen Ländern hängt davon die Freiheit eines Menschen ab."],
-        ["Gesetze gegen den Beruf", "Mancherorts ist ein Pornodreh ein normales Geschäft, anderswo eine Straftat. Russland und Kasachstan verbieten auch LGBT-„Propaganda“.", "Wir setzen uns dafür ein, dass einvernehmliche Drehs unter Erwachsenen nirgends strafbar sind und Creators dieselben Arbeitsrechte haben wie alle, die arbeiten."],
+        ["Gesetze gegen den Beruf", "Mancherorts ist ein Pornodreh ein normales Geschäft, anderswo eine Straftat.", "Wir setzen uns dafür ein, dass einvernehmliche Drehs unter Erwachsenen nirgends strafbar sind und Creators dieselben Arbeitsrechte haben wie alle, die arbeiten."],
         ["Sperren", "Eine Plattform löscht deine Seite, eine Bank kündigt dein Konto. In einer Umfrage in der US-Adult-Branche hatten 63 % schon ein Konto oder einen Zahlungsdienst verloren.", "Wir helfen, Sperren anzufechten: mit fertigen Schreiben und Adressen von Behörden und Menschenrechtsorganisationen."],
         ["Verurteilung", "Selbst wo alles legal ist, fällt es oft schwer, Familie, Freunden oder Ärzten von der Arbeit zu erzählen.", "Hier musst du deine Arbeit nicht erklären: Alle anderen machen sie auch."],
         ["Diebstahl", "Inhalte werden kopiert und weiterverkauft, und Creators müssen ihre Rechte allein beweisen.", "Wir finden Beweise und sorgen dafür, dass Kopien gelöscht werden."],
@@ -236,25 +235,6 @@ const de: Dict = {
       ["Interessenvertretung, Advocacy und Lobbyarbeit", "Wir verhandeln und reichen im Namen der Creators Beschwerden und offizielle Eingaben ein. Nach texanischem Recht darf die Vereinigung auch vor Gericht für ihre Mitglieder auftreten. Wir schlagen Gesetzgebern Änderungen vor und erklären öffentlich, warum sie nötig sind. Wir handeln offen und im Rahmen des Gesetzes."],
       ["Kampf gegen Kriminalität und Hilfe für Opfer", "Piraten, Erpresser und Händler fremder Intimvideos arbeiten in mehreren Ländern zugleich. Wir sammeln Beweise, auch gegen organisierte und grenzüberschreitende Gruppen, und geben sie an Polizei, FBI und UN weiter. Nach einem Leak, Erpressung, Doxxing oder Betrug erklären wir, was zu tun ist, bereiten Anzeigen vor und nennen Stellen, die kostenlos unterstützen."],
       ["Demokratie und Zivilgesellschaft", "Menschen sollen an den Gesetzen mitwirken, nach denen sie leben, und Behörden und Gerichte sollen sich selbst daran halten. Wir handeln gemeinsam mit anderen nichtkommerziellen Organisationen und verteidigen die Vereinigungsfreiheit."],
-    ],
-  },
-  position: {
-    lead: "Gay Creator Network vertritt die Rechte von Creators auf der Grundlage des Völkerrechts. Die nötigen Regeln stehen bereits in internationalen Verträgen und Gerichtsurteilen. Wir wollen, dass sie auch für Creators von Inhalten für Erwachsene gelten.",
-    basisTitle: "Worauf wir uns stützen",
-    basis: [
-      ["Arbeit", "Artikel 23 der Erklärung gibt jedem das Recht, die eigene Arbeit frei zu wählen und sich mit Kollegen zusammenzuschließen, um Interessen zu schützen."],
-      ["Privatleben", "1994 stellte der UN-Menschenrechtsausschuss fest: Einvernehmliche Beziehungen zwischen erwachsenen Männern unter Strafe zu stellen, verletzt Artikel 17 des Internationalen Pakts über bürgerliche und politische Rechte."],
-      ["Urheberschaft", "Artikel 27 der Erklärung schützt die ideellen und materiellen Interessen von Urhebern. Die Berner Übereinkunft mit ihren 182 Mitgliedern schützt Werke ohne Registrierung."],
-      ["Bild", "Der Europäische Gerichtshof für Menschenrechte trennt die Zustimmung zur Aufnahme von der Zustimmung zur Veröffentlichung. Wer eine Aufnahme erlaubt, erlaubt noch keine Veröffentlichung."],
-      ["Daten zum Intimleben", "In der EU dürfen Angaben zu Sexualleben und Orientierung nicht ohne besonderen Grund verarbeitet werden. 2022 weitete der Gerichtshof der EU das auf Daten aus, die die Orientierung indirekt verraten."],
-      ["Anonymität", "Die Yogyakarta-Prinzipien nennen Anonymität und Pseudonyme notwendig für die Menschenrechte im Netz. Sie sind kein Vertrag, sondern Grundsätze, die Fachleute für Völkerrecht verfasst haben."],
-    ],
-    demandsTitle: "Was wir erreichen wollen",
-    demands: [
-      ["Absoluter Schutz für Inhalte", "Ohne Zustimmung dürfen Inhalte weder kopiert noch veröffentlicht oder verkauft werden. Intime Fotos und Videos sind bedingungslos geschützt: Weder der Beruf noch frühere Veröffentlichungen ersetzen die Zustimmung."],
-      ["Verbot, Creators zu sperren", "Für Creators ist die eigene Seite der Arbeitsplatz. Eine Sperre wegen legaler Adult-Inhalte ist Diskriminierung und verletzt das Recht auf Arbeit. Das Gesetz muss sie verbieten."],
-      ["Verbot finanzieller Sperren", "Banken und Zahlungsdienste haben kein Recht, wegen eines Berufs Konten zu kündigen, Auszahlungen zurückzuhalten oder den Service zu verweigern. Auch das ist Diskriminierung."],
-      ["Schutz durch Gesetz und Gericht", "Creators können zu Polizei und Gericht gehen wie alle anderen Betroffenen: ohne Angst, dass ihr Beruf gegen sie verwendet wird, und mit Anspruch auf vollen Schadenersatz."],
     ],
   },
 
@@ -1057,6 +1037,21 @@ const de: Dict = {
   },
 
   law: {
+    udhrAuthor: "Allgemeine Erklärung der Menschenrechte, Art. 27",
+    iccprExpression: "Internationaler Pakt der UN, Art. 19",
+    iccprEquality: "Internationaler Pakt der UN, Art. 26",
+    icescrWork: "Pakt über wirtschaftliche, soziale und kulturelle Rechte, Art. 6",
+    icescrAuthor: "Pakt über wirtschaftliche, soziale und kulturelle Rechte, Art. 15",
+    comment17: "UN-Ausschuss, Allgemeine Bemerkung Nr. 17",
+    comment18: "UN-Ausschuss, Allgemeine Bemerkung Nr. 18",
+    comment34: "UN-Ausschuss, Allgemeine Bemerkung Nr. 34",
+    siracusa: "Siracusa-Prinzipien, 1984",
+    anonymityUn: "Bericht des UN-Sonderberichterstatters A/HRC/29/32, 2015",
+    businessUn: "UN-Leitprinzipien für Wirtschaft und Menschenrechte, 2011",
+    childrenUn: "Fakultativprotokoll zur Kinderrechtskonvention, 2000",
+    berneWork: "Berner Übereinkunft, Art. 2",
+    berneMoral: "Berner Übereinkunft, Art. 6bis",
+    bernePseudonym: "Berner Übereinkunft, Art. 15 Abs. 3",
     udhr: "Allgemeine Erklärung der Menschenrechte",
     udhrWork: "Allgemeine Erklärung der Menschenrechte, Art. 7 und 23",
     udhrCourt: "Allgemeine Erklärung der Menschenrechte, Art. 8",
@@ -1086,10 +1081,7 @@ const de: Dict = {
     yogyakarta: "Yogyakarta-Prinzipien, Prinzip 36",
     gdpr: "Datenschutz-Grundverordnung der EU, Art. 9",
     violence: "EU-Richtlinie 2024/1385, Art. 5",
-    ilga: "Datenbank von ILGA World",
     uk242: "Strafgesetzbuch Russlands, Art. 242",
-    koap621: "Russisches Gesetzbuch über Ordnungswidrigkeiten, Art. 6.21",
-    kz: "Gesetz Kasachstans, 2025",
   },
 };
 export default de;

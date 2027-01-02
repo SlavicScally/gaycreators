@@ -40,6 +40,12 @@ const echr: Source = {
   by: { ru: echrDoc("RUS"), de: echrDoc("DEU"), es: echrDoc("SPA"), fr: echrDoc("FRA"), it: echrDoc("ITA"), nl: echrDoc("NLD"), pt: echrDoc("POR") },
 };
 
+const hudoc = (id: string) => `https://hudoc.echr.coe.int/eng?i=001-${id}`;
+const scotus = (id: string) => `https://www.law.cornell.edu/supremecourt/text/${id}`;
+const berneArt = (id: string) => `https://www.law.cornell.edu/treaties/berne/${id}.html`;
+const cjeu = (id: string) => `https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:${id}`;
+const cescr = `${OHCHR}/en/instruments-mechanisms/instruments/international-covenant-economic-social-and-cultural-rights`;
+
 const BOC = "https://tcss.legis.texas.gov/resources/BO/pdf/BO.252.pdf";
 // Источники, на которые ссылается сайт: нормы права, правила площадок и исследования.
 const SOURCES = {
@@ -92,10 +98,7 @@ const SOURCES = {
   ilo193: { name: "ILO C193, Art. 15, 17", url: "https://www.ilo.org/sites/default/files/2026-06/ILC114-Instrument%20C.193-EN.pdf" },
   ukSafety: { name: "Online Safety Act 2023, s. 21", url: "https://www.legislation.gov.uk/ukpga/2023/50/section/21" },
   ukEquality: { name: "Equality Act 2010, s. 29", url: "https://www.legislation.gov.uk/ukpga/2010/15/section/29" },
-  ilga: { url: "https://database.ilga.org/criminalisation-consensual-same-sex-sexual-acts" },
   uk242: { url: "https://www.zakonrf.info/uk/242/" },
-  koap621: { url: "https://www.zakonrf.info/koap/6.21/" },
-  kz: { url: "https://www.azattyqasia.org/a/tokaev-podpisal-spornyy-zakonoproekt-o-zaprete-propagandy-lgbt-/33636497.html" },
   // Уголовные законы о публикации интимных материалов без согласия
   una: { name: "Texas Business Organizations Code, Chapter 252", url: BOC },
   echr,
@@ -154,6 +157,44 @@ const SOURCES = {
   kluger: { name: "Kluger, DeNisi. Psychological Bulletin, 1996", url: "https://doi.org/10.1037/0033-2909.119.2.254" },
   barrett: { name: "Barrett. Social Cognitive and Affective Neuroscience, 2017", url: "https://doi.org/10.1093/scan/nsw154" },
   brown: { name: "Brown. Families in Society, 2006", url: "https://doi.org/10.1606/1044-3894.3483" },
+  // Декларация о правах авторов, /manifest/. Названия дел не переводим, документы ООН и договоры названы в словарях
+  udhrAuthor: udhr,
+  iccprExpression: { url: `${OHCHR}/en/${ccpr}`, by: { ru: `${UN}/ru/documents/decl_conv/conventions/pactpol.shtml`, es: `${OHCHR}/es/${ccpr}`, fr: `${OHCHR}/fr/${ccpr}` } },
+  icescrWork: { url: cescr },
+  icescrAuthor: { url: cescr },
+  comment17: { url: "https://docs.un.org/en/E/C.12/GC/17" },
+  comment18: { url: "https://docs.un.org/en/E/C.12/GC/18" },
+  comment34: { url: "https://docs.un.org/en/CCPR/C/GC/34" },
+  siracusa: { url: "https://hrlibrary.umn.edu/instree/siracusaprinciples.html" },
+  anonymityUn: { url: "https://docs.un.org/en/A/HRC/29/32" },
+  businessUn: { url: "https://digitallibrary.un.org/record/720245/files/GuidingPrinciplesBusinessHR_EN.pdf" },
+  childrenUn: { url: `${OHCHR}/en/instruments-mechanisms/instruments/optional-protocol-convention-rights-child-sale-children-child` },
+  berneWork: { url: berneArt("2") },
+  berneMoral: { url: berneArt("6bis") },
+  bernePseudonym: { url: berneArt("15") },
+  gdprConsent: { ...eurLex("reg/2016/679"), name: "Regulation (EU) 2016/679 (GDPR), Art. 4(11), 7(3)" },
+  tyrer: { name: "Tyrer v. the United Kingdom, 5856/72, § 31", url: hudoc("57587") },
+  airey: { name: "Airey v. Ireland, 6289/73, § 24", url: hudoc("57420") },
+  xy: { name: "X and Y v. the Netherlands, 8978/80, § 23", url: hudoc("57603") },
+  handyside: { name: "Handyside v. the United Kingdom, 5493/72, § 49", url: hudoc("57499") },
+  sidabras: { name: "Sidabras and Džiautas v. Lithuania, 55480/00, § 47", url: hudoc("61942") },
+  kaos: { name: "Kaos GL v. Turkey, 4982/07", url: hudoc("169223") },
+  volodina: { name: "Volodina v. Russia (No. 2), 40419/19, § 50", url: hudoc("211794") },
+  anheuser: { name: "Anheuser-Busch Inc. v. Portugal, 73049/01, § 72", url: hudoc("78981") },
+  standard: { name: "Standard Verlagsgesellschaft mbH v. Austria (No. 3), 39378/15, § 76", url: hudoc("213914") },
+  ku: { name: "K.U. v. Finland, 2872/02, § 49", url: hudoc("89964") },
+  ismayilova: { name: "Khadija Ismayilova v. Azerbaijan, 65286/13", url: hudoc("188993") },
+  zhdanov: { name: "Zhdanov and Others v. Russia, 12200/08", url: hudoc("194448") },
+  jany: { name: "CJEU, C-268/99, Jany and Others", url: cjeu("61999CJ0268") },
+  painer: { name: "CJEU, C-145/10, Painer", url: cjeu("62010CJ0145") },
+  orientationData: { name: "CJEU, C-184/20, § 128", url: cjeu("62020CJ0184") },
+  schufa: { name: "CJEU, C-634/21, SCHUFA Holding", url: cjeu("62021CJ0634") },
+  bghFacebook: { name: "BGH, 29.07.2021, III ZR 179/20", url: "https://lorenz.userweb.mwn.de/urteile/iiizr179_20.htm" },
+  reno: { name: "Reno v. ACLU, 521 U.S. 844", url: scotus("521/844") },
+  bleistein: { name: "Bleistein v. Donaldson Lithographing Co., 188 U.S. 239", url: scotus("188/239") },
+  vullo: { name: "National Rifle Association v. Vullo, 602 U.S. 175", url: scotus("22-842") },
+  dart: { name: "Backpage.com v. Dart, 807 F.3d 229", url: "https://globalfreedomofexpression.columbia.edu/cases/backpage-com-llc-v-thomas-j-dart-sheriff-of-cook-county/" },
+  fairBanking: { name: "Executive Order 14331, 90 FR 38925", url: "https://www.govinfo.gov/content/pkg/FR-2025-08-12/html/2025-15341.htm" },
 } satisfies Record<string, Source>;
 
 /** Аналоги неинкорпорированного объединения в других странах: язык, форма, норма. Названия стран лежат в словарях, org.countries */

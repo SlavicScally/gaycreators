@@ -105,7 +105,7 @@ const nl: Dict = {
 
   seo: {
     home: { title: "Internationale vereniging van gay adult creators", text: "Gay Creator Network is een onafhankelijke vereniging zonder winstoogmerk van LHBTQIA+ adult creators. Texas, VS. We beschermen content en rechten wereldwijd." },
-    position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Wij eisen een verbod op het blokkeren van pagina’s en bankrekeningen om legale adult content. De regels over werk, auteursrecht, privacy en anonimiteit daarachter." },
+    position: { title: "Rechten van adult creators: ons juridisch standpunt", text: "Verklaring van Gay Creator Network: werk, expressie, toestemming, auteursrecht, anonimiteit, blokkades en banken. Tien artikelen met wetten en uitspraken." },
     protection: { title: "Gelekt, gechanteerd of geblokkeerd: hulp voor adult creators", text: "Wat te doen bij lekken, gestolen video’s, deepfakes, sextortion, doxing en blokkades: stappen, kant-en-klare brieven, wetten van bijna 80 landen en gratis hulp." },
     laws: { title: "Wraakporno, deepfakes en sextortion: wetten per land", text: "Wetten van bijna 80 landen: intieme beelden zonder toestemming, deepfakeporno, chantage, doxing, piraterij en geblokkeerde accounts. Straffen en bronnen." },
     scam: { title: "Telegram-scam: meld een oplichter of nepaccount", text: "Verkoopt een nepaccount andermans intieme video’s, of betaalde je voor een privékanaal zonder toegang te krijgen? Meld het, dan waarschuwen wij in onze kanalen." },
@@ -134,8 +134,7 @@ const nl: Dict = {
       title: "Waarom de Vereniging nodig is",
       lead: "Een LHBTQIA+ creator wordt twee keer veroordeeld: om wie je bent en om hoe je je geld verdient. Een platform, bank of ambtenaar kan één creator negeren. Een vereniging negeren is veel moeilijker.",
       items: [
-        ["Wetten tegen relaties", "In meer dan 60 landen is seks met wederzijds goedvinden tussen mannen nog altijd strafbaar.", "We houden de namen van leden vertrouwelijk: in veel landen hangt iemands vrijheid daarvan af."],
-        ["Wetten tegen het beroep", "Op de ene plek is porno maken een gewoon bedrijf, op de andere een misdrijf. Rusland en Kazachstan verbieden ook lhbt-‘propaganda’.", "We strijden ervoor dat filmen met instemmende volwassenen nergens strafbaar is en dat een creator dezelfde arbeidsrechten heeft als ieder ander die werkt."],
+        ["Wetten tegen het beroep", "Op de ene plek is porno maken een gewoon bedrijf, op de andere een misdrijf.", "We strijden ervoor dat filmen met instemmende volwassenen nergens strafbaar is en dat een creator dezelfde arbeidsrechten heeft als ieder ander die werkt."],
         ["Blokkades", "Een platform verwijdert je pagina, een bank sluit je rekening. In een enquête onder de Amerikaanse adult-industrie was 63% ooit een rekening of betaaldienst kwijtgeraakt.", "We helpen blokkades aan te vechten, met kant-en-klare brieven en adressen van instanties en mensenrechtenorganisaties."],
         ["Veroordeling", "Zelfs waar alles legaal is, kan het moeilijk zijn om familie, vrienden of je arts over je werk te vertellen.", "Hier hoef je je werk niet uit te leggen: de anderen doen hetzelfde."],
         ["Diefstal", "Content wordt gekopieerd en doorverkocht, en creators moeten hun rechten in hun eentje bewijzen.", "We vinden het bewijs en zorgen dat kopieën worden verwijderd."],
@@ -236,25 +235,6 @@ const nl: Dict = {
       ["Vertegenwoordiging, belangenbehartiging en lobby", "We onderhandelen en dienen namens creators klachten en officiële verzoeken in. Volgens de wet van Texas mag de Vereniging ook voor de rechter namens haar leden optreden. We stellen wetgevers wijzigingen voor en leggen publiek uit waarom die nodig zijn. We werken openlijk en binnen de wet."],
       ["Strijd tegen misdaad en hulp aan slachtoffers", "Piraten, afpersers en verkopers van andermans intieme video’s werken in meerdere landen tegelijk. We verzamelen bewijs, ook tegen georganiseerde en grensoverschrijdende groepen, en geven het door aan de politie, de FBI en de VN. Na een lek, chantage, doxing of oplichting leggen we uit wat je moet doen, bereiden we aangiftes voor en wijzen we op gratis hulp."],
       ["Democratie en maatschappelijk middenveld", "Mensen moeten kunnen meebeslissen over de wetten waaronder ze leven, en overheid en rechter moeten zich er zelf ook aan houden. We trekken op met andere organisaties zonder winstoogmerk en beschermen de vrijheid van vereniging."],
-    ],
-  },
-  position: {
-    lead: "Gay Creator Network verdedigt de rechten van creators op basis van het internationaal recht. De nodige regels staan al in internationale verdragen en rechterlijke uitspraken. We willen dat ze ook gelden voor makers van content voor volwassenen.",
-    basisTitle: "Waar we op steunen",
-    basis: [
-      ["Werk", "Artikel 23 van de Verklaring geeft iedereen het recht om vrij werk te kiezen en zich met collega’s te verenigen om belangen te beschermen."],
-      ["Privéleven", "In 1994 oordeelde het VN-Mensenrechtencomité dat het strafbaar stellen van vrijwillige relaties tussen volwassen mannen in strijd is met artikel 17 van het Internationaal Verdrag inzake burgerrechten en politieke rechten."],
-      ["Auteurschap", "Artikel 27 van de Verklaring beschermt de morele en materiële belangen van de maker. De Berner Conventie, met 182 leden, beschermt werken zonder registratie."],
-      ["Portret", "Het Europees Hof voor de Rechten van de Mens maakt onderscheid tussen toestemming om te filmen en toestemming om te publiceren. Mogen filmen is nog niet mogen plaatsen."],
-      ["Gegevens over je intieme leven", "In de EU mogen gegevens over iemands seksleven en oriëntatie niet zonder bijzondere grond worden verwerkt. In 2022 breidde het Hof van Justitie van de EU dit uit naar gegevens die de oriëntatie indirect verraden."],
-      ["Anonimiteit", "De Yogyakarta-beginselen noemen anonimiteit en pseudoniemen noodzakelijk voor mensenrechten online. Het is geen verdrag, maar een reeks beginselen van deskundigen in internationaal recht."],
-    ],
-    demandsTitle: "Wat we willen bereiken",
-    demands: [
-      ["Absolute bescherming van content", "Zonder toestemming van de maker mag content niet worden gekopieerd, gepubliceerd of verkocht. Intieme foto’s en video’s zijn onvoorwaardelijk beschermd: noch het beroep noch eerdere publicaties vervangen toestemming."],
-      ["Verbod op het blokkeren van creators", "Voor een creator is de pagina de werkplek. Een blokkade vanwege legale adult content is discriminatie en schendt het recht op werk. De wet moet dat verbieden."],
-      ["Verbod op financiële blokkades", "Banken en betaalsystemen hebben niet het recht om vanwege een beroep rekeningen te sluiten, uitbetalingen vast te houden of diensten te weigeren. Ook dat is discriminatie."],
-      ["Bescherming door wet en rechter", "Een creator kan naar de politie en de rechter stappen zoals elk ander slachtoffer: zonder angst dat het beroep tegen hen wordt gebruikt, en met recht op volledige schadevergoeding."],
     ],
   },
 
@@ -1057,6 +1037,21 @@ const nl: Dict = {
   },
 
   law: {
+    udhrAuthor: "Universele Verklaring van de Rechten van de Mens, art. 27",
+    iccprExpression: "Internationaal VN-verdrag, art. 19",
+    iccprEquality: "Internationaal VN-verdrag, art. 26",
+    icescrWork: "Verdrag inzake economische, sociale en culturele rechten, art. 6",
+    icescrAuthor: "Verdrag inzake economische, sociale en culturele rechten, art. 15",
+    comment17: "VN-Comité, General Comment nr. 17",
+    comment18: "VN-Comité, General Comment nr. 18",
+    comment34: "VN-Comité, General Comment nr. 34",
+    siracusa: "Siracusa-beginselen, 1984",
+    anonymityUn: "Rapport van de speciale VN-rapporteur A/HRC/29/32, 2015",
+    businessUn: "VN-richtlijnen voor bedrijven en mensenrechten, 2011",
+    childrenUn: "Facultatief Protocol bij het Kinderrechtenverdrag, 2000",
+    berneWork: "Berner Conventie, art. 2",
+    berneMoral: "Berner Conventie, art. 6bis",
+    bernePseudonym: "Berner Conventie, art. 15 lid 3",
     udhr: "Universele Verklaring van de Rechten van de Mens",
     udhrWork: "Universele Verklaring van de Rechten van de Mens, art. 7 en 23",
     udhrCourt: "Universele Verklaring van de Rechten van de Mens, art. 8",
@@ -1086,10 +1081,7 @@ const nl: Dict = {
     yogyakarta: "Yogyakarta-beginselen, beginsel 36",
     gdpr: "Algemene verordening gegevensbescherming (AVG), art. 9",
     violence: "EU-richtlijn 2024/1385, art. 5",
-    ilga: "Database van ILGA World",
     uk242: "Wetboek van Strafrecht van Rusland, art. 242",
-    koap621: "Russisch wetboek van bestuurlijke overtredingen, art. 6.21",
-    kz: "Wet van Kazachstan, 2025",
   },
 };
 export default nl;

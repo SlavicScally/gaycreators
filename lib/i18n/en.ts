@@ -105,7 +105,7 @@ const en: Dict = {
 
   seo: {
     home: { title: "International Association of Gay Adult Content Creators", text: "Gay Creator Network is an independent nonprofit association of LGBTQIA+ adult content creators. Texas, USA. We defend creators’ content and rights worldwide." },
-    position: { title: "Adult content creators’ rights: our legal position", text: "We demand an end to account bans and bank closures over legal adult content. The international law on work, copyright, privacy and anonymity behind our position." },
+    position: { title: "Adult content creators’ rights: our legal position", text: "The Gay Creator Network Declaration: work, free expression, consent, copyright, anonymity, account bans and banks. Ten articles with laws and court rulings." },
     protection: { title: "Leaked, blackmailed or banned: help for adult creators", text: "What to do about leaks, stolen videos, deepfakes, sextortion, doxxing and bans: steps, ready-made letters, laws of almost 80 countries and free help." },
     laws: { title: "Revenge porn, deepfake and sextortion laws by country", text: "Laws of almost 80 countries on non-consensual intimate images, deepfake porn, blackmail, doxxing, piracy and account bans. Penalties and links to sources." },
     scam: { title: "Telegram scam: report a scammer or fake account", text: "Is a fake selling someone’s intimate videos, or did you pay for a private channel and get no access? Report the scammer and we will warn people in our channels." },
@@ -134,8 +134,7 @@ const en: Dict = {
       title: "Why the Association exists",
       lead: "An LGBTQIA+ creator is judged twice: for who they are and for how they earn a living. A platform, a bank or an official can ignore one creator. An association is much harder to ignore.",
       items: [
-        ["Laws against relationships", "In more than 60 countries, consensual sex between men is still a crime.", "We keep members’ names confidential: in many countries a person’s freedom depends on it."],
-        ["Laws against the profession", "In some places shooting porn is an ordinary business, in others it is a criminal offence. Russia and Kazakhstan also ban LGBT “propaganda”.", "We push for a world where filming consenting adults is a crime nowhere and creators have the same labour rights as anyone who works."],
+        ["Laws against the profession", "In some places shooting porn is an ordinary business, in others it is a criminal offence.", "We push for a world where filming consenting adults is a crime nowhere and creators have the same labour rights as anyone who works."],
         ["Bans", "A platform deletes your page, a bank closes your account. In a survey of the US adult industry, 63% of respondents had lost a bank account or payment service.", "We help appeal bans, with ready-made letters and contacts for authorities and human rights groups."],
         ["Judgement", "Even where everything is legal, it can be hard to tell family, friends or a doctor what you do.", "You don’t have to explain your work here: everyone else does it too."],
         ["Theft", "Content gets copied and resold, and creators are left to prove their rights alone.", "We find the evidence and get the copies taken down."],
@@ -236,25 +235,6 @@ const en: Dict = {
       ["Representation, advocacy and lobbying", "We negotiate and file complaints and official petitions on behalf of creators. Texas law also lets the Association act for its members in court. We propose amendments to lawmakers and explain in public why they are needed. We act openly and within the law."],
       ["Fighting crime and helping victims", "Pirates, extortionists and sellers of other people’s intimate videos operate in several countries at once. We gather evidence, including against organized and transnational groups, and pass it to the police, the FBI and the UN. After a leak, blackmail, doxxing or fraud, we explain what to do, prepare reports and point to those who offer free support."],
       ["Democracy and civil society", "People should take part in making the laws they live by, and authorities and courts should obey those laws too. We act alongside other nonprofits and defend freedom of association."],
-    ],
-  },
-  position: {
-    lead: "Gay Creator Network defends creators’ rights on the basis of international law. The rules we need already exist in international treaties and court rulings. We want them applied to adult content creators too.",
-    basisTitle: "What we rely on",
-    basis: [
-      ["Work", "Article 23 of the Declaration gives everyone the right to choose their work freely and to unite with colleagues to protect their interests."],
-      ["Private life", "In 1994 the UN Human Rights Committee found that criminalising consensual relations between adult men violates Article 17 of the International Covenant on Civil and Political Rights."],
-      ["Authorship", "Article 27 of the Declaration protects an author’s moral and material interests. The Berne Convention, with its 182 members, protects works without registration."],
-      ["Image", "The European Court of Human Rights treats consent to being filmed and consent to publication separately. Permission to shoot is not permission to post."],
-      ["Data about intimate life", "In the EU, information about a person’s sex life and orientation can’t be processed without special grounds. In 2022 the EU Court of Justice extended this to data that reveals orientation indirectly."],
-      ["Anonymity", "The Yogyakarta Principles call anonymity and pseudonyms essential to human rights online. They are not a treaty but a set of principles written by experts in international law."],
-    ],
-    demandsTitle: "What we are pushing for",
-    demands: [
-      ["Absolute protection of content", "Without the creator’s consent, content can’t be copied, published or sold. Intimate photos and videos are protected unconditionally: neither a creator’s profession nor earlier posts replace consent."],
-      ["A ban on blocking creators", "For a creator, a page is a workplace. Blocking it over legal adult content is discrimination and violates the right to work. The law must forbid it."],
-      ["A ban on financial blocking", "Banks and payment systems have no right to close accounts, hold payouts or refuse service because of a profession. This is discrimination too."],
-      ["Protection by law and courts", "A creator can go to the police and to court like any other victim: without fear that their profession will be used against them, and with the right to full compensation."],
     ],
   },
 
@@ -1057,6 +1037,21 @@ const en: Dict = {
   },
 
   law: {
+    udhrAuthor: "Universal Declaration of Human Rights, Art. 27",
+    iccprExpression: "UN International Covenant, Art. 19",
+    iccprEquality: "UN International Covenant, Art. 26",
+    icescrWork: "Covenant on Economic, Social and Cultural Rights, Art. 6",
+    icescrAuthor: "Covenant on Economic, Social and Cultural Rights, Art. 15",
+    comment17: "UN Committee, General Comment No. 17",
+    comment18: "UN Committee, General Comment No. 18",
+    comment34: "UN Committee, General Comment No. 34",
+    siracusa: "Siracusa Principles, 1984",
+    anonymityUn: "UN Special Rapporteur’s report A/HRC/29/32, 2015",
+    businessUn: "UN Guiding Principles on Business and Human Rights, 2011",
+    childrenUn: "Optional Protocol to the Convention on the Rights of the Child, 2000",
+    berneWork: "Berne Convention, Art. 2",
+    berneMoral: "Berne Convention, Art. 6bis",
+    bernePseudonym: "Berne Convention, Art. 15(3)",
     udhr: "Universal Declaration of Human Rights",
     udhrWork: "Universal Declaration of Human Rights, Art. 7 and 23",
     udhrCourt: "Universal Declaration of Human Rights, Art. 8",
@@ -1086,10 +1081,7 @@ const en: Dict = {
     yogyakarta: "Yogyakarta Principles, Principle 36",
     gdpr: "EU General Data Protection Regulation, Art. 9",
     violence: "EU Directive 2024/1385, Art. 5",
-    ilga: "ILGA World Database",
     uk242: "Criminal Code of Russia, Art. 242",
-    koap621: "Russian Code of Administrative Offences, Art. 6.21",
-    kz: "Law of Kazakhstan, 2025",
   },
 };
 export default en;
