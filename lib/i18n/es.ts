@@ -138,6 +138,7 @@ const es: Dict = {
         ["Bloqueos", "Una plataforma borra tu página, un banco te cierra la cuenta. En una encuesta de la industria adulta de EE. UU., el 63 % había perdido una cuenta bancaria o un servicio de pago.", "Ayudamos a recurrir los bloqueos, con cartas listas y contactos de autoridades y organizaciones de derechos humanos."],
         ["Juicios ajenos", "Incluso donde todo es legal, cuesta hablar de este trabajo con la familia, los amigos o el médico.", "Aquí no tienes que explicar tu trabajo: los demás se dedican a lo mismo."],
         ["Robo", "El contenido se copia y se revende, y cada creador tiene que demostrar sus derechos por su cuenta.", "Encontramos pruebas y conseguimos que se retiren las copias."],
+        ["Doxing", "Alguien reconoce al creador en un vídeo, encuentra su nombre y su dirección y amenaza con contárselo a su familia o a su jefe.", "No revelamos los nombres de los miembros. Si ya publicaron tus datos, te ayudamos a retirarlos y a denunciar."],
         ["Nadie te enseña", "No hay dónde estudiar esta profesión. Cada error lo paga el propio creador.", "Compartimos lo que hemos probado en persona."],
       ],
       answer: "Juntos se nos oye",

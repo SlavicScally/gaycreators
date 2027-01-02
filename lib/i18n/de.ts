@@ -135,9 +135,10 @@ const de: Dict = {
       lead: "LGBTQIA+ Creators werden doppelt verurteilt: dafür, wer sie sind, und dafür, womit sie Geld verdienen. Einzelne können Plattformen, Banken und Behörden ignorieren. Eine Vereinigung lässt sich viel schwerer übergehen.",
       items: [
         ["Gesetze gegen den Beruf", "Mancherorts ist ein Pornodreh ein normales Geschäft, anderswo eine Straftat.", "Wir setzen uns dafür ein, dass einvernehmliche Drehs unter Erwachsenen nirgends strafbar sind und Creators dieselben Arbeitsrechte haben wie alle, die arbeiten."],
-        ["Sperren", "Eine Plattform löscht deine Seite, eine Bank kündigt dein Konto. In einer Umfrage in der US-Adult-Branche hatten 63 % schon ein Konto oder einen Zahlungsdienst verloren.", "Wir helfen, Sperren anzufechten: mit fertigen Schreiben und Adressen von Behörden und Menschenrechtsorganisationen."],
+        ["Sperren", "Eine Plattform löscht deine Seite, eine Bank kündigt dein Konto. In einer Umfrage in der US-Adult-Branche hatten 63 % schon ein Konto oder einen Zahlungsdienst verloren.", "Wir helfen, Sperren anzufechten: mit fertigen Schreiben und Adressen von Behörden und Menschenrechts\u00adorganisationen."],
         ["Verurteilung", "Selbst wo alles legal ist, fällt es oft schwer, Familie, Freunden oder Ärzten von der Arbeit zu erzählen.", "Hier musst du deine Arbeit nicht erklären: Alle anderen machen sie auch."],
         ["Diebstahl", "Inhalte werden kopiert und weiterverkauft, und Creators müssen ihre Rechte allein beweisen.", "Wir finden Beweise und sorgen dafür, dass Kopien gelöscht werden."],
+        ["Doxing", "Jemand erkennt Creators im Video, findet Namen und Adresse heraus und droht, es der Familie oder dem Chef zu erzählen.", "Wir geben die Namen der Mitglieder nicht preis. Stehen deine Daten schon im Netz, helfen wir bei Löschung und Anzeige."],
         ["Niemand bringt es dir bei", "Diesen Beruf kann man nirgends lernen. Für jeden Fehler zahlen Creators selbst.", "Wir teilen, was wir selbst ausprobiert haben."],
       ],
       answer: "Gemeinsam werden wir gehört",

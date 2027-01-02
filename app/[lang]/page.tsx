@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 // Источники к пунктам. Порядок тот же, что в словарях, в разделе home
-const WHY: LawKey[][] = [["uk242"], ["fsc"], [], [], []];
+const WHY: LawKey[][] = [["uk242"], ["fsc"], [], [], [], []];
 const RIGHTS: LawKey[][] = [["dsaBan"], ["takeItDown", "violence"], ["berne", "dmca"], ["payAccounts"], ["victims", "udhrCourt"]];
 const RULES: LawKey[][] = [["kluger"], ["barrett"], ["brown"]];
 
@@ -64,7 +64,7 @@ export default async function Home() {
             {h.why.items.map(([title, text, together], i) => (
               <li key={title}>
                 <b>{title}</b>
-                <div>{text}{WHY[i].length > 0 && <Ref to={WHY[i]} />}</div>
+                <div>{whole(text)}{WHY[i].length > 0 && <Ref to={WHY[i]} />}</div>
                 <p>{together}</p>
               </li>
             ))}

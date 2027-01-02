@@ -286,8 +286,8 @@ html:has(.menu__panel[data-open]) { overflow: hidden; scrollbar-gutter: stable; 
 .limits > p { max-width: 36em; }
 /* Беда и под ней чёрная плашка: что делаем вместе. Плашки в ряду стоят на одной линии */
 .limits .pairs { row-gap: 3.2rem; }
-.pairs li { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
-.pairs p { --c: 1.9rem; margin-top: 1.2rem; font-weight: 600; background: var(--black); color: var(--white); padding: 1.4rem; display: grid; align-items: center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+.pairs li { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.pairs p { --c: 1.9rem; margin-top: 1.2rem; font-weight: 600; background: var(--black); color: var(--white); padding: 1.4rem; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; hyphens: auto; overflow-wrap: break-word; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
 .countries { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
 .countries button { display: flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.3rem 0.9rem; font: inherit; font-weight: 600; color: var(--white); background: none; border: 2px solid #ffffff47; cursor: pointer; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
 .countries button[hidden], .countries__none:empty { display: none; }

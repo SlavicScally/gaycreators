@@ -138,6 +138,7 @@ const fr: Dict = {
         ["Les blocages", "Une plateforme supprime ta page, une banque ferme ton compte. Dans une enquête auprès de l’industrie adulte américaine, 63 % des personnes interrogées avaient perdu un compte ou un service de paiement.", "Nous aidons à contester les blocages, avec des lettres prêtes et les contacts d’autorités et d’associations de défense des droits."],
         ["Le jugement", "Même là où tout est légal, il est parfois difficile d’en parler à sa famille, à ses amis ou à son médecin.", "Ici, tu n’as pas à expliquer ton travail : les autres font le même."],
         ["Le vol", "Les contenus sont copiés et revendus, et chacun doit prouver ses droits seul.", "Nous trouvons les preuves et faisons retirer les copies."],
+        ["Doxing", "Quelqu’un reconnaît le créateur dans une vidéo, trouve son nom et son adresse et menace de tout dire à sa famille ou à son patron.", "Nous ne révélons pas les noms des membres. Si tes données sont déjà en ligne, nous t’aidons à les faire retirer et à porter plainte."],
         ["Personne ne t’apprend", "Ce métier ne s’apprend nulle part. Chaque erreur, le créateur la paie lui-même.", "Nous partageons ce que nous avons testé nous-mêmes."],
       ],
       answer: "Ensemble, on nous entend",

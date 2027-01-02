@@ -138,6 +138,7 @@ const en: Dict = {
         ["Bans", "A platform deletes your page, a bank closes your account. In a survey of the US adult industry, 63% of respondents had lost a bank account or payment service.", "We help appeal bans, with ready-made letters and contacts for authorities and human rights groups."],
         ["Judgement", "Even where everything is legal, it can be hard to tell family, friends or a doctor what you do.", "You don’t have to explain your work here: everyone else does it too."],
         ["Theft", "Content gets copied and resold, and creators are left to prove their rights alone.", "We find the evidence and get the copies taken down."],
+        ["Doxing", "Someone recognises a creator from a video, finds their name and address and threatens to tell their family or boss.", "We never reveal members’ names. If your data is already out, we help you get it removed and report it."],
         ["Nobody teaches you", "There is nowhere to study this profession. Creators pay for every mistake themselves.", "We share what we have tested ourselves."],
       ],
       answer: "Together we are heard",

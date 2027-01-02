@@ -138,6 +138,7 @@ const nl: Dict = {
         ["Blokkades", "Een platform verwijdert je pagina, een bank sluit je rekening. In een enquête onder de Amerikaanse adult-industrie was 63% ooit een rekening of betaaldienst kwijtgeraakt.", "We helpen blokkades aan te vechten, met kant-en-klare brieven en adressen van instanties en mensenrechtenorganisaties."],
         ["Veroordeling", "Zelfs waar alles legaal is, kan het moeilijk zijn om familie, vrienden of je arts over je werk te vertellen.", "Hier hoef je je werk niet uit te leggen: de anderen doen hetzelfde."],
         ["Diefstal", "Content wordt gekopieerd en doorverkocht, en creators moeten hun rechten in hun eentje bewijzen.", "We vinden het bewijs en zorgen dat kopieën worden verwijderd."],
+        ["Doxing", "Iemand herkent een creator in een video, vindt naam en adres en dreigt het aan familie of baas te vertellen.", "Wij geven de namen van leden niet prijs. Staan je gegevens al online, dan helpen we ze te laten verwijderen en aangifte te doen."],
         ["Niemand leert het je", "Dit beroep kun je nergens leren. Voor elke fout betaalt een creator zelf.", "We delen wat we zelf hebben uitgeprobeerd."],
       ],
       answer: "Samen worden we gehoord",
